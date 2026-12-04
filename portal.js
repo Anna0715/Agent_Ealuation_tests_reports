@@ -1,0 +1,155 @@
+/* Dated report catalog. No business execution, judging or anonymous review reads. */
+(() => {
+  'use strict';
+  const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const params=new URLSearchParams(location.search),env=params.get('env')==='pre'?'pre':'test';
+  document.body.dataset.reportEnvironment=env;
+  const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date());
+  const ago=(date,days)=>{const d=new Date(date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-days);return d.toISOString().slice(0,10);};
+  let start=params.has('from')?params.get('from'):ago(today(),29),end=params.has('to')?params.get('to'):today();
+  let section=params.get('section')||'',page=1,tab='cases',catalog=null,auth=null,config=null,uiDefinitions=null;
+  let syncing=false,syncError='',catalogReports=[],allRows=[];const snapshots=new Map();
+  const label={pass:'通过',fail:'失败',skip:'待复核',pending_qa:'待 QA 复核',pending_fix:'待修复',deferred:'延期',not_executed:'未执行',local_fixture_pass:'本地回放',timeout:'超时'};
+  const icons={layers:'M12 3 2 8l10 5 10-5-10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5',message:'M21 11a8 8 0 0 1-8 8H7l-5 3 2-6a8 8 0 1 1 17-5Z',report:'M6 3h9l4 4v14H6V3Zm8 0v5h5M9 12h7M9 16h7',calendar:'M4 5h16v16H4V5Zm3-3v6M17 2v6M4 10h16M8 14h2m4 0h2',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v6l4 2',file:'M6 3h9l4 4v14H6V3Zm8 0v5h5M9 13h7m-7 4h5',shield:'m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6l9-4Zm-4 10 3 3 5-6'};
+  const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[k]||icons.layers}"/></svg>`;
+  const group=r=>['not_executed','local_fixture_pass'].includes(r.kind)||r.status==='deferred'?'unexecuted':r.status==='pass'?'pass':['fail','pending_fix'].includes(r.status)?'fail':'pending';
+  const rate=c=>c.denominator?100*c.pass/c.denominator:null;
+  const rateText=c=>rate(c)===null?'—':rate(c).toFixed(rate(c)===100?0:1)+'%';
+  function counts(rows){const c={total:rows.length,pass:0,fail:0,pending:0,unexecuted:0};for(const r of rows)c[group(r)]++;c.denominator=env==='pre'?c.pass+c.fail+c.pending:c.pass+c.fail;return c;}
+  function ring(c){let previous=0;return 'conic-gradient('+[['pass','#32c85c'],['fail','#ff4b55'],['pending','#f6b94b'],['unexecuted','#acbdd3']].filter(([k])=>c[k]).map(([k,color])=>{const begin=previous;previous+=100*c[k]/Math.max(1,c.total);return `${color} ${begin}% ${previous}%`;}).join(',')+')';}
+  const metric=(name,n,k)=>`<span><i class="dot ${k}"></i>${name}<b>${n}</b></span>`;
+  function parameters(){const q=new URLSearchParams({env});if(start)q.set('from',start);else q.set('from','');if(end)q.set('to',end);else q.set('to','');if(section)q.set('section',section);return q;}
+  function updateURL(){const url=new URL(location.href);url.search=parameters().toString();history.replaceState(null,'',url);for(const e of ['test','pre']){const q=parameters();q.set('env',e);$('env-'+e).href='index.html?'+q;$('env-'+e).setAttribute('aria-current',e===env?'page':'false');}}
+  function selectedReports(){return catalog.reports.filter(r=>(!start||r.date>=start)&&(!end||r.date<=end));}
+  function currentRows(reports){
+    const chosen=new Map();
+    for(const report of reports)for(const original of report.cases){
+      const override=snapshots.get(report.id)?.cases.find(c=>c.case_id===original.case_id)?.override;
+      const row={...original,...(override?{status:override.business_status,reason:override.business_reason,failure_categories:override.failure_categories}:{}),report};
+      const previous=chosen.get(row.case_id),at=Date.parse(row.executed_at||'')||0,priorAt=Date.parse(previous?.executed_at||'')||0;
+      // A report publication / judge time never outranks a later business question.
+      if(!previous||at>priorAt||(at===priorAt&&report.generated_at>previous.report.generated_at))chosen.set(row.case_id,row);
+    }
+    return [...chosen.values()];
+  }
+  function stateLabel(c){return c.fail?['fail','存在失败']:c.pending?['pending','待复核']:c.pass?['pass','通过']:['unexecuted','未执行'];}
+  function sourceURL(report,review=false,caseId=null){
+    const url=new URL(report.url+(review?'cloud-review/current/':''));
+    url.searchParams.set('section',section);url.searchParams.set('view','cases');
+    if(caseId)url.hash='failure-'+env+'-'+caseId;
+    return url.href;
+  }
+  function render(){
+    if(!catalog)return;
+    catalogReports=selectedReports();allRows=currentRows(catalogReports);updateURL();
+    const current=catalog.sections.find(s=>s.id===section);if(!current)section='';
+    $('page-title').textContent=current?current.name:'按功能查看报告';
+    $('range-caption').textContent=`${env.toUpperCase()} 环境 · ${start||'最早'} 至 ${end||'最新'} · ${catalogReports.length} 份报告`;
+    $('report-total').textContent=`${allRows.length} 条用例 · ${catalogReports.length} 份报告`;
+    $('date-label').textContent=!start&&!end?'全部历史':start===ago(today(),29)&&end===today()?'近 30 天':start===ago(today(),6)&&end===today()?'近 7 天':start===end?start:'自定义日期';
+    $('start-date').value=start;$('end-date').value=end;
+    for(const b of document.querySelectorAll('[data-days]'))b.setAttribute('aria-pressed',String(b.dataset.days==='all'?!start&&!end:end===today()&&start===ago(today(),Number(b.dataset.days)-1)));
+    $('all-modules').hidden=!current;$('module-breadcrumb').textContent=current?' / '+current.name:'功能模块';
+    $('module-grid').hidden=!!current;$('module-detail').hidden=!current||!catalogReports.length;
+    $('empty-state').hidden=!!catalogReports.length;
+    const unclocked=allRows.filter(r=>group(r)!=='unexecuted'&&!r.executed_at).length;
+    $('coverage-note').textContent=unclocked?`${unclocked} 条历史用例缺少实际发问时刻，其执行时间显示“未记录”；保留来源报告，不将发布日期当作执行日期。`:'当前已执行用例均可从来源追溯实际执行时刻。';
+    $('module-grid').innerHTML=catalog.sections.map(s=>{
+      if(s.kind==='ui_definitions'){
+        const cases=uiDefinitions.cases.filter(c=>c.platform==='mac');
+        return `<a class="module-card" data-ui-entry="mac" href="ui-tests.html?${parameters()}" aria-label="E2E tests(mac)，${cases.length} 条Mac用例定义"><span class="card-copy"><span class="card-eyebrow">MAC · UI AUTOMATION</span><strong>${s.name}</strong><span class="description">${s.description}</span><span class="state unexecuted">未执行</span><span class="card-meta">${uiDefinitions.cases.length} 条定义 · 支持 mac / ios 筛选</span></span><span class="ring ring-empty" style="--ring:#acbdd3"><b>—</b></span><span class="card-metrics">${metric('Mac用例',cases.length,'total')}${metric('已执行',0,'total')}${metric('待确认',cases.filter(c=>c.automation_condition.startsWith('待产品')).length,'pending')}</span><span class="card-open">查看用例与执行报告</span></a>`;
+      }
+      if(!catalogReports.length)return '';
+      const own=allRows.filter(r=>r.section===s.id),c=counts(own),reports=catalogReports.filter(r=>r.modules[s.id]);
+      const state=c.total?stateLabel(c):['empty','暂无报告'];
+      const latest=reports.map(r=>r.date).sort().at(-1)||'—';
+      return `<button class="module-card ${c.total?'':'empty-module'}" data-section="${s.id}" aria-label="${s.name}，${c.total} 条用例"><span class="card-copy"><span class="card-eyebrow">${env.toUpperCase()} · ${svg(s.icon)}</span><strong>${s.name}</strong><span class="description">${s.description}</span><span class="state ${state[0]}">${state[1]}</span><span class="card-meta"><span>${svg('file')}${reports.length} 份报告</span><span>最近 ${latest}</span></span></span><span class="ring ${c.total?'':'ring-empty'}" style="--ring:${c.total?ring(c):'#e7edf2'}"><b>${rateText(c)}</b></span><span class="card-metrics">${metric('总计',c.total,'total')}${metric('通过',c.pass,'pass')}${metric('失败',c.fail,'fail')}${metric('待复核',c.pending,'pending')}${metric('未执行/延期',c.unexecuted,'unexecuted')}</span><span class="card-open">查看模块 ↗</span></button>`;
+    }).join('');
+    if(current){
+      $('detail-title').textContent=current.name;$('detail-description').textContent=current.description;
+      const rows=allRows.filter(r=>r.section===section),c=counts(rows);
+      $('detail-stats').innerHTML=[['用例总计',c.total],['通过',c.pass],['失败',c.fail],['待复核',c.pending],['未执行 / 延期',c.unexecuted],['通过率',rateText(c)]].map(([k,v])=>`<span>${k}<b>${v}</b></span>`).join('');
+      options('case-priority',rows.map(r=>r.priority));options('case-submodule',rows.map(r=>r.module));
+      renderCases();renderReports();
+    }
+    $('cloud-state').textContent=syncError?'同步异常 · 保留上次数据':snapshots.size?`已同步 ${catalogReports.filter(r=>snapshots.has(r.id)).length} 份复核`:'原始快照';
+    $('cloud-state').title=syncError||'已保存的复核才会影响统计；未登录时显示原始快照。';
+  }
+  function options(id,values){const el=$(id),value=el.value;el.querySelectorAll('option:not(:first-child)').forEach(n=>n.remove());for(const v of [...new Set(values.filter(Boolean))].sort())el.add(new Option(v,v));el.value=value;if(el.selectedIndex<0)el.selectedIndex=0;}
+  function renderCases(){
+    const terms=$('case-search').value.trim().toLowerCase(),status=$('case-status').value,priority=$('case-priority').value,module=$('case-submodule').value;
+    const rows=allRows.filter(r=>r.section===section&&(!status||group(r)===status)&&(!priority||r.priority===priority)&&(!module||r.module===module)&&(!terms||[r.case_id,r.title,r.scenario,r.reason,r.asker].join(' ').toLowerCase().includes(terms))).sort((a,b)=>a.case_id.localeCompare(b.case_id,'en',{numeric:true}));
+    const pages=Math.max(1,Math.ceil(rows.length/20));page=Math.min(Math.max(1,page),pages);
+    $('case-rows').innerHTML=rows.slice((page-1)*20,page*20).map(r=>{
+      const status=r.status==='skip'&&['not_executed','local_fixture_pass','timeout'].includes(r.kind)?r.kind:r.status;
+      return `<tr data-case-id="${esc(r.case_id)}"><td><a href="${esc(sourceURL(r.report,false,r.case_id))}">${esc(r.case_id)}</a><br><small>${esc(r.module)}</small></td><td><strong>${esc(r.scenario||r.title)}</strong><p>${esc(r.reason)}</p></td><td>${esc(r.asker||'未记录')}</td><td>${esc(r.priority||'—')}</td><td><span class="state ${group(r)}">${label[status]||esc(status)}</span></td><td>${esc(r.report.date)}<br><small>${r.executed_at?'执行 '+esc(new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(r.executed_at))):group(r)==='unexecuted'?'未执行':'执行时间未记录'}</small></td><td><a href="${esc(sourceURL(r.report,false,r.case_id))}">证据</a><a href="${esc(sourceURL(r.report,true,r.case_id))}">复核</a></td></tr>`;
+    }).join('')||'<tr><td colspan="7" style="text-align:center;padding:40px;color:#9ca7b6">没有匹配用例</td></tr>';
+    $('case-count').textContent=`${rows.length} 条匹配用例`;$('page-label').textContent=`${page} / ${pages}`;$('previous-page').disabled=page<=1;$('next-page').disabled=page>=pages;
+  }
+  function renderReports(){
+    $('report-list').innerHTML=catalogReports.filter(r=>r.modules[section]).map(report=>{
+      const current=currentRows([report]).filter(r=>r.section===section),c=counts(current);
+      return `<article class="dated-report" data-report-id="${esc(report.id)}"><time class="report-date">${esc(report.date)}</time><div><h3>${esc(catalog.sections.find(s=>s.id===section)?.name)} · ${env.toUpperCase()} 用例报告</h3><p>${c.total} 条 · 通过 ${c.pass} · 失败 ${c.fail} · 待复核 ${c.pending} · 未执行/延期 ${c.unexecuted}</p><p>${esc(report.identity.run_id)}</p></div><div class="report-actions"><a href="${esc(sourceURL(report))}">查看用例 ↗</a><a href="${esc(sourceURL(report,true))}">进入复核 ↗</a></div></article>`;
+    }).join('')||'<div class="empty-state"><h2>该模块在所选日期暂无报告</h2><p>其他模块和其他日期仍可查询。</p></div>';
+  }
+  const allowedStatuses=new Set(['pass','fail','skip','pending_qa','pending_fix','deferred']);
+  const validOverride=o=>o===null||(o&&allowedStatuses.has(o.business_status)&&typeof o.business_reason==='string'&&Array.isArray(o.failure_categories)&&o.failure_categories.every(x=>typeof x==='string'));
+  function validateSnapshot(value,report){
+    if(value?.schema!=='ai_assistant.cloud_review.v1'||Object.keys(report.identity).some(k=>value.identity?.[k]!==report.identity[k])||value.current_actor?.id!==auth.userId||!['viewer','reviewer'].includes(value.current_actor?.role)||!Number.isSafeInteger(value.revision)||value.revision<0)throw Error('复核身份或版本校验失败');
+    const expected=new Set(report.cases.map(r=>r.case_id));
+    if(!Array.isArray(value.cases)||value.cases.length!==expected.size||new Set(value.cases.map(c=>c.case_id)).size!==expected.size||value.cases.some(c=>!expected.has(c.case_id)||!Number.isSafeInteger(c.version)||c.version<0||!validOverride(c.override)))throw Error('复核用例集合校验失败');
+    if(!Array.isArray(value.history)||value.history.length!==value.revision)throw Error('复核历史不完整');
+    const latest=new Map();
+    for(const [i,event]of value.history.entries()){
+      const before=latest.get(event.case_id)||{override:null,version:0};
+      if(event.revision!==i+1||!expected.has(event.case_id)||typeof event.actor!=='string'||typeof event.actor_name!=='string'||!validOverride(event.before)||!validOverride(event.after)||JSON.stringify(event.before)!==JSON.stringify(before.override))throw Error('复核审计链校验失败');
+      latest.set(event.case_id,{override:event.after,version:before.version+1});
+    }
+    const canonical=v=>v===null?'null':JSON.stringify({business_status:v.business_status,business_reason:v.business_reason,failure_categories:v.failure_categories});
+    for(const c of value.cases){const last=latest.get(c.case_id)||{override:null,version:0};if(c.version!==last.version||canonical(c.override)!==canonical(last.override))throw Error('复核终态与审计不一致');}
+    const prior=snapshots.get(report.id);if(prior&&prior.revision>value.revision)throw Error('拒绝回退到旧复核版本');
+    return value;
+  }
+  async function sync(){
+    if(syncing||!auth||document.hidden)return;syncing=true;
+    try{
+      if(!auth.authenticated&&!await auth.restore())return;
+      const reports=selectedReports();syncError='';
+      for(let i=0;i<reports.length;i+=4){await Promise.all(reports.slice(i,i+4).map(async report=>{
+        try{const value=await auth.request('/rest/v1/rpc/ai_review_snapshot',{p_report_id:report.id,p_source_digest:report.identity.source_digest});snapshots.set(report.id,validateSnapshot(value,report));}
+        catch(error){syncError=error.status===403?'部分来源报告未授权；保留该来源最后确认的数据':error.message;}
+      }));}
+      render();
+    }catch(error){syncError=error.message;render();}finally{syncing=false;}
+  }
+  function applyDates(from,to){
+    if((from&&!/^\d{4}-\d{2}-\d{2}$/.test(from))||(to&&!/^\d{4}-\d{2}-\d{2}$/.test(to))||(from&&to&&from>to)){$('date-error').textContent='请选择有效日期，开始日期不能晚于结束日期。';return;}
+    start=from;end=to;page=1;$('date-error').textContent='';$('date-panel').hidden=true;$('date-toggle').setAttribute('aria-expanded','false');render();sync();
+  }
+  $('date-toggle').onclick=()=>{const open=$('date-panel').hidden;$('date-panel').hidden=!open;$('date-toggle').setAttribute('aria-expanded',String(open));};
+  $('apply-date').onclick=()=>applyDates($('start-date').value,$('end-date').value);
+  for(const b of document.querySelectorAll('[data-days]'))b.onclick=()=>b.dataset.days==='all'?applyDates('',''):applyDates(ago(today(),Number(b.dataset.days)-1),today());
+  $('show-all-history').onclick=()=>applyDates('','');
+  $('stat-toggle').onclick=()=>{const open=$('stat-explanation').hidden;$('stat-explanation').hidden=!open;$('stat-toggle').setAttribute('aria-expanded',String(open));};
+  $('module-grid').onclick=e=>{const b=e.target.closest('[data-section]');if(!b)return;section=b.dataset.section;page=1;render();window.scrollTo({top:0,behavior:'instant'});};
+  $('all-modules').onclick=()=>{section='';page=1;render();};
+  function setTab(value){tab=value;$('cases-pane').hidden=value!=='cases';$('reports-pane').hidden=value!=='reports';$('tab-cases').setAttribute('aria-selected',String(value==='cases'));$('tab-reports').setAttribute('aria-selected',String(value==='reports'));}
+  $('tab-cases').onclick=()=>setTab('cases');$('tab-reports').onclick=()=>setTab('reports');
+  for(const id of ['case-search','case-status','case-priority','case-submodule'])$(id).addEventListener(id==='case-search'?'input':'change',()=>{page=1;renderCases();});
+  $('reset-case-filters').onclick=()=>{for(const id of ['case-search','case-status','case-priority','case-submodule'])$(id).value='';page=1;renderCases();};
+  $('previous-page').onclick=()=>{page--;renderCases();};$('next-page').onclick=()=>{page++;renderCases();};
+  async function main(){
+    try{
+      const fetchLocal=async name=>{const r=await fetch(name,{cache:'no-store',credentials:'omit'});if(!r.ok)throw Error('无法读取报告索引，请稍后重试。');return r.json();};
+      [catalog,config,uiDefinitions]=await Promise.all([fetchLocal('data/'+env+'/catalog.json'),fetchLocal('data/'+env+'/config.json'),fetchLocal('data/ui-cases.json')]);
+      if(uiDefinitions.schema!=='agent_ui.case_definitions.v1'||!Array.isArray(uiDefinitions.cases))throw Error('UI用例定义校验失败。');
+      if(catalog.environment!==env||catalog.schema!=='agent_report.portal.v1'||catalog.reports.some(r=>r.environment!==env||r.cases.some(c=>!catalog.sections.some(s=>s.id===c.section))||!/^https:\/\/anna0715\.github\.io\/Agent_Ealuation_tests_reports\/reports\/(test|pre)\/review-[a-f0-9]{24}\/$/.test(r.url)))throw Error('环境或报告索引校验失败。');
+      $('review-login').href=catalog.latest_review_url+'?view=reviews';
+      $('catalog-time').textContent='索引更新 '+new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(catalog.generated_at));
+      render();
+      if(window.AIReviewSession){auth=new window.AIReviewSession(config,{onInvalidated:()=>{syncError='登录已失效；已读取的数据保留为上次确认版本';render();}});await sync();}
+    }catch(error){$('load-error').hidden=false;$('load-error').textContent=error.message;$('module-grid').hidden=true;$('range-caption').textContent='报告暂时不可用';}
+  }
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();});window.addEventListener('focus',sync);setInterval(sync,5000);
+  main();
+})();
