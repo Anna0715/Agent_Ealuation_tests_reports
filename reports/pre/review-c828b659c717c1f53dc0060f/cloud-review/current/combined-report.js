@@ -233,5 +233,5 @@
       let edit=card.querySelector('.case-review-action');if(!edit){edit=document.createElement('div');edit.className='case-review-action';card.querySelector('.failure-head').after(edit);}edit.innerHTML=action(r);
     }
   }
-  window.AICombinedReport={summary,renderCases,anchor,resultStatus,resetPage:()=>{page=1;},resetCaseIds,showTarget};
+  window.AICombinedReport={visibleRows:filtered,summary,renderCases,anchor,resultStatus,resetPage:()=>{page=1;},resetCaseIds,showTarget};
 })();

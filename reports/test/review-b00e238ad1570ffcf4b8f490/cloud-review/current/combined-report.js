@@ -290,7 +290,8 @@
       let edit=card.querySelector('.case-review-action');if(!edit){edit=document.createElement('div');edit.className='case-review-action';card.querySelector('.failure-head').after(edit);}edit.innerHTML=action(r);
     }
     $('failure-details-empty').hidden=visibleFailures>0;
+    document.dispatchEvent(new CustomEvent('agent-report:rendered',{detail:{rows,base,state,writable}}));
   }
   window.AICombinedReport={summary,renderCases,anchor,resultStatus,resetPage:()=>{page=1;},resetCaseIds,showTarget,
-    normalizeCategories,projectRow,failureSummary};
+    visibleRows:filtered,normalizeCategories,projectRow,failureSummary};
 })();

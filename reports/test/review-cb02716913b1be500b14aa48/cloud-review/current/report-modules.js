@@ -13,6 +13,8 @@
   const other=home?home+'?env='+(env==='pre'?'test':'pre'):env==='pre'?'https://anna0715.github.io/Agent_report/ai-assistant/portal/':'https://anna0715.github.io/Agent_report_pre/pre/portal/';
   let selected=sections.some(s=>s[0]===params.get('section'))?params.get('section'):'';
   let view=params.get('view')|| (selected?'cases':'overview');
+  let caseBrowser=null,lastRender=null,attachedCard=null;
+  const embedded=params.get('embedded')==='1';if(embedded)document.body.classList.add('rb-embedded');
   if(!['overview','cases','statistics','reviews','all'].includes(view))view='overview';
   const source=document.createElement('main');source.id='module-report-content';
   for(const child of [...document.body.children])if(!['SCRIPT','DIALOG'].includes(child.tagName)&&child.id!=='back-to-top'){
@@ -21,7 +23,7 @@
   }
   document.body.prepend(source);document.body.classList.add('modular-report');
   const top=document.createElement('div');top.className='report-topbar';
-  top.innerHTML=`<a class="report-brand" href="${portal}" aria-label="Agent报告中心"><span class="report-mark" aria-hidden="true"></span><span>Agent <b>Reports</b></span></a><span class="report-breadcrumb">/ <span id="section-breadcrumb">报告概览</span></span><div class="report-top-actions"><a class="report-home-link" href="${portal}">报告中心</a><div class="report-env-switch" aria-label="执行环境"><a href="${env==='test'?location.pathname:other}" ${env==='test'?'aria-current="page"':''}>TEST</a><a href="${env==='pre'?location.pathname:other}" ${env==='pre'?'aria-current="page"':''}>PRE</a></div></div>`;
+  top.innerHTML=`<a class="report-brand" href="${portal}" aria-label="Agent报告中心"><span class="report-mark" aria-hidden="true"></span><span>Agent <b>Reports</b></span></a><button class="report-back" data-report-view="overview">返回概览</button><label class="report-view-menu">Report <select aria-label="报告视图" id="report-view-select">${[['cases','用例结果'],['overview','概览'],['statistics','统计与说明'],['reviews','复核与历史'],['all','完整报告']].map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select></label><span class="report-breadcrumb">/ <span id="section-breadcrumb">报告概览</span></span><div class="report-top-actions"><a class="report-home-link" href="${portal}">报告中心</a><div class="report-env-switch" aria-label="执行环境"><a href="${env==='test'?location.pathname:other}" ${env==='test'?'aria-current="page"':''}>TEST</a><a href="${env==='pre'?location.pathname:other}" ${env==='pre'?'aria-current="page"':''}>PRE</a></div></div>`;
   document.body.prepend(top);
   const side=document.createElement('aside');side.className='report-sidebar';
   side.innerHTML=`<p class="sidebar-label">报告导航</p><nav aria-label="报告视图">${[['overview','概览','layers'],['cases','用例结果','file'],['statistics','统计与说明','report'],['reviews','复核与历史','shield'],['all','完整报告','report']].map(([id,name,icon])=>`<button type="button" data-report-view="${id}">${svg(icon)}${name}</button>`).join('')}</nav><p class="sidebar-label">功能模块</p><nav id="section-navigation" aria-label="功能模块"><button data-report-section="" type="button">全部模块 <span data-section-count="all">—</span></button>${sections.map(([id,name,,icon])=>`<button type="button" data-report-section="${id}">${svg(icon)}${name}<span data-section-count="${id}">—</span></button>`).join('')}</nav><a class="report-sidebar-home" href="${portal}">← 返回报告中心</a>`;
@@ -33,6 +35,9 @@
   caseHeading.innerHTML='<p class="module-eyebrow">CASE RESULTS</p><h2 id="module-case-title">全部用例</h2><p id="module-case-description"></p><div id="module-case-counts" class="module-case-counts"></div><p class="muted">下方用例筛选、索引与证据按所选模块联动；统计与说明页保留整份来源报告的统计口径。</p>';
   source.prepend(caseHeading);
   const moduleSelect=$('filter-module');
+  const filters=$('case-results')?.querySelector('.filters'),filterHome=document.createComment('original-case-filters');
+  filters?.before(filterHome);
+  const browserRoot=document.createElement('div');browserRoot.id='report-result-browser';browserRoot.hidden=true;document.body.appendChild(browserRoot);
   function classify(row){
     const cid=row.case_id||'',m=row.module||'',s=row.suite||'';
     if(/自动化|定时|cron|automation/i.test(m+' '+s)||/^AA-(?:PRE-)?(?:AUTO|CRON)-/.test(cid))return 'automation';
@@ -53,6 +58,7 @@
   const metric=(label,n,k)=>`<span><i class="module-dot ${k}"></i>${label}<b>${n}</b></span>`;
   function setView(next,section=selected,update=true){
     view=next;selected=section;document.body.dataset.reportView=view;document.body.dataset.reportSection=selected;
+    $('report-view-select').value=view;
     const title=sections.find(s=>s[0]===selected)?.[1]||'全部用例';
     $('section-breadcrumb').textContent=selected?title:({overview:'报告概览',cases:'全部用例',statistics:'统计与说明',reviews:'复核与历史',all:'完整报告'})[view];
     $('module-case-title').textContent=title;
@@ -60,14 +66,64 @@
     for(const b of side.querySelectorAll('[data-report-view]'))b.setAttribute('aria-current',String(b.dataset.reportView===view));
     for(const b of side.querySelectorAll('[data-report-section]'))b.setAttribute('aria-current',String(b.dataset.reportSection===selected));
     if(update){const url=new URL(location.href);url.searchParams.set('view',view);if(selected)url.searchParams.set('section',selected);else url.searchParams.delete('section');history.replaceState(null,'',url);}
+    browserRoot.hidden=view!=='cases';
+    if(view==='cases'){if(caseBrowser&&filters)caseBrowser.setControls(filters);refreshBrowser();}
+    else{caseBrowser?.release();if(filters&&filterHome.parentNode)filterHome.after(filters);}
   }
   const protocol=window.AICombinedReport;
-  let lastRender=null;
   if(protocol){
     const render=protocol.renderCases;
     protocol.renderCases=function(rows,...args){
-      lastRender=[rows,...args];updateCards(rows);return render.call(this,rows,...args);
+      lastRender=[rows,...args];updateCards(rows);const result=render.call(this,rows,...args);refreshBrowser();return result;
     };
+  }
+  function releaseCard(){
+    if(!attachedCard)return;
+    const row=lastRender?.[0].find(r=>protocol.anchor(r)===attachedCard.id),target=$(['fail','pending_fix'].includes(row?.status)?'failure-details':'case-evidence');
+    if(target)target.appendChild(attachedCard);attachedCard.classList.remove('rb-evidence-card');attachedCard=null;
+  }
+  const family=r=>{const id=r.case_id||'';for(const [pattern,name]of [[/AA-CFQ/,'字段查询'],[/AA-CFF/,'百分比字段'],[/AA-CF[CDVXS]/,'字段创建与语义'],[/AA-UPP/,'项目字段修改'],[/AA-UPT/,'任务字段修改'],[/AA-DEL/,'评论删除'],[/AA-.*CAL/,'日历场景'],[/AA-(?:PRE-)?AUTO/,'自动化场景']])if(pattern.test(id))return name;return r.suite||'用例';};
+  function reportDetail(row,tab,slot){
+    const api=window.AgentTestBrowser,[,base,snapshot]=lastRender;
+    if(tab==='overview'){
+      slot.innerHTML=`<section class="rb-meta-block"><h3>Parameters · 参数</h3>${api.fields([['环境',env.toUpperCase()],['追问人',row.asker||'未记录'],['实际提问时间',api.time(row.execution_latest_question_at)],['会话',row.session_ids?.length?row.session_ids:['未记录']]])}</section><section class="rb-meta-block"><h3>Labels · 标签</h3>${api.fields([['module',row.module],['suite',row.suite],['severity',row.priority],['model',row.model],['prompt',row.prompt_version],['分类',row.failure_categories?.length?row.failure_categories:['—']]])}</section><section class="rb-description"><h3>Description · 当前结论</h3><p data-rb-current-reason></p></section><div class="rb-evidence-slot"></div>`;
+      slot.querySelector('[data-rb-current-reason]').textContent=row.reason||'未记录判定原因';
+      attachEvidence(row,slot);
+    }else if(tab==='history'){
+      const events=(snapshot?.history||[]).filter(e=>e.case_id===row.case_id);
+      slot.innerHTML='<section class="rb-meta-block"><h3>人工复核历史</h3><p class="rb-note">'+(snapshot?'仅展示已保存的真实复核记录；改判不计为新执行。':'登录复核工作区后可读取已有复核历史。')+'</p></section>'+events.map(e=>`<article class="rb-history-item"><time>${api.esc(api.time(e.at))} · r${api.esc(e.revision)}</time><strong>${api.esc(e.actor_name)}</strong><p>${api.esc(e.after?.business_reason||'恢复原始判定')}</p><p>${api.esc(e.before?.business_status||row.original_status||row.status)} → ${api.esc(e.after?.business_status||row.original_status||row.status)}</p></article>`).join('');
+      if(snapshot&&!events.length)slot.insertAdjacentHTML('beforeend','<p class="rb-note">本用例没有已保存的人工修改记录。</p>');
+      if(row.execution_comparison)slot.insertAdjacentHTML('beforeend',`<details><summary>查看归档的执行对比证据</summary><pre>${api.esc(JSON.stringify(row.execution_comparison,null,2))}</pre></details>`);
+    }else if(tab==='retries')slot.innerHTML='<p class="rb-note">当前归档没有可独立展示的重试明细。完整已保存的执行尝试及对比保留在概览证据中；人工复评与修改不计为重试。</p>';
+    else if(tab==='attachments')slot.innerHTML='<p class="rb-note">原执行包含的文件、图片及其绑定证据保留在概览的问答与附件表中。当前没有另外归档的截图或附件下载清单。</p>';
+    else slot.innerHTML=`<section class="rb-meta-block"><h3>执行环境</h3>${api.fields([['环境',env.toUpperCase()],['报告',base.identity?.run_id],['报告身份',base.identity?.report_id],['模型',row.model],['Prompt',row.prompt_version],['Trace',row.trace_status]])}</section><p class="rb-note">以上为原执行归档信息。缺失字段不使用当前环境或新版本补写。</p>`;
+  }
+  function attachEvidence(row,slot){
+    const card=$(protocol.anchor(row));if(!card)return;
+    if(attachedCard&&attachedCard!==card)releaseCard();
+    card.classList.add('rb-evidence-card');card.hidden=false;slot.querySelector('.rb-evidence-slot')?.appendChild(card);attachedCard=card;
+  }
+  function refreshBrowser(){
+    if(!lastRender||!window.AgentTestBrowser||view!=='cases')return;
+    const [rows,,,writable]=lastRender;
+    if(!caseBrowser){
+      caseBrowser=new window.AgentTestBrowser.ResultBrowser({root:browserRoot,controls:filters,groupBy:r=>[r.module||'用例',family(r)],release:releaseCard,
+        detail:reportDetail,refreshDetail:(row,tab,slot)=>{if(tab==='overview'){slot.querySelector('[data-rb-current-reason]').textContent=row.reason||'未记录判定原因';attachEvidence(row,slot);}else if(tab==='history')reportDetail(row,tab,slot);},
+        action:r=>document.body.dataset.reviewMode==='edit'?`<button type="button" data-edit-case="${esc(r.case_id)}" ${lastRender?.[3]?'':'disabled'}>修改结果</button>`:`<a href="./cloud-review/current/?view=cases#${protocol.anchor(r)}">复核此用例</a>`,
+        onSelect:id=>{const url=new URL(location.href);url.hash=id?'#'+protocol.anchor(rows.find(r=>r.case_id===id)):'';history.replaceState(null,'',url);}});
+    }
+    const all=rows.filter(r=>!selected||classify(r)===selected);
+    caseBrowser.update(protocol.visibleRows?.()||all,all);
+    if(!caseBrowser.selected&&location.hash.startsWith('#failure-')){const target=rows.find(r=>location.hash==='#'+protocol.anchor(r));if(target)caseBrowser.select(target.case_id,false);}
+  }
+  $('report-view-select').onchange=e=>setView(e.target.value);
+  document.addEventListener('agent-report:rendered',event=>{const d=event.detail;lastRender=[d.rows,d.base,d.state,d.writable];refreshBrowser();});
+  top.addEventListener('click',e=>{const b=e.target.closest('[data-report-view]');if(b)setView(b.dataset.reportView);});
+  for(const event of ['input','change'])document.addEventListener(event,e=>{if(filters?.contains(e.target))queueMicrotask(refreshBrowser);});
+  filters?.querySelector('#reset-filters')?.addEventListener('click',()=>{if(caseBrowser)caseBrowser.status='';queueMicrotask(refreshBrowser);});
+  if(embedded){
+    const send=()=>{if(window.parent!==window)window.parent.postMessage({type:'agent-report:height',height:Math.ceil(browserRoot.scrollHeight)},location.origin);};
+    new ResizeObserver(send).observe(browserRoot);
   }
   function updateCards(rows){
     const available=sections.filter(([id])=>rows.some(r=>classify(r)===id));
@@ -81,7 +137,7 @@
   const apply=()=>{protocol?.resetPage();if(lastRender)protocol.renderCases(...lastRender);else moduleSelect?.dispatchEvent(new Event('change',{bubbles:true}));window.scrollTo({top:0,behavior:'instant'});};
   side.addEventListener('click',e=>{const button=e.target.closest('button');if(!button)return;if(button.hasAttribute('data-report-section')){if(moduleSelect)moduleSelect.value='';setView('cases',button.dataset.reportSection);apply();}else setView(button.dataset.reportView);});
   overview.addEventListener('click',e=>{const button=e.target.closest('[data-open-section]');if(button){if(moduleSelect)moduleSelect.value='';setView('cases',button.dataset.openSection);apply();}});
-  window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#failure-'))setView('cases','');});
+  window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#failure-')){setView('cases','');const row=lastRender?.[0].find(r=>location.hash==='#'+protocol.anchor(r));if(row)caseBrowser?.select(row.case_id,false);}});
   if(location.hash.startsWith('#failure-')){view='cases';selected='';}
   setView(view,selected,false);
 })();

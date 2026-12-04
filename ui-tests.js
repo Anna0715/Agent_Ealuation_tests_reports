@@ -5,18 +5,32 @@
   const q=new URLSearchParams(location.search),env=q.get('env')==='pre'?'pre':'test';
   const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date());
   const ago=()=>{const d=new Date(today()+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-29);return d.toISOString().slice(0,10);};
-  let definitions=[],page=1;
+  let definitions=[],page=1,browser=null;
+  document.body.classList.add('ui-split');
   const fields=[['preconditions','前置条件'],['data_refs','测试数据'],['steps','操作步骤'],['expected','预期结果'],['ui_assertions','UI断言'],['source_assertions','来源与数据断言'],['automation_condition','自动化条件'],['partner_platform','协同端'],['locator_strategy','定位策略'],['reset','清理与重置'],['source','需求来源与页码'],['notes','备注']];
   function render(){
     const text=$('ui-search').value.toLowerCase().trim(),platform=$('ui-platform').value,req=$('ui-requirement').value,story=$('ui-story').value,priority=$('ui-priority').value,condition=$('ui-condition').value;
     const matches=definitions.filter(c=>(!platform||c.platform===platform)&&(!req||c.requirement===req)&&(!story||c.story===story)&&(!priority||c.priority===priority)&&(!text||[c.case_id,c.title,c.expected,c.steps].join(' ').toLowerCase().includes(text))&&(!condition||condition==='clarify'&&c.automation_condition.startsWith('待产品')||condition==='fault'&&/注入|故障/.test(c.automation_condition)||condition==='device'&&c.partner_platform!=='无'));
     const pages=Math.max(1,Math.ceil(matches.length/20));page=Math.min(page,pages);
     $('ui-summary').innerHTML=[['匹配用例',matches.length],['已执行',0],['待产品确认',matches.filter(c=>c.automation_condition.startsWith('待产品')).length],['通过率','—']].map(([label,n])=>`<span>${label}<b>${n}</b></span>`).join('');
-    $('ui-cases').innerHTML=matches.slice((page-1)*20,page*20).map(c=>`<details class="ui-case" id="${esc(c.case_id)}" data-case-id="${esc(c.case_id)}"><summary><span class="ui-id">${esc(c.case_id)}</span><span><strong>${esc(c.title)}</strong><small>${esc(c.requirement)} · ${esc(c.story)} · ${esc(c.platform)}${c.partner_platform!=='无'?' · 协同 '+esc(c.partner_platform):''}</small></span><span class="ui-priority">${esc(c.priority)}</span><span class="state unexecuted">未执行</span></summary><div class="ui-case-body"><dl>${fields.filter(([key])=>c[key]).map(([key,label])=>`<dt>${label}</dt><dd>${esc(c[key])}</dd>`).join('')}</dl></div></details>`).join('')||'<div class="empty-ui">没有匹配用例</div>';
+    if(!browser){
+      const root=document.createElement('div');root.id='ui-result-browser';$('ui-cases').appendChild(root);
+      browser=new window.AgentTestBrowser.ResultBrowser({root,controls:$('definition-pane').querySelector('.case-filters'),groupBy:c=>[c.requirement,c.story],
+        detail:uiDetail,onSelect:id=>{const url=new URL(location.href);if(id)url.searchParams.set('case',id);else url.searchParams.delete('case');history.replaceState(null,'',url);}});
+    }
+    const rows=matches.map(c=>({...c,execution_state:'not_executed',scenario:c.title}));browser.update(rows,rows);
+    const id=q.get('case');if(id&&!browser.selected)browser.select(id,false);
     $('ui-case-count').textContent=`${matches.length} 条匹配用例`;$('page-label').textContent=`${page} / ${pages}`;$('previous-page').disabled=page<=1;$('next-page').disabled=page>=pages;
   }
-  function reset(){for(const id of ['ui-search','ui-requirement','ui-story','ui-priority','ui-condition'])$(id).value='';$('ui-platform').value='mac';page=1;render();}
-  function tab(executions){$('definition-pane').hidden=executions;$('execution-pane').hidden=!executions;$('tab-definitions').setAttribute('aria-selected',String(!executions));$('tab-executions').setAttribute('aria-selected',String(executions));}
+  function uiDetail(row,tab,slot){
+    const api=window.AgentTestBrowser;
+    if(tab==='overview'){
+      slot.innerHTML=`<section class="rb-meta-block"><h3>Parameters · 参数</h3>${api.fields([['环境',env.toUpperCase()+'（执行时绑定）'],['适用端',row.platform],['协同端',row.partner_platform],['执行记录','尚未执行']])}</section><section class="rb-meta-block"><h3>Labels · 标签</h3>${api.fields([['parentSuite',row.requirement],['suite',row.story],['severity',row.priority],['automation','UI'],['来源',row.source]])}</section><section class="rb-description"><h3>Description · 用例定义</h3><dl class="rb-definition">${fields.filter(([key])=>row[key]).map(([key,label])=>`<div><dt>${label}</dt><dd>${api.esc(row[key])}</dd></div>`).join('')}</dl></section>`;
+    }else if(tab==='environments')slot.innerHTML=`<section class="rb-meta-block"><h3>执行前置与设备</h3>${api.fields([['环境',env.toUpperCase()],['端',row.platform],['协同端',row.partner_platform],['自动化条件',row.automation_condition]])}</section><p>${api.esc(row.preconditions)}</p><p class="rb-note">上述为待运行条件，尚无本次客户端版本、会话或 Trace，不作为实际执行信息。</p>`;
+    else slot.innerHTML='<p class="rb-note">'+({history:'本用例尚未执行，没有执行或人工复核历史。定义更新日期不计为执行日期。',retries:'本用例尚未执行，没有重试记录。',attachments:'本用例尚未执行，没有执行截图或附件证据。数据需求见概览中的测试数据与自动化条件。'})[tab]+'</p>';
+  }
+  function reset(){for(const id of ['ui-search','ui-requirement','ui-story','ui-priority','ui-condition'])$(id).value='';$('ui-platform').value='mac';if(browser)browser.status='';page=1;render();}
+  function tab(executions){document.body.classList.toggle('ui-split',!executions);$('definition-pane').hidden=executions;$('execution-pane').hidden=!executions;$('tab-definitions').setAttribute('aria-selected',String(!executions));$('tab-executions').setAttribute('aria-selected',String(executions));}
   for(const e of ['test','pre']){const url=new URL(location.href);url.searchParams.set('env',e);$('env-'+e).href=url.href;$('env-'+e).setAttribute('aria-current',e===env?'page':'false');}
   const portal=new URLSearchParams({env,from:q.has('from')?q.get('from'):ago(),to:q.has('to')?q.get('to'):today()});
   $('brand').href=$('back-portal').href='index.html?'+portal;

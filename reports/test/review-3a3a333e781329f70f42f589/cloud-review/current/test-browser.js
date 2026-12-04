@@ -1,0 +1,82 @@
+/* Shared Allure-style result browser. Adapters own evidence and review authority. */
+(() => {
+  'use strict';
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const group=r=>r.platform&&r.execution_state==='not_executed'||['not_executed','local_fixture_pass'].includes(r.kind)||r.status==='deferred'?'unexecuted':r.status==='pass'?'pass':['fail','pending_fix'].includes(r.status)?'fail':'pending';
+  const labels={pass:'通过',fail:'失败',pending:'待复核',unexecuted:'未执行 / 延期'};
+  const status=r=>r.execution_state==='not_executed'?'未执行':r.kind==='timeout'?'超时':r.status==='pending_fix'?'待修复':r.status==='pending_qa'?'待 QA 复核':r.status==='deferred'?'延期':r.kind==='local_fixture_pass'?'本地回放':labels[group(r)];
+  const counts=rows=>{const c={total:rows.length,pass:0,fail:0,pending:0,unexecuted:0};for(const r of rows)c[group(r)]++;return c;};
+  const duration=n=>n==null||!Number.isFinite(Number(n))?'未采集':Number(n)<1000?Number(n)+'ms':(Number(n)/1000).toFixed(1)+'s';
+  const time=v=>{if(!v)return'未记录';const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d):String(v);};
+  const fields=pairs=>`<dl class="rb-fields">${pairs.map(([key,value])=>`<div><dt>${esc(key)}</dt><dd>${Array.isArray(value)?value.map(x=>`<span class="rb-label">${esc(x)}</span>`).join(''):`<span class="rb-label">${esc(value??'未记录')}</span>`}</dd></div>`).join('')}</dl>`;
+  class ResultBrowser {
+    constructor(options){
+      this.options=options;this.root=options.root;this.root.classList.add('rb-root');this.rows=[];this.all=[];this.visible=[];this.selected='';this.tab='overview';this.status='';this.sort='id';this.open=new Set();this.closed=new Set();this.revision=0;this.markup=new Map();
+      this.root.innerHTML=`<section class="rb-left" aria-label="用例分组与筛选"><div class="rb-summary"></div><div class="rb-controls"></div><div class="rb-list-toolbar"><div class="rb-statuses" aria-label="结果快捷筛选"></div><label class="rb-sort">排序 <select aria-label="用例排序"><option value="id">用例编号</option><option value="duration">耗时最长</option><option value="time">执行时间最新</option></select></label></div><div class="rb-tree" aria-label="分组用例"></div><div class="rb-list-caption" role="status"></div></section><section class="rb-right" aria-label="用例详情"><div class="rb-empty">请选择左侧用例查看详情</div><article class="rb-detail" hidden><header class="rb-detail-header"><div class="rb-detail-path"></div><div class="rb-stepper"><button type="button" data-rb-step="-1" aria-label="上一个用例">⌃</button><span class="rb-position"></span><button type="button" data-rb-step="1" aria-label="下一个用例">⌄</button><button type="button" data-rb-close aria-label="关闭用例详情">×</button></div><h2 class="rb-detail-title"></h2><div class="rb-detail-meta"></div></header><div class="rb-tabs" role="tablist" aria-label="用例详情页签">${[['overview','概览'],['history','历史'],['retries','重试'],['attachments','附件'],['environments','环境']].map(([id,label])=>`<button type="button" role="tab" data-rb-tab="${id}" aria-selected="${id==='overview'}">${label}</button>`).join('')}</div><div class="rb-tab-content" role="tabpanel"></div></article></section>`;
+      if(options.controls)this.setControls(options.controls);
+      this.root.addEventListener('click',e=>{
+        const toggle=e.target.closest('[data-rb-group]');if(toggle){const key=toggle.dataset.rbGroup;if(this.isOpen(key,Number(toggle.dataset.depth))){this.open.delete(key);this.closed.add(key);}else{this.closed.delete(key);this.open.add(key);}this.renderTree();return;}
+        const leaf=e.target.closest('[data-rb-case]');if(leaf){this.select(leaf.dataset.rbCase);return;}
+        const tab=e.target.closest('[data-rb-tab]');if(tab){this.tab=tab.dataset.rbTab;this.showDetail(true);return;}
+        const s=e.target.closest('[data-rb-status]');if(s){this.status=s.dataset.rbStatus;this.renderList();return;}
+        const step=e.target.closest('[data-rb-step]');if(step){const i=this.visible.findIndex(r=>r.case_id===this.selected);const row=this.visible[i+Number(step.dataset.rbStep)];if(row)this.select(row.case_id);return;}
+        if(e.target.closest('[data-rb-close]'))this.select('');
+      });
+      this.root.querySelector('.rb-sort select').onchange=e=>{this.sort=e.target.value;this.renderList();};
+      this.root.querySelector('.rb-tree').addEventListener('keydown',e=>{
+        const leaf=e.target.closest('[data-rb-case]');if(!leaf||!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].includes(e.key))return;
+        e.preventDefault();if(e.key==='ArrowLeft'){this.root.classList.remove('rb-mobile-detail');return;}
+        if(e.key==='ArrowRight'){this.select(leaf.dataset.rbCase);return;}
+        const i=this.visible.findIndex(r=>r.case_id===leaf.dataset.rbCase),r=this.visible[i+(e.key==='ArrowDown'?1:-1)];if(r){this.expandFor(r);this.select(r.case_id);this.root.querySelector(`[data-rb-case="${CSS.escape(r.case_id)}"]`)?.focus();}
+      });
+    }
+    setControls(node){this.root.querySelector('.rb-controls').appendChild(node);}
+    setMarkup(selector,markup){if(this.markup.get(selector)!==markup){this.root.querySelector(selector).innerHTML=markup;this.markup.set(selector,markup);}}
+    update(rows,all=rows){this.rows=rows;this.all=all;this.revision++;this.renderList();}
+    path(row){return (this.options.groupBy?.(row)||[row.module||'用例']).filter(Boolean);}
+    isOpen(key,depth){return this.open.has(key)||!this.closed.has(key)&&(depth===0||this.rows.length<12);}
+    expandFor(row){const p=this.path(row);for(let i=0;i<p.length;i++){const key=JSON.stringify(p.slice(0,i+1));this.closed.delete(key);this.open.add(key);}}
+    select(id,notify=true){
+      if(id&&!this.rows.some(r=>r.case_id===id))return;
+      this.options.release?.();this.selected=id;this.tab='overview';if(id){this.expandFor(this.rows.find(r=>r.case_id===id));this.root.classList.add('rb-mobile-detail');}else this.root.classList.remove('rb-mobile-detail');
+      this.renderTree();this.showDetail(true);if(notify)this.options.onSelect?.(id);
+    }
+    renderList(){
+      const scoped=counts(this.all),matched=counts(this.rows);
+      const flaky=this.all.some(r=>r.stability?.unstable===true)?this.all.filter(r=>r.stability?.unstable===true).length:'—';
+      this.setMarkup('.rb-summary',`<span class="rb-total">总计<b>${scoped.total}</b></span><span title="仅展示已有执行证据标记，不把复评计为波动">不稳定<b>${flaky}</b></span><span title="没有完整的重试绑定时不推定重试数量">重试<b>—</b></span>${['fail','pass','pending','unexecuted'].map(k=>`<span class="rb-metric ${k}">${labels[k]}<b>${scoped[k]}</b></span>`).join('')}`);
+      this.setMarkup('.rb-statuses',[['','全部',matched.total],...['fail','pass','pending','unexecuted'].map(k=>[k,labels[k],matched[k]])].map(([k,label,n])=>`<button type="button" data-rb-status="${k}" aria-pressed="${this.status===k}">${label}<span class="${k}">${n}</span></button>`).join(''));
+      this.visible=this.rows.filter(r=>!this.status||group(r)===this.status).slice().sort((a,b)=>this.sort==='duration'?(b.latency_ms??-1)-(a.latency_ms??-1)||a.case_id.localeCompare(b.case_id):this.sort==='time'?(Date.parse(b.executed_at||b.execution_latest_question_at)||0)-(Date.parse(a.executed_at||a.execution_latest_question_at)||0)||a.case_id.localeCompare(b.case_id):a.case_id.localeCompare(b.case_id,'en',{numeric:true}));
+      if(this.selected&&!this.visible.some(r=>r.case_id===this.selected)){this.options.release?.();this.selected='';this.root.classList.remove('rb-mobile-detail');}
+      this.renderTree();this.root.querySelector('.rb-list-caption').textContent=`显示 ${this.visible.length} / ${scoped.total} 条用例`;
+      this.showDetail(false);
+    }
+    bars(rows){const c=counts(rows);return`<span class="rb-bars" aria-label="通过${c.pass}，失败${c.fail}，待复核${c.pending}，未执行${c.unexecuted}">${['fail','pass','pending','unexecuted'].filter(k=>c[k]).map(k=>`<span class="${k}" style="flex-grow:${c[k]}">${c[k]}</span>`).join('')}</span>`;}
+    renderTree(){
+      const tree=new Map();
+      for(const row of this.visible){let map=tree;const path=this.path(row);for(let i=0;i<path.length;i++){if(!map.has(path[i]))map.set(path[i],{label:path[i],key:JSON.stringify(path.slice(0,i+1)),children:new Map(),rows:[]});const node=map.get(path[i]);node.rows.push(row);map=node.children;}}
+      const branch=(map,depth)=>[...map.values()].map(node=>{const open=this.isOpen(node.key,depth);return`<div class="rb-branch"><button type="button" class="rb-group" data-rb-group="${esc(node.key)}" data-depth="${depth}" aria-expanded="${open}" style="--depth:${depth}"><span class="rb-chevron">${open?'⌄':'›'}</span><strong>${esc(node.label)}</strong>${this.bars(node.rows)}</button><div ${open?'':'hidden'}>${node.children.size?branch(node.children,depth+1):node.rows.map(r=>`<button type="button" class="rb-case ${group(r)}" data-rb-case="${esc(r.case_id)}" aria-current="${r.case_id===this.selected}" style="--depth:${depth+1}"><span class="rb-status-dot"></span><span class="rb-case-text"><strong>${esc(r.case_id)} <span>${esc(r.scenario||r.title)}</span></strong></span><time>${duration(r.latency_ms)}</time></button>`).join('')}</div></div>`;}).join('');
+      const markup=branch(tree,0)||'<p class="rb-note">没有匹配的用例</p>';
+      // A filter blur or cloud refresh can render again between pointerdown and
+      // pointerup. Keep unchanged nodes so a real click and keyboard focus survive.
+      if(markup!==this.treeMarkup){this.root.querySelector('.rb-tree').innerHTML=markup;this.treeMarkup=markup;}
+    }
+    showDetail(force){
+      const row=this.rows.find(r=>r.case_id===this.selected),right=this.root.querySelector('.rb-right'),article=this.root.querySelector('.rb-detail');
+      this.root.querySelector('.rb-empty').hidden=!!row;article.hidden=!row;
+      if(!row){this.options.release?.();this.renderKey='';return;}
+      this.root.querySelector('.rb-detail-path').textContent=this.path(row).join(' / ')+' / '+row.case_id;
+      this.root.querySelector('.rb-detail-title').textContent=row.case_id+' | '+(row.scenario||row.title);
+      this.setMarkup('.rb-detail-meta',`<span class="rb-status ${group(row)}">${esc(status(row))}</span><span>${esc(row.priority||'优先级未记录')}</span><span title="本次用例完整执行耗时">${duration(row.latency_ms)}</span>${this.options.action?.(row)||''}`);
+      const index=this.visible.findIndex(r=>r.case_id===row.case_id);this.root.querySelector('.rb-position').textContent=`${index+1}/${this.visible.length}`;
+      for(const b of this.root.querySelectorAll('[data-rb-step]'))b.disabled=!this.visible[index+Number(b.dataset.rbStep)];
+      for(const b of this.root.querySelectorAll('[data-rb-tab]'))b.setAttribute('aria-selected',String(b.dataset.rbTab===this.tab));
+      const key=row.case_id+':'+this.tab;
+      const slot=this.root.querySelector('.rb-tab-content');
+      if(force||this.renderKey!==key){this.options.release?.();slot.replaceChildren();this.options.detail(row,this.tab,slot);this.renderKey=key;right.scrollTop=0;}
+      else this.options.refreshDetail?.(row,this.tab,slot);
+    }
+    release(){this.options.release?.();}
+  }
+  window.AgentTestBrowser={ResultBrowser,esc,group,status,counts,duration,time,fields};
+})();
