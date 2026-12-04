@@ -101,15 +101,15 @@
   function portalDetail(row,tab,slot){
     const api=window.AgentTestBrowser;
     if(tab==='overview'){
-      slot.innerHTML=`<section class="rb-meta-block"><h3>Parameters · 参数</h3>${api.fields([['环境',env.toUpperCase()],['追问人',row.asker||'未记录'],['报告日期',row.report.date],['实际提问时间',api.time(row.executed_at)]])}</section><section class="rb-meta-block"><h3>Labels · 标签</h3>${api.fields([['module',row.module],['suite',row.suite],['severity',row.priority],['model',row.model],['prompt',row.prompt_version],['分类',row.failure_categories?.length?row.failure_categories:['—']]])}</section><section class="rb-description"><h3>Description · 当前结论</h3><p data-current-reason></p></section><p class="rb-evidence-loading rb-note">正在读取本次执行的完整问答、Gold、Trace 与工具耗时…</p>`;
+      slot.innerHTML=`<section class="rb-meta-block"><h3>执行信息</h3>${api.fields([['环境',env.toUpperCase()],['追问人',row.asker||'未记录'],['报告日期',row.report.date],['实际提问时间',api.time(row.executed_at)]])}</section><section class="rb-meta-block"><h3>用例信息</h3>${api.fields([['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]])}</section><section class="rb-description"><h3>当前结论</h3><p data-current-reason></p></section><p class="rb-evidence-loading rb-note">正在读取完整问答、预期结果、执行过程与工具耗时…</p>`;
       slot.querySelector('[data-current-reason]').textContent=row.reason||'未记录判定原因';
       const frame=document.createElement('iframe'),url=new URL(sourceURL(row.report,false,row.case_id));url.searchParams.set('embedded','1');
-      frame.className='rb-evidence-frame';frame.title=row.case_id+' 完整执行证据';frame.src=url.href;frame.loading='lazy';frame.referrerPolicy='no-referrer';slot.appendChild(frame);
+      frame.className='rb-evidence-frame';frame.title=(row.scenario||row.title)+'的执行证据';frame.src=url.href;frame.loading='lazy';frame.referrerPolicy='no-referrer';slot.appendChild(frame);
     }else if(tab==='history'){
       const events=(snapshots.get(row.report.id)?.history||[]).filter(e=>e.case_id===row.case_id);
       slot.innerHTML='<section class="rb-meta-block"><h3>人工复核历史</h3><p class="rb-note">'+(snapshots.has(row.report.id)?'仅统计已保存的复核，改判不计为新执行。':'登录后可读取当前账号有权访问的复核历史。')+'</p>'+events.map(e=>`<article class="rb-history-item"><time>${api.esc(api.time(e.at))} · r${api.esc(e.revision)}</time><strong>${api.esc(e.actor_name)}</strong><p>${api.esc(e.after?.business_reason||'恢复原始判定')}</p></article>`).join('')+'</section><section class="rb-description"><h3>报告收录记录</h3><p>以下是该用例在所选日期报告中的收录记录，同一次执行可以被多份报告收录，不作为重试次数。</p></section>';
-      for(const report of catalogReports.filter(r=>r.cases.some(c=>c.case_id===row.case_id))){const item=report.cases.find(c=>c.case_id===row.case_id);slot.insertAdjacentHTML('beforeend',`<article class="rb-history-item"><time>报告 ${api.esc(report.date)} · 执行 ${api.esc(api.time(item.executed_at))}</time><a href="${api.esc(sourceURL(report,false,row.case_id))}">${api.esc(report.identity.run_id)}</a></article>`);}
-    }else if(tab==='environments')slot.innerHTML=`<section class="rb-meta-block"><h3>执行环境</h3>${api.fields([['环境',env.toUpperCase()],['报告身份',row.report.id],['原始执行时间',api.time(row.executed_at)],['模型',row.model],['Prompt',row.prompt_version],['Trace',row.trace_status]])}</section><p class="rb-note">从原报告读取归档信息，不将当前版本补记到旧执行。</p>`;
+      for(const report of catalogReports.filter(r=>r.cases.some(c=>c.case_id===row.case_id))){const item=report.cases.find(c=>c.case_id===row.case_id);slot.insertAdjacentHTML('beforeend',`<article class="rb-history-item"><time>报告 ${api.esc(report.date)} · 执行 ${api.esc(api.time(item.executed_at))}</time><a href="${api.esc(sourceURL(report,false,row.case_id))}">查看该日期的报告</a></article>`);}
+    }else if(tab==='environments')slot.innerHTML=`<section class="rb-meta-block"><h3>执行环境</h3>${api.fields([['环境',env.toUpperCase()],['报告日期',row.report.date],['原始执行时间',api.time(row.executed_at)],['追问人',row.asker||'未记录']])}</section><p class="rb-note">以上信息来自本次实际执行的归档。</p>`;
     else if(tab==='retries')slot.innerHTML=`<p class="rb-note">报告收录次数及人工复评不计为重试。已保存的执行尝试、重试与对比证据可在<a href="${esc(sourceURL(row.report,false,row.case_id))}">本次来源报告</a>的完整证据中查看。</p>`;
     else slot.innerHTML=`<p class="rb-note">原问答中的附件绑定与文件内容证据保留在<a href="${esc(sourceURL(row.report,false,row.case_id))}">本次来源报告</a>。没有独立归档的截图或附件下载清单时不补造附件。</p>`;
   }
@@ -121,7 +121,7 @@
   function renderReports(){
     $('report-list').innerHTML=catalogReports.filter(r=>r.modules[section]).map(report=>{
       const current=currentRows([report]).filter(r=>r.section===section),c=counts(current);
-      return `<article class="dated-report" data-report-id="${esc(report.id)}"><time class="report-date">${esc(report.date)}</time><div><h3>${esc(catalog.sections.find(s=>s.id===section)?.name)} · ${env.toUpperCase()} 用例报告</h3><p>${c.total} 条 · 通过 ${c.pass} · 失败 ${c.fail} · 待复核 ${c.pending} · 未执行/延期 ${c.unexecuted}</p><p>${esc(report.identity.run_id)}</p></div><div class="report-actions"><a href="${esc(sourceURL(report))}">查看用例 ↗</a><a href="${esc(sourceURL(report,true))}">进入复核 ↗</a></div></article>`;
+      return `<article class="dated-report" data-report-id="${esc(report.id)}"><time class="report-date">${esc(report.date)}</time><div><h3>${esc(catalog.sections.find(s=>s.id===section)?.name)} · ${env.toUpperCase()} 用例报告</h3><p>${c.total} 条 · 通过 ${c.pass} · 失败 ${c.fail} · 待复核 ${c.pending} · 未执行/延期 ${c.unexecuted}</p></div><div class="report-actions"><a href="${esc(sourceURL(report))}">查看用例 ↗</a><a href="${esc(sourceURL(report,true))}">进入复核 ↗</a></div></article>`;
     }).join('')||'<div class="empty-state"><h2>该模块在所选日期暂无报告</h2><p>其他模块和其他日期仍可查询。</p></div>';
   }
   const allowedStatuses=new Set(['pass','fail','skip','pending_qa','pending_fix','deferred']);

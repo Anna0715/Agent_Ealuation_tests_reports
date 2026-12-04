@@ -23,7 +23,7 @@
   }
   document.body.prepend(source);document.body.classList.add('modular-report');
   const top=document.createElement('div');top.className='report-topbar';
-  top.innerHTML=`<a class="report-brand" href="${portal}" aria-label="Agent报告中心"><span class="report-mark" aria-hidden="true"></span><span>Agent <b>Reports</b></span></a><button class="report-back" data-report-view="overview">返回概览</button><label class="report-view-menu">Report <select aria-label="报告视图" id="report-view-select">${[['cases','用例结果'],['overview','概览'],['statistics','统计与说明'],['reviews','复核与历史'],['all','完整报告']].map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select></label><span class="report-breadcrumb">/ <span id="section-breadcrumb">报告概览</span></span><div class="report-top-actions"><a class="report-home-link" href="${portal}">报告中心</a><div class="report-env-switch" aria-label="执行环境"><a href="${env==='test'?location.pathname:other}" ${env==='test'?'aria-current="page"':''}>TEST</a><a href="${env==='pre'?location.pathname:other}" ${env==='pre'?'aria-current="page"':''}>PRE</a></div></div>`;
+  top.innerHTML=`<a class="report-brand" href="${portal}" aria-label="Agent报告中心"><span class="report-mark" aria-hidden="true"></span><span>Agent <b>Reports</b></span></a><button class="report-back" data-report-view="overview">返回概览</button><label class="report-view-menu">报告 <select aria-label="报告视图" id="report-view-select">${[['cases','用例结果'],['overview','概览'],['statistics','统计与说明'],['reviews','复核与历史'],['all','完整报告']].map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select></label><span class="report-breadcrumb">/ <span id="section-breadcrumb">报告概览</span></span><div class="report-top-actions"><a class="report-home-link" href="${portal}">报告中心</a><div class="report-env-switch" aria-label="执行环境"><a href="${env==='test'?location.pathname:other}" ${env==='test'?'aria-current="page"':''}>TEST</a><a href="${env==='pre'?location.pathname:other}" ${env==='pre'?'aria-current="page"':''}>PRE</a></div></div>`;
   document.body.prepend(top);
   const side=document.createElement('aside');side.className='report-sidebar';
   side.innerHTML=`<p class="sidebar-label">报告导航</p><nav aria-label="报告视图">${[['overview','概览','layers'],['cases','用例结果','file'],['statistics','统计与说明','report'],['reviews','复核与历史','shield'],['all','完整报告','report']].map(([id,name,icon])=>`<button type="button" data-report-view="${id}">${svg(icon)}${name}</button>`).join('')}</nav><p class="sidebar-label">功能模块</p><nav id="section-navigation" aria-label="功能模块"><button data-report-section="" type="button">全部模块 <span data-section-count="all">—</span></button>${sections.map(([id,name,,icon])=>`<button type="button" data-report-section="${id}">${svg(icon)}${name}<span data-section-count="${id}">—</span></button>`).join('')}</nav><a class="report-sidebar-home" href="${portal}">← 返回报告中心</a>`;
@@ -86,7 +86,7 @@
   function reportDetail(row,tab,slot){
     const api=window.AgentTestBrowser,[,base,snapshot]=lastRender;
     if(tab==='overview'){
-      slot.innerHTML=`<section class="rb-meta-block"><h3>Parameters · 参数</h3>${api.fields([['环境',env.toUpperCase()],['追问人',row.asker||'未记录'],['实际提问时间',api.time(row.execution_latest_question_at)],['会话',row.session_ids?.length?row.session_ids:['未记录']]])}</section><section class="rb-meta-block"><h3>Labels · 标签</h3>${api.fields([['module',row.module],['suite',row.suite],['severity',row.priority],['model',row.model],['prompt',row.prompt_version],['分类',row.failure_categories?.length?row.failure_categories:['—']]])}</section><section class="rb-description"><h3>Description · 当前结论</h3><p data-rb-current-reason></p></section><div class="rb-evidence-slot"></div>`;
+      slot.innerHTML=`<section class="rb-meta-block"><h3>执行信息</h3>${api.fields([['环境',env.toUpperCase()],['追问人',row.asker||'未记录'],['实际提问时间',api.time(row.execution_latest_question_at)]])}</section><section class="rb-meta-block"><h3>用例信息</h3>${api.fields([['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]])}</section><section class="rb-description"><h3>当前结论</h3><p data-rb-current-reason></p></section><div class="rb-evidence-slot"></div>`;
       slot.querySelector('[data-rb-current-reason]').textContent=row.reason||'未记录判定原因';
       attachEvidence(row,slot);
     }else if(tab==='history'){
@@ -96,7 +96,7 @@
       if(row.execution_comparison)slot.insertAdjacentHTML('beforeend',`<details><summary>查看归档的执行对比证据</summary><pre>${api.esc(JSON.stringify(row.execution_comparison,null,2))}</pre></details>`);
     }else if(tab==='retries')slot.innerHTML='<p class="rb-note">当前归档没有可独立展示的重试明细。完整已保存的执行尝试及对比保留在概览证据中；人工复评与修改不计为重试。</p>';
     else if(tab==='attachments')slot.innerHTML='<p class="rb-note">原执行包含的文件、图片及其绑定证据保留在概览的问答与附件表中。当前没有另外归档的截图或附件下载清单。</p>';
-    else slot.innerHTML=`<section class="rb-meta-block"><h3>执行环境</h3>${api.fields([['环境',env.toUpperCase()],['报告',base.identity?.run_id],['报告身份',base.identity?.report_id],['模型',row.model],['Prompt',row.prompt_version],['Trace',row.trace_status]])}</section><p class="rb-note">以上为原执行归档信息。缺失字段不使用当前环境或新版本补写。</p>`;
+    else slot.innerHTML=`<section class="rb-meta-block"><h3>执行环境</h3>${api.fields([['环境',env.toUpperCase()],['追问人',row.asker||'未记录'],['实际提问时间',api.time(row.execution_latest_question_at)]])}</section><p class="rb-note">以上信息来自本次实际执行的归档。</p>`;
   }
   function attachEvidence(row,slot){
     const card=$(protocol.anchor(row));if(!card)return;
@@ -126,6 +126,7 @@
     new ResizeObserver(send).observe(browserRoot);
   }
   function updateCards(rows){
+    window.AgentBusinessView?.registerRows(rows);
     const available=sections.filter(([id])=>rows.some(r=>classify(r)===id));
     const all=counts(rows);side.querySelector('[data-section-count="all"]').textContent=all.total;
     for(const [id]of sections){const node=side.querySelector(`[data-section-count="${id}"]`),n=rows.filter(r=>classify(r)===id).length;node.textContent=n;node.closest('button').hidden=!n;}
