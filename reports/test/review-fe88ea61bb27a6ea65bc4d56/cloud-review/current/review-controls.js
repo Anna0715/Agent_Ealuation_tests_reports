@@ -51,10 +51,17 @@
     const caseId=params.get('review_case');
     const send=(action,extra={})=>{if(last?.base)window.parent.postMessage({type:'agent-review:embedded',action,report_id:last.base.identity.report_id,source_digest:last.base.identity.source_digest,...extra},location.origin);};
     const open=()=>{
-      if(!pending||!last?.writable||document.getElementById('edit-dialog').open)return;
+      if(!pending||!last?.writable)return;
+      const proposed=Object.hasOwn(labels,requested)?requested:last.rows.find(r=>r.case_id===caseId)?.status;
+      if(document.getElementById('edit-dialog').open){
+        // Closing the host retains the form and its reason; a new explicit choice wins.
+        const status=document.getElementById('edit-status');
+        if(status.disabled||!Object.hasOwn(labels,proposed))return;
+        pending=false;status.value=proposed;status.dispatchEvent(new Event('change',{bubbles:true}));return;
+      }
       const select=[...document.querySelectorAll('[data-case-status-select]')].find(s=>s.dataset.caseStatusSelect===caseId);
       if(!select||select.disabled)return;
-      pending=false;select.value=Object.hasOwn(labels,requested)?requested:last.rows.find(r=>r.case_id===caseId).status;
+      pending=false;select.value=proposed;
       select.dispatchEvent(new Event('change',{bubbles:true}));
     };
     document.addEventListener('submit',event=>{if(event.target.id==='login-form')submitted=true;},true);
