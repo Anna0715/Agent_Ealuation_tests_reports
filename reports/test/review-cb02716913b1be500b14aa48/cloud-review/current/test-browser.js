@@ -19,6 +19,52 @@
     return `<div${session?' class="rb-session-field" data-execution-sessions':''}><dt>${esc(key)}</dt><dd>${(values.length?values:session?['未采集']:[]).map(x=>`<span class="rb-label${session?' rb-session-id':''}">${esc(x)}</span>`).join('')}</dd></div>`;
   }).join('')}</dl>`;
   const executionFields=(row,pairs)=>fields([...pairs,['Session ID',sessionIds(row)]]);
+  const referenceSources=new Map();let activeReferenceReport='';
+  function referencePairs(row){
+    const source=row.request_references||referenceSources.get(row.report?.id||activeReferenceReport)?.cases?.[row.case_id];
+    if(!source)return [['引用对象',row.kind==='not_executed'?'尚未执行':'未采集']];
+    const sessions=sessionIds(row),at=row.executed_at||row.execution_latest_question_at||null;
+    if(source.session_ids&&JSON.stringify([...source.session_ids].sort())!==JSON.stringify([...sessions].sort())||source.executed_at&&Date.parse(source.executed_at)!==Date.parse(at))return [['引用对象','未采集']];
+    const pairs=[['task','引用任务 ID'],['project','引用项目 ID'],['group','引用群聊/会话 ID'],['report','引用汇报 ID']].map(([kind,label])=>[label,[...new Set((source.objects||[]).filter(o=>o.kind===kind).map(o=>o.id))]]).filter(([,ids])=>ids.length);
+    if(source.state==='partial')pairs.push(['引用证据','部分轮次未采集']);
+    if(!pairs.length)pairs.push(['引用对象',source.state==='collected'?'未引用':source.state==='not_executed'?'尚未执行':'未采集']);
+    return pairs;
+  }
+  async function loadReferences(url,identity,onReady){
+    activeReferenceReport=identity.report_id;
+    if(referenceSources.has(identity.report_id))return;
+    referenceSources.set(identity.report_id,null);
+    try{const r=await fetch(url,{cache:'no-store',credentials:'omit'});if(!r.ok)return;const value=await r.json();if(value.schema!=='agent_report.reference_sidecar.v1'||Object.keys(identity).some(k=>value.identity?.[k]!==identity[k])||!value.cases)return;referenceSources.set(identity.report_id,value);onReady?.();}catch(_){/* Missing historical request evidence remains uncollected. */}
+  }
+  class CaseIdFilter {
+    constructor(root,onChange=()=>{}){
+      this.root=root;this.onChange=onChange;this.selected=new Set();this.rows=[];
+      root.classList.add('case-id-filter','case-number-filter');
+      root.innerHTML='<summary aria-label="筛选用例编号（可多选）"><span data-case-number-label>用例编号：全部</span></summary><div class="case-id-filter-panel"><input type="search" data-case-number-search aria-label="搜索用例编号" placeholder="搜索用例编号，可用逗号分隔" autocomplete="off"><div class="case-id-filter-actions"><button type="button" data-case-number-all>全选搜索结果</button><button type="button" data-case-number-clear>清空已选</button></div><small data-case-number-count role="status" aria-live="polite"></small><div data-case-number-options role="group" aria-label="用例编号（可多选）"></div></div>';
+      this.search=root.querySelector('[data-case-number-search]');this.list=root.querySelector('[data-case-number-options]');
+      this.search.oninput=()=>this.render();
+      this.list.onchange=e=>{const box=e.target.closest('[data-case-number-option]');if(!box)return;if(box.checked)this.selected.add(box.value);else this.selected.delete(box.value);this.apply();};
+      root.querySelector('[data-case-number-all]').onclick=()=>{for(const row of this.matches())this.selected.add(row.case_id);this.apply();};
+      root.querySelector('[data-case-number-clear]').onclick=()=>{this.selected.clear();this.apply();};
+      root.addEventListener('toggle',()=>{if(root.open)this.search.focus({preventScroll:true});});
+      root.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();root.open=false;root.querySelector('summary').focus({preventScroll:true});}});
+      document.addEventListener('click',e=>{if(root.open&&!e.composedPath().includes(root))root.open=false;});
+    }
+    setRows(rows){this.rows=[...new Map(rows.map(row=>[row.case_id,row])).values()].sort((a,b)=>a.case_id.localeCompare(b.case_id,'en',{numeric:true}));this.render();}
+    setSelected(ids){this.selected=new Set(ids);this.render();}
+    matches(){const terms=this.search.value.trim().toLowerCase().split(/[\s,，;；]+/).filter(Boolean);return this.rows.filter(row=>!terms.length||terms.some(term=>row.case_id.toLowerCase().includes(term)));}
+    apply(){this.render();this.onChange([...this.selected]);}
+    reset(){this.search.value='';this.selected.clear();this.root.open=false;this.render();}
+    render(){
+      const rows=this.matches();const markup=rows.map(row=>`<label class="case-id-option"><input type="checkbox" data-case-number-option value="${esc(row.case_id)}"><span><b>${esc(row.case_id)}</b><small>${esc(row.scenario||row.title||'')}</small></span></label>`).join('')||'<p class="rb-note">没有匹配的用例编号</p>';
+      if(this.markup!==markup){this.list.innerHTML=markup;this.markup=markup;}
+      for(const box of this.list.querySelectorAll('[data-case-number-option]'))box.checked=this.selected.has(box.value);
+      this.root.querySelector('[data-case-number-label]').textContent=this.selected.size?'用例编号：已选 '+this.selected.size+' 项':'用例编号：全部';
+      this.root.querySelector('[data-case-number-count]').textContent=`匹配 ${rows.length} / ${this.rows.length} 项 · 已选 ${this.selected.size} 项`;
+      this.root.querySelector('[data-case-number-clear]').disabled=!this.selected.size;
+      this.root.querySelector('[data-case-number-all]').disabled=!rows.length||rows.every(row=>this.selected.has(row.case_id));
+    }
+  }
   class ResultBrowser {
     constructor(options){
       this.options=options;this.root=options.root;this.root.classList.add('rb-root');this.rows=[];this.all=[];this.visible=[];this.selected='';this.tab='overview';this.status='';this.sort='id';this.open=new Set();this.closed=new Set();this.revision=0;this.markup=new Map();
@@ -65,7 +111,7 @@
     renderTree(){
       const tree=new Map();
       for(const row of this.visible){let map=tree;const path=this.path(row);for(let i=0;i<path.length;i++){if(!map.has(path[i]))map.set(path[i],{label:path[i],key:JSON.stringify(path.slice(0,i+1)),children:new Map(),rows:[]});const node=map.get(path[i]);node.rows.push(row);map=node.children;}}
-      const branch=(map,depth)=>[...map.values()].map(node=>{const open=this.isOpen(node.key,depth);return`<div class="rb-branch"><button type="button" class="rb-group" data-rb-group="${esc(node.key)}" data-depth="${depth}" aria-expanded="${open}" style="--depth:${depth}"><span class="rb-chevron">${open?'⌄':'›'}</span><strong>${esc(node.label)}</strong>${this.bars(node.rows)}</button><div ${open?'':'hidden'}>${node.children.size?branch(node.children,depth+1):node.rows.map(r=>`<button type="button" class="rb-case ${group(r)}" data-rb-case="${esc(r.case_id)}" aria-current="${r.case_id===this.selected}" style="--depth:${depth+1}"><span class="rb-status-dot"></span><span class="rb-case-text"><strong>${esc(r.scenario||r.title)}</strong></span><time>${duration(r.latency_ms)}</time></button>`).join('')}</div></div>`;}).join('');
+      const branch=(map,depth)=>[...map.values()].map(node=>{const open=this.isOpen(node.key,depth);return`<div class="rb-branch"><button type="button" class="rb-group" data-rb-group="${esc(node.key)}" data-depth="${depth}" aria-expanded="${open}" style="--depth:${depth}"><span class="rb-chevron">${open?'⌄':'›'}</span><strong>${esc(node.label)}</strong>${this.bars(node.rows)}</button><div ${open?'':'hidden'}>${node.children.size?branch(node.children,depth+1):node.rows.map(r=>`<button type="button" class="rb-case ${group(r)}" data-rb-case="${esc(r.case_id)}" aria-current="${r.case_id===this.selected}" style="--depth:${depth+1}"><span class="rb-status-dot"></span><span class="rb-case-text"><small class="rb-case-id">${esc(r.case_id)}</small><strong>${esc(r.scenario||r.title)}</strong></span><time>${duration(r.latency_ms)}</time></button>`).join('')}</div></div>`;}).join('');
       const markup=branch(tree,0)||'<p class="rb-note">没有匹配的用例</p>';
       // A filter blur or cloud refresh can render again between pointerdown and
       // pointerup. Keep unchanged nodes so a real click and keyboard focus survive.
@@ -77,7 +123,7 @@
       if(!row){this.options.release?.();this.renderKey='';return;}
       this.root.querySelector('.rb-detail-path').textContent=this.path(row).join(' / ');
       this.root.querySelector('.rb-detail-title').textContent=row.scenario||row.title;
-      this.setMarkup('.rb-detail-meta',`${this.options.statusControl?.(row)||`<span class="rb-status ${group(row)}">${esc(status(row))}</span>`}<span>${esc(row.priority||'优先级未记录')}</span><span title="本次用例完整执行耗时">${duration(row.latency_ms)}</span>${this.options.action?.(row)||''}`);
+      this.setMarkup('.rb-detail-meta',`${this.options.statusControl?.(row)||`<span class="rb-status ${group(row)}">${esc(status(row))}</span>`}<span class="rb-case-number" data-case-number title="用例编号">${esc(row.case_id)}</span><span>${esc(row.priority||'优先级未记录')}</span><span title="本次用例完整执行耗时">${duration(row.latency_ms)}</span>${this.options.action?.(row)||''}`);
       const index=this.visible.findIndex(r=>r.case_id===row.case_id);this.root.querySelector('.rb-position').textContent=`${index+1}/${this.visible.length}`;
       for(const b of this.root.querySelectorAll('[data-rb-step]'))b.disabled=!this.visible[index+Number(b.dataset.rbStep)];
       for(const b of this.root.querySelectorAll('[data-rb-tab]'))b.setAttribute('aria-selected',String(b.dataset.rbTab===this.tab));
@@ -88,5 +134,5 @@
     }
     release(){this.options.release?.();}
   }
-  window.AgentTestBrowser={ResultBrowser,esc,group,status,counts,duration,time,fields,sessionIds,executionFields};
+  window.AgentTestBrowser={ResultBrowser,CaseIdFilter,referencePairs,loadReferences,esc,group,status,counts,duration,time,fields,sessionIds,executionFields};
 })();

@@ -9,7 +9,8 @@
   let start=params.has('from')?params.get('from'):ago(today(),29),end=params.has('to')?params.get('to'):today();
   let section=params.get('section')||'',page=1,tab='cases',catalog=null,auth=null,config=null,uiDefinitions=null,caseBrowser=null,selectedCase=params.get('case')||'';
   let syncing=false,syncError='',catalogReports=[],allRows=[];const snapshots=new Map();
-  let reviewHost=null;
+  let reviewHost=null,caseIdFilter=null;
+  const caseIds=new Set((params.get('case_ids')||'').split(',').filter(Boolean));
   const label={pass:'通过',fail:'失败',skip:'待复核',pending_qa:'待 QA 复核',pending_fix:'待修复',deferred:'延期',not_executed:'未执行',local_fixture_pass:'本地回放',timeout:'超时'};
   const icons={layers:'M12 3 2 8l10 5 10-5-10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5',message:'M21 11a8 8 0 0 1-8 8H7l-5 3 2-6a8 8 0 1 1 17-5Z',report:'M6 3h9l4 4v14H6V3Zm8 0v5h5M9 12h7M9 16h7',calendar:'M4 5h16v16H4V5Zm3-3v6M17 2v6M4 10h16M8 14h2m4 0h2',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v6l4 2',file:'M6 3h9l4 4v14H6V3Zm8 0v5h5M9 13h7m-7 4h5',shield:'m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6l9-4Zm-4 10 3 3 5-6'};
   const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[k]||icons.layers}"/></svg>`;
@@ -19,7 +20,7 @@
   function counts(rows){const c={total:rows.length,pass:0,fail:0,pending:0,unexecuted:0};for(const r of rows)c[group(r)]++;c.denominator=env==='pre'?c.pass+c.fail+c.pending:c.pass+c.fail;return c;}
   function ring(c){let previous=0;return 'conic-gradient('+[['pass','#32c85c'],['fail','#ff4b55'],['pending','#f6b94b'],['unexecuted','#acbdd3']].filter(([k])=>c[k]).map(([k,color])=>{const begin=previous;previous+=100*c[k]/Math.max(1,c.total);return `${color} ${begin}% ${previous}%`;}).join(',')+')';}
   const metric=(name,n,k)=>`<span><i class="dot ${k}"></i>${name}<b>${n}</b></span>`;
-  function parameters(){const q=new URLSearchParams({env});if(start)q.set('from',start);else q.set('from','');if(end)q.set('to',end);else q.set('to','');if(section)q.set('section',section);if(section&&selectedCase)q.set('case',selectedCase);return q;}
+  function parameters(){const q=new URLSearchParams({env});if(start)q.set('from',start);else q.set('from','');if(end)q.set('to',end);else q.set('to','');if(section)q.set('section',section);if(section&&selectedCase)q.set('case',selectedCase);if(caseIds.size)q.set('case_ids',[...caseIds].join(','));return q;}
   function updateURL(){const url=new URL(location.href);url.search=parameters().toString();history.replaceState(null,'',url);for(const e of ['test','pre']){const q=parameters();q.set('env',e);$('env-'+e).href='index.html?'+q;$('env-'+e).setAttribute('aria-current',e===env?'page':'false');}}
   function selectedReports(){return catalog.reports.filter(r=>(!start||r.date>=start)&&(!end||r.date<=end));}
   function currentRows(reports){
@@ -80,8 +81,10 @@
   }
   function options(id,values){const el=$(id),value=el.value;el.querySelectorAll('option:not(:first-child)').forEach(n=>n.remove());for(const v of [...new Set(values.filter(Boolean))].sort())el.add(new Option(v,v));el.value=value;if(el.selectedIndex<0)el.selectedIndex=0;}
   function renderCases(){
+    if(!caseIdFilter){const root=document.createElement('details');root.id='case-number-filter';$('cases-pane').querySelector('.case-filters').insertBefore(root,$('case-status'));caseIdFilter=new window.AgentTestBrowser.CaseIdFilter(root,ids=>{caseIds.clear();ids.forEach(id=>caseIds.add(id));page=1;updateURL();renderCases();});caseIdFilter.setSelected(caseIds);}
+    caseIdFilter.setRows(allRows.filter(r=>r.section===section));
     const terms=$('case-search').value.trim().toLowerCase(),status=$('case-status').value,priority=$('case-priority').value,module=$('case-submodule').value;
-    const rows=allRows.filter(r=>r.section===section&&(!status||group(r)===status)&&(!priority||r.priority===priority)&&(!module||r.module===module)&&(!terms||[r.case_id,r.title,r.scenario,r.reason,r.asker].join(' ').toLowerCase().includes(terms))).sort((a,b)=>a.case_id.localeCompare(b.case_id,'en',{numeric:true}));
+    const rows=allRows.filter(r=>r.section===section&&(!caseIds.size||caseIds.has(r.case_id))&&(!status||group(r)===status)&&(!priority||r.priority===priority)&&(!module||r.module===module)&&(!terms||[r.case_id,r.title,r.scenario,r.reason,r.asker].join(' ').toLowerCase().includes(terms))).sort((a,b)=>a.case_id.localeCompare(b.case_id,'en',{numeric:true}));
     const pages=Math.max(1,Math.ceil(rows.length/20));page=Math.min(Math.max(1,page),pages);
     $('case-rows').innerHTML=rows.slice((page-1)*20,page*20).map(r=>{
       const status=r.status==='skip'&&['not_executed','local_fixture_pass','timeout'].includes(r.kind)?r.kind:r.status;
@@ -94,7 +97,7 @@
     if(!caseBrowser){
       const root=document.createElement('div');root.id='portal-result-browser';$('cases-pane').prepend(root);
       caseBrowser=new window.AgentTestBrowser.ResultBrowser({root,controls:$('cases-pane').querySelector('.case-filters'),groupBy:r=>[r.module||catalog.sections.find(s=>s.id===section)?.name||'用例',r.suite||'业务用例'],
-        detail:portalDetail,refreshDetail:(row,tab,slot)=>{if(tab==='overview'){const reason=slot.querySelector('[data-current-reason]');if(reason)reason.textContent=row.reason||'未记录判定原因';const blocks=slot.querySelectorAll('.rb-meta-block');if(blocks[0])blocks[0].innerHTML='<h3>执行信息</h3>'+portalExecutionFields(row);const info=blocks[1];if(info)info.innerHTML='<h3>用例信息</h3>'+window.AgentTestBrowser.fields([['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]]);}else if(tab==='history')portalDetail(row,tab,slot);},
+        detail:portalDetail,refreshDetail:(row,tab,slot)=>{if(tab==='overview'){const reason=slot.querySelector('[data-current-reason]');if(reason)reason.textContent=row.reason||'未记录判定原因';const blocks=slot.querySelectorAll('.rb-meta-block');if(blocks[0])blocks[0].innerHTML='<h3>执行信息</h3>'+portalExecutionFields(row);const info=blocks[1];if(info)info.innerHTML='<h3>用例信息</h3>'+window.AgentTestBrowser.fields([['用例编号',row.case_id],...window.AgentTestBrowser.referencePairs(row),['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]]);}else if(tab==='history')portalDetail(row,tab,slot);},
         statusControl:r=>window.AgentReviewControls?.select(r,{disabled:!!snapshots.get(r.report.id)&&snapshots.get(r.report.id).current_actor.role!=='reviewer'||!!syncError,title:auth?.authenticated?'选择结果后填写理由并提交复核':'选择结果后登录并提交复核'}),
         action:r=>`<a href="${esc(sourceURL(r.report,false,r.case_id))}">完整报告</a>`,
         onSelect:id=>{selectedCase=id;updateURL();}});
@@ -108,7 +111,7 @@
   function portalDetail(row,tab,slot){
     const api=window.AgentTestBrowser;
     if(tab==='overview'){
-      slot.innerHTML=`<section class="rb-meta-block"><h3>执行信息</h3>${portalExecutionFields(row)}</section><section class="rb-meta-block"><h3>用例信息</h3>${api.fields([['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]])}</section><section class="rb-description"><h3>当前结论</h3><p data-current-reason></p></section><p class="rb-evidence-loading rb-note">正在读取完整问答、预期结果、执行过程与工具耗时…</p>`;
+      slot.innerHTML=`<section class="rb-meta-block"><h3>执行信息</h3>${portalExecutionFields(row)}</section><section class="rb-meta-block"><h3>用例信息</h3>${api.fields([['用例编号',row.case_id],...window.AgentTestBrowser.referencePairs(row),['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]])}</section><section class="rb-description"><h3>当前结论</h3><p data-current-reason></p></section><p class="rb-evidence-loading rb-note">正在读取完整问答、预期结果、执行过程与工具耗时…</p>`;
       slot.querySelector('[data-current-reason]').textContent=row.reason||'未记录判定原因';
       const frame=document.createElement('iframe'),url=new URL(sourceURL(row.report,false,row.case_id));url.searchParams.set('embedded','1');
       frame.className='rb-evidence-frame';frame.title=(row.scenario||row.title)+'的执行证据';frame.src=url.href;frame.loading='lazy';frame.referrerPolicy='no-referrer';slot.appendChild(frame);
@@ -181,12 +184,12 @@
   for(const b of document.querySelectorAll('[data-days]'))b.onclick=()=>b.dataset.days==='all'?applyDates('',''):applyDates(ago(today(),Number(b.dataset.days)-1),today());
   $('show-all-history').onclick=()=>applyDates('','');
   $('stat-toggle').onclick=()=>{const open=$('stat-explanation').hidden;$('stat-explanation').hidden=!open;$('stat-toggle').setAttribute('aria-expanded',String(open));};
-  $('module-grid').onclick=e=>{const b=e.target.closest('[data-section]');if(!b)return;section=b.dataset.section;page=1;render();window.scrollTo({top:0,behavior:'instant'});};
-  $('all-modules').onclick=()=>{section='';selectedCase='';page=1;render();};
+  $('module-grid').onclick=e=>{const b=e.target.closest('[data-section]');if(!b)return;section=b.dataset.section;selectedCase='';caseIds.clear();caseIdFilter?.reset();page=1;render();window.scrollTo({top:0,behavior:'instant'});};
+  $('all-modules').onclick=()=>{section='';selectedCase='';caseIds.clear();caseIdFilter?.reset();page=1;render();};
   function setTab(value){tab=value;document.body.classList.toggle('portal-split',!!section&&value==='cases'&&catalogReports.length>0);$('cases-pane').hidden=value!=='cases';$('reports-pane').hidden=value!=='reports';$('tab-cases').setAttribute('aria-selected',String(value==='cases'));$('tab-reports').setAttribute('aria-selected',String(value==='reports'));}
   $('tab-cases').onclick=()=>setTab('cases');$('tab-reports').onclick=()=>setTab('reports');
   for(const id of ['case-search','case-status','case-priority','case-submodule'])$(id).addEventListener(id==='case-search'?'input':'change',()=>{page=1;renderCases();});
-  $('reset-case-filters').onclick=()=>{for(const id of ['case-search','case-status','case-priority','case-submodule'])$(id).value='';if(caseBrowser)caseBrowser.status='';page=1;renderCases();};
+  $('reset-case-filters').onclick=()=>{for(const id of ['case-search','case-status','case-priority','case-submodule'])$(id).value='';if(caseBrowser)caseBrowser.status='';caseIds.clear();caseIdFilter?.reset();updateURL();page=1;renderCases();};
   $('previous-page').onclick=()=>{page--;renderCases();};$('next-page').onclick=()=>{page++;renderCases();};
   async function main(){
     try{

@@ -55,7 +55,7 @@
     if(/日历|日程/.test(m)||/^AA-(?:PRE-)?CAL-/.test(cid))return 'calendar';
     if(/附件/.test(m+s)||s.includes('attachment'))return 'attachments';
     if(/汇报|日报|周报|月报|report_agent/.test(m+s))return 'reports';
-    if(/空间|项目|任务事实|任务进度|任务提醒|自定义字段|字段修改|评论删除|语义理解\/项目任务/.test(m)||/^AA-(?:CF[QFDVXS]|UP[TPBCL]|DEL)-/.test(cid))return 'space-tasks';
+    if(/空间|项目|任务事实|任务进度|任务提醒|建任务选人|自定义字段|字段修改|评论删除|语义理解\/项目任务/.test(m)||/^AA-(?:ASG|CF[QFDVXS]|UP[TPBCL]|DEL)-/.test(cid))return 'space-tasks';
     if(/群聊|消息|会话消息|短期记忆|多轮|长期记忆与群/.test(m))return 'messages';
     return 'general';
   }
@@ -101,7 +101,7 @@
   function reportDetail(row,tab,slot){
     const api=window.AgentTestBrowser,[,base,snapshot]=lastRender;
     if(tab==='overview'){
-      slot.innerHTML=`<section class="rb-meta-block"><h3>执行信息</h3>${reportExecutionFields(row)}</section><section class="rb-meta-block"><h3>用例信息</h3>${api.fields([['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]])}</section><section class="rb-description"><h3>当前结论</h3><p data-rb-current-reason></p></section><div class="rb-evidence-slot"></div>`;
+      slot.innerHTML=`<section class="rb-meta-block"><h3>执行信息</h3>${reportExecutionFields(row)}</section><section class="rb-meta-block"><h3>用例信息</h3>${api.fields([['用例编号',row.case_id],...window.AgentTestBrowser.referencePairs(row),['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]])}</section><section class="rb-description"><h3>当前结论</h3><p data-rb-current-reason></p></section><div class="rb-evidence-slot"></div>`;
       slot.querySelector('[data-rb-current-reason]').textContent=row.reason||'未记录判定原因';
       attachEvidence(row,slot);
     }else if(tab==='history'){
@@ -121,9 +121,10 @@
   function refreshBrowser(){
     if(!lastRender||!window.AgentTestBrowser||view!=='cases')return;
     const [rows,,,writable]=lastRender;
+    window.AgentTestBrowser.loadReferences(new URL('case-references.json',new URL(document.body.dataset.reviewAssets||'./',document.baseURI)),lastRender[1].identity,refreshBrowser);
     if(!caseBrowser){
       caseBrowser=new window.AgentTestBrowser.ResultBrowser({root:browserRoot,controls:filters,groupBy:r=>[r.module||'用例',family(r)],release:releaseCard,
-        detail:reportDetail,refreshDetail:(row,tab,slot)=>{if(tab==='overview'){slot.querySelector('[data-rb-current-reason]').textContent=row.reason||'未记录判定原因';const blocks=slot.querySelectorAll('.rb-meta-block');if(blocks[0])blocks[0].innerHTML='<h3>执行信息</h3>'+reportExecutionFields(row);const info=blocks[1];if(info)info.innerHTML='<h3>用例信息</h3>'+window.AgentTestBrowser.fields([['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]]);attachEvidence(row,slot);}else if(tab==='history')reportDetail(row,tab,slot);},
+        detail:reportDetail,refreshDetail:(row,tab,slot)=>{if(tab==='overview'){slot.querySelector('[data-rb-current-reason]').textContent=row.reason||'未记录判定原因';const blocks=slot.querySelectorAll('.rb-meta-block');if(blocks[0])blocks[0].innerHTML='<h3>执行信息</h3>'+reportExecutionFields(row);const info=blocks[1];if(info)info.innerHTML='<h3>用例信息</h3>'+window.AgentTestBrowser.fields([['用例编号',row.case_id],...window.AgentTestBrowser.referencePairs(row),['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]]);attachEvidence(row,slot);}else if(tab==='history')reportDetail(row,tab,slot);},
         statusControl:r=>window.AgentReviewControls?.select(r,{disabled:!!lastRender?.[2]&&lastRender[2].current_actor.role!=='reviewer'}),
         onSelect:id=>{const url=new URL(location.href);url.hash=id?'#'+protocol.anchor(rows.find(r=>r.case_id===id)):'';history.replaceState(null,'',url);}});
     }
