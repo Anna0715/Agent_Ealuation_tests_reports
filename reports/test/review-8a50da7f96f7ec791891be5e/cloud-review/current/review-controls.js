@@ -19,6 +19,10 @@
       window.addEventListener('message',event=>{
         const active=this.active,data=event.data;
         if(!active||event.origin!==location.origin||event.source!==active.frame.contentWindow||data?.type!=='agent-review:embedded'||data.report_id!==active.reportId||data.source_digest!==active.digest)return;
+        if(data.action==='layout'&&active.mode==='edit'&&Number.isFinite(data.height)&&data.height>=100&&data.height<=20000){
+          active.height=Math.ceil(data.height+this.dialog.querySelector('.inline-review-heading').getBoundingClientRect().height+2);
+          this.dialog.style.height=active.height+'px';return;
+        }
         if(data.action==='busy'){this.saving=data.busy===true;this.closeButton.disabled=this.saving;return;}
         if(data.action==='state')this.onAuth(data);
         if(data.action==='saved'){
@@ -38,8 +42,9 @@
       const key=reportId+':'+caseId+':'+mode;
       for(const entry of this.frames.values())entry.frame.hidden=true;
       let entry=this.frames.get(key);
-      if(!entry){const frame=document.createElement('iframe');frame.title=mode==='login'?'复核登录':'提交用例复核';frame.className='inline-review-frame';frame.src=address.href;frame.referrerPolicy='no-referrer';entry={frame,reportId,digest,caseId};this.frames.set(key,entry);this.dialog.querySelector('.inline-review-frames').appendChild(frame);}
+      if(!entry){const frame=document.createElement('iframe');frame.title=mode==='login'?'复核登录':'提交用例复核';frame.className='inline-review-frame';frame.src=address.href;frame.referrerPolicy='no-referrer';entry={frame,reportId,digest,caseId,mode};this.frames.set(key,entry);this.dialog.querySelector('.inline-review-frames').appendChild(frame);}
       this.active=entry;entry.frame.hidden=false;this.saving=false;this.closeButton.disabled=false;
+      this.dialog.dataset.mode=mode;this.dialog.style.height=entry.height?entry.height+'px':'';
       this.dialog.querySelector('h2').textContent=mode==='login'?'复核登录与账号':'提交用例复核';
       if(!this.dialog.open)this.dialog.showModal();
       entry.frame.contentWindow.postMessage({type:'agent-review:open',status},location.origin);
@@ -47,9 +52,21 @@
   }
   if(embedded){
     document.body.classList.add('inline-review-embedded');
+    const form=document.getElementById('edit-form'),actions=form.querySelector('.dialog-actions');
+    const scroll=document.createElement('div'),fields=document.createElement('div');
+    scroll.className='inline-review-scroll';fields.className='inline-review-fields';
+    for(const child of [...form.children])if(child!==actions)fields.appendChild(child);
+    scroll.appendChild(fields);form.prepend(scroll);
     let last=null,requested=params.get('review_status'),pending=params.get('inline_review')==='edit',submitted=false;
     const caseId=params.get('review_case');
     const send=(action,extra={})=>{if(last?.base)window.parent.postMessage({type:'agent-review:embedded',action,report_id:last.base.identity.report_id,source_digest:last.base.identity.source_digest,...extra},location.origin);};
+    const layout=()=>requestAnimationFrame(()=>{
+      const dialog=document.getElementById('edit-dialog');
+      if(!dialog.open)return;
+      const style=getComputedStyle(scroll);
+      send('layout',{height:Math.ceil(fields.getBoundingClientRect().height+parseFloat(style.paddingTop)+parseFloat(style.paddingBottom)+actions.getBoundingClientRect().height)});
+    });
+    const sizing=new ResizeObserver(layout);sizing.observe(fields);sizing.observe(actions);
     const open=()=>{
       if(!pending||!last?.writable)return;
       const proposed=Object.hasOwn(labels,requested)?requested:last.rows.find(r=>r.case_id===caseId)?.status;
@@ -57,12 +74,13 @@
         // Closing the host retains the form and its reason; a new explicit choice wins.
         const status=document.getElementById('edit-status');
         if(status.disabled||!Object.hasOwn(labels,proposed))return;
-        pending=false;status.value=proposed;status.dispatchEvent(new Event('change',{bubbles:true}));return;
+        pending=false;status.value=proposed;status.dispatchEvent(new Event('change',{bubbles:true}));layout();return;
       }
       const select=[...document.querySelectorAll('[data-case-status-select]')].find(s=>s.dataset.caseStatusSelect===caseId);
       if(!select||select.disabled)return;
       pending=false;select.value=proposed;
       select.dispatchEvent(new Event('change',{bubbles:true}));
+      layout();
     };
     document.addEventListener('submit',event=>{if(event.target.id==='login-form')submitted=true;},true);
     document.addEventListener('agent-report:rendered',event=>{
