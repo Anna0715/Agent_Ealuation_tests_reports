@@ -94,17 +94,21 @@
     if(!caseBrowser){
       const root=document.createElement('div');root.id='portal-result-browser';$('cases-pane').prepend(root);
       caseBrowser=new window.AgentTestBrowser.ResultBrowser({root,controls:$('cases-pane').querySelector('.case-filters'),groupBy:r=>[r.module||catalog.sections.find(s=>s.id===section)?.name||'用例',r.suite||'业务用例'],
-        detail:portalDetail,refreshDetail:(row,tab,slot)=>{if(tab==='overview'){const reason=slot.querySelector('[data-current-reason]');if(reason)reason.textContent=row.reason||'未记录判定原因';const info=slot.querySelectorAll('.rb-meta-block')[1];if(info)info.innerHTML='<h3>用例信息</h3>'+window.AgentTestBrowser.fields([['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]]);}else if(tab==='history')portalDetail(row,tab,slot);},
+        detail:portalDetail,refreshDetail:(row,tab,slot)=>{if(tab==='overview'){const reason=slot.querySelector('[data-current-reason]');if(reason)reason.textContent=row.reason||'未记录判定原因';const blocks=slot.querySelectorAll('.rb-meta-block');if(blocks[0])blocks[0].innerHTML='<h3>执行信息</h3>'+portalExecutionFields(row);const info=blocks[1];if(info)info.innerHTML='<h3>用例信息</h3>'+window.AgentTestBrowser.fields([['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]]);}else if(tab==='history')portalDetail(row,tab,slot);},
         statusControl:r=>window.AgentReviewControls?.select(r,{disabled:!!snapshots.get(r.report.id)&&snapshots.get(r.report.id).current_actor.role!=='reviewer'||!!syncError,title:auth?.authenticated?'选择结果后填写理由并提交复核':'选择结果后登录并提交复核'}),
         action:r=>`<a href="${esc(sourceURL(r.report,false,r.case_id))}">完整报告</a>`,
         onSelect:id=>{selectedCase=id;updateURL();}});
     }
     caseBrowser.update(rows,all);if(selectedCase&&!caseBrowser.selected)caseBrowser.select(selectedCase,false);
   }
+  function portalExecutionFields(row){
+    const api=window.AgentTestBrowser;
+    return api.executionFields(row,[['环境',env.toUpperCase()],['追问人',row.asker||'未记录'],['报告日期',row.report.date],['实际提问时间',api.time(row.executed_at)]]);
+  }
   function portalDetail(row,tab,slot){
     const api=window.AgentTestBrowser;
     if(tab==='overview'){
-      slot.innerHTML=`<section class="rb-meta-block"><h3>执行信息</h3>${api.fields([['环境',env.toUpperCase()],['追问人',row.asker||'未记录'],['报告日期',row.report.date],['实际提问时间',api.time(row.executed_at)]])}</section><section class="rb-meta-block"><h3>用例信息</h3>${api.fields([['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]])}</section><section class="rb-description"><h3>当前结论</h3><p data-current-reason></p></section><p class="rb-evidence-loading rb-note">正在读取完整问答、预期结果、执行过程与工具耗时…</p>`;
+      slot.innerHTML=`<section class="rb-meta-block"><h3>执行信息</h3>${portalExecutionFields(row)}</section><section class="rb-meta-block"><h3>用例信息</h3>${api.fields([['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]])}</section><section class="rb-description"><h3>当前结论</h3><p data-current-reason></p></section><p class="rb-evidence-loading rb-note">正在读取完整问答、预期结果、执行过程与工具耗时…</p>`;
       slot.querySelector('[data-current-reason]').textContent=row.reason||'未记录判定原因';
       const frame=document.createElement('iframe'),url=new URL(sourceURL(row.report,false,row.case_id));url.searchParams.set('embedded','1');
       frame.className='rb-evidence-frame';frame.title=(row.scenario||row.title)+'的执行证据';frame.src=url.href;frame.loading='lazy';frame.referrerPolicy='no-referrer';slot.appendChild(frame);

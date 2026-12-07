@@ -23,6 +23,7 @@
       .replace(/hover/gi,'悬停').replace(/同身份业务 API|同身份API|认证业务API/g,'同一账号的业务回读');
   }
   function clean(){
+    document.querySelectorAll('.failure-card a.back-link[href="#failure-index"]').forEach(link=>link.remove());
     document.querySelectorAll('section').forEach(section=>{const h=section.querySelector(':scope > h2');if(h&&/Model|Prompt|配置指纹|模型版本|模型与提示词/i.test(h.textContent))hidden(section);});
     document.querySelectorAll('#run-label,.id-line,.tool-judgment,[data-source-digest-label]').forEach(hidden);
     document.querySelectorAll('input[placeholder]').forEach(input=>{if(/Case ID|用例 ID|用例ID/.test(input.placeholder))input.placeholder='搜索用例场景、内容或结果';});

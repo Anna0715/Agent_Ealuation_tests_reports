@@ -8,7 +8,17 @@
   const counts=rows=>{const c={total:rows.length,pass:0,fail:0,pending:0,unexecuted:0};for(const r of rows)c[group(r)]++;return c;};
   const duration=n=>n==null||!Number.isFinite(Number(n))?'未采集':Number(n)<1000?Number(n)+'ms':(Number(n)/1000).toFixed(1)+'s';
   const time=v=>{if(!v)return'未记录';const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d):String(v);};
-  const fields=pairs=>`<dl class="rb-fields">${pairs.map(([key,value])=>`<div><dt>${esc(key)}</dt><dd>${Array.isArray(value)?value.map(x=>`<span class="rb-label">${esc(x)}</span>`).join(''):`<span class="rb-label">${esc(value??'未记录')}</span>`}</dd></div>`).join('')}</dl>`;
+  const sessionIds=row=>{
+    const turns=Array.isArray(row.turns)?row.turns.filter(t=>!t.op||['ask','continue'].includes(t.op)):[];
+    const current=turns.map(t=>t.session_id||t.sessionId).filter(v=>typeof v==='string'&&v.trim());
+    const saved=Array.isArray(row.session_ids)?row.session_ids:[row.session_id||row.sessionId];
+    return [...new Set((current.length?current:saved).filter(v=>typeof v==='string'&&v.trim()).map(v=>v.trim()))];
+  };
+  const fields=pairs=>`<dl class="rb-fields">${pairs.map(([key,value])=>{
+    const session=key==='Session ID',values=Array.isArray(value)?value:[value??'未记录'];
+    return `<div${session?' class="rb-session-field" data-execution-sessions':''}><dt>${esc(key)}</dt><dd>${(values.length?values:session?['未采集']:[]).map(x=>`<span class="rb-label${session?' rb-session-id':''}">${esc(x)}</span>`).join('')}</dd></div>`;
+  }).join('')}</dl>`;
+  const executionFields=(row,pairs)=>fields([...pairs,['Session ID',sessionIds(row)]]);
   class ResultBrowser {
     constructor(options){
       this.options=options;this.root=options.root;this.root.classList.add('rb-root');this.rows=[];this.all=[];this.visible=[];this.selected='';this.tab='overview';this.status='';this.sort='id';this.open=new Set();this.closed=new Set();this.revision=0;this.markup=new Map();
@@ -78,5 +88,5 @@
     }
     release(){this.options.release?.();}
   }
-  window.AgentTestBrowser={ResultBrowser,esc,group,status,counts,duration,time,fields};
+  window.AgentTestBrowser={ResultBrowser,esc,group,status,counts,duration,time,fields,sessionIds,executionFields};
 })();

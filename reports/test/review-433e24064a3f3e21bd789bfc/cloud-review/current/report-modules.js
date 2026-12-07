@@ -94,10 +94,14 @@
     if(target)target.appendChild(attachedCard);attachedCard.classList.remove('rb-evidence-card');attachedCard=null;
   }
   const family=r=>{const id=r.case_id||'';for(const [pattern,name]of [[/AA-CFQ/,'字段查询'],[/AA-CFF/,'百分比字段'],[/AA-CF[CDVXS]/,'字段创建与语义'],[/AA-UPP/,'项目字段修改'],[/AA-UPT/,'任务字段修改'],[/AA-DEL/,'评论删除'],[/AA-.*CAL/,'日历场景'],[/AA-(?:PRE-)?AUTO/,'自动化场景']])if(pattern.test(id))return name;return r.suite||'用例';};
+  function reportExecutionFields(row){
+    const api=window.AgentTestBrowser;
+    return api.executionFields(row,[['环境',env.toUpperCase()],['追问人',row.asker||'未记录'],['实际提问时间',api.time(row.execution_latest_question_at)]]);
+  }
   function reportDetail(row,tab,slot){
     const api=window.AgentTestBrowser,[,base,snapshot]=lastRender;
     if(tab==='overview'){
-      slot.innerHTML=`<section class="rb-meta-block"><h3>执行信息</h3>${api.fields([['环境',env.toUpperCase()],['追问人',row.asker||'未记录'],['实际提问时间',api.time(row.execution_latest_question_at)]])}</section><section class="rb-meta-block"><h3>用例信息</h3>${api.fields([['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]])}</section><section class="rb-description"><h3>当前结论</h3><p data-rb-current-reason></p></section><div class="rb-evidence-slot"></div>`;
+      slot.innerHTML=`<section class="rb-meta-block"><h3>执行信息</h3>${reportExecutionFields(row)}</section><section class="rb-meta-block"><h3>用例信息</h3>${api.fields([['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]])}</section><section class="rb-description"><h3>当前结论</h3><p data-rb-current-reason></p></section><div class="rb-evidence-slot"></div>`;
       slot.querySelector('[data-rb-current-reason]').textContent=row.reason||'未记录判定原因';
       attachEvidence(row,slot);
     }else if(tab==='history'){
@@ -119,7 +123,7 @@
     const [rows,,,writable]=lastRender;
     if(!caseBrowser){
       caseBrowser=new window.AgentTestBrowser.ResultBrowser({root:browserRoot,controls:filters,groupBy:r=>[r.module||'用例',family(r)],release:releaseCard,
-        detail:reportDetail,refreshDetail:(row,tab,slot)=>{if(tab==='overview'){slot.querySelector('[data-rb-current-reason]').textContent=row.reason||'未记录判定原因';const info=slot.querySelectorAll('.rb-meta-block')[1];if(info)info.innerHTML='<h3>用例信息</h3>'+window.AgentTestBrowser.fields([['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]]);attachEvidence(row,slot);}else if(tab==='history')reportDetail(row,tab,slot);},
+        detail:reportDetail,refreshDetail:(row,tab,slot)=>{if(tab==='overview'){slot.querySelector('[data-rb-current-reason]').textContent=row.reason||'未记录判定原因';const blocks=slot.querySelectorAll('.rb-meta-block');if(blocks[0])blocks[0].innerHTML='<h3>执行信息</h3>'+reportExecutionFields(row);const info=blocks[1];if(info)info.innerHTML='<h3>用例信息</h3>'+window.AgentTestBrowser.fields([['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]]);attachEvidence(row,slot);}else if(tab==='history')reportDetail(row,tab,slot);},
         statusControl:r=>window.AgentReviewControls?.select(r,{disabled:!!lastRender?.[2]&&lastRender[2].current_actor.role!=='reviewer'}),
         onSelect:id=>{const url=new URL(location.href);url.hash=id?'#'+protocol.anchor(rows.find(r=>r.case_id===id)):'';history.replaceState(null,'',url);}});
     }
