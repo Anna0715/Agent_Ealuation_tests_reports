@@ -26,20 +26,19 @@
     document.querySelectorAll('.failure-card a.back-link[href="#failure-index"]').forEach(link=>link.remove());
     document.querySelectorAll('section').forEach(section=>{const h=section.querySelector(':scope > h2');if(h&&/Model|Prompt|配置指纹|模型版本|模型与提示词/i.test(h.textContent))hidden(section);});
     document.querySelectorAll('#run-label,.id-line,.tool-judgment,[data-source-digest-label]').forEach(hidden);
-    document.querySelectorAll('input[placeholder]').forEach(input=>{if(/Case ID|用例 ID|用例ID/.test(input.placeholder))input.placeholder='搜索用例场景、内容或结果';});
-    document.querySelectorAll('.case-id-option').forEach(label=>{const input=label.querySelector('input');if(input)text(label.querySelector('span'),caseLabel(input.value));});
+    document.querySelectorAll('input[placeholder]').forEach(input=>{if(/Case ID|用例 ID|用例ID/.test(input.placeholder))input.placeholder=input.placeholder.replace(/Case ID|用例 ID|用例ID/g,'用例编号');});
+    document.querySelectorAll('.case-id-option').forEach(label=>{const input=label.querySelector('input');if(input&&!input.hasAttribute('data-case-number-option'))text(label.querySelector('span'),input.value+' · '+caseLabel(input.value));});
     document.querySelectorAll('[data-case-status-select]').forEach(select=>select.setAttribute('aria-label','更改用例结果'));
-    const selection=document.getElementById('case-id-filter-label');if(selection){let value=selection.textContent.replace(/用例\s*ID/g,'用例');value=value.replace(/AA-[A-Za-z0-9_.:-]+/g,id=>caseLabel(id));text(selection,value);}
-    const toggle=document.getElementById('case-id-filter-toggle');if(toggle)toggle.title='搜索和多选用例';
+    const selection=document.getElementById('case-id-filter-label');if(selection){let value=selection.textContent.replace(/用例\s*ID/g,'用例编号');text(selection,value);}
+    const toggle=document.getElementById('case-id-filter-toggle');if(toggle)toggle.title='搜索和多选用例编号';
     const title=document.getElementById('edit-title');if(title&&/^AA-/.test(title.textContent)){const id=title.textContent.split(/\s*[·|]\s*/)[0];text(title,caseLabel(id)+' · 人工复核');}
-    document.querySelectorAll('a[href*="#failure-"]').forEach(link=>{if(/^AA-/.test(link.textContent.trim())){const match=link.getAttribute('href').match(/#failure-(?:test|pre)-([^#?]+)/);text(link,caseLabel(match?decodeURIComponent(match[1]):link.textContent.trim()));}});
-    document.querySelectorAll('.failure-head h3').forEach(heading=>text(heading,heading.textContent.replace(/^AA-[A-Za-z0-9_.:-]+\s*[·|]\s*/,'')));
     document.querySelectorAll('.failure-stats > span').forEach(span=>{const first=span.firstChild;if(first?.nodeType===3&&/Trace|Run|Harness/.test(first.textContent))first.textContent=first.textContent.replace(/Trace|Run|Harness/g,'执行证据');});
     document.querySelectorAll('.tool-duration').forEach(cell=>{const first=cell.firstChild;if(first?.nodeType===3&&first.textContent.includes('Trace'))first.textContent=first.textContent.replace('Trace','记录');});
     document.querySelectorAll('details').forEach(detail=>{if(detail.closest('.answer-box')||detail.querySelector('.answer-box,.failure-turn,.tool-timing-table'))return;const summary=detail.querySelector(':scope > summary');if(!summary)return;if(detail.querySelector('pre')||/Prompt|Harness|Skill|Trace|原始.*(?:JSON|数据)|认证.*(?:Run|请求)/i.test(summary.textContent))hidden(detail);});
     document.querySelectorAll('table').forEach(table=>{
       const headers=[...table.querySelectorAll('thead tr:first-child > th')];if(!headers.length)return;
-      const technical=/^(?:Case(?:\s*ID)?|用例\s*ID|suite|parentSuite|gate|模型|Model|Prompt|Trace|Harness|Seq|Run|Skill|参数摘要|工具参数|Session|Request|会话ID|请求ID|版本指纹|源码)/i;
+      const technical=/^(?:suite|parentSuite|gate|模型|Model|Prompt|Trace|Harness|Seq|Run|Skill|参数摘要|工具参数|Session|Request|会话ID|请求ID|版本指纹|源码)/i;
+      headers.filter(h=>/^(?:Case(?:\s*ID)?|用例\s*ID)$/.test(h.textContent.trim())).forEach(h=>text(h,'用例编号'));
       const hiddenColumns=headers.flatMap((h,i)=>technical.test(h.textContent.trim())?[i]:[]);
       for(const row of table.rows)for(const index of hiddenColumns)if(row.cells[index])hidden(row.cells[index]);
       const scenarioIndex=headers.findIndex(h=>h.textContent.trim()==='场景');
@@ -53,7 +52,7 @@
         if(toolIndex>=0&&statusIndex>=0&&row.cells[statusIndex]){const cell=row.cells[statusIndex];text(cell,status(cell.textContent.trim()));}
       }
     });
-    document.querySelectorAll('code').forEach(code=>{if(!code.closest('.answer-box')&&/^(?:cs_|cm_|bar_|req_|review-|AA-|[a-f0-9]{24,}|[a-f0-9]{8}-[a-f0-9-]{27,})/i.test(code.textContent.trim()))hidden(code);});
+    document.querySelectorAll('code').forEach(code=>{if(!code.closest('.answer-box')&&/^(?:cs_|cm_|bar_|req_|review-|[a-f0-9]{24,}|[a-f0-9]{8}-[a-f0-9-]{27,})/i.test(code.textContent.trim()))hidden(code);});
     const config=document.getElementById('config-state');if(config)text(config,config.textContent.replace('Supabase 项目','复核服务'));
     document.querySelectorAll('.eyebrow,.module-eyebrow').forEach(node=>text(node,node.textContent.replace('AGENT EVALUATION','AI助手评测').replace('CASE RESULTS','用例结果').replace('MANUAL REVIEW','人工复核').replace('UI AUTOMATION','界面自动化')));
     document.querySelectorAll('.original-ai-review > p').forEach(p=>{if(/模型|Prompt|Harness|gpt-|openai\/|sub2api\//i.test(p.textContent))hidden(p);});
