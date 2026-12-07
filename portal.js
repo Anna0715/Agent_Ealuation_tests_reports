@@ -25,9 +25,15 @@
   function selectedReports(){return catalog.reports.filter(r=>(!start||r.date>=start)&&(!end||r.date<=end));}
   function currentRows(reports){
     const chosen=new Map();
+    const manual=new Map();
+    for(const snapshot of snapshots.values())for(const row of snapshot.cases){
+      const previous=manual.get(row.case_id);
+      if(row.version>0&&(!previous||Date.parse(row.updated_at)>Date.parse(previous.updated_at)))manual.set(row.case_id,row);
+    }
     for(const report of reports)for(const original of report.cases){
-      const override=snapshots.get(report.id)?.cases.find(c=>c.case_id===original.case_id)?.override;
-      const row={...original,...(override?{status:override.business_status,reason:override.business_reason,failure_categories:override.failure_categories}:{}),report};
+      const saved=manual.get(original.case_id),override=saved?.override;
+      const restored=saved?.version>0&&override===null?(original.original_ai_review||original):original;
+      const row={...original,...restored,...(override?{status:override.business_status,reason:override.business_reason,failure_categories:override.failure_categories}:{}),report};
       const previous=chosen.get(row.case_id),at=Date.parse(row.executed_at||'')||0,priorAt=Date.parse(previous?.executed_at||'')||0;
       // A report publication / judge time never outranks a later business question.
       if(!previous||at>priorAt||(at===priorAt&&report.generated_at>previous.report.generated_at))chosen.set(row.case_id,row);
@@ -167,7 +173,7 @@
     if(syncing||!auth||document.hidden)return;syncing=true;
     try{
       if(!auth.authenticated&&!await auth.restore())return;
-      const reports=selectedReports();syncError='';
+      const reports=[...new Map([...selectedReports(),...(catalog.review_source_reports||[])].map(r=>[r.id,r])).values()];syncError='';
       for(let i=0;i<reports.length;i+=4){await Promise.all(reports.slice(i,i+4).map(async report=>{
         try{const value=await auth.request('/rest/v1/rpc/ai_review_snapshot',{p_report_id:report.id,p_source_digest:report.identity.source_digest});snapshots.set(report.id,validateSnapshot(value,report));}
         catch(error){syncError=error.status===403?'部分来源报告未授权；保留该来源最后确认的数据':error.message;}
