@@ -189,7 +189,7 @@
     $('login-form').hidden = connected;
     $('signed-in').hidden = !connected;
     $('connection-badge').textContent = connected ? stale ? '同步异常 · 显示上次确认版本' : `已连接真实云端 · ${lastSynced?time(lastSynced):''}` : configured ? '未登录云端 · 原始快照' : '云端尚未配置';
-    $('connection-badge').classList.toggle('connected',connected);
+    $('connection-badge').classList.toggle('connected',connected);document.dispatchEvent(new CustomEvent('agent-review:busy',{detail:{busy}}));
   }
   function preserveDraft() {
     if (!currentEdit) return;
@@ -451,7 +451,7 @@
         const result = await request('/rest/v1/rpc/ai_review_save',{p_report_id:base.identity.report_id,p_source_digest:base.identity.source_digest,p_case_id:edit.case_id,p_base_version:edit.base_version,p_override:override});
         accept(base.review_sources?.length?{current:result,sources:sourceStates}:result);
         drafts.delete(`${edit.actor_id}:${edit.case_id}`);
-        $('edit-dialog').close(); currentEdit = null;
+        $('edit-dialog').close(); currentEdit = null;document.dispatchEvent(new CustomEvent('agent-review:saved',{detail:{case_id:edit.case_id,revision:state.revision}}));
         broadcast();
         notice(`已保存到真实云端 r${state.revision}。本页已更新；已登录的主报告自动同步通过率、失败原因、分类与资源摊销成本。`);
       } catch(error) {

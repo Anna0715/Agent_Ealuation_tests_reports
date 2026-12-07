@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const sections=[['space-tasks','空间任务','空间、项目、任务与自定义字段','layers'],['messages','会话消息','群聊检索与多轮对话','message'],['reports','汇报','日报、周报、月报与分析','report'],['calendar','日历','日程创建、查询与时间语义','calendar'],['automation','自动化任务','定时执行与持续观察','clock'],['attachments','附件分析','图片、PDF、表格与文档','file'],['general','综合能力','权限、安全与跨源分析','shield']];
+  const sections=[['ai-data-safety','AI安全数据核验','AI读取开关、名单权限、内容隔离与审计','shield'],['space-tasks','空间任务','空间、项目、任务与自定义字段','layers'],['messages','会话消息','群聊检索与多轮对话','message'],['reports','汇报','日报、周报、月报与分析','report'],['calendar','日历','日程创建、查询与时间语义','calendar'],['automation','自动化任务','定时执行与持续观察','clock'],['attachments','附件分析','图片、PDF、表格与文档','file'],['general','综合能力','权限、安全与跨源分析','shield']];
   const icons={layers:'M12 3 2 8l10 5 10-5-10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5',message:'M21 11a8 8 0 0 1-8 8H7l-5 3 2-6a8 8 0 1 1 17-5Z',report:'M6 3h9l4 4v14H6V3Zm8 0v5h5M9 12h7M9 16h7',calendar:'M4 5h16v16H4V5Zm3-3v6M17 2v6M4 10h16M8 14h2m4 0h2M8 17h2',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v6l4 2',file:'M6 3h9l4 4v14H6V3Zm8 0v5h5M9 13h7m-7 4h5',shield:'m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6l9-4Zm-4 10 3 3 5-6'};
   const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]||icons.layers}"/></svg>`;
   const params=new URLSearchParams(location.search);
@@ -25,6 +25,16 @@
   const top=document.createElement('div');top.className='report-topbar';
   top.innerHTML=`<a class="report-brand" href="${portal}" aria-label="Agent报告中心"><span class="report-mark" aria-hidden="true"></span><span>Agent <b>Reports</b></span></a><button class="report-back" data-report-view="overview">返回概览</button><label class="report-view-menu">报告 <select aria-label="报告视图" id="report-view-select">${[['cases','用例结果'],['overview','概览'],['statistics','统计与说明'],['reviews','复核与历史'],['all','完整报告']].map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select></label><span class="report-breadcrumb">/ <span id="section-breadcrumb">报告概览</span></span><div class="report-top-actions"><a class="report-home-link" href="${portal}">报告中心</a><div class="report-env-switch" aria-label="执行环境"><a href="${env==='test'?location.pathname:other}" ${env==='test'?'aria-current="page"':''}>TEST</a><a href="${env==='pre'?location.pathname:other}" ${env==='pre'?'aria-current="page"':''}>PRE</a></div></div>`;
   document.body.prepend(top);
+  let reviewHost=null;
+  const account=document.createElement('button');account.type='button';account.id='report-review-login';account.className='review-account-button';account.textContent='登录复核';
+  top.querySelector('.report-env-switch').before(account);
+  function openReview(row=null,status=''){
+    if(!lastRender)return;
+    const base=lastRender[1],url=new URL(document.body.dataset.reviewAssets||'./',document.baseURI);
+    reviewHost ||= new window.AgentReviewControls.DialogHost({onSaved:()=>window.dispatchEvent(new Event('focus')),onAuth:()=>window.dispatchEvent(new Event('focus'))});
+    reviewHost.open({url:url.href,reportId:base.identity.report_id,digest:base.identity.source_digest,caseId:row?.case_id||'',status,mode:row?'edit':'login'});
+  }
+  account.onclick=()=>openReview();
   const side=document.createElement('aside');side.className='report-sidebar';
   side.innerHTML=`<p class="sidebar-label">报告导航</p><nav aria-label="报告视图">${[['overview','概览','layers'],['cases','用例结果','file'],['statistics','统计与说明','report'],['reviews','复核与历史','shield'],['all','完整报告','report']].map(([id,name,icon])=>`<button type="button" data-report-view="${id}">${svg(icon)}${name}</button>`).join('')}</nav><p class="sidebar-label">功能模块</p><nav id="section-navigation" aria-label="功能模块"><button data-report-section="" type="button">全部模块 <span data-section-count="all">—</span></button>${sections.map(([id,name,,icon])=>`<button type="button" data-report-section="${id}">${svg(icon)}${name}<span data-section-count="${id}">—</span></button>`).join('')}</nav><a class="report-sidebar-home" href="${portal}">← 返回报告中心</a>`;
   source.before(side);
@@ -40,6 +50,7 @@
   const browserRoot=document.createElement('div');browserRoot.id='report-result-browser';browserRoot.hidden=true;document.body.appendChild(browserRoot);
   function classify(row){
     const cid=row.case_id||'',m=row.module||'',s=row.suite||'';
+    if(/AI安全数据核验|AI数据安全|ai_data_safety/i.test(m+' '+s)||cid.startsWith('AA-AIS-'))return 'ai-data-safety';
     if(/自动化|定时|cron|automation/i.test(m+' '+s)||/^AA-(?:PRE-)?(?:AUTO|CRON)-/.test(cid))return 'automation';
     if(/日历|日程/.test(m)||/^AA-(?:PRE-)?CAL-/.test(cid))return 'calendar';
     if(/附件/.test(m+s)||s.includes('attachment'))return 'attachments';
@@ -108,8 +119,8 @@
     const [rows,,,writable]=lastRender;
     if(!caseBrowser){
       caseBrowser=new window.AgentTestBrowser.ResultBrowser({root:browserRoot,controls:filters,groupBy:r=>[r.module||'用例',family(r)],release:releaseCard,
-        detail:reportDetail,refreshDetail:(row,tab,slot)=>{if(tab==='overview'){slot.querySelector('[data-rb-current-reason]').textContent=row.reason||'未记录判定原因';attachEvidence(row,slot);}else if(tab==='history')reportDetail(row,tab,slot);},
-        action:r=>document.body.dataset.reviewMode==='edit'?`<button type="button" data-edit-case="${esc(r.case_id)}" ${lastRender?.[3]?'':'disabled'}>修改结果</button>`:`<a href="./cloud-review/current/?view=cases#${protocol.anchor(r)}">复核此用例</a>`,
+        detail:reportDetail,refreshDetail:(row,tab,slot)=>{if(tab==='overview'){slot.querySelector('[data-rb-current-reason]').textContent=row.reason||'未记录判定原因';const info=slot.querySelectorAll('.rb-meta-block')[1];if(info)info.innerHTML='<h3>用例信息</h3>'+window.AgentTestBrowser.fields([['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]]);attachEvidence(row,slot);}else if(tab==='history')reportDetail(row,tab,slot);},
+        statusControl:r=>window.AgentReviewControls?.select(r,{disabled:!!lastRender?.[2]&&lastRender[2].current_actor.role!=='reviewer'}),
         onSelect:id=>{const url=new URL(location.href);url.hash=id?'#'+protocol.anchor(rows.find(r=>r.case_id===id)):'';history.replaceState(null,'',url);}});
     }
     const all=rows.filter(r=>!selected||classify(r)===selected);
@@ -117,7 +128,12 @@
     if(!caseBrowser.selected&&location.hash.startsWith('#failure-')){const target=rows.find(r=>location.hash==='#'+protocol.anchor(r));if(target)caseBrowser.select(target.case_id,false);}
   }
   $('report-view-select').onchange=e=>setView(e.target.value);
-  document.addEventListener('agent-report:rendered',event=>{const d=event.detail;lastRender=[d.rows,d.base,d.state,d.writable];refreshBrowser();});
+  document.addEventListener('agent-report:rendered',event=>{const d=event.detail;lastRender=[d.rows,d.base,d.state,d.writable];account.textContent=d.state?'复核账号':'登录复核';refreshBrowser();});
+  browserRoot.addEventListener('change',event=>{
+    const select=event.target.closest('[data-inline-review-status]');if(!select)return;
+    const row=lastRender?.[0].find(r=>r.case_id===select.dataset.inlineReviewStatus);if(!row)return;
+    const selected=select.value;select.value=row.status;openReview(row,selected);
+  });
   top.addEventListener('click',e=>{const b=e.target.closest('[data-report-view]');if(b)setView(b.dataset.reportView);});
   for(const event of ['input','change'])document.addEventListener(event,e=>{if(filters?.contains(e.target))queueMicrotask(refreshBrowser);});
   filters?.querySelector('#reset-filters')?.addEventListener('click',()=>{if(caseBrowser)caseBrowser.status='';queueMicrotask(refreshBrowser);});

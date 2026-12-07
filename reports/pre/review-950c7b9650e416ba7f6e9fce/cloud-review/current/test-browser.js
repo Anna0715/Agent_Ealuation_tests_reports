@@ -67,7 +67,7 @@
       if(!row){this.options.release?.();this.renderKey='';return;}
       this.root.querySelector('.rb-detail-path').textContent=this.path(row).join(' / ');
       this.root.querySelector('.rb-detail-title').textContent=row.scenario||row.title;
-      this.setMarkup('.rb-detail-meta',`<span class="rb-status ${group(row)}">${esc(status(row))}</span><span>${esc(row.priority||'优先级未记录')}</span><span title="本次用例完整执行耗时">${duration(row.latency_ms)}</span>${this.options.action?.(row)||''}`);
+      this.setMarkup('.rb-detail-meta',`${this.options.statusControl?.(row)||`<span class="rb-status ${group(row)}">${esc(status(row))}</span>`}<span>${esc(row.priority||'优先级未记录')}</span><span title="本次用例完整执行耗时">${duration(row.latency_ms)}</span>${this.options.action?.(row)||''}`);
       const index=this.visible.findIndex(r=>r.case_id===row.case_id);this.root.querySelector('.rb-position').textContent=`${index+1}/${this.visible.length}`;
       for(const b of this.root.querySelectorAll('[data-rb-step]'))b.disabled=!this.visible[index+Number(b.dataset.rbStep)];
       for(const b of this.root.querySelectorAll('[data-rb-tab]'))b.setAttribute('aria-selected',String(b.dataset.rbTab===this.tab));

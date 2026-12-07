@@ -9,6 +9,7 @@
   let start=params.has('from')?params.get('from'):ago(today(),29),end=params.has('to')?params.get('to'):today();
   let section=params.get('section')||'',page=1,tab='cases',catalog=null,auth=null,config=null,uiDefinitions=null,caseBrowser=null,selectedCase=params.get('case')||'';
   let syncing=false,syncError='',catalogReports=[],allRows=[];const snapshots=new Map();
+  let reviewHost=null;
   const label={pass:'通过',fail:'失败',skip:'待复核',pending_qa:'待 QA 复核',pending_fix:'待修复',deferred:'延期',not_executed:'未执行',local_fixture_pass:'本地回放',timeout:'超时'};
   const icons={layers:'M12 3 2 8l10 5 10-5-10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5',message:'M21 11a8 8 0 0 1-8 8H7l-5 3 2-6a8 8 0 1 1 17-5Z',report:'M6 3h9l4 4v14H6V3Zm8 0v5h5M9 12h7M9 16h7',calendar:'M4 5h16v16H4V5Zm3-3v6M17 2v6M4 10h16M8 14h2m4 0h2',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v6l4 2',file:'M6 3h9l4 4v14H6V3Zm8 0v5h5M9 13h7m-7 4h5',shield:'m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6l9-4Zm-4 10 3 3 5-6'};
   const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[k]||icons.layers}"/></svg>`;
@@ -75,6 +76,7 @@
     }
     $('cloud-state').textContent=syncError?'同步异常 · 保留上次数据':snapshots.size?`已同步 ${catalogReports.filter(r=>snapshots.has(r.id)).length} 份复核`:'原始快照';
     $('cloud-state').title=syncError||'已保存的复核才会影响统计；未登录时显示原始快照。';
+    $('review-login').textContent=auth?.authenticated?'复核账号':'登录复核';
   }
   function options(id,values){const el=$(id),value=el.value;el.querySelectorAll('option:not(:first-child)').forEach(n=>n.remove());for(const v of [...new Set(values.filter(Boolean))].sort())el.add(new Option(v,v));el.value=value;if(el.selectedIndex<0)el.selectedIndex=0;}
   function renderCases(){
@@ -92,8 +94,9 @@
     if(!caseBrowser){
       const root=document.createElement('div');root.id='portal-result-browser';$('cases-pane').prepend(root);
       caseBrowser=new window.AgentTestBrowser.ResultBrowser({root,controls:$('cases-pane').querySelector('.case-filters'),groupBy:r=>[r.module||catalog.sections.find(s=>s.id===section)?.name||'用例',r.suite||'业务用例'],
-        detail:portalDetail,refreshDetail:(row,tab,slot)=>{if(tab==='overview'){const reason=slot.querySelector('[data-current-reason]');if(reason)reason.textContent=row.reason||'未记录判定原因';}else if(tab==='history')portalDetail(row,tab,slot);},
-        action:r=>`<a href="${esc(sourceURL(r.report,false,r.case_id))}">完整报告</a><a href="${esc(sourceURL(r.report,true,r.case_id))}">复核此用例</a>`,
+        detail:portalDetail,refreshDetail:(row,tab,slot)=>{if(tab==='overview'){const reason=slot.querySelector('[data-current-reason]');if(reason)reason.textContent=row.reason||'未记录判定原因';const info=slot.querySelectorAll('.rb-meta-block')[1];if(info)info.innerHTML='<h3>用例信息</h3>'+window.AgentTestBrowser.fields([['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]]);}else if(tab==='history')portalDetail(row,tab,slot);},
+        statusControl:r=>window.AgentReviewControls?.select(r,{disabled:!!snapshots.get(r.report.id)&&snapshots.get(r.report.id).current_actor.role!=='reviewer'||!!syncError,title:auth?.authenticated?'选择结果后填写理由并提交复核':'选择结果后登录并提交复核'}),
+        action:r=>`<a href="${esc(sourceURL(r.report,false,r.case_id))}">完整报告</a>`,
         onSelect:id=>{selectedCase=id;updateURL();}});
     }
     caseBrowser.update(rows,all);if(selectedCase&&!caseBrowser.selected)caseBrowser.select(selectedCase,false);
@@ -125,6 +128,17 @@
     }).join('')||'<div class="empty-state"><h2>该模块在所选日期暂无报告</h2><p>其他模块和其他日期仍可查询。</p></div>';
   }
   const allowedStatuses=new Set(['pass','fail','skip','pending_qa','pending_fix','deferred']);
+  function host(){return reviewHost||(reviewHost=new window.AgentReviewControls.DialogHost({onSaved:()=>{syncError='';sync();},onAuth:()=>{if(!auth?.authenticated)snapshots.clear();sync();}}));}
+  function openReview(report,caseId='',status='',mode='login'){
+    host().open({url:report.url+'cloud-review/current/',reportId:report.id,digest:report.identity.source_digest,caseId,status,mode});
+  }
+  $('review-login').onclick=()=>{const report=allRows.find(r=>r.case_id===caseBrowser?.selected)?.report||catalogReports[0]||catalog?.reports[0];if(report)openReview(report);};
+  document.addEventListener('change',event=>{
+    const select=event.target.closest('#portal-result-browser [data-inline-review-status]');if(!select)return;
+    const row=allRows.find(r=>r.case_id===select.dataset.inlineReviewStatus);if(!row)return;
+    const selected=select.value;select.value=row.status;
+    openReview(row.report,row.case_id,selected,'edit');
+  });
   const validOverride=o=>o===null||(o&&allowedStatuses.has(o.business_status)&&typeof o.business_reason==='string'&&Array.isArray(o.failure_categories)&&o.failure_categories.every(x=>typeof x==='string'));
   function validateSnapshot(value,report){
     if(value?.schema!=='ai_assistant.cloud_review.v1'||Object.keys(report.identity).some(k=>value.identity?.[k]!==report.identity[k])||value.current_actor?.id!==auth.userId||!['viewer','reviewer'].includes(value.current_actor?.role)||!Number.isSafeInteger(value.revision)||value.revision<0)throw Error('复核身份或版本校验失败');
@@ -176,7 +190,6 @@
       [catalog,config,uiDefinitions]=await Promise.all([fetchLocal('data/'+env+'/catalog.json'),fetchLocal('data/'+env+'/config.json'),fetchLocal('data/ui-cases.json')]);
       if(uiDefinitions.schema!=='agent_ui.case_definitions.v1'||!Array.isArray(uiDefinitions.cases))throw Error('UI用例定义校验失败。');
       if(catalog.environment!==env||catalog.schema!=='agent_report.portal.v1'||catalog.reports.some(r=>r.environment!==env||r.cases.some(c=>!catalog.sections.some(s=>s.id===c.section))||!/^https:\/\/anna0715\.github\.io\/Agent_Ealuation_tests_reports\/reports\/(test|pre)\/review-[a-f0-9]{24}\/$/.test(r.url)))throw Error('环境或报告索引校验失败。');
-      $('review-login').href=catalog.latest_review_url+'?view=reviews';
       $('catalog-time').textContent='索引更新 '+new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(catalog.generated_at));
       render();
       if(window.AIReviewSession){auth=new window.AIReviewSession(config,{onInvalidated:()=>{syncError='登录已失效；已读取的数据保留为上次确认版本';render();}});await sync();}
