@@ -65,8 +65,8 @@
     $('coverage-note').textContent=unclocked?`${unclocked} 条历史用例缺少实际发问时刻，其执行时间显示“未记录”；保留来源报告，不将发布日期当作执行日期。`:'当前已执行用例均可从来源追溯实际执行时刻。';
     $('module-grid').innerHTML=catalog.sections.map(s=>{
       if(s.kind==='ui_definitions'){
-        const cases=uiDefinitions.cases.filter(c=>c.platform==='mac');
-        return `<a class="module-card" data-ui-entry="mac" href="ui-tests.html?${parameters()}" aria-label="E2E tests(mac)，${cases.length} 条Mac用例定义"><span class="card-copy"><span class="card-eyebrow">MAC · UI AUTOMATION</span><strong>${s.name}</strong><span class="description">${s.description}</span><span class="state unexecuted">未执行</span><span class="card-meta">${uiDefinitions.cases.length} 条定义 · 支持 mac / ios 筛选</span></span><span class="ring ring-empty" style="--ring:#acbdd3"><b>—</b></span><span class="card-metrics">${metric('Mac用例',cases.length,'total')}${metric('已执行',0,'total')}${metric('待确认',cases.filter(c=>c.automation_condition.startsWith('待产品')).length,'pending')}</span><span class="card-open">查看用例与执行报告</span></a>`;
+        const cases=uiDefinitions.cases.filter(c=>c.platform==='mac'),executed=allRows.filter(r=>r.case_id.startsWith('AA-UI-')&&group(r)!=='unexecuted').length;
+        return `<a class="module-card" data-ui-entry="mac" href="ui-tests.html?${parameters()}" aria-label="E2E tests(mac)，${cases.length} 条Mac用例定义"><span class="card-copy"><span class="card-eyebrow">MAC · UI AUTOMATION</span><strong>${s.name}</strong><span class="description">${s.description}</span><span class="state unexecuted">${executed?'已关联执行报告':'用例定义'}</span><span class="card-meta">${uiDefinitions.cases.length} 条定义 · 支持 mac / ios 筛选</span></span><span class="ring ring-empty" style="--ring:#acbdd3"><b>—</b></span><span class="card-metrics">${metric('Mac用例',cases.length,'total')}${metric('已执行',executed,'total')}${metric('待确认',cases.filter(c=>c.automation_condition.startsWith('待产品')).length,'pending')}</span><span class="card-open">查看用例与执行报告</span></a>`;
       }
       if(!catalogReports.length)return '';
       const own=allRows.filter(r=>r.section===s.id),c=counts(own),reports=catalogReports.filter(r=>r.modules[s.id]);
