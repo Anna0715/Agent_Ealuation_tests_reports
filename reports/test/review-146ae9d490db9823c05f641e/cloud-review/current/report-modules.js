@@ -17,7 +17,7 @@
   const embedded=params.get('embedded')==='1';if(embedded)document.body.classList.add('rb-embedded');
   if(!['overview','cases','statistics','reviews','all'].includes(view))view='overview';
   const source=document.createElement('main');source.id='module-report-content';
-  for(const child of [...document.body.children])if(!['SCRIPT','DIALOG'].includes(child.tagName)&&child.id!=='back-to-top'){
+  for(const child of [...document.body.children])if(!['SCRIPT','DIALOG','NOSCRIPT'].includes(child.tagName)&&!['back-to-top','report-startup-status'].includes(child.id)){
     if(child.tagName==='MAIN'){for(const nested of [...child.children])source.appendChild(nested);child.remove();}
     else source.appendChild(child);
   }
@@ -85,7 +85,9 @@
   if(protocol){
     const render=protocol.renderCases;
     protocol.renderCases=function(rows,...args){
-      lastRender=[rows,...args];updateCards(rows);const result=render.call(this,rows,...args);refreshBrowser();return result;
+      lastRender=[rows,...args];updateCards(rows);const result=render.call(this,rows,...args);refreshBrowser();
+      if(args[0]?.identity)document.dispatchEvent(new Event('agent-report:view-ready'));
+      return result;
     };
   }
   function releaseCard(){
