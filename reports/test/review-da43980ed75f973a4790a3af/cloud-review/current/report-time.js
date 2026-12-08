@@ -47,12 +47,56 @@
   function options(reports,current=''){
     return '<option value="">'+(reports.length?'请选择报告批次':'该时间段暂无报告')+'</option>'+reports.map(r=>'<option value="'+esc(r.id)+'" '+(r.id===current?'selected':'')+'>'+esc(format(r.generated_at)+' · '+r.cases.length+' 条用例')+'</option>').join('');
   }
+  function popover(trigger,panel,{isOpen,setOpen}){
+    panel.classList.add('report-date-popover');
+    if(!panel.id)panel.id=trigger.id+'-panel';
+    trigger.setAttribute('aria-controls',panel.id);
+    let frame=0;
+    function position(){
+      frame=0;if(!isOpen())return;
+      const box=trigger.getBoundingClientRect(),margin=12,gap=8,width=Math.min(600,innerWidth-2*margin);
+      const left=Math.max(margin,Math.min(box.right-width,innerWidth-width-margin));
+      const below=Math.max(0,innerHeight-box.bottom-gap-margin),above=Math.max(0,box.top-gap-margin);
+      const upwards=below<Math.min(panel.scrollHeight,240)&&above>below;
+      const available=upwards?above:below;
+      panel.style.width=width+'px';panel.style.left=left+'px';panel.style.right='auto';
+      panel.style.maxHeight=Math.max(0,available)+'px';
+      const height=Math.min(panel.scrollHeight,available);
+      panel.style.top=Math.max(margin,upwards?box.top-gap-height:box.bottom+gap)+'px';
+    }
+    function refresh(){
+      trigger.setAttribute('aria-expanded',String(isOpen()));
+      if(isOpen()){position();if(!frame)frame=requestAnimationFrame(position);}
+    }
+    function close(restoreFocus=false){
+      if(!isOpen())return;
+      setOpen(false);refresh();
+      if(restoreFocus)trigger.focus({preventScroll:true});
+    }
+    const outside=event=>{
+      if(isOpen()&&!event.composedPath().includes(trigger)&&!event.composedPath().includes(panel))close();
+    };
+    document.addEventListener('pointerdown',outside,true);
+    document.addEventListener('click',outside,true);
+    document.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&isOpen()){event.preventDefault();close(true);}
+    });
+    window.addEventListener('resize',refresh);
+    document.addEventListener('scroll',event=>{if(isOpen()&&!panel.contains(event.target))refresh();},true);
+    // A click into an embedded evidence frame belongs outside the date picker.
+    window.addEventListener('blur',()=>setTimeout(()=>{
+      if(document.activeElement?.tagName==='IFRAME'&&!panel.contains(document.activeElement))close();
+    },0));
+    new ResizeObserver(()=>{if(isOpen()&&!frame)frame=requestAnimationFrame(position);}).observe(panel);
+    refresh();return {refresh,close};
+  }
   async function mount(parent,{env,context}){
     if(new URLSearchParams(location.search).has('inline_review'))return;
     const control=document.createElement('details');control.id='report-time-filter';control.className='report-time-filter';
     const q=new URLSearchParams(location.search),initial=range(q.get('from')||document.body.dataset.reportHourStart||'',q.get('to')||document.body.dataset.reportHourEnd||'');
     control.innerHTML='<summary id="report-time-toggle"><span class="report-time-wide">'+esc(label(initial.from,initial.to))+'</span><span class="report-time-narrow">时段</span><span aria-hidden="true">⌄</span></summary><div class="report-time-panel"><strong>报告时间 · 东京时间</strong><div class="report-time-inputs"><label>开始时间<input id="report-time-from" type="datetime-local" step="3600"></label><label>结束时间<input id="report-time-to" type="datetime-local" step="3600"></label></div><label class="report-time-batch">该时段报告<select id="report-time-choice"><option>正在读取报告…</option></select></label><p id="report-time-error" role="alert"></p><button type="button" id="report-time-apply">应用并打开报告</button><small>按报告生成时间筛选，包含开始时间，不包含结束时间。</small></div>';
     parent.prepend(control);const $=id=>control.querySelector('#'+id);$('report-time-from').value=initial.from;$('report-time-to').value=initial.to;
+    const floating=popover($('report-time-toggle'),control.querySelector('.report-time-panel'),{isOpen:()=>control.open,setOpen:value=>{control.open=value;}});
     let reports=null,pending=null;
     const load=async()=>{
       pending ||= fetch('/Agent_Ealuation_tests_reports/data/'+env+'/catalog.json',{credentials:'omit',cache:'no-store'}).then(async response=>{if(!response.ok)throw Error('无法读取该环境的报告，请稍后重试。');const catalog=await response.json();if(catalog.environment!==env||catalog.reports.some(r=>r.environment!==env||!validURL(r)))throw Error('报告环境校验失败。');reports=catalog.reports;return reports;}).catch(error=>{pending=null;throw error;});return pending;
@@ -62,9 +106,9 @@
       const id=choices.some(r=>r.id===current)?current:choices.length===1?choices[0].id:'';
       $('report-time-choice').innerHTML=options(choices,id);return {choices,selected};
     }
-    control.addEventListener('toggle',async()=>{if(!control.open)return;try{await load();update();$('report-time-error').textContent='';}catch(error){$('report-time-error').textContent=error.message;}});
+    control.addEventListener('toggle',async()=>{floating.refresh();if(!control.open)return;try{await load();update();$('report-time-error').textContent='';}catch(error){$('report-time-error').textContent=error.message;}finally{floating.refresh();}});
     for(const id of ['report-time-from','report-time-to'])$(id).addEventListener('change',()=>{try{if(reports)update();$('report-time-error').textContent='';}catch(error){$('report-time-error').textContent=error.message;}});
     $('report-time-apply').onclick=async()=>{try{await load();const {choices,selected}=update(),id=$('report-time-choice').value,target=choices.find(r=>r.id===id);if(!target)throw Error(choices.length?'该时间段有多份报告，请选择报告批次。':'该时间段暂无对应报告。');location.assign(url(target,{...context(),...selected}));}catch(error){$('report-time-error').textContent=error.message;}};
   }
-  window.AgentReportTime={today,shift,bound,range,presets,matches,filtered,format,label,validURL,url,canonicalize,options,mount};
+  window.AgentReportTime={today,shift,bound,range,presets,matches,filtered,format,label,validURL,url,canonicalize,options,popover,mount};
 })();

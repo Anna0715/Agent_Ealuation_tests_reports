@@ -196,9 +196,10 @@
     start=selected.from;end=selected.to;page=1;$('date-error').textContent='';render();
     const choices=time.filtered(catalog.reports,start,end,section);
     if(navigate&&choices.length===1){openTimeReport(choices[0],selected);return;}
-    $('date-panel').hidden=true;$('date-toggle').setAttribute('aria-expanded','false');sync();
+    datePopover.close();sync();
   }
-  $('date-toggle').onclick=()=>{const open=$('date-panel').hidden;$('date-panel').hidden=!open;$('date-toggle').setAttribute('aria-expanded',String(open));};
+  const datePopover=time.popover($('date-toggle'),$('date-panel'),{isOpen:()=>!$('date-panel').hidden,setOpen:value=>{$('date-panel').hidden=!value;}});
+  $('date-toggle').onclick=()=>{$('date-panel').hidden=!$('date-panel').hidden;datePopover.refresh();};
   $('apply-date').onclick=()=>applyDates($('start-date').value,$('end-date').value,true);
   for(const id of ['start-date','end-date'])$(id).onchange=()=>{$('date-error').textContent='';updateTimeChoices();};
   $('open-time-report').onclick=()=>{const result=updateTimeChoices();if(!result)return;const report=result.choices.find(r=>r.id===$('time-report-choice').value);if(report)openTimeReport(report,result.selected);else $('date-error').textContent=result.choices.length?'请选择该时间段的一份报告。':'该时间段暂无对应报告。';};
