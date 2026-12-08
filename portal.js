@@ -14,7 +14,7 @@
   const label={pass:'通过',fail:'失败',skip:'待复核',pending_qa:'待 QA 复核',pending_fix:'待修复',deferred:'延期',not_executed:'未执行',local_fixture_pass:'本地回放',timeout:'超时'};
   const icons={layers:'M12 3 2 8l10 5 10-5-10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5',message:'M21 11a8 8 0 0 1-8 8H7l-5 3 2-6a8 8 0 1 1 17-5Z',report:'M6 3h9l4 4v14H6V3Zm8 0v5h5M9 12h7M9 16h7',calendar:'M4 5h16v16H4V5Zm3-3v6M17 2v6M4 10h16M8 14h2m4 0h2',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v6l4 2',file:'M6 3h9l4 4v14H6V3Zm8 0v5h5M9 13h7m-7 4h5',shield:'m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6l9-4Zm-4 10 3 3 5-6'};
   const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[k]||icons.layers}"/></svg>`;
-  const group=r=>['not_executed','local_fixture_pass'].includes(r.kind)||r.status==='deferred'?'unexecuted':r.status==='pass'?'pass':['fail','pending_fix'].includes(r.status)?'fail':'pending';
+  const group=r=>window.AgentTestBrowser.group(r);
   const rate=c=>c.denominator?100*c.pass/c.denominator:null;
   const rateText=c=>rate(c)===null?'—':rate(c).toFixed(rate(c)===100?0:1)+'%';
   function counts(rows){const c={total:rows.length,pass:0,fail:0,pending:0,unexecuted:0};for(const r of rows)c[group(r)]++;c.denominator=env==='pre'?c.pass+c.fail+c.pending:c.pass+c.fail;return c;}
@@ -33,7 +33,7 @@
     for(const report of reports)for(const original of report.cases){
       const saved=manual.get(original.case_id),override=saved?.override;
       const restored=saved?.version>0&&override===null?(original.original_ai_review||original):original;
-      const row={...original,...restored,...(override?{status:override.business_status,reason:override.business_reason,failure_categories:override.failure_categories}:{}),report};
+      const row={...original,...restored,...(override?{status:override.business_status,reason:override.business_reason,failure_categories:override.failure_categories,reviewed:true}:{}),report};
       const previous=chosen.get(row.case_id),at=Date.parse(row.executed_at||'')||0,priorAt=Date.parse(previous?.executed_at||'')||0;
       // A report publication / judge time never outranks a later business question.
       if(!previous||at>priorAt||(at===priorAt&&report.generated_at>previous.report.generated_at))chosen.set(row.case_id,row);
@@ -72,7 +72,7 @@
       const own=allRows.filter(r=>r.section===s.id),c=counts(own),reports=catalogReports.filter(r=>r.modules[s.id]);
       const state=c.total?stateLabel(c):['empty','暂无报告'];
       const latest=reports.map(r=>r.date).sort().at(-1)||'—';
-      return `<button class="module-card ${c.total?'':'empty-module'}" data-section="${s.id}" aria-label="${s.name}，${c.total} 条用例"><span class="card-copy"><span class="card-eyebrow">${env.toUpperCase()} · ${svg(s.icon)}</span><strong>${s.name}</strong><span class="description">${s.description}</span><span class="state ${state[0]}">${state[1]}</span><span class="card-meta"><span>${svg('file')}${reports.length} 份报告</span><span>最近 ${latest}</span></span></span><span class="ring ${c.total?'':'ring-empty'}" style="--ring:${c.total?ring(c):'#e7edf2'}"><b>${rateText(c)}</b></span><span class="card-metrics">${metric('总计',c.total,'total')}${metric('通过',c.pass,'pass')}${metric('失败',c.fail,'fail')}${metric('待复核',c.pending,'pending')}${metric('未执行/延期',c.unexecuted,'unexecuted')}</span><span class="card-open">查看模块 ↗</span></button>`;
+      return `<button class="module-card ${c.total?'':'empty-module'}" data-section="${s.id}" aria-label="${s.name}，${c.total} 条用例"><span class="card-copy"><span class="card-eyebrow">${env.toUpperCase()} · ${svg(s.icon)}</span><strong>${s.name}</strong><span class="description">${s.description}</span><span class="state ${state[0]}">${state[1]}</span><span class="card-meta"><span>${svg('file')}${reports.length} 份报告</span><span>最近 ${latest}</span></span></span><span class="ring ${c.total?'':'ring-empty'}" style="--ring:${c.total?ring(c):'#e7edf2'}"><b>${rateText(c)}</b></span><span class="card-metrics">${metric('总计',c.total,'total')}${window.AgentTestBrowser.statusEntries(own).map(([key,label,n])=>metric(label,n,key)).join('')}</span><span class="card-open">查看模块 ↗</span></button>`;
     }).join('');
     if(current){
       $('detail-title').textContent=current.name;$('detail-description').textContent=current.description;
@@ -89,8 +89,12 @@
   function renderCases(){
     if(!caseIdFilter){const root=document.createElement('details');root.id='case-number-filter';$('cases-pane').querySelector('.case-filters').insertBefore(root,$('case-status'));caseIdFilter=new window.AgentTestBrowser.CaseIdFilter(root,ids=>{caseIds.clear();ids.forEach(id=>caseIds.add(id));page=1;updateURL();renderCases();});caseIdFilter.setSelected(caseIds);}
     caseIdFilter.setRows(allRows.filter(r=>r.section===section));
+    const statusSelect=$('case-status'),previousStatus=statusSelect.value;
+    statusSelect.innerHTML='<option value="">全部状态</option>'+window.AgentTestBrowser.statusEntries(allRows.filter(r=>r.section===section)).map(([key,label])=>'<option value="'+esc(key)+'">'+esc(label)+'</option>').join('');
+    if(previousStatus&&!Array.from(statusSelect.options).some(o=>o.value===previousStatus))statusSelect.add(new Option(window.AgentTestBrowser.statusLabel(previousStatus)+'（0）',previousStatus));
+    statusSelect.value=previousStatus;
     const terms=$('case-search').value.trim().toLowerCase(),status=$('case-status').value,priority=$('case-priority').value,module=$('case-submodule').value;
-    const rows=allRows.filter(r=>r.section===section&&(!caseIds.size||caseIds.has(r.case_id))&&(!status||group(r)===status)&&(!priority||r.priority===priority)&&(!module||r.module===module)&&(!terms||[r.case_id,r.title,r.scenario,r.reason,r.asker].join(' ').toLowerCase().includes(terms))).sort((a,b)=>a.case_id.localeCompare(b.case_id,'en',{numeric:true}));
+    const rows=allRows.filter(r=>r.section===section&&(!caseIds.size||caseIds.has(r.case_id))&&(!status||window.AgentTestBrowser.statusKey(r)===status)&&(!priority||r.priority===priority)&&(!module||r.module===module)&&(!terms||[r.case_id,r.title,r.scenario,r.reason,r.asker].join(' ').toLowerCase().includes(terms))).sort((a,b)=>a.case_id.localeCompare(b.case_id,'en',{numeric:true}));
     const pages=Math.max(1,Math.ceil(rows.length/20));page=Math.min(Math.max(1,page),pages);
     $('case-rows').innerHTML=rows.slice((page-1)*20,page*20).map(r=>{
       const status=r.status==='skip'&&['not_executed','local_fixture_pass','timeout'].includes(r.kind)?r.kind:r.status;

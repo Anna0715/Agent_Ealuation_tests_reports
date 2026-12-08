@@ -61,7 +61,7 @@
   }
   function counts(rows){
     const c={total:rows.length,pass:0,fail:0,pending:0,unexecuted:0};
-    for(const r of rows){if(['not_executed','local_fixture_pass'].includes(r.kind)||r.status==='deferred')c.unexecuted++;else if(r.status==='pass')c.pass++;else if(['fail','pending_fix'].includes(r.status))c.fail++;else c.pending++;}
+    for(const r of rows)c[window.AgentTestBrowser.group(r)]++;
     c.denominator=env==='pre'?c.pass+c.fail+c.pending:c.pass+c.fail;c.rate=c.denominator?100*c.pass/c.denominator:null;
     return c;
   }
@@ -153,9 +153,9 @@
     const available=sections.filter(([id])=>rows.some(r=>classify(r)===id));
     const all=counts(rows);side.querySelector('[data-section-count="all"]').textContent=all.total;
     for(const [id]of sections){const node=side.querySelector(`[data-section-count="${id}"]`),n=rows.filter(r=>classify(r)===id).length;node.textContent=n;node.closest('button').hidden=!n;}
-    $('module-report-cards').innerHTML=available.map(([id,name,description,icon])=>{const c=counts(rows.filter(r=>classify(r)===id));return `<button type="button" class="module-card" data-open-section="${id}"><span class="module-card-copy"><span class="module-card-label">${env.toUpperCase()} · ${svg(icon)}</span><strong>${name}</strong><span class="module-card-description">${description}</span><span class="module-state ${c.fail?'failed':c.pending?'pending':c.pass?'passed':'empty'}">${c.fail?'存在失败':c.pending?'待复核':c.pass?'通过':'未执行'}</span></span><span class="module-ring" style="--ring:${ring(c)}"><b>${c.rate===null?'—':c.rate.toFixed(c.rate===100?0:1)+'%'}</b></span><span class="module-card-metrics">${metric('总计',c.total,'total')}${metric('通过',c.pass,'pass')}${metric('失败',c.fail,'fail')}${metric('待复核',c.pending,'pending')}${metric('未执行/延期',c.unexecuted,'unexecuted')}</span><span class="module-card-open">查看用例 ↗</span></button>`;}).join('');
+    $('module-report-cards').innerHTML=available.map(([id,name,description,icon])=>{const c=counts(rows.filter(r=>classify(r)===id));return `<button type="button" class="module-card" data-open-section="${id}"><span class="module-card-copy"><span class="module-card-label">${env.toUpperCase()} · ${svg(icon)}</span><strong>${name}</strong><span class="module-card-description">${description}</span><span class="module-state ${c.fail?'failed':c.pending?'pending':c.pass?'passed':'empty'}">${c.fail?'存在失败':c.pending?'待复核':c.pass?'通过':'未执行'}</span></span><span class="module-ring" style="--ring:${ring(c)}"><b>${c.rate===null?'—':c.rate.toFixed(c.rate===100?0:1)+'%'}</b></span><span class="module-card-metrics">${metric('总计',c.total,'total')}${window.AgentTestBrowser.statusEntries(rows.filter(r=>classify(r)===id)).map(([key,label,n])=>metric(label,n,key)).join('')}</span><span class="module-card-open">查看用例 ↗</span></button>`;}).join('');
     const c=counts(rows.filter(r=>!selected||classify(r)===selected));
-    $('module-case-counts').innerHTML=metric('用例',c.total,'total')+metric('通过',c.pass,'pass')+metric('失败',c.fail,'fail')+metric('待复核',c.pending,'pending')+metric('未执行/延期',c.unexecuted,'unexecuted');
+    $('module-case-counts').innerHTML=metric('用例',c.total,'total')+window.AgentTestBrowser.statusEntries(rows.filter(r=>!selected||classify(r)===selected)).map(([key,label,n])=>metric(label,n,key)).join('');
   }
   window.AgentReportModules={classify,matches:row=>!selected||classify(row)===selected,counts,get section(){return selected;}};
   const apply=()=>{protocol?.resetPage();if(lastRender)protocol.renderCases(...lastRender);else moduleSelect?.dispatchEvent(new Event('change',{bubbles:true}));window.scrollTo({top:0,behavior:'instant'});};

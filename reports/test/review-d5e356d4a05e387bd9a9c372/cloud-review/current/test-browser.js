@@ -17,10 +17,10 @@
     const raw={'通过':'pass','失败':'fail','阻塞':'blocked','待执行':'not_executed','未执行':'not_executed','未验证':'unverified','暂停':'paused','延期':'deferred','跳过':'skipped'}[r.raw_status];
     return raw||r.raw_status|| (r.original_status==='unknown'?'unknown':value==='skip'&&r.original_status==='skipped'?'skipped':value||'unknown');
   };
-  const statusLabel=key=>statusLabels[key]||key;
-  const statusCounts=rows=>{const c={};for(const row of rows){const k=statusKey(row);c[k]=(c[k]||0)+1;}return c;};
+  const statusLabel=key=>Object.hasOwn(statusLabels,key)?statusLabels[key]:String(key);
+  const statusCounts=rows=>{const c=Object.create(null);for(const row of rows){const k=statusKey(row);c[k]=(c[k]||0)+1;}return c;};
   const statusEntries=rows=>{const c=statusCounts(rows);return [...new Set([...Object.keys(statusLabels),...Object.keys(c)])].filter(k=>c[k]).map(k=>[k,statusLabel(k),c[k]]);};
-  const group=r=>r.platform&&r.execution_state==='not_executed'||['not_executed','local_fixture_pass'].includes(r.kind)||r.status==='deferred'?'unexecuted':r.status==='pass'?'pass':['fail','pending_fix'].includes(r.status)?'fail':'pending';
+  const group=r=>{const key=statusKey(r);return key==='pass'?'pass':['fail','pending_fix','broken'].includes(key)?'fail':['not_executed','local_fixture_pass','deferred','paused'].includes(key)?'unexecuted':'pending';};
   const labels={pass:'通过',fail:'失败',pending:'待复核',unexecuted:'未执行 / 延期'};
   const status=r=>statusLabel(statusKey(r));
   const counts=rows=>{const c={total:rows.length,pass:0,fail:0,pending:0,unexecuted:0};for(const r of rows)c[group(r)]++;return c;};

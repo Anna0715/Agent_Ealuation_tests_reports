@@ -2,9 +2,27 @@
 (() => {
   'use strict';
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const group=r=>r.platform&&r.execution_state==='not_executed'||['not_executed','local_fixture_pass'].includes(r.kind)||r.status==='deferred'?'unexecuted':r.status==='pass'?'pass':['fail','pending_fix'].includes(r.status)?'fail':'pending';
+  // One mutually exclusive, effective status per case. Saved human review wins.
+  const statusLabels={fail:'失败',broken:'执行异常',pending_fix:'待修复',pass:'通过',blocked:'阻塞',not_executed:'待执行',unverified:'未验证',paused:'暂停',skip:'待复核',pending_qa:'待 QA 复核',deferred:'延期',timeout:'超时',local_fixture_pass:'本地回放',skipped:'跳过',unknown:'未知'};
+  const statusKey=r=>{
+    const value=r.current_status||r.status;
+    if(r.reviewed||r.override)return value;
+    if(['pending_fix','pending_qa','deferred'].includes(value))return value;
+    if(r.execution_control?.state==='paused')return 'paused';
+    if(r.report_pending_platform||r.execution_state==='not_executed'||r.kind==='not_executed')return 'not_executed';
+    if(r.kind==='local_fixture_pass')return 'local_fixture_pass';
+    if(r.kind==='timeout')return 'timeout';
+    if(r.original_status==='broken')return 'broken';
+    if(value==='pass'||value==='fail')return value;
+    const raw={'通过':'pass','失败':'fail','阻塞':'blocked','待执行':'not_executed','未执行':'not_executed','未验证':'unverified','暂停':'paused','延期':'deferred','跳过':'skipped'}[r.raw_status];
+    return raw||r.raw_status|| (r.original_status==='unknown'?'unknown':value==='skip'&&r.original_status==='skipped'?'skipped':value||'unknown');
+  };
+  const statusLabel=key=>Object.hasOwn(statusLabels,key)?statusLabels[key]:String(key);
+  const statusCounts=rows=>{const c=Object.create(null);for(const row of rows){const k=statusKey(row);c[k]=(c[k]||0)+1;}return c;};
+  const statusEntries=rows=>{const c=statusCounts(rows);return [...new Set([...Object.keys(statusLabels),...Object.keys(c)])].filter(k=>c[k]).map(k=>[k,statusLabel(k),c[k]]);};
+  const group=r=>{const key=statusKey(r);return key==='pass'?'pass':['fail','pending_fix','broken'].includes(key)?'fail':['not_executed','local_fixture_pass','deferred','paused'].includes(key)?'unexecuted':'pending';};
   const labels={pass:'通过',fail:'失败',pending:'待复核',unexecuted:'未执行 / 延期'};
-  const status=r=>r.execution_state==='not_executed'?'未执行':r.kind==='timeout'?'超时':r.status==='pending_fix'?'待修复':r.status==='pending_qa'?'待 QA 复核':r.status==='deferred'?'延期':r.kind==='local_fixture_pass'?'本地回放':labels[group(r)];
+  const status=r=>statusLabel(statusKey(r));
   const counts=rows=>{const c={total:rows.length,pass:0,fail:0,pending:0,unexecuted:0};for(const r of rows)c[group(r)]++;return c;};
   const duration=n=>n==null||!Number.isFinite(Number(n))?'未采集':Number(n)<1000?Number(n)+'ms':(Number(n)/1000).toFixed(1)+'s';
   const time=v=>{if(!v)return'未记录';const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d):String(v);};
@@ -100,9 +118,9 @@
     renderList(){
       const scoped=counts(this.all),matched=counts(this.rows);
       const flaky=this.all.some(r=>r.stability?.unstable===true)?this.all.filter(r=>r.stability?.unstable===true).length:'—';
-      this.setMarkup('.rb-summary',`<span class="rb-total">总计<b>${scoped.total}</b></span><span title="仅展示已有执行证据标记，不把复评计为波动">不稳定<b>${flaky}</b></span><span title="没有完整的重试绑定时不推定重试数量">重试<b>—</b></span>${['fail','pass','pending','unexecuted'].map(k=>`<span class="rb-metric ${k}">${labels[k]}<b>${scoped[k]}</b></span>`).join('')}`);
-      this.setMarkup('.rb-statuses',[['','全部',matched.total],...['fail','pass','pending','unexecuted'].map(k=>[k,labels[k],matched[k]])].map(([k,label,n])=>`<button type="button" data-rb-status="${k}" aria-pressed="${this.status===k}">${label}<span class="${k}">${n}</span></button>`).join(''));
-      this.visible=this.rows.filter(r=>!this.status||group(r)===this.status).slice().sort((a,b)=>this.sort==='duration'?(b.latency_ms??-1)-(a.latency_ms??-1)||a.case_id.localeCompare(b.case_id):this.sort==='time'?(Date.parse(b.executed_at||b.execution_latest_question_at)||0)-(Date.parse(a.executed_at||a.execution_latest_question_at)||0)||a.case_id.localeCompare(b.case_id):a.case_id.localeCompare(b.case_id,'en',{numeric:true}));
+      this.setMarkup('.rb-summary',`<span class="rb-total">总计<b>${scoped.total}</b></span><span title="仅展示已有执行证据标记，不把复评计为波动">不稳定<b>${flaky}</b></span><span title="没有完整的重试绑定时不推定重试数量">重试<b>—</b></span>${statusEntries(this.all).map(([k,label,n])=>`<span class="rb-metric ${k}">${esc(label)}<b>${n}</b></span>`).join('')}`);
+      this.setMarkup('.rb-statuses',[['','全部',matched.total],...statusEntries(this.rows),...(this.status&&!statusCounts(this.rows)[this.status]?[[this.status,statusLabel(this.status),0]]:[])].map(([k,label,n])=>`<button type="button" data-rb-status="${esc(k)}" aria-pressed="${this.status===k}">${esc(label)}<span class="${esc(k)}">${n}</span></button>`).join(''));
+      this.visible=this.rows.filter(r=>!this.status||statusKey(r)===this.status).slice().sort((a,b)=>this.sort==='duration'?(b.latency_ms??-1)-(a.latency_ms??-1)||a.case_id.localeCompare(b.case_id):this.sort==='time'?(Date.parse(b.executed_at||b.execution_latest_question_at)||0)-(Date.parse(a.executed_at||a.execution_latest_question_at)||0)||a.case_id.localeCompare(b.case_id):a.case_id.localeCompare(b.case_id,'en',{numeric:true}));
       if(this.selected&&!this.visible.some(r=>r.case_id===this.selected)){this.options.release?.();this.selected='';this.root.classList.remove('rb-mobile-detail');}
       this.renderTree();this.root.querySelector('.rb-list-caption').textContent=`显示 ${this.visible.length} / ${scoped.total} 条用例`;
       this.showDetail(false);
@@ -134,5 +152,5 @@
     }
     release(){this.options.release?.();}
   }
-  window.AgentTestBrowser={ResultBrowser,CaseIdFilter,referencePairs,loadReferences,esc,group,status,counts,duration,time,fields,sessionIds,executionFields};
+  window.AgentTestBrowser={ResultBrowser,CaseIdFilter,referencePairs,loadReferences,esc,group,status,counts,duration,time,fields,sessionIds,executionFields,statusKey,statusLabel,statusCounts,statusEntries};
 })();

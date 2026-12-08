@@ -61,7 +61,7 @@
   }
   function counts(rows){
     const c={total:rows.length,pass:0,fail:0,pending:0,unexecuted:0};
-    for(const r of rows){if(['not_executed','local_fixture_pass'].includes(r.kind)||r.status==='deferred')c.unexecuted++;else if(r.status==='pass')c.pass++;else if(['fail','pending_fix'].includes(r.status))c.fail++;else c.pending++;}
+    for(const r of rows)c[window.AgentTestBrowser.group(r)]++;
     c.denominator=env==='pre'?c.pass+c.fail+c.pending:c.pass+c.fail;c.rate=c.denominator?100*c.pass/c.denominator:null;
     return c;
   }
