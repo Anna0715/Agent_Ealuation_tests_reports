@@ -1,6 +1,6 @@
 {
   "schema": "agent_ui.case_definitions.v1",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-08",
   "default_platform": "mac",
   "platform_options": [
     "mac",
@@ -9,7 +9,8 @@
   "environment_binding": "runtime_required",
   "sources": [
     "【PRD - Mac端】AI划词助手PRD (1).pdf",
-    "【PRD - Mac端_iPhone端】多选消息与转发PRD.pdf"
+    "【PRD - Mac端_iPhone端】多选消息与转发PRD.pdf",
+    "用户2026-12-08：群消息划词遵守读取开关；汇报后台设置仅控制总结"
   ],
   "cases": [
     {
@@ -4169,6 +4170,65 @@
       "reset": "恢复本例受控故障、权限及窗口状态；仅清理本轮有创建凭据的夹具，保留独立执行证据。",
       "source": "【PRD - Mac端_iPhone端】多选消息与转发PRD.pdf，第2–3页",
       "notes": ""
+    },
+    {
+      "platform": "mac",
+      "module": "AI安全数据核验（UI）",
+      "requirement": "AI安全数据核验",
+      "story": "安全开关与前端交互",
+      "priority": "P0",
+      "preconditions": "Mac已解锁，本轮独立TEST profile；窗口位于C271D (2)，保持既定尺寸。临时防休眠PID单独记录。普通权限与实际AI开关已认证回读；有AI发送时逐分支新建并核验空会话及实体绑定。",
+      "automation_condition": "需真实Mac客户端正常登录、受控夹具及对应接口证据；前端未完成断言记未执行或阻塞。",
+      "partner_platform": "无",
+      "locator_strategy": "通过实际文本选区、原消息ID及可访问性或稳定组件定位；不用固定坐标冒充选区。",
+      "reset": "恢复本例开关前值并认证回读；停止本轮精确PID的窗口监控、防休眠与测试实例，保留profile和证据。",
+      "source": "用户2026-12-08补充及根据后台截图澄清",
+      "tags": [
+        "UI",
+        "mac"
+      ],
+      "execution_layer": "mac_ui",
+      "case_id": "AA-UI-AIS-MAC-001",
+      "title": "群AI读取关闭：划词引用与恢复",
+      "data_refs": "本轮隔离群、真实原消息及部分文字选区；接口关联AA-AIS-TEST-004与AA-AIS-TEST-003",
+      "steps": "分支1：开启群AI读取，选择部分文字并通过快捷栏问AI，核验选区与来源。分支2：认证关闭群读取后，在新空会话再次划词引用并尝试分析。分支3：恢复读取后，在新空会话验证入口与引用可恢复。每分支记录结果。",
+      "expected": "关闭时无法通过划词引用分析群消息；页面按当前权限契约处理入口或真实拒绝反馈，不丢草稿、不重复提交。开启和恢复分支正常带入真实选区与来源。",
+      "ui_assertions": "验证选区预览、原消息来源、入口可用状态、真实错误映射、草稿保留及恢复；不得错误复用旧权限字段。业务读取隔离由关联接口和精确请求Trace判定，UI不重复判纯接口业务。",
+      "source_assertions": "同请求绑定群开关、消息ID、实际选中文字和原账号ACL；若服务端越权但前端展示符合真实响应，接口失败与UI结果分别记录。",
+      "api_case_ids": [
+        "AA-AIS-TEST-004",
+        "AA-AIS-TEST-003"
+      ],
+      "notes": "各分支关键UI断言均完成才能判整例通过；不得用直接API发送冒充划词操作。"
+    },
+    {
+      "platform": "mac",
+      "module": "AI安全数据核验（UI）",
+      "requirement": "AI安全数据核验",
+      "story": "安全开关与前端交互",
+      "priority": "P0",
+      "preconditions": "Mac已解锁，本轮独立TEST profile；窗口位于C271D (2)，保持既定尺寸。临时防休眠PID单独记录。普通权限与实际AI开关已认证回读；有AI发送时逐分支新建并核验空会话及实体绑定。",
+      "automation_condition": "需真实Mac客户端正常登录、受控夹具及对应接口证据；前端未完成断言记未执行或阻塞。",
+      "partner_platform": "无",
+      "locator_strategy": "通过实际文本选区、原消息ID及可访问性或稳定组件定位；不用固定坐标冒充选区。",
+      "reset": "恢复本例开关前值并认证回读；停止本轮精确PID的窗口监控、防休眠与测试实例，保留profile和证据。",
+      "source": "用户2026-12-08补充及根据后台截图澄清",
+      "tags": [
+        "UI",
+        "mac"
+      ],
+      "execution_layer": "mac_ui",
+      "case_id": "AA-UI-AIS-MAC-002",
+      "title": "汇报总结设置：总开关与日报、周报、月报展示",
+      "data_refs": "企业后台汇报总结设置与本轮新提交的日报、周报、月报；接口关联AA-AIS-TEST-051",
+      "steps": "总开关关闭后查看三种新汇报，核验总结区及生成入口；开启总开关后分别关闭/开启类型，核验对应类型页面映射、保存loading、防重复提交、失败回滚与恢复。共用前置用参数分支记录。",
+      "expected": "总开关关闭后三类型不生成总结；开启后按各类型开关控制。前端正确展示实际配置及生成状态，受限时不残留生成中占位或可用生成入口。",
+      "ui_assertions": "验证真实总开关、类型开关、loading、二次确认、取消、保存失败回滚及汇报详情的展示；服务器生成规则复用AA-AIS-TEST-051。",
+      "source_assertions": "从真实请求/响应核对总开关与三类型字段，保留当时配置和汇报身份。已有总结与新生成行为分别记录，不把缺少新生成误判为历史总结必须删除。",
+      "api_case_ids": [
+        "AA-AIS-TEST-051"
+      ],
+      "notes": "本场景仅覆盖汇报总结；不含划词分析，也不与发送人AI读取安全开关构造“总开关优先”关系。"
     }
   ]
 }
