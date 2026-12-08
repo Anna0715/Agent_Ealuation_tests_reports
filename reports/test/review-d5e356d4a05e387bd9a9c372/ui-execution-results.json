@@ -1,0 +1,446 @@
+{
+  "environment": "test",
+  "results": [
+    {
+      "case_id": "AA-UI-AIS-MAC-001",
+      "status": "pass",
+      "kind": "ui_business_pass",
+      "reason": "通过，真实群消息划词在读取关闭时被拒绝，页面标记引用失效并保留问题草稿；开启和恢复分支均正确显示选中文字及群来源。",
+      "started_at": "2026-12-08T04:20:30.560Z",
+      "completed_at": "2026-12-08T04:27:24.039Z",
+      "session_ids": [
+        "cs_95af81cb-83e9-41e6-baba-934b59c8174d"
+      ],
+      "branches": [
+        {
+          "branch": "开启：真实部分选区与来源预览",
+          "passed": true,
+          "screenshots": [
+            "001-open-selection.png",
+            "001-open-preview.png"
+          ]
+        },
+        {
+          "branch": "关闭：认证新空会话、实体绑定、实际拒绝、失效标记与草稿保留",
+          "passed": true,
+          "screenshots": [
+            "001-closed-selection.png",
+            "001-closed-refusal.png"
+          ],
+          "stream_requests_forwarded": 1,
+          "rejected_error_code": 2210
+        },
+        {
+          "branch": "恢复：实际选区和有效引用预览恢复",
+          "passed": true,
+          "screenshots": [
+            "001-recovered-preview.png"
+          ]
+        }
+      ],
+      "group_id": "580871115",
+      "cleanup": {
+        "read_flag_restored": true
+      },
+      "api_case_ids": [
+        "AA-AIS-TEST-003",
+        "AA-AIS-TEST-004"
+      ]
+    },
+    {
+      "case_id": "AA-UI-AIS-MAC-002",
+      "started_at": "2026-12-08T04:33:42.552Z",
+      "actual_end": "mac_browser_and_mac_client",
+      "actor": "CFO",
+      "company": "自动化测试公司",
+      "initialConfig": {
+        "daily": true,
+        "enabled": true,
+        "monthly": true,
+        "weekly": true
+      },
+      "branches": [
+        {
+          "branch": "初始配置与四个开关映射",
+          "at": "2026-12-08T04:33:42.599Z",
+          "states": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "branch": "总开关关闭确认取消：零保存请求",
+          "at": "2026-12-08T04:33:53.429Z",
+          "states": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "passed": true,
+          "writesBefore": 0,
+          "writesAfter": 0,
+          "cancelMadeNoWrite": true,
+          "write_count_source": "完整网络归档按取消分支时间边界核对；替代脚本跨cell原始计数器"
+        },
+        {
+          "branch": "关闭总开关：三类型隐藏且总开关关闭",
+          "at": "2026-12-08T04:33:54.224Z",
+          "states": [
+            false
+          ],
+          "expected": [
+            false
+          ],
+          "passed": true
+        },
+        {
+          "branch": "总开关关闭：日报详情",
+          "at": "2026-12-08T04:35:27.127Z",
+          "passed": true,
+          "summaryOrGenerateEntryVisible": false,
+          "detailText": "自动化_Anna2\n自动化测试公司\n消息\n99+\nAI助手\n99+\n通讯录\n任务空间\n工作台\n汇报\n7\n视频会议\n8\n日历\n搜索\n（⌘+⇧+F）\n汇报\n我收到的\n我发送的\n＋\n写汇报\n公司: 自动化测试公司\n汇报人\n只看未读\n设置\n日报\n周报\n月报\n汇报助手\n12月8日\nCFO的日报 (12月8日)\n12月7日\nCFO的日报 (12月7日)\n未读\n自动化_Anna7的日报 (12月7日) (4)\n未读\n自动化_Anna7的日报 (12月7日) (3)\n未读\n自动化_Anna7的日报 (12月7日) (2)\n未读\n自动化_Anna7的日报 (12月7日)\n未读\nCFO的日报 (12月8日)\n12月8日 中午12:27 提交\n给Ta建任务\n\n一、工作进展\n\n已完成供应商付款条款核对，待补齐数据处理附件。\n\n二、风险及跟进\n\n继续确认违约责任边界，周五前与采购完成复核。\n\n汇报给\n自动化_Anna2\n随手点赞～\n\n\n\n\nAI助手\n🛠\n微应用环境\n跟随基座\ntest -> 测试 (test)",
+          "evidence": "002-client-daily-total-off.png",
+          "reportId": "2130142284363075584"
+        },
+        {
+          "branch": "总开关关闭：周报详情",
+          "at": "2026-12-08T04:35:49.014Z",
+          "passed": true,
+          "reportId": "2130142294152581120",
+          "evidence": "002-client-weekly-total-off.png"
+        },
+        {
+          "branch": "总开关关闭：月报详情",
+          "at": "2026-12-08T04:36:00.136Z",
+          "passed": true,
+          "reportId": "2130142304147607552",
+          "evidence": "002-client-monthly-total-off.png"
+        },
+        {
+          "branch": "总开关开启：三类型全部开启",
+          "at": "2026-12-08T04:36:20.694Z",
+          "states": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "branch": "类型关闭取消：日报开关保持开启",
+          "at": "2026-12-08T04:36:21.178Z",
+          "states": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "passed": true,
+          "cancelMadeNoWrite": true,
+          "writesBefore": 2,
+          "writesAfter": 2,
+          "write_count_source": "完整网络归档按取消分支时间边界核对；替代脚本跨cell原始计数器"
+        },
+        {
+          "branch": "日报独立关闭，其他类型保持",
+          "at": "2026-12-08T04:36:21.982Z",
+          "states": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "branch": "日报独立开启",
+          "at": "2026-12-08T04:36:22.220Z",
+          "states": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "branch": "周报独立关闭，其他类型保持",
+          "at": "2026-12-08T04:36:23.325Z",
+          "states": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "expected": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "branch": "周报独立开启",
+          "at": "2026-12-08T04:36:23.657Z",
+          "states": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "branch": "月报独立关闭，其他类型保持",
+          "at": "2026-12-08T04:36:24.849Z",
+          "states": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "expected": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "passed": true
+        },
+        {
+          "branch": "月报独立开启",
+          "at": "2026-12-08T04:36:25.115Z",
+          "states": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "branch": "保存中loading及禁用",
+          "at": "2026-12-08T04:37:10.528Z",
+          "passed": true,
+          "faultInjection": true,
+          "serverWriteForwarded": false,
+          "switches": [
+            {
+              "checked": "true",
+              "disabled": true,
+              "loading": "false",
+              "classes": "ant-switch-checked ant-switch-disabled ant-switch css-1bl25sv"
+            },
+            {
+              "checked": "true",
+              "disabled": true,
+              "loading": "true",
+              "classes": "ant-switch-loading ant-switch-checked ant-switch-disabled ant-switch css-1bl25sv"
+            },
+            {
+              "checked": "true",
+              "disabled": true,
+              "loading": "false",
+              "classes": "ant-switch-checked ant-switch-disabled ant-switch css-1bl25sv"
+            },
+            {
+              "checked": "true",
+              "disabled": true,
+              "loading": "false",
+              "classes": "ant-switch-checked ant-switch-disabled ant-switch css-1bl25sv"
+            }
+          ]
+        },
+        {
+          "branch": "保存中重复点击不重复提交",
+          "at": "2026-12-08T04:37:23.466Z",
+          "passed": true,
+          "faultInjection": true,
+          "interceptedRequests": 1,
+          "serverWriteForwarded": false
+        },
+        {
+          "branch": "HTTP503保存失败提示、状态回滚及可恢复",
+          "at": "2026-12-08T04:38:19.708Z",
+          "passed": true,
+          "faultInjection": true,
+          "httpStatus": 503,
+          "errorToast": [
+            {
+              "at": "2026-12-08T04:38:01.567Z",
+              "text": "内部服务器错误，请稍后再试。"
+            }
+          ],
+          "serverWriteForwarded": false,
+          "note": "HTTP层异常采用全局服务异常文案；不能判为真实接口业务失败。"
+        },
+        {
+          "branch": "日报关闭：保留其余类型状态",
+          "at": "2026-12-08T04:38:40.725Z",
+          "states": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "branch": "周报关闭：保留其余类型状态",
+          "at": "2026-12-08T04:38:41.370Z",
+          "states": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "expected": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "branch": "最后一个类型关闭：总开关自动关闭并收起高级设置",
+          "at": "2026-12-08T04:38:41.703Z",
+          "states": [
+            false
+          ],
+          "expected": [
+            false
+          ],
+          "passed": true
+        },
+        {
+          "branch": "恢复执行前全开配置",
+          "at": "2026-12-08T04:38:42.063Z",
+          "states": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "branch": "刷新后配置与显示持久化一致",
+          "at": "2026-12-08T04:38:42.929Z",
+          "states": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "passed": true,
+          "readback": {
+            "daily": true,
+            "enabled": true,
+            "monthly": true,
+            "weekly": true
+          }
+        }
+      ],
+      "cleanup": {
+        "original": {
+          "daily": true,
+          "enabled": true,
+          "monthly": true,
+          "weekly": true
+        },
+        "readback": {
+          "daily": true,
+          "enabled": true,
+          "monthly": true,
+          "weekly": true
+        },
+        "verified": true
+      },
+      "completed_at": "2026-12-08T04:38:43.009Z",
+      "status": "pass",
+      "kind": "ui_business_pass",
+      "reason": "通过，总开关与三类型的显示和交互符合真实配置；关闭时三种汇报无总结及生成入口，确认取消、加载禁用、防重复提交、失败提示、状态恢复与刷新均通过。",
+      "fault_injection_note": "HTTP503为仅在测试浏览器内截断请求并注入的异常反馈验证，未转发服务端，不作为真实接口失败。",
+      "business_questions_sent": 0,
+      "api_case_ids": [
+        "AA-AIS-TEST-051"
+      ]
+    }
+  ],
+  "workbook_writeback": false,
+  "manual_audit_events_created": 0,
+  "completed_at": "2026-12-08T04:41:11.540526+00:00"
+}
