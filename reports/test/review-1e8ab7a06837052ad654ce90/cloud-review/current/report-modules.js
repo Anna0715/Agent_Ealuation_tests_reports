@@ -2,11 +2,12 @@
 (() => {
   'use strict';
   const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const sections=[['ai-data-safety','AI安全数据核验','AI读取开关、名单权限、内容隔离与审计','shield'],['space-tasks','空间任务','空间、项目、任务与自定义字段','layers'],['messages','会话消息','群聊检索与多轮对话','message'],['reports','汇报','日报、周报、月报与分析','report'],['calendar','日历','日程创建、查询与时间语义','calendar'],['automation','自动化任务','定时执行与持续观察','clock'],['attachments','附件分析','图片、PDF、表格与文档','file'],['general','综合能力','权限、安全与跨源分析','shield']];
+  const sections=[['highlight-ask-ai','划词问AI','划词、消息引用与多选问AI交互','message'],['ai-data-safety','AI安全数据核验','AI读取开关、名单权限、内容隔离与审计','shield'],['space-tasks','空间任务','空间、项目、任务与自定义字段','layers'],['messages','会话消息','群聊检索与多轮对话','message'],['reports','汇报','日报、周报、月报与分析','report'],['calendar','日历','日程创建、查询与时间语义','calendar'],['automation','自动化任务','定时执行与持续观察','clock'],['attachments','附件分析','图片、PDF、表格与文档','file'],['general','综合能力','权限、安全与跨源分析','shield']];
   const icons={layers:'M12 3 2 8l10 5 10-5-10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5',message:'M21 11a8 8 0 0 1-8 8H7l-5 3 2-6a8 8 0 1 1 17-5Z',report:'M6 3h9l4 4v14H6V3Zm8 0v5h5M9 12h7M9 16h7',calendar:'M4 5h16v16H4V5Zm3-3v6M17 2v6M4 10h16M8 14h2m4 0h2M8 17h2',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v6l4 2',file:'M6 3h9l4 4v14H6V3Zm8 0v5h5M9 13h7m-7 4h5',shield:'m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6l9-4Zm-4 10 3 3 5-6'};
   const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]||icons.layers}"/></svg>`;
   const params=new URLSearchParams(location.search);
   const env=document.body.dataset.reportEnvironment||document.body.dataset.reviewScope||'test';
+  window.AgentReportTime?.canonicalize();
   const newSite=location.pathname.startsWith('/Agent_Ealuation_tests_reports/');
   const home=newSite?'https://anna0715.github.io/Agent_Ealuation_tests_reports/index.html':null;
   const portal=home?home+'?env='+env:env==='pre'?'https://anna0715.github.io/Agent_report_pre/pre/portal/':'https://anna0715.github.io/Agent_report/ai-assistant/portal/';
@@ -25,6 +26,7 @@
   const top=document.createElement('div');top.className='report-topbar';
   top.innerHTML=`<a class="report-brand" href="${portal}" aria-label="Agent报告中心"><span class="report-mark" aria-hidden="true"></span><span>Agent <b>Reports</b></span></a><button class="report-back" data-report-view="overview">返回概览</button><label class="report-view-menu">报告 <select aria-label="报告视图" id="report-view-select">${[['cases','用例结果'],['overview','概览'],['statistics','统计与说明'],['reviews','复核与历史'],['all','完整报告']].map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select></label><span class="report-breadcrumb">/ <span id="section-breadcrumb">报告概览</span></span><div class="report-top-actions"><a class="report-home-link" href="${portal}">报告中心</a><div class="report-env-switch" aria-label="执行环境"><a href="${env==='test'?location.pathname:other}" ${env==='test'?'aria-current="page"':''}>TEST</a><a href="${env==='pre'?location.pathname:other}" ${env==='pre'?'aria-current="page"':''}>PRE</a></div></div>`;
   document.body.prepend(top);
+  if(newSite&&params.get('embedded')!=='1')window.AgentReportTime?.mount(top.querySelector('.report-top-actions'),{env,context:()=>({section:selected,view,review:document.body.dataset.reviewMode==='edit',caseId:caseBrowser?.selected||'',from:new URLSearchParams(location.search).get('from')||'',to:new URLSearchParams(location.search).get('to')||''})});
   let reviewHost=null;
   const account=document.createElement('button');account.type='button';account.id='report-review-login';account.className='review-account-button';account.textContent='登录复核';
   top.querySelector('.report-env-switch').before(account);
@@ -50,6 +52,8 @@
   const browserRoot=document.createElement('div');browserRoot.id='report-result-browser';browserRoot.hidden=true;document.body.appendChild(browserRoot);
   function classify(row){
     const cid=row.case_id||'',m=row.module||'',s=row.suite||'';
+    const fw=/^AA-UI-FW-MAC-(\d{3})$/.exec(cid),n=fw?Number(fw[1]):0;
+    if(m==='划词问AI'||cid.startsWith('AA-UI-HL-')||['AA-UI-AIS-MAC-001','AA-AIS-TEST-004'].includes(cid)||fw&&([9,10].includes(n)||n>=18&&n<=72||n>=81&&n<=86))return 'highlight-ask-ai';
     if(/AI安全数据核验|AI数据安全|ai_data_safety/i.test(m+' '+s)||cid.startsWith('AA-AIS-'))return 'ai-data-safety';
     if(/自动化|定时|cron|automation/i.test(m+' '+s)||/^AA-(?:PRE-)?(?:AUTO|CRON)-/.test(cid))return 'automation';
     if(/日历|日程/.test(m)||/^AA-(?:PRE-)?CAL-/.test(cid))return 'calendar';
@@ -161,7 +165,7 @@
   const apply=()=>{protocol?.resetPage();if(lastRender)protocol.renderCases(...lastRender);else moduleSelect?.dispatchEvent(new Event('change',{bubbles:true}));window.scrollTo({top:0,behavior:'instant'});};
   side.addEventListener('click',e=>{const button=e.target.closest('button');if(!button)return;if(button.hasAttribute('data-report-section')){if(moduleSelect)moduleSelect.value='';setView('cases',button.dataset.reportSection);apply();}else setView(button.dataset.reportView);});
   overview.addEventListener('click',e=>{const button=e.target.closest('[data-open-section]');if(button){if(moduleSelect)moduleSelect.value='';setView('cases',button.dataset.openSection);apply();}});
-  window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#failure-')){setView('cases','');const row=lastRender?.[0].find(r=>location.hash==='#'+protocol.anchor(r));if(row)caseBrowser?.select(row.case_id,false);}});
-  if(location.hash.startsWith('#failure-')){view='cases';selected='';}
+  window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#failure-')){const row=lastRender?.[0].find(r=>location.hash==='#'+protocol.anchor(r));setView('cases',row&&selected&&classify(row)!==selected?'':selected);if(row)caseBrowser?.select(row.case_id,false);}});
+  if(location.hash.startsWith('#failure-'))view='cases';
   setView(view,selected,false);
 })();
