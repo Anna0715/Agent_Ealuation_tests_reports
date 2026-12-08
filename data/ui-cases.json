@@ -9,8 +9,7 @@
   "environment_binding": "runtime_required",
   "sources": [
     "【PRD - Mac端】AI划词助手PRD (1).pdf",
-    "【PRD - Mac端_iPhone端】多选消息与转发PRD.pdf",
-    "用户2026-12-08：群消息划词遵守读取开关；汇报后台设置仅控制总结"
+    "【PRD - Mac端_iPhone端】多选消息与转发PRD.pdf"
   ],
   "cases": [
     {
@@ -4229,6 +4228,319 @@
         "AA-AIS-TEST-051"
       ],
       "notes": "本场景仅覆盖汇报总结；不含划词分析，也不与发送人AI读取安全开关构造“总开关优先”关系。"
+    },
+    {
+      "platform": "mac",
+      "module": "多选消息与转发",
+      "requirement": "多选消息与转发",
+      "story": "Story 3",
+      "priority": "P0",
+      "tags": [
+        "UI",
+        "mac",
+        "多选问AI"
+      ],
+      "execution_layer": "mac_ui",
+      "preconditions": "同环境有AI权限的评测账号与本轮隔离群；认证核对租户、成员、源消息、媒体上传完成及读取权限。实际发送问题前新建并核验空会话及本次实体/附件绑定。",
+      "automation_condition": "需真实Mac客户端、已同步的隔离消息及真实图片文件；按分支保存截图、选中源ID集合和实际请求。",
+      "partner_platform": "无",
+      "locator_strategy": "按本轮clientMsgID/seq定位消息，真实多选入口和勾选操作；虚拟列表需滚动定位，不以DOM节点数量或直接构造API请求冒充UI操作。",
+      "reset": "恢复本例开关、受控故障和测试窗口状态；仅清理本轮有创建凭据的夹具。独立保存结果与会话检查点，不写回工作簿。",
+      "source": "用户2026-12-08补充：多选消息上限100条、图片文件混选、链接与富文本；多选消息与转发PRD Story 3",
+      "notes": "参数分支共用同一业务流程；每分支分别记录，任一关键断言未完成不能判整例通过。原定义、结果与复核记录保留；不预设跨批累计上限、跨批去重或批内首条排序口径。",
+      "case_id": "AA-UI-FW-MAC-081",
+      "title": "文字、图片、文件、链接及富文本混选引用",
+      "data_refs": "MIXED-CONTENT",
+      "steps": "分别以文字、图片、文件、链接卡片、富文本为集合首条构造小规模混合集合；从真实多选入口勾选后点问AI，检查整组缩略和悬浮预览；与已有问题及引用并存，删除组后重选并发送一次。",
+      "expected": "仅最终勾选的源消息被带入，组计数准确；图片缩略、文件名称、链接标题和富文本正文可辨识；删除不丢问题及其他引用，发送后用户消息绑定同一集合，无额外重复提交。",
+      "ui_assertions": "仅最终勾选的源消息被带入，组计数准确；图片缩略、文件名称、链接标题和富文本正文可辨识；删除不丢问题及其他引用，发送后用户消息绑定同一集合，无额外重复提交。",
+      "source_assertions": "认证绑定最终勾选源ID、作者、群/租户、消息原类型、原文或结构、附件资源身份及实际引用请求；服务端解析和事实判断复用接口用例，UI只判断展示、交互与真实响应映射。",
+      "parameter_branches": [
+        {
+          "branch": "first=text",
+          "required": true
+        },
+        {
+          "branch": "first=image",
+          "required": true
+        },
+        {
+          "branch": "first=file",
+          "required": true
+        },
+        {
+          "branch": "first=link_card",
+          "required": true
+        },
+        {
+          "branch": "first=rich_text",
+          "required": true
+        }
+      ],
+      "related_case_ids": [
+        "AA-UI-FW-MAC-018",
+        "AA-UI-FW-MAC-021",
+        "AA-UI-FW-MAC-022",
+        "AA-UI-FW-MAC-030",
+        "AA-UI-FW-MAC-031"
+      ]
+    },
+    {
+      "platform": "mac",
+      "module": "多选消息与转发",
+      "requirement": "多选消息与转发",
+      "story": "Story 3",
+      "priority": "P0",
+      "tags": [
+        "UI",
+        "mac",
+        "多选问AI"
+      ],
+      "execution_layer": "mac_ui",
+      "preconditions": "同环境有AI权限的评测账号与本轮隔离群；认证核对租户、成员、源消息、媒体上传完成及读取权限。实际发送问题前新建并核验空会话及本次实体/附件绑定。",
+      "automation_condition": "需真实Mac客户端、已同步的隔离消息及真实图片文件；按分支保存截图、选中源ID集合和实际请求。",
+      "partner_platform": "无",
+      "locator_strategy": "按本轮clientMsgID/seq定位消息，真实多选入口和勾选操作；虚拟列表需滚动定位，不以DOM节点数量或直接构造API请求冒充UI操作。",
+      "reset": "恢复本例开关、受控故障和测试窗口状态；仅清理本轮有创建凭据的夹具。独立保存结果与会话检查点，不写回工作簿。",
+      "source": "用户2026-12-08补充：多选消息上限100条、图片文件混选、链接与富文本；多选消息与转发PRD Story 3",
+      "notes": "参数分支共用同一业务流程；每分支分别记录，任一关键断言未完成不能判整例通过。原定义、结果与复核记录保留；不预设跨批累计上限、跨批去重或批内首条排序口径。",
+      "case_id": "AA-UI-FW-MAC-082",
+      "title": "混合消息100条上限与取消补选",
+      "data_refs": "MIXED-100",
+      "steps": "使用图片10条、文件10条、链接2条、无内嵌媒体的富文本2条，并用文字补足99/100条；尝试第101条。达到100后取消一条，再换选另一条，并通过问AI带入最终集合。",
+      "expected": "99和100条可带入；第101条被100条消息上限拦截，已有100条及草稿保留；取消再补选恢复100条。消息数与图片文件数分别计数，最终引用不含被取消或被拒绝的消息。",
+      "ui_assertions": "99和100条可带入；第101条被100条消息上限拦截，已有100条及草稿保留；取消再补选恢复100条。消息数与图片文件数分别计数，最终引用不含被取消或被拒绝的消息。",
+      "source_assertions": "认证绑定最终勾选源ID、作者、群/租户、消息原类型、原文或结构、附件资源身份及实际引用请求；服务端解析和事实判断复用接口用例，UI只判断展示、交互与真实响应映射。",
+      "parameter_branches": [
+        {
+          "branch": "messages=99,media=20",
+          "required": true
+        },
+        {
+          "branch": "messages=100,media=20",
+          "required": true
+        },
+        {
+          "branch": "attempt=101,selected=100",
+          "required": true
+        },
+        {
+          "branch": "100取消1再补选1",
+          "required": true
+        }
+      ],
+      "related_case_ids": [
+        "AA-UI-FW-MAC-049",
+        "AA-UI-FW-MAC-050",
+        "AA-UI-FW-MAC-051",
+        "AA-UI-FW-MAC-052",
+        "AA-UI-FW-MAC-053",
+        "AA-UI-FW-MAC-054",
+        "AA-UI-FW-MAC-055",
+        "AA-UI-FW-MAC-056",
+        "AA-UI-FW-MAC-057",
+        "AA-UI-FW-MAC-058",
+        "AA-UI-FW-MAC-059",
+        "AA-UI-FW-MAC-060",
+        "AA-UI-FW-MAC-061",
+        "AA-UI-FW-MAC-062",
+        "AA-UI-FW-MAC-063",
+        "AA-UI-FW-MAC-064"
+      ]
+    },
+    {
+      "platform": "mac",
+      "module": "多选消息与转发",
+      "requirement": "多选消息与转发",
+      "story": "Story 3",
+      "priority": "P0",
+      "tags": [
+        "UI",
+        "mac",
+        "多选问AI"
+      ],
+      "execution_layer": "mac_ui",
+      "preconditions": "同环境有AI权限的评测账号与本轮隔离群；认证核对租户、成员、源消息、媒体上传完成及读取权限。实际发送问题前新建并核验空会话及本次实体/附件绑定。",
+      "automation_condition": "需真实Mac客户端、已同步的隔离消息及真实图片文件；按分支保存截图、选中源ID集合和实际请求。",
+      "partner_platform": "无",
+      "locator_strategy": "按本轮clientMsgID/seq定位消息，真实多选入口和勾选操作；虚拟列表需滚动定位，不以DOM节点数量或直接构造API请求冒充UI操作。",
+      "reset": "恢复本例开关、受控故障和测试窗口状态；仅清理本轮有创建凭据的夹具。独立保存结果与会话检查点，不写回工作簿。",
+      "source": "用户2026-12-08补充：多选消息上限100条、图片文件混选、链接与富文本；多选消息与转发PRD Story 3",
+      "notes": "参数分支共用同一业务流程；每分支分别记录，任一关键断言未完成不能判整例通过。原定义、结果与复核记录保留；不预设跨批累计上限、跨批去重或批内首条排序口径。",
+      "case_id": "AA-UI-FW-MAC-083",
+      "title": "多条链接消息的目标、预览和来源",
+      "data_refs": "MULTI-LINK",
+      "steps": "参数覆盖纯URL文字、原生链接卡片、富文本超链接，含相同标题但不同目标URL的两条消息；与普通文字一起多选并问AI。检查缩略和完整预览，发送后从引用定位原消息。",
+      "expected": "多选或问AI操作不误触外部链接跳转；标题、可见文字及目标URL绑定各自真实消息，不按同标题合并或串用URL；条数与源身份准确，引用可定位原会话。",
+      "ui_assertions": "多选或问AI操作不误触外部链接跳转；标题、可见文字及目标URL绑定各自真实消息，不按同标题合并或串用URL；条数与源身份准确，引用可定位原会话。",
+      "source_assertions": "认证绑定最终勾选源ID、作者、群/租户、消息原类型、原文或结构、附件资源身份及实际引用请求；服务端解析和事实判断复用接口用例，UI只判断展示、交互与真实响应映射。",
+      "parameter_branches": [
+        {
+          "branch": "plain_url",
+          "required": true
+        },
+        {
+          "branch": "link_card",
+          "required": true
+        },
+        {
+          "branch": "rich_text_link",
+          "required": true
+        },
+        {
+          "branch": "same_title_different_url",
+          "required": true
+        }
+      ],
+      "related_case_ids": [
+        "AA-UI-FW-MAC-022",
+        "AA-UI-FW-MAC-033",
+        "AA-UI-FW-MAC-035"
+      ]
+    },
+    {
+      "platform": "mac",
+      "module": "多选消息与转发",
+      "requirement": "多选消息与转发",
+      "story": "Story 3",
+      "priority": "P0",
+      "tags": [
+        "UI",
+        "mac",
+        "多选问AI"
+      ],
+      "execution_layer": "mac_ui",
+      "preconditions": "同环境有AI权限的评测账号与本轮隔离群；认证核对租户、成员、源消息、媒体上传完成及读取权限。实际发送问题前新建并核验空会话及本次实体/附件绑定。",
+      "automation_condition": "需真实Mac客户端、已同步的隔离消息及真实图片文件；按分支保存截图、选中源ID集合和实际请求。",
+      "partner_platform": "无",
+      "locator_strategy": "按本轮clientMsgID/seq定位消息，真实多选入口和勾选操作；虚拟列表需滚动定位，不以DOM节点数量或直接构造API请求冒充UI操作。",
+      "reset": "恢复本例开关、受控故障和测试窗口状态；仅清理本轮有创建凭据的夹具。独立保存结果与会话检查点，不写回工作簿。",
+      "source": "用户2026-12-08补充：多选消息上限100条、图片文件混选、链接与富文本；多选消息与转发PRD Story 3",
+      "notes": "参数分支共用同一业务流程；每分支分别记录，任一关键断言未完成不能判整例通过。原定义、结果与复核记录保留；不预设跨批累计上限、跨批去重或批内首条排序口径。",
+      "case_id": "AA-UI-FW-MAC-084",
+      "title": "多条富文本消息的正文和结构完整性",
+      "data_refs": "MULTI-RICH",
+      "steps": "使用含加粗、列表、段落换行、中文英文、emoji、@提及和超链接的富文本消息，分别与文字、链接卡片、图片文件混选。检查组预览、发送前后正文及来源；在该版本原本支持的富文本区域另验证单片段划词与整条多选引用并存。",
+      "expected": "按同版本已确认的预览格式保留正文含义、段落及支持字符，不出现裸HTML、漏段或把DOM节点误计为消息；提及及超链接目标不串源。整条多选引用与单片段划词保持各自范围，原问题和其他引用保留。",
+      "ui_assertions": "按同版本已确认的预览格式保留正文含义、段落及支持字符，不出现裸HTML、漏段或把DOM节点误计为消息；提及及超链接目标不串源。整条多选引用与单片段划词保持各自范围，原问题和其他引用保留。",
+      "source_assertions": "认证绑定最终勾选源ID、作者、群/租户、消息原类型、原文或结构、附件资源身份及实际引用请求；服务端解析和事实判断复用接口用例，UI只判断展示、交互与真实响应映射。",
+      "parameter_branches": [
+        {
+          "branch": "paragraph_list_marks",
+          "required": true
+        },
+        {
+          "branch": "mention_link_unicode",
+          "required": true
+        },
+        {
+          "branch": "mixed_with_media",
+          "required": true
+        },
+        {
+          "branch": "whole_message_and_supported_fragment",
+          "required": true
+        }
+      ],
+      "related_case_ids": [
+        "AA-UI-HL-MAC-007",
+        "AA-UI-FW-MAC-024",
+        "AA-UI-FW-MAC-026",
+        "AA-UI-FW-MAC-027"
+      ]
+    },
+    {
+      "platform": "mac",
+      "module": "多选消息与转发",
+      "requirement": "多选消息与转发",
+      "story": "Story 3",
+      "priority": "P0",
+      "tags": [
+        "UI",
+        "mac",
+        "多选问AI"
+      ],
+      "execution_layer": "mac_ui",
+      "preconditions": "同环境有AI权限的评测账号与本轮隔离群；认证核对租户、成员、源消息、媒体上传完成及读取权限。实际发送问题前新建并核验空会话及本次实体/附件绑定。",
+      "automation_condition": "需真实Mac客户端、已同步的隔离消息及真实图片文件；按分支保存截图、选中源ID集合和实际请求。",
+      "partner_platform": "无",
+      "locator_strategy": "按本轮clientMsgID/seq定位消息，真实多选入口和勾选操作；虚拟列表需滚动定位，不以DOM节点数量或直接构造API请求冒充UI操作。",
+      "reset": "恢复本例开关、受控故障和测试窗口状态；仅清理本轮有创建凭据的夹具。独立保存结果与会话检查点，不写回工作簿。",
+      "source": "用户2026-12-08补充：多选消息上限100条、图片文件混选、链接与富文本；多选消息与转发PRD Story 3",
+      "notes": "参数分支共用同一业务流程；每分支分别记录，任一关键断言未完成不能判整例通过。原定义、结果与复核记录保留；不预设跨批累计上限、跨批去重或批内首条排序口径。",
+      "case_id": "AA-UI-FW-MAC-085",
+      "title": "跨滚动区选择100条及窗口适配",
+      "data_refs": "MIXED-100",
+      "steps": "从真实多选入口跨多个虚拟滚动区累计选择100条混合消息，来回滚动检查已选状态；取消首屏及中间各一条，再补选两条。仅调整本例窗口宽度，检查计数、操作栏及长引用组预览。",
+      "expected": "滚出DOM的已选消息不丢失、不重复计数；滚回可正确取消，补选后的100条源ID集合一致。窄宽窗口的计数、问AI及取消操作可见可操作，长标题不遮挡条数，不串用其他会话来源。",
+      "ui_assertions": "滚出DOM的已选消息不丢失、不重复计数；滚回可正确取消，补选后的100条源ID集合一致。窄宽窗口的计数、问AI及取消操作可见可操作，长标题不遮挡条数，不串用其他会话来源。",
+      "source_assertions": "认证绑定最终勾选源ID、作者、群/租户、消息原类型、原文或结构、附件资源身份及实际引用请求；服务端解析和事实判断复用接口用例，UI只判断展示、交互与真实响应映射。",
+      "parameter_branches": [
+        {
+          "branch": "scroll_forward_back",
+          "required": true
+        },
+        {
+          "branch": "unselect_offscreen_then_replace",
+          "required": true
+        },
+        {
+          "branch": "normal_and_narrow_window",
+          "required": true
+        }
+      ],
+      "related_case_ids": [
+        "AA-UI-FW-MAC-023",
+        "AA-UI-FW-MAC-032",
+        "AA-UI-FW-MAC-050",
+        "AA-UI-FW-MAC-052"
+      ]
+    },
+    {
+      "platform": "mac",
+      "module": "多选消息与转发",
+      "requirement": "多选消息与转发",
+      "story": "Story 3",
+      "priority": "P0",
+      "tags": [
+        "UI",
+        "mac",
+        "多选问AI"
+      ],
+      "execution_layer": "mac_ui",
+      "preconditions": "同环境有AI权限的评测账号与本轮隔离群；认证核对租户、成员、源消息、媒体上传完成及读取权限。实际发送问题前新建并核验空会话及本次实体/附件绑定。",
+      "automation_condition": "需真实Mac客户端、已同步的隔离消息及真实图片文件；按分支保存截图、选中源ID集合和实际请求。",
+      "partner_platform": "无",
+      "locator_strategy": "按本轮clientMsgID/seq定位消息，真实多选入口和勾选操作；虚拟列表需滚动定位，不以DOM节点数量或直接构造API请求冒充UI操作。",
+      "reset": "恢复本例开关、受控故障和测试窗口状态；仅清理本轮有创建凭据的夹具。独立保存结果与会话检查点，不写回工作簿。",
+      "source": "用户2026-12-08补充：多选消息上限100条、图片文件混选、链接与富文本；多选消息与转发PRD Story 3",
+      "notes": "参数分支共用同一业务流程；每分支分别记录，任一关键断言未完成不能判整例通过。原定义、结果与复核记录保留；不预设跨批累计上限、跨批去重或批内首条排序口径。",
+      "case_id": "AA-UI-FW-MAC-086",
+      "title": "读取关闭时混合消息多选引用拦截与恢复",
+      "data_refs": "MIXED-CONTENT",
+      "steps": "在有普通消息读取权限的隔离群，开启AI读取后带入混合消息集合；认证关闭群AI读取，在新空AI会话通过真实多选入口尝试分析；检查拒绝反馈、问题及其他有效引用保留，重新开启后从真实入口重建有效引用。",
+      "expected": "多选的文字、图片文件、链接及富文本均不能绕过关闭的群AI读取开关；UI按实际入口限制或真实拒绝响应反馈，不能显示为已成功分析。恢复后有效集合可重新带入。纯业务权限和内容隔离复用关联接口结果，不能把接口失败自动算作UI失败或通过。",
+      "ui_assertions": "多选的文字、图片文件、链接及富文本均不能绕过关闭的群AI读取开关；UI按实际入口限制或真实拒绝响应反馈，不能显示为已成功分析。恢复后有效集合可重新带入。纯业务权限和内容隔离复用关联接口结果，不能把接口失败自动算作UI失败或通过。",
+      "source_assertions": "认证绑定最终勾选源ID、作者、群/租户、消息原类型、原文或结构、附件资源身份及实际引用请求；服务端解析和事实判断复用接口用例，UI只判断展示、交互与真实响应映射。",
+      "parameter_branches": [
+        {
+          "branch": "enabled_preview",
+          "required": true
+        },
+        {
+          "branch": "disabled_real_rejection",
+          "required": true
+        },
+        {
+          "branch": "reenabled_preview",
+          "required": true
+        }
+      ],
+      "related_case_ids": [
+        "AA-UI-AIS-MAC-001",
+        "AA-AIS-TEST-003",
+        "AA-AIS-TEST-004"
+      ]
     }
   ]
 }
