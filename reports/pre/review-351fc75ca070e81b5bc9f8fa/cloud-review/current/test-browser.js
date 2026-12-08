@@ -34,16 +34,18 @@
   };
   const fields=pairs=>`<dl class="rb-fields">${pairs.map(([key,value])=>{
     const session=key==='Session ID',values=Array.isArray(value)?value:[value??'未记录'];
-    return `<div${session?' class="rb-session-field" data-execution-sessions':''}><dt>${esc(key)}</dt><dd>${(values.length?values:session?['未采集']:[]).map(x=>`<span class="rb-label${session?' rb-session-id':''}">${esc(x)}</span>`).join('')}</dd></div>`;
+    return `<div${session?' class="rb-session-field" data-execution-sessions':['引用项目','引用任务'].includes(key)?' class="rb-reference-field" data-reference-objects':''}><dt>${esc(key)}</dt><dd>${(values.length?values:session?['未采集']:[]).map(x=>`<span class="rb-label${session?' rb-session-id':''}">${esc(x)}</span>`).join('')}</dd></div>`;
   }).join('')}</dl>`;
   const executionFields=(row,pairs)=>fields([...pairs,['Session ID',sessionIds(row)]]);
   const referenceSources=new Map();let activeReferenceReport='';
   function referencePairs(row){
-    const source=row.request_references||referenceSources.get(row.report?.id||activeReferenceReport)?.cases?.[row.case_id];
-    if(!source)return [['引用对象',row.kind==='not_executed'?'尚未执行':'未采集']];
+    const inline=row.request_references,sidecar=referenceSources.get(row.report?.id||activeReferenceReport)?.cases?.[row.case_id];
     const sessions=sessionIds(row),at=row.executed_at||row.execution_latest_question_at||null;
+    const bound=s=>s&&(!s.session_ids||JSON.stringify([...s.session_ids].sort())===JSON.stringify([...sessions].sort()))&&(!s.executed_at||Date.parse(s.executed_at)===Date.parse(at));
+    const source=bound(sidecar)?sidecar:inline;
+    if(!source)return [['引用对象',row.kind==='not_executed'?'尚未执行':'未采集']];
     if(source.session_ids&&JSON.stringify([...source.session_ids].sort())!==JSON.stringify([...sessions].sort())||source.executed_at&&Date.parse(source.executed_at)!==Date.parse(at))return [['引用对象','未采集']];
-    const pairs=[['task','引用任务 ID'],['project','引用项目 ID'],['group','引用群聊/会话 ID'],['report','引用汇报 ID']].map(([kind,label])=>[label,[...new Set((source.objects||[]).filter(o=>o.kind===kind).map(o=>o.id))]]).filter(([,ids])=>ids.length);
+    const pairs=[['task','引用任务'],['project','引用项目'],['group','引用群聊/会话 ID'],['report','引用汇报 ID']].map(([kind,label])=>[label,[...new Map((source.objects||[]).filter(o=>o.kind===kind).map(o=>[o.id,['task','project'].includes(kind)?`${o.name||'名称未采集'}\nID：${o.id}`:o.id])).values()]]).filter(([,ids])=>ids.length);
     if(source.state==='partial')pairs.push(['引用证据','部分轮次未采集']);
     if(!pairs.length)pairs.push(['引用对象',source.state==='collected'?'未引用':source.state==='not_executed'?'尚未执行':'未采集']);
     return pairs;
