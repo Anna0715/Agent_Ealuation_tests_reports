@@ -1,6 +1,7 @@
 /* Dated report catalog. No business execution, judging or anonymous review reads. */
 (() => {
   'use strict';
+  const verdict=row=>window.AgentTestBrowser?.verdict(row)??String(row?.reason||'');
   const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const params=new URLSearchParams(location.search),env=params.get('env')==='pre'?'pre':'test';
   const time=window.AgentReportTime;
@@ -94,11 +95,11 @@
     if(previousStatus&&!Array.from(statusSelect.options).some(o=>o.value===previousStatus))statusSelect.add(new Option(window.AgentTestBrowser.statusLabel(previousStatus)+'（0）',previousStatus));
     statusSelect.value=previousStatus;
     const terms=$('case-search').value.trim().toLowerCase(),status=$('case-status').value,priority=$('case-priority').value,module=$('case-submodule').value;
-    const rows=allRows.filter(r=>r.section===section&&(!caseIds.size||caseIds.has(r.case_id))&&(!status||window.AgentTestBrowser.statusKey(r)===status)&&(!priority||r.priority===priority)&&(!module||r.module===module)&&(!terms||[r.case_id,r.title,r.scenario,r.reason,r.asker].join(' ').toLowerCase().includes(terms))).sort((a,b)=>a.case_id.localeCompare(b.case_id,'en',{numeric:true}));
+    const rows=allRows.filter(r=>r.section===section&&(!caseIds.size||caseIds.has(r.case_id))&&(!status||window.AgentTestBrowser.statusKey(r)===status)&&(!priority||r.priority===priority)&&(!module||r.module===module)&&(!terms||[r.case_id,r.title,r.scenario,r.reason,verdict(r),r.asker].join(' ').toLowerCase().includes(terms))).sort((a,b)=>a.case_id.localeCompare(b.case_id,'en',{numeric:true}));
     const pages=Math.max(1,Math.ceil(rows.length/20));page=Math.min(Math.max(1,page),pages);
     $('case-rows').innerHTML=rows.slice((page-1)*20,page*20).map(r=>{
       const status=r.status==='skip'&&['not_executed','local_fixture_pass','timeout'].includes(r.kind)?r.kind:r.status;
-      return `<tr data-case-id="${esc(r.case_id)}"><td><a href="${esc(sourceURL(r.report,false,r.case_id))}">${esc(r.case_id)}</a><br><small>${esc(r.module)}</small></td><td><strong>${esc(r.scenario||r.title)}</strong><p>${esc(r.reason)}</p></td><td>${esc(r.asker||'未记录')}</td><td>${esc(r.priority||'—')}</td><td><span class="state ${group(r)}">${label[status]||esc(status)}</span></td><td>${esc(r.report.date)}<br><small>${r.executed_at?'执行 '+esc(new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(r.executed_at))):group(r)==='unexecuted'?'未执行':'执行时间未记录'}</small></td><td><a href="${esc(sourceURL(r.report,false,r.case_id))}">证据</a><a href="${esc(sourceURL(r.report,true,r.case_id))}">复核</a></td></tr>`;
+      return `<tr data-case-id="${esc(r.case_id)}"><td><a href="${esc(sourceURL(r.report,false,r.case_id))}">${esc(r.case_id)}</a><br><small>${esc(r.module)}</small></td><td><strong>${esc(r.scenario||r.title)}</strong><p>${esc(verdict(r))}</p></td><td>${esc(r.asker||'未记录')}</td><td>${esc(r.priority||'—')}</td><td><span class="state ${group(r)}">${label[status]||esc(status)}</span></td><td>${esc(r.report.date)}<br><small>${r.executed_at?'执行 '+esc(new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(r.executed_at))):group(r)==='unexecuted'?'未执行':'执行时间未记录'}</small></td><td><a href="${esc(sourceURL(r.report,false,r.case_id))}">证据</a><a href="${esc(sourceURL(r.report,true,r.case_id))}">复核</a></td></tr>`;
     }).join('')||'<tr><td colspan="7" style="text-align:center;padding:40px;color:#9ca7b6">没有匹配用例</td></tr>';
     $('case-count').textContent=`${rows.length} 条匹配用例`;$('page-label').textContent=`${page} / ${pages}`;$('previous-page').disabled=page<=1;$('next-page').disabled=page>=pages;
     renderBrowser(rows,allRows.filter(r=>r.section===section));
@@ -107,7 +108,7 @@
     if(!caseBrowser){
       const root=document.createElement('div');root.id='portal-result-browser';$('cases-pane').prepend(root);
       caseBrowser=new window.AgentTestBrowser.ResultBrowser({root,controls:$('cases-pane').querySelector('.case-filters'),groupBy:r=>[r.module||catalog.sections.find(s=>s.id===section)?.name||'用例',r.suite||'业务用例'],
-        detail:portalDetail,refreshDetail:(row,tab,slot)=>{if(tab==='overview'){const reason=slot.querySelector('[data-current-reason]');if(reason)reason.textContent=row.reason||'未记录判定原因';const blocks=slot.querySelectorAll('.rb-meta-block');if(blocks[0])blocks[0].innerHTML='<h3>执行信息</h3>'+portalExecutionFields(row);const info=blocks[1];if(info)info.innerHTML='<h3>用例信息</h3>'+window.AgentTestBrowser.fields([['用例编号',row.case_id],...window.AgentTestBrowser.referencePairs(row),['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]]);}else if(tab==='history')portalDetail(row,tab,slot);},
+        detail:portalDetail,refreshDetail:(row,tab,slot)=>{if(tab==='overview'){const reason=slot.querySelector('[data-current-reason]');if(reason)reason.textContent=verdict(row)||'未记录判定原因';const blocks=slot.querySelectorAll('.rb-meta-block');if(blocks[0])blocks[0].innerHTML='<h3>执行信息</h3>'+portalExecutionFields(row);const info=blocks[1];if(info)info.innerHTML='<h3>用例信息</h3>'+window.AgentTestBrowser.fields([['用例编号',row.case_id],...window.AgentTestBrowser.referencePairs(row),['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]]);}else if(tab==='history')portalDetail(row,tab,slot);},
         statusControl:r=>window.AgentReviewControls?.select(r,{disabled:!!snapshots.get(r.report.id)&&snapshots.get(r.report.id).current_actor.role!=='reviewer'||!!syncError,title:auth?.authenticated?'选择结果后填写理由并提交复核':'选择结果后登录并提交复核'}),
         action:r=>`<a href="${esc(sourceURL(r.report,false,r.case_id))}">完整报告</a>`,
         onSelect:id=>{selectedCase=id;updateURL();}});
@@ -122,7 +123,7 @@
     const api=window.AgentTestBrowser;
     if(tab==='overview'){
       slot.innerHTML=`<section class="rb-meta-block"><h3>执行信息</h3>${portalExecutionFields(row)}</section><section class="rb-meta-block"><h3>用例信息</h3>${api.fields([['用例编号',row.case_id],...window.AgentTestBrowser.referencePairs(row),['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]])}</section><section class="rb-description"><h3>当前结论</h3><p data-current-reason></p></section><p class="rb-evidence-loading rb-note">正在读取完整问答、预期结果、执行过程与工具耗时…</p>`;
-      slot.querySelector('[data-current-reason]').textContent=row.reason||'未记录判定原因';
+      slot.querySelector('[data-current-reason]').textContent=verdict(row)||'未记录判定原因';
       const frame=document.createElement('iframe'),url=new URL(sourceURL(row.report,false,row.case_id));url.searchParams.set('embedded','1');
       frame.className='rb-evidence-frame';frame.title=(row.scenario||row.title)+'的执行证据';frame.src=url.href;frame.loading='lazy';frame.referrerPolicy='no-referrer';slot.appendChild(frame);
     }else if(tab==='history'){

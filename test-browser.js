@@ -154,5 +154,11 @@
     }
     release(){this.options.release?.();}
   }
-  window.AgentTestBrowser={ResultBrowser,CaseIdFilter,referencePairs,loadReferences,esc,group,status,counts,duration,time,fields,sessionIds,executionFields,statusKey,statusLabel,statusCounts,statusEntries};
+  function verdict(row){
+    const original=String(row?.reason||''),plain=row?.plain_language;
+    const review=row?.review_reuse;
+    const manual=row?.override||row?.inherited_override||row?.reviewed||review&&!review.source_reset&&!review.source_workflow_released&&!review.source_deferral_released&&(review.mode==='live_source'||review.mode==='saved_remote_manual_priority'||review.actor||review.actor_name);
+    return !manual&&plain?.source_reason===original&&(!plain.source_status||plain.source_status===row.status)&&typeof plain.text==='string'&&plain.text.trim()?plain.text:original;
+  }
+  window.AgentTestBrowser={ResultBrowser,CaseIdFilter,referencePairs,loadReferences,esc,group,status,counts,duration,time,fields,sessionIds,executionFields,statusKey,statusLabel,statusCounts,statusEntries,verdict};
 })();

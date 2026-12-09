@@ -1,6 +1,7 @@
 /* Business navigation only. Source verdicts, identities and evidence stay intact. */
 (() => {
   'use strict';
+  const verdict=row=>window.AgentTestBrowser?.verdict(row)??String(row?.reason||'');
   const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const sections=[['highlight-ask-ai','划词问AI','划词、消息引用与多选问AI交互','message'],['ai-data-safety','AI安全数据核验','AI读取开关、名单权限、内容隔离与审计','shield'],['space-tasks','空间任务','空间、项目、任务与自定义字段','layers'],['messages','会话消息','群聊检索与多轮对话','message'],['reports','汇报','日报、周报、月报与分析','report'],['calendar','日历','日程创建、查询与时间语义','calendar'],['automation','自动化任务','定时执行与持续观察','clock'],['attachments','附件分析','图片、PDF、表格与文档','file'],['general','综合能力','权限、安全与跨源分析','shield']];
   const icons={layers:'M12 3 2 8l10 5 10-5-10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5',message:'M21 11a8 8 0 0 1-8 8H7l-5 3 2-6a8 8 0 1 1 17-5Z',report:'M6 3h9l4 4v14H6V3Zm8 0v5h5M9 12h7M9 16h7',calendar:'M4 5h16v16H4V5Zm3-3v6M17 2v6M4 10h16M8 14h2m4 0h2M8 17h2',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v6l4 2',file:'M6 3h9l4 4v14H6V3Zm8 0v5h5M9 13h7m-7 4h5',shield:'m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6l9-4Zm-4 10 3 3 5-6'};
@@ -108,7 +109,7 @@
     const api=window.AgentTestBrowser,[,base,snapshot]=lastRender;
     if(tab==='overview'){
       slot.innerHTML=`<section class="rb-meta-block"><h3>执行信息</h3>${reportExecutionFields(row)}</section><section class="rb-meta-block"><h3>用例信息</h3>${api.fields([['用例编号',row.case_id],...window.AgentTestBrowser.referencePairs(row),['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]])}</section><section class="rb-description"><h3>当前结论</h3><p data-rb-current-reason></p></section><div class="rb-evidence-slot"></div>`;
-      slot.querySelector('[data-rb-current-reason]').textContent=row.reason||'未记录判定原因';
+      slot.querySelector('[data-rb-current-reason]').textContent=verdict(row)||'未记录判定原因';
       attachEvidence(row,slot);
     }else if(tab==='history'){
       const events=(snapshot?.history||[]).filter(e=>e.case_id===row.case_id);
@@ -130,7 +131,7 @@
     window.AgentTestBrowser.loadReferences(new URL('case-references.json',new URL(document.body.dataset.reviewAssets||'./',document.baseURI)),lastRender[1].identity,refreshBrowser);
     if(!caseBrowser){
       caseBrowser=new window.AgentTestBrowser.ResultBrowser({root:browserRoot,controls:filters,groupBy:r=>[r.module||'用例',family(r)],release:releaseCard,
-        detail:reportDetail,refreshDetail:(row,tab,slot)=>{if(tab==='overview'){slot.querySelector('[data-rb-current-reason]').textContent=row.reason||'未记录判定原因';const blocks=slot.querySelectorAll('.rb-meta-block');if(blocks[0])blocks[0].innerHTML='<h3>执行信息</h3>'+reportExecutionFields(row);const info=blocks[1];if(info)info.innerHTML='<h3>用例信息</h3>'+window.AgentTestBrowser.fields([['用例编号',row.case_id],...window.AgentTestBrowser.referencePairs(row),['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]]);attachEvidence(row,slot);}else if(tab==='history')reportDetail(row,tab,slot);},
+        detail:reportDetail,refreshDetail:(row,tab,slot)=>{if(tab==='overview'){slot.querySelector('[data-rb-current-reason]').textContent=verdict(row)||'未记录判定原因';const blocks=slot.querySelectorAll('.rb-meta-block');if(blocks[0])blocks[0].innerHTML='<h3>执行信息</h3>'+reportExecutionFields(row);const info=blocks[1];if(info)info.innerHTML='<h3>用例信息</h3>'+window.AgentTestBrowser.fields([['用例编号',row.case_id],...window.AgentTestBrowser.referencePairs(row),['所属模块',row.module],['优先级',row.priority],['失败分类',row.failure_categories?.length?row.failure_categories:['—']]]);attachEvidence(row,slot);}else if(tab==='history')reportDetail(row,tab,slot);},
         statusControl:r=>window.AgentReviewControls?.select(r,{disabled:!!lastRender?.[2]&&lastRender[2].current_actor.role!=='reviewer'}),
         onSelect:id=>{const url=new URL(location.href);url.hash=id?'#'+protocol.anchor(rows.find(r=>r.case_id===id)):'';history.replaceState(null,'',url);}});
     }

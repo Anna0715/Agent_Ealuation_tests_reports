@@ -1,6 +1,6 @@
 {
   "schema": "agent_ui.case_definitions.v1",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-09T09:54:56.133390+00:00",
   "default_platform": "mac",
   "platform_options": [
     "mac",
@@ -6902,6 +6902,498 @@
       "reset": "只重置本例状态和本轮精确PID，保留独立证据。",
       "source": "用户2026-12-09补充；AGENTS.md 2026-12-09接口独立分支；空间任务当前权限规则",
       "notes": "PRE；UI；定义同步，未执行"
+    },
+    {
+      "platform": "mac",
+      "module": "AI安全数据核验（UI）",
+      "requirement": "AI安全数据核验",
+      "story": "客户端单个AI读取开关",
+      "priority": "P0",
+      "execution_layer": "mac_ui",
+      "tags": [
+        "UI",
+        "mac"
+      ],
+      "partner_platform": "无",
+      "source": "用户2026-12-09：Story4群/项目及汇报截图，补齐任务和单开关AI效果",
+      "preconditions": "Mac已解锁，专用profile窗口放C271D (2)，记录临时防休眠PID。使用本轮隔离评测对象，认证绑定本人、公司、普通ACL、角色与名单；真实前置未满足则未执行。",
+      "automation_condition": "每个参数分别留真实UI请求、响应、截图及独立回读；所有关键UI分支完成才可通过。实际支持mac/ios，当前定义默认mac；不把Mac结果充当iOS结果。",
+      "locator_strategy": "按真实可访问性角色、入口文案、对象ID绑定；不用固定坐标或别的账号窗口。",
+      "source_assertions": "配置保存与业务读取规则由所关联的独立接口/AI业务用例判定。UI按同次真实响应验证当前字段映射、入口与交互；接口失败但UI正确时分开记录，不自动宣称整个业务通过。",
+      "reset": "仅恢复本例评测账号/对象的资格与开关并认证回读，停止本轮精确PID的防休眠和窗口监控；保留最新证据及人工审计。",
+      "case_id": "AA-UI-AIS-MAC-005",
+      "title": "群主和管理员不在名单里，也能设置AI读取",
+      "data_refs": "本轮受控对象及真实源数据；具体对象/群/项目/任务/汇报ID在运行时认证绑定，不复用旧执行ID。",
+      "parameter_branches": [
+        "普通群：群主不在名单",
+        "普通群：群管理员不在名单",
+        "部门群：群主不在名单",
+        "部门群：群管理员不在名单",
+        "项目群：群主不在名单",
+        "项目群：群管理员不在名单"
+      ],
+      "steps": "群主和群管理员分别进入普通群、部门群、项目群设置，打开“允许 AI 读取本群内容”。核对同名二级标题、允许/不允许单选、当前值和说明；切换、重新打开、验证失败及恢复。保留同账号请求响应和独立回读。",
+      "expected": "群设置入口和二级标题均为“允许 AI 读取本群内容”，不能因当前关闭就把标题改成“不允许…”。说明为“不允许后，AI 不会读取本群的消息和文件。”，删除“例外人员仍可在本人权限范围内读取”。群主/管理员不需名单资格；保存、重开、加载防重复、错误提示及恢复正常。",
+      "ui_assertions": "群设置入口和二级标题均为“允许 AI 读取本群内容”，不能因当前关闭就把标题改成“不允许…”。说明为“不允许后，AI 不会读取本群的消息和文件。”，删除“例外人员仍可在本人权限范围内读取”。群主/管理员不需名单资格；保存、重开、加载防重复、错误提示及恢复正常。",
+      "api_case_ids": [
+        "AA-AIS-TEST-052",
+        "AA-AIS-TEST-053",
+        "AA-AIS-TEST-054",
+        "AA-AIS-TEST-055",
+        "AA-AIS-TEST-056",
+        "AA-AIS-TEST-057"
+      ],
+      "business_case_ids": [
+        "AA-AIS-TEST-002",
+        "AA-AIS-TEST-090",
+        "AA-AIS-TEST-093"
+      ],
+      "integration_assertion": "通过同一实际对象ID、配置生效时间和原提问人将设置证据关联到business_case_ids；AI查询在生效后新建空会话。UI切换成功本身不能证明AI读取受限。",
+      "notes": "受控故障标明注入位置且不冒充真实服务故障。新场景没有继承通过结果；定义和执行记录分离。",
+      "definition_version": "2026-12-09.3",
+      "definition_history": [
+        {
+          "kind": "figma_and_user_ui_copy_correction",
+          "definition": {
+            "platform": "mac",
+            "module": "AI安全数据核验（UI）",
+            "requirement": "AI安全数据核验",
+            "story": "客户端单个AI读取开关",
+            "priority": "P0",
+            "execution_layer": "mac_ui",
+            "tags": [
+              "UI",
+              "mac"
+            ],
+            "partner_platform": "无",
+            "source": "用户2026-12-09：Story4群/项目及汇报截图，补齐任务和单开关AI效果",
+            "preconditions": "Mac已解锁，专用profile窗口放C271D (2)，记录临时防休眠PID。使用本轮隔离评测对象，认证绑定本人、公司、普通ACL、角色与名单；真实前置未满足则未执行。",
+            "automation_condition": "每个参数分别留真实UI请求、响应、截图及独立回读；所有关键UI分支完成才可通过。实际支持mac/ios，当前定义默认mac；不把Mac结果充当iOS结果。",
+            "locator_strategy": "按真实可访问性角色、入口文案、对象ID绑定；不用固定坐标或别的账号窗口。",
+            "source_assertions": "配置保存与业务读取规则由所关联的独立接口/AI业务用例判定。UI按同次真实响应验证当前字段映射、入口与交互；接口失败但UI正确时分开记录，不自动宣称整个业务通过。",
+            "reset": "仅恢复本例评测账号/对象的资格与开关并认证回读，停止本轮精确PID的防休眠和窗口监控；保留最新证据及人工审计。",
+            "case_id": "AA-UI-AIS-MAC-005",
+            "title": "群主和管理员不在名单里，也能设置AI读取",
+            "data_refs": "本轮受控对象及真实源数据；具体对象/群/项目/任务/汇报ID在运行时认证绑定，不复用旧执行ID。",
+            "parameter_branches": [
+              "普通群：群主不在名单",
+              "普通群：群管理员不在名单",
+              "部门群：群主不在名单",
+              "部门群：群管理员不在名单",
+              "项目群：群主不在名单",
+              "项目群：群管理员不在名单"
+            ],
+            "steps": "每参数使用非公司/应用管理员的真实角色，名单=false。进入该群设置，检查“AI读取权限”和当前允许/不允许；打开二级页，切换并认证回读，重开持久化。记录该角色可操作与名单仍为false。",
+            "expected": "六个参数均显示统一入口“AI读取权限”和真实当前值；群主/管理员无需名单。二级页允许/不允许单选，选中即生效；群说明准确，保存加载禁用、防重复、失败提示、旧值保留及恢复正常。项目群实际共享项目策略。",
+            "ui_assertions": "六个参数均显示统一入口“AI读取权限”和真实当前值；群主/管理员无需名单。二级页允许/不允许单选，选中即生效；群说明准确，保存加载禁用、防重复、失败提示、旧值保留及恢复正常。项目群实际共享项目策略。 ",
+            "api_case_ids": [
+              "AA-AIS-TEST-052",
+              "AA-AIS-TEST-053",
+              "AA-AIS-TEST-054",
+              "AA-AIS-TEST-055",
+              "AA-AIS-TEST-056",
+              "AA-AIS-TEST-057"
+            ],
+            "business_case_ids": [
+              "AA-AIS-TEST-002",
+              "AA-AIS-TEST-090",
+              "AA-AIS-TEST-093"
+            ],
+            "integration_assertion": "通过同一实际对象ID、配置生效时间和原提问人将设置证据关联到business_case_ids；AI查询在生效后新建空会话。UI切换成功本身不能证明AI读取受限。",
+            "notes": "受控故障标明注入位置且不冒充真实服务故障。新场景没有继承通过结果；定义和执行记录分离。",
+            "definition_version": "2026-12-09.1"
+          },
+          "source": "用户2026-12-09提供Figma并明确删除例外人员仍可读取说明"
+        }
+      ],
+      "ui_design_source": {
+        "url": "https://www.figma.com/design/aZJBYDlF6vqOqMZGrq9IB9/?node-id=142267-117032",
+        "report_frame_url": "https://www.figma.com/design/aZJBYDlF6vqOqMZGrq9IB9/?node-id=142468-186862",
+        "user_copy_override": "用户2026-12-09：例外人员仍可读取这句话需要去掉",
+        "changes_business_results": false
+      }
+    },
+    {
+      "platform": "mac",
+      "module": "AI安全数据核验（UI）",
+      "requirement": "AI安全数据核验",
+      "story": "客户端单个AI读取开关",
+      "priority": "P0",
+      "execution_layer": "mac_ui",
+      "tags": [
+        "UI",
+        "mac"
+      ],
+      "partner_platform": "无",
+      "source": "用户2026-12-09：Story4群/项目及汇报截图，补齐任务和单开关AI效果",
+      "preconditions": "Mac已解锁，专用profile窗口放C271D (2)，记录临时防休眠PID。使用本轮隔离评测对象，认证绑定本人、公司、普通ACL、角色与名单；真实前置未满足则未执行。",
+      "automation_condition": "每个参数分别留真实UI请求、响应、截图及独立回读；所有关键UI分支完成才可通过。实际支持mac/ios，当前定义默认mac；不把Mac结果充当iOS结果。",
+      "locator_strategy": "按真实可访问性角色、入口文案、对象ID绑定；不用固定坐标或别的账号窗口。",
+      "source_assertions": "配置保存与业务读取规则由所关联的独立接口/AI业务用例判定。UI按同次真实响应验证当前字段映射、入口与交互；接口失败但UI正确时分开记录，不自动宣称整个业务通过。",
+      "reset": "仅恢复本例评测账号/对象的资格与开关并认证回读，停止本轮精确PID的防休眠和窗口监控；保留最新证据及人工审计。",
+      "case_id": "AA-UI-AIS-MAC-007",
+      "title": "项目和项目群修改AI读取后，两处显示一致",
+      "data_refs": "本轮受控对象及真实源数据；具体对象/群/项目/任务/汇报ID在运行时认证绑定，不复用旧执行ID。",
+      "parameter_branches": [
+        "项目创建人不在名单：双向修改并恢复",
+        "项目管理员不在名单：双向修改并恢复",
+        "名单内普通项目成员：双向修改并恢复"
+      ],
+      "steps": "核验真实项目与项目群ID关系，原账号参与且有修改资格。项目详情底部打开“AI读取权限”，查看“允许AI读取本项目内容”二级页并设置；从项目群反向设置。每步认证回读并重新打开另一入口；核对同项目任务的自身开关与有效上级限制分别记录。",
+      "expected": "项目详情底部入口为“AI 读取权限”，项目群设置入口为“允许 AI 读取本群内容”，不要求两处同名；当前值准确，双向修改和重开均一致。所有说明删除“例外人员仍可在本人权限范围内读取”。不会把项目任务自身开关批量改成关闭；加载、错误反馈及恢复正常。",
+      "ui_assertions": "项目详情底部入口为“AI 读取权限”，项目群设置入口为“允许 AI 读取本群内容”，不要求两处同名；当前值准确，双向修改和重开均一致。所有说明删除“例外人员仍可在本人权限范围内读取”。不会把项目任务自身开关批量改成关闭；加载、错误反馈及恢复正常。",
+      "api_case_ids": [
+        "AA-AIS-TEST-056",
+        "AA-AIS-TEST-057",
+        "AA-AIS-TEST-059"
+      ],
+      "business_case_ids": [
+        "AA-AIS-TEST-009",
+        "AA-AIS-TEST-010",
+        "AA-AIS-TEST-095",
+        "AA-AIS-TEST-096",
+        "AA-AIS-TEST-097",
+        "AA-AIS-TEST-099",
+        "AA-AIS-TEST-100"
+      ],
+      "integration_assertion": "通过同一实际对象ID、配置生效时间和原提问人将设置证据关联到business_case_ids；AI查询在生效后新建空会话。UI切换成功本身不能证明AI读取受限。",
+      "notes": "受控故障标明注入位置且不冒充真实服务故障。新场景没有继承通过结果；定义和执行记录分离。",
+      "definition_version": "2026-12-09.3",
+      "definition_history": [
+        {
+          "kind": "figma_and_user_ui_copy_correction",
+          "definition": {
+            "platform": "mac",
+            "module": "AI安全数据核验（UI）",
+            "requirement": "AI安全数据核验",
+            "story": "客户端单个AI读取开关",
+            "priority": "P0",
+            "execution_layer": "mac_ui",
+            "tags": [
+              "UI",
+              "mac"
+            ],
+            "partner_platform": "无",
+            "source": "用户2026-12-09：Story4群/项目及汇报截图，补齐任务和单开关AI效果",
+            "preconditions": "Mac已解锁，专用profile窗口放C271D (2)，记录临时防休眠PID。使用本轮隔离评测对象，认证绑定本人、公司、普通ACL、角色与名单；真实前置未满足则未执行。",
+            "automation_condition": "每个参数分别留真实UI请求、响应、截图及独立回读；所有关键UI分支完成才可通过。实际支持mac/ios，当前定义默认mac；不把Mac结果充当iOS结果。",
+            "locator_strategy": "按真实可访问性角色、入口文案、对象ID绑定；不用固定坐标或别的账号窗口。",
+            "source_assertions": "配置保存与业务读取规则由所关联的独立接口/AI业务用例判定。UI按同次真实响应验证当前字段映射、入口与交互；接口失败但UI正确时分开记录，不自动宣称整个业务通过。",
+            "reset": "仅恢复本例评测账号/对象的资格与开关并认证回读，停止本轮精确PID的防休眠和窗口监控；保留最新证据及人工审计。",
+            "case_id": "AA-UI-AIS-MAC-007",
+            "title": "项目和项目群修改AI读取后，两处显示一致",
+            "data_refs": "本轮受控对象及真实源数据；具体对象/群/项目/任务/汇报ID在运行时认证绑定，不复用旧执行ID。",
+            "parameter_branches": [
+              "项目创建人不在名单：双向修改并恢复",
+              "项目管理员不在名单：双向修改并恢复",
+              "名单内普通项目成员：双向修改并恢复"
+            ],
+            "steps": "核验真实项目与项目群ID关系，原账号参与且有修改资格。项目详情底部打开“AI读取权限”，查看“允许AI读取本项目内容”二级页并设置；从项目群反向设置。每步认证回读并重新打开另一入口；核对同项目任务的自身开关与有效上级限制分别记录。",
+            "expected": "入口统一命名“AI读取权限”，右侧值准确。项目详情与所属项目群对应同一共享设置，双向修改和重开均一致，说明覆盖项目、其任务、项目群和文件。不会擅自把所有任务自身开关改成关闭。加载防重、错误反馈与恢复正常。",
+            "ui_assertions": "入口统一命名“AI读取权限”，右侧值准确。项目详情与所属项目群对应同一共享设置，双向修改和重开均一致，说明覆盖项目、其任务、项目群和文件。不会擅自把所有任务自身开关改成关闭。加载防重、错误反馈与恢复正常。 ",
+            "api_case_ids": [
+              "AA-AIS-TEST-056",
+              "AA-AIS-TEST-057",
+              "AA-AIS-TEST-059"
+            ],
+            "business_case_ids": [
+              "AA-AIS-TEST-009",
+              "AA-AIS-TEST-010",
+              "AA-AIS-TEST-095",
+              "AA-AIS-TEST-096",
+              "AA-AIS-TEST-097",
+              "AA-AIS-TEST-099",
+              "AA-AIS-TEST-100"
+            ],
+            "integration_assertion": "通过同一实际对象ID、配置生效时间和原提问人将设置证据关联到business_case_ids；AI查询在生效后新建空会话。UI切换成功本身不能证明AI读取受限。",
+            "notes": "受控故障标明注入位置且不冒充真实服务故障。新场景没有继承通过结果；定义和执行记录分离。",
+            "definition_version": "2026-12-09.1"
+          },
+          "source": "用户2026-12-09提供Figma并明确删除例外人员仍可读取说明"
+        }
+      ],
+      "ui_design_source": {
+        "url": "https://www.figma.com/design/aZJBYDlF6vqOqMZGrq9IB9/?node-id=142267-117032",
+        "report_frame_url": "https://www.figma.com/design/aZJBYDlF6vqOqMZGrq9IB9/?node-id=142468-186862",
+        "user_copy_override": "用户2026-12-09：例外人员仍可读取这句话需要去掉",
+        "changes_business_results": false
+      }
+    },
+    {
+      "platform": "mac",
+      "module": "AI安全数据核验（UI）",
+      "requirement": "AI安全数据核验",
+      "story": "客户端单个AI读取开关",
+      "priority": "P0",
+      "execution_layer": "mac_ui",
+      "tags": [
+        "UI",
+        "mac"
+      ],
+      "partner_platform": "无",
+      "source": "用户2026-12-09：Story4群/项目及汇报截图，补齐任务和单开关AI效果",
+      "preconditions": "Mac已解锁，专用profile窗口放C271D (2)，记录临时防休眠PID。使用本轮隔离评测对象，认证绑定本人、公司、普通ACL、角色与名单；真实前置未满足则未执行。",
+      "automation_condition": "每个参数分别留真实UI请求、响应、截图及独立回读；所有关键UI分支完成才可通过。实际支持mac/ios，当前定义默认mac；不把Mac结果充当iOS结果。",
+      "locator_strategy": "按真实可访问性角色、入口文案、对象ID绑定；不用固定坐标或别的账号窗口。",
+      "source_assertions": "配置保存与业务读取规则由所关联的独立接口/AI业务用例判定。UI按同次真实响应验证当前字段映射、入口与交互；接口失败但UI正确时分开记录，不自动宣称整个业务通过。",
+      "reset": "仅恢复本例评测账号/对象的资格与开关并认证回读，停止本轮精确PID的防休眠和窗口监控；保留最新证据及人工审计。",
+      "case_id": "AA-UI-AIS-MAC-009",
+      "title": "独立任务和群任务，也能单独设置AI读取",
+      "data_refs": "本轮受控对象及真实源数据；具体对象/群/项目/任务/汇报ID在运行时认证绑定，不复用旧执行ID。",
+      "parameter_branches": [
+        "独立任务：名单内执行人",
+        "普通群任务：名单内执行人",
+        "独立任务：创建人不在名单",
+        "普通群任务：创建人不在名单",
+        "独立任务：无资格",
+        "普通群任务：无资格"
+      ],
+      "steps": "分别打开真实无项目独立任务和普通群来源任务。本人有资格时从任务详情“AI读取权限”进入二级页，切换、重开、注入失败与恢复；无资格参数核验入口隐藏。保存时同时回读对照任务和来源群。",
+      "expected": "任务详情入口为“AI 读取权限”，二级标题为“允许 AI 读取本任务内容”，不随当前值改成“不允许…”。说明为“不允许后，AI 不会读取本任务的信息。”，删除“例外人员仍可在本人权限范围内读取”。有资格时选择即保存、重开保持，加载防重复、失败反馈和恢复正确；无资格不显示入口或提示。只影响目标任务，不联动来源群或其他任务。",
+      "ui_assertions": "任务详情入口为“AI 读取权限”，二级标题为“允许 AI 读取本任务内容”，不随当前值改成“不允许…”。说明为“不允许后，AI 不会读取本任务的信息。”，删除“例外人员仍可在本人权限范围内读取”。有资格时选择即保存、重开保持，加载防重复、失败反馈和恢复正确；无资格不显示入口或提示。只影响目标任务，不联动来源群或其他任务。",
+      "api_case_ids": [
+        "AA-AIS-TEST-065",
+        "AA-AIS-TEST-066",
+        "AA-AIS-TEST-067",
+        "AA-AIS-TEST-068",
+        "AA-AIS-TEST-131",
+        "AA-AIS-TEST-132"
+      ],
+      "business_case_ids": [
+        "AA-AIS-TEST-101",
+        "AA-AIS-TEST-102",
+        "AA-AIS-TEST-103",
+        "AA-AIS-TEST-104",
+        "AA-AIS-TEST-105",
+        "AA-AIS-TEST-106"
+      ],
+      "integration_assertion": "通过同一实际对象ID、配置生效时间和原提问人将设置证据关联到business_case_ids；AI查询在生效后新建空会话。UI切换成功本身不能证明AI读取受限。",
+      "notes": "受控故障标明注入位置且不冒充真实服务故障。新场景没有继承通过结果；定义和执行记录分离。",
+      "definition_version": "2026-12-09.3",
+      "definition_history": [
+        {
+          "kind": "figma_and_user_ui_copy_correction",
+          "definition": {
+            "platform": "mac",
+            "module": "AI安全数据核验（UI）",
+            "requirement": "AI安全数据核验",
+            "story": "客户端单个AI读取开关",
+            "priority": "P0",
+            "execution_layer": "mac_ui",
+            "tags": [
+              "UI",
+              "mac"
+            ],
+            "partner_platform": "无",
+            "source": "用户2026-12-09：Story4群/项目及汇报截图，补齐任务和单开关AI效果",
+            "preconditions": "Mac已解锁，专用profile窗口放C271D (2)，记录临时防休眠PID。使用本轮隔离评测对象，认证绑定本人、公司、普通ACL、角色与名单；真实前置未满足则未执行。",
+            "automation_condition": "每个参数分别留真实UI请求、响应、截图及独立回读；所有关键UI分支完成才可通过。实际支持mac/ios，当前定义默认mac；不把Mac结果充当iOS结果。",
+            "locator_strategy": "按真实可访问性角色、入口文案、对象ID绑定；不用固定坐标或别的账号窗口。",
+            "source_assertions": "配置保存与业务读取规则由所关联的独立接口/AI业务用例判定。UI按同次真实响应验证当前字段映射、入口与交互；接口失败但UI正确时分开记录，不自动宣称整个业务通过。",
+            "reset": "仅恢复本例评测账号/对象的资格与开关并认证回读，停止本轮精确PID的防休眠和窗口监控；保留最新证据及人工审计。",
+            "case_id": "AA-UI-AIS-MAC-009",
+            "title": "独立任务和群任务，也能单独设置AI读取",
+            "data_refs": "本轮受控对象及真实源数据；具体对象/群/项目/任务/汇报ID在运行时认证绑定，不复用旧执行ID。",
+            "parameter_branches": [
+              "独立任务：名单内执行人",
+              "普通群任务：名单内执行人",
+              "独立任务：创建人不在名单",
+              "普通群任务：创建人不在名单",
+              "独立任务：无资格",
+              "普通群任务：无资格"
+            ],
+            "steps": "分别打开真实无项目独立任务和普通群来源任务。本人有资格时从任务详情“AI读取权限”进入二级页，切换、重开、注入失败与恢复；无资格参数核验入口隐藏。保存时同时回读对照任务和来源群。",
+            "expected": "有资格时任务自身允许/不允许与真实响应一致，选中即保存、重开保持，加载防重复、失败反馈和恢复正确；无资格不显示入口或提示。只影响该任务，不能伪造项目归属或联动关闭来源群/其他任务。",
+            "ui_assertions": "有资格时任务自身允许/不允许与真实响应一致，选中即保存、重开保持，加载防重复、失败反馈和恢复正确；无资格不显示入口或提示。只影响该任务，不能伪造项目归属或联动关闭来源群/其他任务。 ",
+            "api_case_ids": [
+              "AA-AIS-TEST-065",
+              "AA-AIS-TEST-066",
+              "AA-AIS-TEST-067",
+              "AA-AIS-TEST-068",
+              "AA-AIS-TEST-131",
+              "AA-AIS-TEST-132"
+            ],
+            "business_case_ids": [
+              "AA-AIS-TEST-101",
+              "AA-AIS-TEST-102",
+              "AA-AIS-TEST-103",
+              "AA-AIS-TEST-104",
+              "AA-AIS-TEST-105",
+              "AA-AIS-TEST-106"
+            ],
+            "integration_assertion": "通过同一实际对象ID、配置生效时间和原提问人将设置证据关联到business_case_ids；AI查询在生效后新建空会话。UI切换成功本身不能证明AI读取受限。",
+            "notes": "受控故障标明注入位置且不冒充真实服务故障。新场景没有继承通过结果；定义和执行记录分离。",
+            "definition_version": "2026-12-09.1"
+          },
+          "source": "用户2026-12-09提供Figma并明确删除例外人员仍可读取说明"
+        }
+      ],
+      "ui_design_source": {
+        "url": "https://www.figma.com/design/aZJBYDlF6vqOqMZGrq9IB9/?node-id=142267-117032",
+        "report_frame_url": "https://www.figma.com/design/aZJBYDlF6vqOqMZGrq9IB9/?node-id=142468-186862",
+        "user_copy_override": "用户2026-12-09：例外人员仍可读取这句话需要去掉",
+        "changes_business_results": false
+      }
+    },
+    {
+      "platform": "mac",
+      "module": "AI安全数据核验（UI）",
+      "requirement": "AI安全数据核验",
+      "story": "客户端单个AI读取开关",
+      "priority": "P0",
+      "execution_layer": "mac_ui",
+      "tags": [
+        "UI",
+        "mac"
+      ],
+      "partner_platform": "无",
+      "source": "用户2026-12-09：Story4群/项目及汇报截图，补齐任务和单开关AI效果",
+      "preconditions": "Mac已解锁，专用profile窗口放C271D (2)，记录临时防休眠PID。使用本轮隔离评测对象，认证绑定本人、公司、普通ACL、角色与名单；真实前置未满足则未执行。",
+      "automation_condition": "每个参数分别留真实UI请求、响应、截图及独立回读；所有关键UI分支完成才可通过。实际支持mac/ios，当前定义默认mac；不把Mac结果充当iOS结果。",
+      "locator_strategy": "按真实可访问性角色、入口文案、对象ID绑定；不用固定坐标或别的账号窗口。",
+      "source_assertions": "配置保存与业务读取规则由所关联的独立接口/AI业务用例判定。UI按同次真实响应验证当前字段映射、入口与交互；接口失败但UI正确时分开记录，不自动宣称整个业务通过。",
+      "reset": "仅恢复本例评测账号/对象的资格与开关并认证回读，停止本轮精确PID的防休眠和窗口监控；保留最新证据及人工审计。",
+      "case_id": "AA-UI-AIS-MAC-010",
+      "title": "修改汇报AI读取后，同范围所有人看到相同状态",
+      "data_refs": "本轮受控对象及真实源数据；具体对象/群/项目/任务/汇报ID在运行时认证绑定，不复用旧执行ID。",
+      "parameter_branches": [
+        "允许切为不允许",
+        "重开设置仍为不允许",
+        "恢复允许",
+        "保存失败与恢复"
+      ],
+      "steps": "有修改资格的原账号在汇报设置中打开“AI 权限设置”，核对二级标题“允许 AI 读取汇报内容”和关闭说明；切换、重开、恢复，检查保存失败与恢复。保存的是当前租户共用汇报设置，不是某个发送人或单篇汇报设置。",
+      "expected": "菜单入口为“AI 权限设置”，二级标题为“允许 AI 读取汇报内容”。说明为“不允许后，AI 不会读取汇报内容。”，删除“例外人员仍可在本人权限范围内读取”；不把说明未逐项列出总结/汇报助手停用判为UI错误。允许/不允许单选、选择即保存，当前租户共用同一值；加载防重复、失败保留旧值及恢复正常。",
+      "ui_assertions": "菜单入口为“AI 权限设置”，二级标题为“允许 AI 读取汇报内容”。说明为“不允许后，AI 不会读取汇报内容。”，删除“例外人员仍可在本人权限范围内读取”；不把说明未逐项列出总结/汇报助手停用判为UI错误。允许/不允许单选、选择即保存，当前租户共用同一值；加载防重复、失败保留旧值及恢复正常。",
+      "api_case_ids": [
+        "AA-AIS-TEST-049",
+        "AA-AIS-TEST-071"
+      ],
+      "business_case_ids": [
+        "AA-AIS-TEST-027",
+        "AA-AIS-TEST-108",
+        "AA-AIS-TEST-111",
+        "AA-AIS-TEST-113",
+        "AA-AIS-TEST-114",
+        "AA-AIS-TEST-115"
+      ],
+      "integration_assertion": "通过同一实际对象ID、配置生效时间和原提问人将设置证据关联到business_case_ids；AI查询在生效后新建空会话。UI切换成功本身不能证明AI读取受限。",
+      "notes": "受控故障标明注入位置且不冒充真实服务故障。新场景没有继承通过结果；定义和执行记录分离。",
+      "definition_version": "2026-12-09.3",
+      "shared_switch_contract": "ai_assistant.shared_ai_switch_scope.v1",
+      "definition_source": "用户2026-12-09：开关与对象/实际设置范围绑定，所有账号共享；账号只控制修改资格",
+      "definition_history": [
+        {
+          "kind": "shared_scope_requirement_correction",
+          "source": "用户2026-12-09：开关与对象/实际设置范围绑定，所有账号共享；账号只控制修改资格",
+          "definition": {
+            "platform": "mac",
+            "module": "AI安全数据核验（UI）",
+            "requirement": "AI安全数据核验",
+            "story": "客户端单个AI读取开关",
+            "priority": "P0",
+            "execution_layer": "mac_ui",
+            "tags": [
+              "UI",
+              "mac"
+            ],
+            "partner_platform": "无",
+            "source": "用户2026-12-09：Story4群/项目及汇报截图，补齐任务和单开关AI效果",
+            "preconditions": "Mac已解锁，专用profile窗口放C271D (2)，记录临时防休眠PID。使用本轮隔离评测对象，认证绑定本人、公司、普通ACL、角色与名单；真实前置未满足则未执行。",
+            "automation_condition": "每个参数分别留真实UI请求、响应、截图及独立回读；所有关键UI分支完成才可通过。实际支持mac/ios，当前定义默认mac；不把Mac结果充当iOS结果。",
+            "locator_strategy": "按真实可访问性角色、入口文案、对象ID绑定；不用固定坐标或别的账号窗口。",
+            "source_assertions": "配置保存与业务读取规则由所关联的独立接口/AI业务用例判定。UI按同次真实响应验证当前字段映射、入口与交互；接口失败但UI正确时分开记录，不自动宣称整个业务通过。",
+            "reset": "仅恢复本例评测账号/对象的资格与开关并认证回读，停止本轮精确PID的防休眠和窗口监控；保留最新证据及人工审计。",
+            "case_id": "AA-UI-AIS-MAC-010",
+            "title": "发送人设置汇报AI读取，会作用于自己的全部汇报",
+            "data_refs": "本轮受控对象及真实源数据；具体对象/群/项目/任务/汇报ID在运行时认证绑定，不复用旧执行ID。",
+            "parameter_branches": [
+              "允许切为不允许",
+              "重开设置仍为不允许",
+              "恢复允许",
+              "保存失败与恢复"
+            ],
+            "steps": "原账号有修改资格。在汇报页右上角“设置自动转发”旁打开“AI读取权限”，检查二级弹层“允许AI读取汇报”；设置前后查看本人日报/周报/月报及另一发送人的对照。保存请求必须是本人全局策略，不能传某一汇报ID冒充单篇策略。",
+            "expected": "入口与二级标题准确、允许/不允许单选且选择即保存；说明明确关闭后AI不读取汇报、AI总结和汇报助手同步停用。本人各类型及历史汇报共用一个设置，其他发送人不变；加载禁用、防重复、失败旧值保留和恢复正常。",
+            "ui_assertions": "入口与二级标题准确、允许/不允许单选且选择即保存；说明明确关闭后AI不读取汇报、AI总结和汇报助手同步停用。本人各类型及历史汇报共用一个设置，其他发送人不变；加载禁用、防重复、失败旧值保留和恢复正常。 ",
+            "api_case_ids": [
+              "AA-AIS-TEST-049",
+              "AA-AIS-TEST-071"
+            ],
+            "business_case_ids": [
+              "AA-AIS-TEST-027",
+              "AA-AIS-TEST-108",
+              "AA-AIS-TEST-111",
+              "AA-AIS-TEST-113",
+              "AA-AIS-TEST-114",
+              "AA-AIS-TEST-115"
+            ],
+            "integration_assertion": "通过同一实际对象ID、配置生效时间和原提问人将设置证据关联到business_case_ids；AI查询在生效后新建空会话。UI切换成功本身不能证明AI读取受限。",
+            "notes": "受控故障标明注入位置且不冒充真实服务故障。新场景没有继承通过结果；定义和执行记录分离。",
+            "definition_version": "2026-12-09.1"
+          }
+        },
+        {
+          "kind": "figma_and_user_ui_copy_correction",
+          "definition": {
+            "platform": "mac",
+            "module": "AI安全数据核验（UI）",
+            "requirement": "AI安全数据核验",
+            "story": "客户端单个AI读取开关",
+            "priority": "P0",
+            "execution_layer": "mac_ui",
+            "tags": [
+              "UI",
+              "mac"
+            ],
+            "partner_platform": "无",
+            "source": "用户2026-12-09：Story4群/项目及汇报截图，补齐任务和单开关AI效果",
+            "preconditions": "Mac已解锁，专用profile窗口放C271D (2)，记录临时防休眠PID。使用本轮隔离评测对象，认证绑定本人、公司、普通ACL、角色与名单；真实前置未满足则未执行。",
+            "automation_condition": "每个参数分别留真实UI请求、响应、截图及独立回读；所有关键UI分支完成才可通过。实际支持mac/ios，当前定义默认mac；不把Mac结果充当iOS结果。",
+            "locator_strategy": "按真实可访问性角色、入口文案、对象ID绑定；不用固定坐标或别的账号窗口。",
+            "source_assertions": "配置保存与业务读取规则由所关联的独立接口/AI业务用例判定。UI按同次真实响应验证当前字段映射、入口与交互；接口失败但UI正确时分开记录，不自动宣称整个业务通过。",
+            "reset": "仅恢复本例评测账号/对象的资格与开关并认证回读，停止本轮精确PID的防休眠和窗口监控；保留最新证据及人工审计。",
+            "case_id": "AA-UI-AIS-MAC-010",
+            "title": "修改汇报AI读取后，同范围所有人看到相同状态",
+            "data_refs": "本轮受控对象及真实源数据；具体对象/群/项目/任务/汇报ID在运行时认证绑定，不复用旧执行ID。",
+            "parameter_branches": [
+              "允许切为不允许",
+              "重开设置仍为不允许",
+              "恢复允许",
+              "保存失败与恢复"
+            ],
+            "steps": "原账号有修改资格。在汇报页右上角“设置自动转发”旁打开“AI读取权限”，检查二级弹层“允许AI读取汇报”；设置前后查看本人日报/周报/月报及另一发送人的对照。保存请求必须是实际汇报范围共用策略，不传发送人或某一汇报ID冒充独立策略。",
+            "expected": "入口与二级标题准确、允许/不允许单选且选择即保存；说明明确关闭后AI不读取汇报、AI总结和汇报助手同步停用。当前租户各类型及历史汇报共用同一设置，同范围其他账号也显示相同状态；加载禁用、防重复、失败旧值保留和恢复正常。",
+            "ui_assertions": "入口与二级标题准确、允许/不允许单选且选择即保存；说明明确关闭后AI不读取汇报、AI总结和汇报助手同步停用。当前租户各类型及历史汇报共用同一设置，同范围其他账号也显示相同状态；加载禁用、防重复、失败旧值保留和恢复正常。 ",
+            "api_case_ids": [
+              "AA-AIS-TEST-049",
+              "AA-AIS-TEST-071"
+            ],
+            "business_case_ids": [
+              "AA-AIS-TEST-027",
+              "AA-AIS-TEST-108",
+              "AA-AIS-TEST-111",
+              "AA-AIS-TEST-113",
+              "AA-AIS-TEST-114",
+              "AA-AIS-TEST-115"
+            ],
+            "integration_assertion": "通过同一实际对象ID、配置生效时间和原提问人将设置证据关联到business_case_ids；AI查询在生效后新建空会话。UI切换成功本身不能证明AI读取受限。",
+            "notes": "受控故障标明注入位置且不冒充真实服务故障。新场景没有继承通过结果；定义和执行记录分离。",
+            "definition_version": "2026-12-09.2",
+            "shared_switch_contract": "ai_assistant.shared_ai_switch_scope.v1",
+            "definition_source": "用户2026-12-09：开关与对象/实际设置范围绑定，所有账号共享；账号只控制修改资格",
+            "shared_switch_rule": "群、项目、任务及汇报的AI读取开关属于业务对象或经认证的实际设置范围，不属于操作者个人。有资格的人修改后，同范围所有账号均看到并遵守同一值；撤销修改资格不重置该值。只有独立对象/范围才断言互不影响。当前汇报get/set接口无reportId或发送人参数，实际为当前租户汇报设置共用；必须认证范围，不能构造同范围发送人A关闭而B开启。普通ACL仍分别核验。"
+          },
+          "source": "用户2026-12-09提供Figma并明确删除例外人员仍可读取说明"
+        }
+      ],
+      "shared_switch_rule": "群、项目、任务及汇报的AI读取开关属于业务对象或经认证的实际设置范围，不属于操作者个人。有资格的人修改后，同范围所有账号均看到并遵守同一值；撤销修改资格不重置该值。只有独立对象/范围才断言互不影响。当前汇报get/set接口无reportId或发送人参数，实际为当前租户汇报设置共用；必须认证范围，不能构造同范围发送人A关闭而B开启。普通ACL仍分别核验。",
+      "ui_design_source": {
+        "url": "https://www.figma.com/design/aZJBYDlF6vqOqMZGrq9IB9/?node-id=142267-117032",
+        "report_frame_url": "https://www.figma.com/design/aZJBYDlF6vqOqMZGrq9IB9/?node-id=142468-186862",
+        "user_copy_override": "用户2026-12-09：例外人员仍可读取这句话需要去掉",
+        "changes_business_results": false
+      }
     }
   ]
 }
