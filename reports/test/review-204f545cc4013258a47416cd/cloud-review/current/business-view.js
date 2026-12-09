@@ -1,0 +1,65 @@
+/* Presentation only. Recorded answers, identities and review authority stay intact. */
+(() => {
+  'use strict';
+  const cases=new Map();
+  const caseLabel=id=>cases.get(id)?.scenario||cases.get(id)?.title||'查看用例';
+  const text=(node,value)=>{if(node&&node.textContent!==value)node.textContent=value;};
+  const hidden=node=>{if(node&&!node.hidden)node.hidden=true;};
+  const status=value=>({pass:'通过',fail:'失败',skip:'待复核',pending_qa:'待复核',pending_fix:'待修复',deferred:'延期',completed:'已完成',ok:'成功',success:'成功',failed:'失败',error:'失败',unknown:'未记录',missing_result:'未返回结果'})[value]||value;
+  const toolName=value=>{
+    if(/[\u3400-\u9fff]/.test(value))return value;
+    const action=/delete|remove/.test(value)?'删除':/create|add/.test(value)?'创建':/update|edit|modify/.test(value)?'修改':/query|search|get|list|fetch/.test(value)?'查询':'处理';
+    for(const [pattern,name]of [[/calendar|event/,'日程'],[/comment/,'评论'],[/custom.?field/,'自定义字段'],[/task/,'任务'],[/project/,'项目'],[/space/,'空间'],[/group|message|chat/,'消息'],[/report/,'汇报'],[/file|attachment/,'附件'],[/memory|preference/,'偏好'],[/automation|schedule/,'自动化任务']])if(pattern.test(value))return action+name;
+    return'工具调用';
+  };
+  const aliases={'CHAT-A':'供应商交付协调会话','CHAT-B':'合同条款讨论会话','CHAT-C':'交付资料收件会话','CHAT-D':'同名接收会话','CHAT-NO-AI':'无AI权限账号的会话','CHAT-BOT':'机器人会话','BOUNDARY-TEXT':'文字消息边界数据','BOUNDARY-MEDIA':'图片与文件边界数据','INVALIDATABLE':'可撤回、删除和编辑的消息','SELECTION-BASELINE':'已有划词支持范围','AI-ANSWER':'本次AI回答','REPORTS':'法务日报、周报和月报','OBJECT-项目':'独立项目数据','OBJECT-任务':'独立任务数据','OBJECT-子任务':'独立子任务数据',M001:'验收说明缺少签章的消息',M002:'交付清单核对消息',M003:'数据保留与删除机制讨论',M004:'周四补齐材料的承诺',M005:'上线前提说明',M006:'提到供应商问题的消息',M007:'分行列出的待确认事项',M008:'中英文交付说明',M009:'含表情的合同附件沟通',M010:'较长的交付协调说明',M011:'陈哲的跟进回复',M012:'林悦的跟进回复'};
+  function readable(value){
+    let result=String(value??'');
+    for(const key of Object.keys(aliases).sort((a,b)=>b.length-a.length))result=result.split(key).join(aliases[key]);
+    return result.replace(/\bM(\d{3})\b/g,(_,n)=>`第${Number(n)}条准备消息`).replace(/\b(?:IMG|FILE)(\d{2})\b/g,(_,n)=>`第${Number(n)}份附件`)
+      .replace(/Story\s*(\d+)/g,'需求场景 $1').replace(/session\/request\/Trace/g,'提问与执行过程').replace(/session\/request/gi,'本次提问')
+      .replace(/\bTrace\b/g,'执行过程').replace(/\bGold\b/g,'预期结果').replace(/JSON\/JSONL/g,'独立执行记录').replace(/唯一消息ID|消息ID/g,'消息来源').replace(/引用ID/g,'引用来源').replace(/对象ID/g,'来源对象')
+      .replace(/账号A/g,'提问账号').replace(/账号B/g,'消息作者账号').replace(/账号C/g,'接收账号').replace(/\b([ABC])(?=为)/g,(_,actor)=>({A:'提问账号',B:'消息作者账号',C:'接收账号'})[actor])
+      .replace(/hover/gi,'悬停').replace(/同身份业务 API|同身份API|认证业务API/g,'同一账号的业务回读');
+  }
+  function clean(){
+    document.querySelectorAll('.failure-card a.back-link[href="#failure-index"]').forEach(link=>link.remove());
+    document.querySelectorAll('section').forEach(section=>{const h=section.querySelector(':scope > h2');if(h&&/Model|Prompt|配置指纹|模型版本|模型与提示词/i.test(h.textContent))hidden(section);});
+    document.querySelectorAll('#run-label,.id-line,.tool-judgment,[data-source-digest-label]').forEach(hidden);
+    document.querySelectorAll('input[placeholder]').forEach(input=>{if(/Case ID|用例 ID|用例ID/.test(input.placeholder))input.placeholder=input.placeholder.replace(/Case ID|用例 ID|用例ID/g,'用例编号');});
+    document.querySelectorAll('.case-id-option').forEach(label=>{const input=label.querySelector('input');if(input&&!input.hasAttribute('data-case-number-option'))text(label.querySelector('span'),input.value+' · '+caseLabel(input.value));});
+    document.querySelectorAll('[data-case-status-select]').forEach(select=>select.setAttribute('aria-label','更改用例结果'));
+    const selection=document.getElementById('case-id-filter-label');if(selection){let value=selection.textContent.replace(/用例\s*ID/g,'用例编号');text(selection,value);}
+    const toggle=document.getElementById('case-id-filter-toggle');if(toggle)toggle.title='搜索和多选用例编号';
+    const title=document.getElementById('edit-title');if(title&&/^AA-/.test(title.textContent)){const id=title.textContent.split(/\s*[·|]\s*/)[0];text(title,caseLabel(id)+' · 人工复核');}
+    document.querySelectorAll('.failure-stats > span').forEach(span=>{const first=span.firstChild;if(first?.nodeType===3&&/Trace|Run|Harness/.test(first.textContent))first.textContent=first.textContent.replace(/Trace|Run|Harness/g,'执行证据');});
+    document.querySelectorAll('.tool-duration').forEach(cell=>{const first=cell.firstChild;if(first?.nodeType===3&&first.textContent.includes('Trace'))first.textContent=first.textContent.replace('Trace','记录');});
+    document.querySelectorAll('details').forEach(detail=>{if(detail.closest('.ui-api-response-evidence')){detail.hidden=false;return;}if(detail.closest('.answer-box')||detail.querySelector('.answer-box,.failure-turn,.tool-timing-table'))return;const summary=detail.querySelector(':scope > summary');if(!summary)return;if(detail.querySelector('pre')||/Prompt|Harness|Skill|Trace|原始.*(?:JSON|数据)|认证.*(?:Run|请求)/i.test(summary.textContent))hidden(detail);});
+    document.querySelectorAll('table').forEach(table=>{
+      const headers=[...table.querySelectorAll('thead tr:first-child > th')];if(!headers.length)return;
+      const technical=/^(?:suite|parentSuite|gate|模型|Model|Prompt|Trace|Harness|Seq|Run|Skill|参数摘要|工具参数|Session|Request|会话ID|请求ID|版本指纹|源码)/i;
+      headers.filter(h=>/^(?:Case(?:\s*ID)?|用例\s*ID)$/.test(h.textContent.trim())).forEach(h=>text(h,'用例编号'));
+      const hiddenColumns=headers.flatMap((h,i)=>technical.test(h.textContent.trim())?[i]:[]);
+      for(const row of table.rows)for(const index of hiddenColumns)if(row.cells[index])hidden(row.cells[index]);
+      const scenarioIndex=headers.findIndex(h=>h.textContent.trim()==='场景');
+      if(scenarioIndex>=0)for(const row of table.querySelectorAll('tbody tr')){
+        const id=row.dataset.caseId||row.dataset.indexCase,record=cases.get(id),cell=row.cells[scenarioIndex];
+        if(record&&cell&&!cell.querySelector('a')){const link=document.createElement('a');link.href='#failure-'+(record.source_environment||record.report?.environment||document.body.dataset.reportEnvironment)+'-'+id;link.textContent=record.scenario||record.title||'查看用例';cell.replaceChildren(link);}
+      }
+      const toolIndex=headers.findIndex(h=>h.textContent.trim()==='工具'),statusIndex=headers.findIndex(h=>h.textContent.trim()==='状态');
+      for(const row of table.querySelectorAll('tbody tr')){
+        if(toolIndex>=0&&row.cells[toolIndex]){const cell=row.cells[toolIndex];if(!cell.dataset.businessTool){cell.dataset.businessTool='1';text(cell,toolName(cell.textContent.trim()));}}
+        if(toolIndex>=0&&statusIndex>=0&&row.cells[statusIndex]){const cell=row.cells[statusIndex];text(cell,status(cell.textContent.trim()));}
+      }
+    });
+    document.querySelectorAll('code').forEach(code=>{if(!code.closest('.answer-box')&&/^(?:cs_|cm_|bar_|req_|review-|[a-f0-9]{24,}|[a-f0-9]{8}-[a-f0-9-]{27,})/i.test(code.textContent.trim()))hidden(code);});
+    const config=document.getElementById('config-state');if(config)text(config,config.textContent.replace('Supabase 项目','复核服务'));
+    document.querySelectorAll('.eyebrow,.module-eyebrow').forEach(node=>text(node,node.textContent.replace('AGENT EVALUATION','AI助手评测').replace('CASE RESULTS','用例结果').replace('MANUAL REVIEW','人工复核').replace('UI AUTOMATION','界面自动化')));
+    document.querySelectorAll('.original-ai-review > p').forEach(p=>{if(/模型|Prompt|Harness|gpt-|openai\/|sub2api\//i.test(p.textContent))hidden(p);});
+  }
+  let scheduled=false;
+  const schedule=()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;observer.disconnect();clean();observer.observe(document.body,{childList:true,subtree:true,characterData:true});});};
+  const observer=new MutationObserver(schedule);
+  window.AgentBusinessView={readable,status,registerRows:rows=>{for(const row of rows)cases.set(row.case_id,row);schedule();},clean:schedule};
+  observer.observe(document.body,{childList:true,subtree:true,characterData:true});schedule();
+})();
