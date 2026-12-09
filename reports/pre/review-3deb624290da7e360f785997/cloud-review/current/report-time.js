@@ -14,6 +14,8 @@
   }
   function range(from,to){const start=bound(from),end=bound(to,true);if(start&&end&&start>=end)throw Error('开始时间必须早于结束时间。');return {from:start,to:end};}
   const presets=days=>days==='all'?{from:'',to:''}:{from:shift(today(),1-Number(days))+'T00:00',to:shift(today(),1)+'T00:00'};
+  // An explicit historical/custom range remains intentional, including empty bounds.
+  const initialRange=params=>params.has('from')||params.has('to')?range(params.get('from'),params.get('to')):presets('1');
   function matches(report,from,to){
     const value=report.time?.generated_at_tokyo||report.generated_at;
     const at=Date.parse(value);
@@ -31,11 +33,13 @@
     if(!['test','pre'].includes(report.environment)||!/^review-[a-f0-9]{24}$/.test(report.id||''))return false;
     try{const u=new URL(report.url);return u.origin==='https://anna0715.github.io'&&new RegExp('^/Agent_Ealuation_tests_reports/reports/'+report.environment+'/(?:\\d{4}-\\d{2}-\\d{2}/(?:\\d{4}-\\d{4}|time-unknown)/)?'+report.id+'/$').test(u.pathname);}catch{return false;}
   }
-  function url(report,{review=false,section='',view='cases',caseId='',from='',to=''}={}){
+  function url(report,selection={}){
+    const {review=false,section='',view='cases',caseId='',from='',to=''}=selection;
     if(!validURL(report))throw Error('报告地址与环境不匹配。');
     const result=new URL(report.url+(review?'cloud-review/current/':''));
     result.searchParams.set('view',view);if(section)result.searchParams.set('section',section);
-    if(from)result.searchParams.set('from',from);if(to)result.searchParams.set('to',to);
+    if(Object.hasOwn(selection,'from'))result.searchParams.set('from',from||'');
+    if(Object.hasOwn(selection,'to'))result.searchParams.set('to',to||'');
     if(caseId&&report.cases.some(r=>r.case_id===caseId))result.hash='failure-'+report.environment+'-'+caseId;
     return result.href;
   }
@@ -93,7 +97,8 @@
   async function mount(parent,{env,context}){
     if(new URLSearchParams(location.search).has('inline_review'))return;
     const control=document.createElement('details');control.id='report-time-filter';control.className='report-time-filter';
-    const q=new URLSearchParams(location.search),initial=range(q.get('from')||document.body.dataset.reportHourStart||'',q.get('to')||document.body.dataset.reportHourEnd||'');
+    const q=new URLSearchParams(location.search),initial=initialRange(q);
+    let automatic=!q.has('from')&&!q.has('to');
     control.innerHTML='<summary id="report-time-toggle"><span class="report-time-wide">'+esc(label(initial.from,initial.to))+'</span><span class="report-time-narrow">时段</span><span aria-hidden="true">⌄</span></summary><div class="report-time-panel"><strong>报告时间 · 东京时间</strong><div class="report-time-inputs"><label>开始时间<input id="report-time-from" type="datetime-local" step="3600"></label><label>结束时间<input id="report-time-to" type="datetime-local" step="3600"></label></div><label class="report-time-batch">该时段报告<select id="report-time-choice"><option>正在读取报告…</option></select></label><p id="report-time-error" role="alert"></p><button type="button" id="report-time-apply">应用并打开报告</button><small>按报告生成时间筛选，包含开始时间，不包含结束时间。</small></div>';
     parent.prepend(control);const $=id=>control.querySelector('#'+id);$('report-time-from').value=initial.from;$('report-time-to').value=initial.to;
     const floating=popover($('report-time-toggle'),control.querySelector('.report-time-panel'),{isOpen:()=>control.open,setOpen:value=>{control.open=value;}});
@@ -106,9 +111,21 @@
       const id=choices.some(r=>r.id===current)?current:choices.length===1?choices[0].id:'';
       $('report-time-choice').innerHTML=options(choices,id);return {choices,selected};
     }
-    control.addEventListener('toggle',async()=>{floating.refresh();if(!control.open)return;try{await load();update();$('report-time-error').textContent='';}catch(error){$('report-time-error').textContent=error.message;}finally{floating.refresh();}});
-    for(const id of ['report-time-from','report-time-to'])$(id).addEventListener('change',()=>{try{if(reports)update();$('report-time-error').textContent='';}catch(error){$('report-time-error').textContent=error.message;}});
+    function refreshDefault(){
+      if(!automatic)return;
+      const current=presets('1');
+      $('report-time-from').value=current.from;$('report-time-to').value=current.to;
+      control.querySelector('.report-time-wide').textContent=label(current.from,current.to);
+      if(reports)update();
+    }
+    control.addEventListener('toggle',async()=>{floating.refresh();if(!control.open)return;try{refreshDefault();await load();update();$('report-time-error').textContent='';}catch(error){$('report-time-error').textContent=error.message;}finally{floating.refresh();}});
+    window.addEventListener('focus',refreshDefault);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDefault();});
+    for(const id of ['report-time-from','report-time-to']){
+      $(id).addEventListener('input',()=>{automatic=false;});
+      $(id).addEventListener('change',()=>{automatic=false;try{if(reports)update();$('report-time-error').textContent='';}catch(error){$('report-time-error').textContent=error.message;}});
+    }
     $('report-time-apply').onclick=async()=>{try{await load();const {choices,selected}=update(),id=$('report-time-choice').value,target=choices.find(r=>r.id===id);if(!target)throw Error(choices.length?'该时间段有多份报告，请选择报告批次。':'该时间段暂无对应报告。');location.assign(url(target,{...context(),...selected}));}catch(error){$('report-time-error').textContent=error.message;}};
   }
-  window.AgentReportTime={today,shift,bound,range,presets,matches,filtered,format,label,validURL,url,canonicalize,options,popover,mount};
+  window.AgentReportTime={today,shift,bound,range,presets,initialRange,matches,filtered,format,label,validURL,url,canonicalize,options,popover,mount};
 })();

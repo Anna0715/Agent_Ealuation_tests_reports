@@ -6,11 +6,9 @@
   const params=new URLSearchParams(location.search),env=params.get('env')==='pre'?'pre':'test';
   const time=window.AgentReportTime;
   document.body.dataset.reportEnvironment=env;
-  const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date());
-  const ago=(date,days)=>{const d=new Date(date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-days);return d.toISOString().slice(0,10);};
-  const initialTime=time.range(params.has('from')?params.get('from'):ago(today(),29),params.has('to')?params.get('to'):today());
+  const initialTime=time.initialRange(params);
   let start=initialTime.from,end=initialTime.to;
-  let section=params.get('section')==='attachments'?'general':params.get('section')||'',page=1,tab='cases',catalog=null,auth=null,config=null,uiDefinitions=null,caseBrowser=null,selectedCase=params.get('case')||'';
+  let section=params.get('section')==='attachments'?'general':params.get('section')==='field-updates'?'custom-fields':params.get('section')||'',page=1,tab='cases',catalog=null,auth=null,config=null,uiDefinitions=null,caseBrowser=null,selectedCase=params.get('case')||'';
   let syncing=false,syncError='',catalogReports=[],allRows=[];const snapshots=new Map();
   let reviewHost=null,caseIdFilter=null;
   const caseIds=new Set((params.get('case_ids')||'').split(',').filter(Boolean));

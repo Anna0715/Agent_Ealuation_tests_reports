@@ -3,8 +3,6 @@
   'use strict';
   const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const q=new URLSearchParams(location.search),env=q.get('env')==='pre'?'pre':'test';
-  const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date());
-  const ago=()=>{const d=new Date(today()+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-29);return d.toISOString().slice(0,10);};
   let definitions=[],page=1,browser=null,caseIdFilter=null,executedIds=new Set();
   document.body.classList.add('ui-split');
   const fields=[['preconditions','前置条件'],['data_refs','测试数据'],['steps','操作步骤'],['expected','预期结果'],['ui_assertions','界面检查'],['source_assertions','来源核验'],['automation_condition','自动化条件'],['partner_platform','协同端'],['reset','清理与重置'],['source','需求来源与页码'],['notes','备注']];
@@ -47,7 +45,8 @@
   function reset(){for(const id of ['ui-search','ui-requirement','ui-story','ui-priority','ui-condition'])$(id).value='';$('ui-platform').value='mac';if(browser)browser.status='';caseIdFilter?.reset();page=1;render();}
   function tab(executions){document.body.classList.toggle('ui-split',!executions);$('definition-pane').hidden=executions;$('execution-pane').hidden=!executions;$('tab-definitions').setAttribute('aria-selected',String(!executions));$('tab-executions').setAttribute('aria-selected',String(executions));}
   for(const e of ['test','pre']){const url=new URL(location.href);url.searchParams.set('env',e);$('env-'+e).href=url.href;$('env-'+e).setAttribute('aria-current',e===env?'page':'false');}
-  const portal=new URLSearchParams({env,from:q.has('from')?q.get('from'):ago(),to:q.has('to')?q.get('to'):today()});
+  const defaults=window.AgentReportTime.initialRange(q);
+  const portal=new URLSearchParams({env,from:defaults.from,to:defaults.to});
   $('brand').href=$('back-portal').href='index.html?'+portal;
   $('execution-range').textContent=`${env.toUpperCase()} 环境 · ${portal.get('from')||'最早'} 至 ${portal.get('to')||'最新'}。可返回报告中心调整报告日期。`;
   $('ui-scope').textContent=`${env.toUpperCase()} · 用例定义适用于对应环境，实际执行须绑定该环境客户端、账号与数据。执行结果和证据见“执行报告”；此页仅展示定义。`;
