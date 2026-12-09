@@ -55,7 +55,7 @@
   for(const id of ['ui-search','ui-platform','ui-requirement','ui-story','ui-priority','ui-condition'])$(id).addEventListener(id==='ui-search'?'input':'change',()=>{page=1;render();});
   $('reset-ui-filters').onclick=reset;$('previous-page').onclick=()=>{page--;render();};$('next-page').onclick=()=>{page++;render();};
   fetch('data/ui-cases.json',{credentials:'omit',cache:'no-store'}).then(r=>{if(!r.ok)throw Error('无法读取UI用例');return r.json();}).then(value=>{
-    if(value.schema!=='agent_ui.case_definitions.v1'||!Array.isArray(value.cases))throw Error('UI用例定义格式错误');definitions=value.cases;
+    if(value.schema!=='agent_ui.case_definitions.v1'||!Array.isArray(value.cases))throw Error('UI用例定义格式错误');definitions=window.AgentCaseScope?.rows(value.cases)||value.cases;
     for(const [id,key]of [['ui-requirement','module'],['ui-story','story']])for(const s of [...new Set(definitions.map(c=>c[key]))].sort())$(id).add(new Option(window.AgentBusinessView.readable(s),s));
     $('definition-date').textContent='定义更新 '+value.updated_at;reset();loadExecutions();
   }).catch(error=>{$('load-error').hidden=false;$('load-error').textContent=error.message;});

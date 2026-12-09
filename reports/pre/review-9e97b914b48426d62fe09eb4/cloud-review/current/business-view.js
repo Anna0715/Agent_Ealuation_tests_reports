@@ -1,7 +1,7 @@
 /* Presentation only. Recorded answers, identities and review authority stay intact. */
 (() => {
   'use strict';
-  const cases=new Map();
+  const cases=new Map(),cardCases=new Map();
   const caseLabel=id=>cases.get(id)?.scenario||cases.get(id)?.title||'查看用例';
   const text=(node,value)=>{if(node&&node.textContent!==value)node.textContent=value;};
   const hidden=node=>{if(node&&!node.hidden)node.hidden=true;};
@@ -23,6 +23,25 @@
       .replace(/hover/gi,'悬停').replace(/同身份业务 API|同身份API|认证业务API/g,'同一账号的业务回读');
   }
   function clean(){
+    for(const card of document.querySelectorAll('.failure-card')){
+      const row=cardCases.get(card.id),plain=row&&window.AgentTestBrowser?.verdict(row);
+      if(!row)continue;
+      const design=row.design_review,comparison=card.querySelector('.business-comparison');
+      if(design&&comparison&&!comparison.querySelector('.ui-design-review')){
+        const section=document.createElement('section');section.className='ui-design-review';
+        const title=document.createElement('h4');title.textContent='UI稿核对（沿用当次截图）';section.appendChild(title);
+        for(const [label,value]of [['设计和最新要求',design.expected],['当次页面',design.actual],['已纠正的旧说法',design.withdrawn_reasons?.join('；')]]){
+          if(!value)continue;const p=document.createElement('p'),b=document.createElement('b');b.textContent=label+'：';p.append(b,document.createTextNode(value));section.appendChild(p);
+        }
+        for(const source of design.sources||[]){const p=document.createElement('p'),link=document.createElement('a');link.href=source.url;link.textContent=source.label;link.target='_blank';link.rel='noopener';p.appendChild(link);section.appendChild(p);}
+        const note=document.createElement('p');note.textContent='本次只重新核对原截图和UI稿，没有重新运行用例；原始判定、执行时间和人工复核记录保留。';section.appendChild(note);comparison.prepend(section);
+      }
+      if(!plain||plain===row.reason)continue;
+      for(const [label,value]of [['缺失或差异：',plain],...(design?[['期望结果：',design.expected],['实际结果：',design.actual]]:[])]){
+        const p=[...card.querySelectorAll('.business-comparison > p')].find(p=>p.querySelector('b')?.textContent===label);
+        if(p&&p.lastChild?.textContent!==value){const b=document.createElement('b');b.textContent=label;p.replaceChildren(b,document.createTextNode(value));}
+      }
+    }
     document.querySelectorAll('.failure-card a.back-link[href="#failure-index"]').forEach(link=>link.remove());
     document.querySelectorAll('section').forEach(section=>{const h=section.querySelector(':scope > h2');if(h&&/Model|Prompt|配置指纹|模型版本|模型与提示词/i.test(h.textContent))hidden(section);});
     document.querySelectorAll('#run-label,.id-line,.tool-judgment,[data-source-digest-label]').forEach(hidden);
@@ -34,7 +53,7 @@
     const title=document.getElementById('edit-title');if(title&&/^AA-/.test(title.textContent)){const id=title.textContent.split(/\s*[·|]\s*/)[0];text(title,caseLabel(id)+' · 人工复核');}
     document.querySelectorAll('.failure-stats > span').forEach(span=>{const first=span.firstChild;if(first?.nodeType===3&&/Trace|Run|Harness/.test(first.textContent))first.textContent=first.textContent.replace(/Trace|Run|Harness/g,'执行证据');});
     document.querySelectorAll('.tool-duration').forEach(cell=>{const first=cell.firstChild;if(first?.nodeType===3&&first.textContent.includes('Trace'))first.textContent=first.textContent.replace('Trace','记录');});
-    document.querySelectorAll('details').forEach(detail=>{if(detail.closest('.answer-box')||detail.querySelector('.answer-box,.failure-turn,.tool-timing-table'))return;const summary=detail.querySelector(':scope > summary');if(!summary)return;if(detail.querySelector('pre')||/Prompt|Harness|Skill|Trace|原始.*(?:JSON|数据)|认证.*(?:Run|请求)/i.test(summary.textContent))hidden(detail);});
+    document.querySelectorAll('details').forEach(detail=>{if(detail.closest('.ui-api-response-evidence')){detail.hidden=false;return;}if(detail.closest('.answer-box')||detail.querySelector('.answer-box,.failure-turn,.tool-timing-table'))return;const summary=detail.querySelector(':scope > summary');if(!summary)return;if(detail.querySelector('pre')||/Prompt|Harness|Skill|Trace|原始.*(?:JSON|数据)|认证.*(?:Run|请求)/i.test(summary.textContent))hidden(detail);});
     document.querySelectorAll('table').forEach(table=>{
       const headers=[...table.querySelectorAll('thead tr:first-child > th')];if(!headers.length)return;
       const technical=/^(?:suite|parentSuite|gate|模型|Model|Prompt|Trace|Harness|Seq|Run|Skill|参数摘要|工具参数|Session|Request|会话ID|请求ID|版本指纹|源码)/i;
@@ -60,6 +79,6 @@
   let scheduled=false;
   const schedule=()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;observer.disconnect();clean();observer.observe(document.body,{childList:true,subtree:true,characterData:true});});};
   const observer=new MutationObserver(schedule);
-  window.AgentBusinessView={readable,status,registerRows:rows=>{for(const row of rows)cases.set(row.case_id,row);schedule();},clean:schedule};
+  window.AgentBusinessView={readable,status,registerRows:rows=>{for(const row of rows){cases.set(row.case_id,row);cardCases.set('failure-'+(row.source_environment||document.body.dataset.reportEnvironment)+'-'+row.case_id,row);}schedule();},clean:schedule};
   observer.observe(document.body,{childList:true,subtree:true,characterData:true});schedule();
 })();

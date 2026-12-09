@@ -10,7 +10,7 @@
   const ago=(date,days)=>{const d=new Date(date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-days);return d.toISOString().slice(0,10);};
   const initialTime=time.range(params.has('from')?params.get('from'):ago(today(),29),params.has('to')?params.get('to'):today());
   let start=initialTime.from,end=initialTime.to;
-  let section=params.get('section')||'',page=1,tab='cases',catalog=null,auth=null,config=null,uiDefinitions=null,caseBrowser=null,selectedCase=params.get('case')||'';
+  let section=params.get('section')==='attachments'?'general':params.get('section')||'',page=1,tab='cases',catalog=null,auth=null,config=null,uiDefinitions=null,caseBrowser=null,selectedCase=params.get('case')||'';
   let syncing=false,syncError='',catalogReports=[],allRows=[];const snapshots=new Map();
   let reviewHost=null,caseIdFilter=null;
   const caseIds=new Set((params.get('case_ids')||'').split(',').filter(Boolean));
@@ -34,9 +34,11 @@
       if(row.version>0&&(!previous||Date.parse(row.updated_at)>Date.parse(previous.updated_at)))manual.set(row.case_id,row);
     }
     for(const report of reports)for(const original of report.cases){
+      if(window.AgentCaseScope?.excluded(original))continue;
       const saved=manual.get(original.case_id),override=saved?.override;
       const restored=saved?.version>0&&override===null?(original.original_ai_review||original):original;
-      const row={...original,...restored,...(override?{status:override.business_status,reason:override.business_reason,failure_categories:override.failure_categories,reviewed:true}:{}),report};
+      const rawRow={...original,...restored,...(override?{status:override.business_status,reason:override.business_reason,failure_categories:override.failure_categories,reviewed:true}:{}),report};
+      const row=window.AgentCaseScope?.present(rawRow)||rawRow;
       const previous=chosen.get(row.case_id),at=Date.parse(row.executed_at||'')||0,priorAt=Date.parse(previous?.executed_at||'')||0;
       // A report publication / judge time never outranks a later business question.
       if(!previous||at>priorAt||(at===priorAt&&report.generated_at>previous.report.generated_at))chosen.set(row.case_id,row);
@@ -160,7 +162,8 @@
   const validOverride=o=>o===null||(o&&allowedStatuses.has(o.business_status)&&typeof o.business_reason==='string'&&Array.isArray(o.failure_categories)&&o.failure_categories.every(x=>typeof x==='string'));
   function validateSnapshot(value,report){
     if(value?.schema!=='ai_assistant.cloud_review.v1'||Object.keys(report.identity).some(k=>value.identity?.[k]!==report.identity[k])||value.current_actor?.id!==auth.userId||!['viewer','reviewer'].includes(value.current_actor?.role)||!Number.isSafeInteger(value.revision)||value.revision<0)throw Error('复核身份或版本校验失败');
-    const expected=new Set(report.cases.map(r=>r.case_id));
+    // Validate the complete original review set, including archived scope removals.
+    const expected=new Set(report.review_case_ids||report.cases.map(r=>r.case_id));
     if(!Array.isArray(value.cases)||value.cases.length!==expected.size||new Set(value.cases.map(c=>c.case_id)).size!==expected.size||value.cases.some(c=>!expected.has(c.case_id)||!Number.isSafeInteger(c.version)||c.version<0||!validOverride(c.override)))throw Error('复核用例集合校验失败');
     if(!Array.isArray(value.history)||value.history.length!==value.revision)throw Error('复核历史不完整');
     const latest=new Map();
@@ -219,6 +222,7 @@
       const fetchLocal=async name=>{const r=await fetch(name,{cache:'no-store',credentials:'omit'});if(!r.ok)throw Error('无法读取报告索引，请稍后重试。');return r.json();};
       [catalog,config,uiDefinitions]=await Promise.all([fetchLocal('data/'+env+'/catalog.json'),fetchLocal('data/'+env+'/config.json'),fetchLocal('data/ui-cases.json')]);
       if(uiDefinitions.schema!=='agent_ui.case_definitions.v1'||!Array.isArray(uiDefinitions.cases))throw Error('UI用例定义校验失败。');
+      uiDefinitions={...uiDefinitions,cases:window.AgentCaseScope?.rows(uiDefinitions.cases)||uiDefinitions.cases};
       if(catalog.environment!==env||catalog.schema!=='agent_report.portal.v1'||catalog.reports.some(r=>r.environment!==env||r.cases.some(c=>!catalog.sections.some(s=>s.id===c.section))||!time.validURL(r)))throw Error('环境或报告索引校验失败。');
       $('catalog-time').textContent='索引更新 '+new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(catalog.generated_at));
       render();
