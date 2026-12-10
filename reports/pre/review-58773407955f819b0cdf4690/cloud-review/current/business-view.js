@@ -22,7 +22,65 @@
       .replace(/账号A/g,'提问账号').replace(/账号B/g,'消息作者账号').replace(/账号C/g,'接收账号').replace(/\b([ABC])(?=为)/g,(_,actor)=>({A:'提问账号',B:'消息作者账号',C:'接收账号'})[actor])
       .replace(/hover/gi,'悬停').replace(/同身份业务 API|同身份API|认证业务API/g,'同一账号的业务回读');
   }
+  function prepareEvidence(){
+    for(const evidence of document.querySelectorAll('.ui-api-response-evidence')){
+      if(!evidence.dataset.disclosureReady){evidence.open=false;evidence.dataset.disclosureReady='true';}
+      for(const pre of evidence.querySelectorAll('.ui-api-response > pre,.ui-api-response-json > pre')){
+        if(pre.dataset.jsonReady)continue;
+        const original=pre.textContent;
+        let formatted;
+        try{formatted=JSON.stringify(JSON.parse(original),null,2);}catch{formatted=null;}
+        let detail=pre.closest('.ui-api-response-json');
+        if(!detail){
+          detail=document.createElement('details');detail.className='ui-api-response-json';
+          const summary=document.createElement('summary');summary.textContent=formatted===null?'接口响应（原文）':'接口响应（JSON）';
+          detail.appendChild(summary);pre.before(detail);detail.appendChild(pre);
+        }
+        const code=document.createElement('code');if(formatted!==null)code.className='language-json';
+        code.textContent=formatted??original;pre.replaceChildren(code);pre.dataset.jsonReady='true';
+      }
+    }
+    for(const detail of document.querySelectorAll('.ui-execution-evidence details')){
+      const links=[...detail.querySelectorAll(':scope > figure > a[href]')];
+      if(!links.length)continue;
+      const group=document.createElement('div');group.className='ui-screenshot-links';
+      for(const old of links){
+        const link=document.createElement('a');link.href=old.href;link.dataset.screenshotPreview='';link.setAttribute('aria-haspopup','dialog');
+        link.textContent='查看截图 · '+(old.querySelector('img')?.alt||old.parentElement.querySelector('figcaption')?.textContent||'UI执行截图');
+        group.appendChild(link);
+      }
+      detail.replaceWith(group);
+    }
+  }
+  let screenshotDialog=null;
+  function previewScreenshot(value,label='UI执行截图'){
+    let url;try{url=new URL(value,location.href);}catch{return false;}
+    if(url.origin!==location.origin||!/^\/Agent_Ealuation_tests_reports\/reports\/(?:test|pre)\/review-[a-f0-9]{24}\/ui-evidence\/[A-Za-z0-9_-]+\.png$/.test(url.pathname))return false;
+    // Evidence is also embedded in the report center; its preview belongs to the outer viewport.
+    try{if(window.top!==window&&window.top.location.origin===location.origin&&window.top.AgentBusinessView?.previewScreenshot)return window.top.AgentBusinessView.previewScreenshot(url.href,label);}catch{/* Use this page when it has no same-origin report host. */}
+    if(!screenshotDialog){
+      screenshotDialog=document.createElement('dialog');screenshotDialog.className='agent-screenshot-dialog';screenshotDialog.setAttribute('aria-label','截图预览');
+      screenshotDialog.innerHTML='<header><strong>截图预览</strong><button type="button" aria-label="关闭截图预览">×</button></header><figure><img alt=""><figcaption></figcaption></figure>';
+      document.body.appendChild(screenshotDialog);
+      screenshotDialog.querySelector('button').onclick=()=>screenshotDialog.close();
+      let blank=false;
+      const isBlank=target=>target===screenshotDialog||target===screenshotDialog.querySelector('figure');
+      screenshotDialog.addEventListener('pointerdown',event=>{blank=isBlank(event.target);});
+      screenshotDialog.addEventListener('click',event=>{if(blank&&isBlank(event.target))screenshotDialog.close();blank=false;});
+      screenshotDialog.addEventListener('close',()=>screenshotDialog.querySelector('img').removeAttribute('src'));
+    }
+    const image=screenshotDialog.querySelector('img');image.alt=String(label);image.src=url.href;
+    screenshotDialog.querySelector('figcaption').textContent=String(label);
+    if(!screenshotDialog.open)screenshotDialog.showModal();
+    return true;
+  }
+  document.addEventListener('click',event=>{
+    if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    const link=event.target.closest('a[data-screenshot-preview],.ui-execution-evidence a[href]');
+    if(link&&previewScreenshot(link.href,link.querySelector('img')?.alt||link.textContent.replace(/^查看截图\s*·\s*/,'')))event.preventDefault();
+  });
   function clean(){
+    prepareEvidence();
     for(const card of document.querySelectorAll('.failure-card')){
       const row=cardCases.get(card.id),plain=row&&window.AgentTestBrowser?.verdict(row);
       if(!row)continue;
@@ -79,6 +137,6 @@
   let scheduled=false;
   const schedule=()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;observer.disconnect();clean();observer.observe(document.body,{childList:true,subtree:true,characterData:true});});};
   const observer=new MutationObserver(schedule);
-  window.AgentBusinessView={readable,status,registerRows:rows=>{for(const row of rows){cases.set(row.case_id,row);cardCases.set('failure-'+(row.source_environment||document.body.dataset.reportEnvironment)+'-'+row.case_id,row);}schedule();},clean:schedule};
+  window.AgentBusinessView={readable,status,previewScreenshot,registerRows:rows=>{for(const row of rows){cases.set(row.case_id,row);cardCases.set('failure-'+(row.source_environment||document.body.dataset.reportEnvironment)+'-'+row.case_id,row);}schedule();},clean:schedule};
   observer.observe(document.body,{childList:true,subtree:true,characterData:true});schedule();
 })();
