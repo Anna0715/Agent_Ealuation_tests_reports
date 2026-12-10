@@ -1,6 +1,6 @@
 {
   "schema": "agent_ui.case_definitions.v1",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10T02:39:51.268794+00:00",
   "default_platform": "mac",
   "platform_options": [
     "mac",
@@ -8252,9 +8252,9 @@
         "项目群：群主不在名单",
         "项目群：群管理员不在名单"
       ],
-      "steps": "群主和群管理员分别进入普通群、部门群、项目群设置，打开“允许 AI 读取本群内容”。核对同名二级标题、允许/不允许单选、当前值和说明；切换、重新打开、验证失败及恢复。保留同账号请求响应和独立回读。",
-      "expected": "群设置入口和二级标题均为“允许 AI 读取本群内容”，不能因当前关闭就把标题改成“不允许…”。说明为“不允许后，AI 不会读取本群的消息和文件。”，删除“例外人员仍可在本人权限范围内读取”。群主/管理员不需名单资格；保存、重开、加载防重复、错误提示及恢复正常。",
-      "ui_assertions": "群设置入口和二级标题均为“允许 AI 读取本群内容”，不能因当前关闭就把标题改成“不允许…”。说明为“不允许后，AI 不会读取本群的消息和文件。”，删除“例外人员仍可在本人权限范围内读取”。群主/管理员不需名单资格；保存、重开、加载防重复、错误提示及恢复正常。",
+      "steps": "群主和群管理员分别进入普通群、部门群、项目群设置，打开“允许 AI 读取本群内容”。按群设置弹层标题“不允许 AI 读取本群内容”核对，检查允许/不允许单选、当前值和说明；切换、重新打开、验证失败及恢复。保留同账号请求响应和独立回读。",
+      "expected": "群设置入口为“允许 AI 读取本群内容”，弹层标题“不允许 AI 读取本群内容”符合预期，不要求改成以“允许”开头。说明为“不允许后，AI 不会读取本群的消息和文件。”，删除“例外人员仍可在本人权限范围内读取”。群主/管理员不需名单资格；保存、重开、加载防重复、错误提示及恢复正常。",
+      "ui_assertions": "群设置入口为“允许 AI 读取本群内容”，弹层标题“不允许 AI 读取本群内容”符合预期，不要求改成以“允许”开头。说明为“不允许后，AI 不会读取本群的消息和文件。”，删除“例外人员仍可在本人权限范围内读取”。群主/管理员不需名单资格；保存、重开、加载防重复、错误提示及恢复正常。",
       "api_case_ids": [
         "AA-AIS-TEST-052",
         "AA-AIS-TEST-053",
@@ -8270,7 +8270,7 @@
       ],
       "integration_assertion": "通过同一实际对象ID、配置生效时间和原提问人将设置证据关联到business_case_ids；AI查询在生效后新建空会话。UI切换成功本身不能证明AI读取受限。",
       "notes": "受控故障标明注入位置且不冒充真实服务故障。新场景没有继承通过结果；定义和执行记录分离。",
-      "definition_version": "2026-12-09.3",
+      "definition_version": "2026-12-10.1",
       "definition_history": [
         {
           "kind": "figma_and_user_ui_copy_correction",
@@ -8324,12 +8324,127 @@
             "definition_version": "2026-12-09.1"
           },
           "source": "用户2026-12-09提供Figma并明确删除例外人员仍可读取说明"
+        },
+        {
+          "kind": "user_group_modal_title_correction",
+          "at": "2026-12-10T02:39:51.268794+00:00",
+          "source": "用户2026-12-10确认：群设置弹层标题“不允许”正确，当前只需删除“例外人员仍可读取”说明。",
+          "definition": {
+            "platform": "mac",
+            "module": "AI安全数据核验（UI）",
+            "requirement": "AI安全数据核验",
+            "story": "客户端单个AI读取开关",
+            "priority": "P0",
+            "execution_layer": "mac_ui",
+            "tags": [
+              "UI",
+              "mac"
+            ],
+            "partner_platform": "无",
+            "source": "用户2026-12-09：Story4群/项目及汇报截图，补齐任务和单开关AI效果",
+            "preconditions": "Mac已解锁，专用profile窗口放C271D (2)，记录临时防休眠PID。使用本轮隔离评测对象，认证绑定本人、公司、普通ACL、角色与名单；真实前置未满足则未执行。",
+            "automation_condition": "每个参数分别留真实UI请求、响应、截图及独立回读；所有关键UI分支完成才可通过。实际支持mac/ios，当前定义默认mac；不把Mac结果充当iOS结果。",
+            "locator_strategy": "按真实可访问性角色、入口文案、对象ID绑定；不用固定坐标或别的账号窗口。",
+            "source_assertions": "配置保存与业务读取规则由所关联的独立接口/AI业务用例判定。UI按同次真实响应验证当前字段映射、入口与交互；接口失败但UI正确时分开记录，不自动宣称整个业务通过。",
+            "reset": "仅恢复本例评测账号/对象的资格与开关并认证回读，停止本轮精确PID的防休眠和窗口监控；保留最新证据及人工审计。",
+            "case_id": "AA-UI-AIS-MAC-005",
+            "title": "群主和管理员不在名单里，也能设置AI读取",
+            "data_refs": "本轮受控对象及真实源数据；具体对象/群/项目/任务/汇报ID在运行时认证绑定，不复用旧执行ID。",
+            "parameter_branches": [
+              "普通群：群主不在名单",
+              "普通群：群管理员不在名单",
+              "部门群：群主不在名单",
+              "部门群：群管理员不在名单",
+              "项目群：群主不在名单",
+              "项目群：群管理员不在名单"
+            ],
+            "steps": "群主和群管理员分别进入普通群、部门群、项目群设置，打开“允许 AI 读取本群内容”。核对同名二级标题、允许/不允许单选、当前值和说明；切换、重新打开、验证失败及恢复。保留同账号请求响应和独立回读。",
+            "expected": "群设置入口和二级标题均为“允许 AI 读取本群内容”，不能因当前关闭就把标题改成“不允许…”。说明为“不允许后，AI 不会读取本群的消息和文件。”，删除“例外人员仍可在本人权限范围内读取”。群主/管理员不需名单资格；保存、重开、加载防重复、错误提示及恢复正常。",
+            "ui_assertions": "群设置入口和二级标题均为“允许 AI 读取本群内容”，不能因当前关闭就把标题改成“不允许…”。说明为“不允许后，AI 不会读取本群的消息和文件。”，删除“例外人员仍可在本人权限范围内读取”。群主/管理员不需名单资格；保存、重开、加载防重复、错误提示及恢复正常。",
+            "api_case_ids": [
+              "AA-AIS-TEST-052",
+              "AA-AIS-TEST-053",
+              "AA-AIS-TEST-054",
+              "AA-AIS-TEST-055",
+              "AA-AIS-TEST-056",
+              "AA-AIS-TEST-057"
+            ],
+            "business_case_ids": [
+              "AA-AIS-TEST-002",
+              "AA-AIS-TEST-090",
+              "AA-AIS-TEST-093"
+            ],
+            "integration_assertion": "通过同一实际对象ID、配置生效时间和原提问人将设置证据关联到business_case_ids；AI查询在生效后新建空会话。UI切换成功本身不能证明AI读取受限。",
+            "notes": "受控故障标明注入位置且不冒充真实服务故障。新场景没有继承通过结果；定义和执行记录分离。",
+            "definition_version": "2026-12-09.3",
+            "definition_history": [
+              {
+                "kind": "figma_and_user_ui_copy_correction",
+                "definition": {
+                  "platform": "mac",
+                  "module": "AI安全数据核验（UI）",
+                  "requirement": "AI安全数据核验",
+                  "story": "客户端单个AI读取开关",
+                  "priority": "P0",
+                  "execution_layer": "mac_ui",
+                  "tags": [
+                    "UI",
+                    "mac"
+                  ],
+                  "partner_platform": "无",
+                  "source": "用户2026-12-09：Story4群/项目及汇报截图，补齐任务和单开关AI效果",
+                  "preconditions": "Mac已解锁，专用profile窗口放C271D (2)，记录临时防休眠PID。使用本轮隔离评测对象，认证绑定本人、公司、普通ACL、角色与名单；真实前置未满足则未执行。",
+                  "automation_condition": "每个参数分别留真实UI请求、响应、截图及独立回读；所有关键UI分支完成才可通过。实际支持mac/ios，当前定义默认mac；不把Mac结果充当iOS结果。",
+                  "locator_strategy": "按真实可访问性角色、入口文案、对象ID绑定；不用固定坐标或别的账号窗口。",
+                  "source_assertions": "配置保存与业务读取规则由所关联的独立接口/AI业务用例判定。UI按同次真实响应验证当前字段映射、入口与交互；接口失败但UI正确时分开记录，不自动宣称整个业务通过。",
+                  "reset": "仅恢复本例评测账号/对象的资格与开关并认证回读，停止本轮精确PID的防休眠和窗口监控；保留最新证据及人工审计。",
+                  "case_id": "AA-UI-AIS-MAC-005",
+                  "title": "群主和管理员不在名单里，也能设置AI读取",
+                  "data_refs": "本轮受控对象及真实源数据；具体对象/群/项目/任务/汇报ID在运行时认证绑定，不复用旧执行ID。",
+                  "parameter_branches": [
+                    "普通群：群主不在名单",
+                    "普通群：群管理员不在名单",
+                    "部门群：群主不在名单",
+                    "部门群：群管理员不在名单",
+                    "项目群：群主不在名单",
+                    "项目群：群管理员不在名单"
+                  ],
+                  "steps": "每参数使用非公司/应用管理员的真实角色，名单=false。进入该群设置，检查“AI读取权限”和当前允许/不允许；打开二级页，切换并认证回读，重开持久化。记录该角色可操作与名单仍为false。",
+                  "expected": "六个参数均显示统一入口“AI读取权限”和真实当前值；群主/管理员无需名单。二级页允许/不允许单选，选中即生效；群说明准确，保存加载禁用、防重复、失败提示、旧值保留及恢复正常。项目群实际共享项目策略。",
+                  "ui_assertions": "六个参数均显示统一入口“AI读取权限”和真实当前值；群主/管理员无需名单。二级页允许/不允许单选，选中即生效；群说明准确，保存加载禁用、防重复、失败提示、旧值保留及恢复正常。项目群实际共享项目策略。 ",
+                  "api_case_ids": [
+                    "AA-AIS-TEST-052",
+                    "AA-AIS-TEST-053",
+                    "AA-AIS-TEST-054",
+                    "AA-AIS-TEST-055",
+                    "AA-AIS-TEST-056",
+                    "AA-AIS-TEST-057"
+                  ],
+                  "business_case_ids": [
+                    "AA-AIS-TEST-002",
+                    "AA-AIS-TEST-090",
+                    "AA-AIS-TEST-093"
+                  ],
+                  "integration_assertion": "通过同一实际对象ID、配置生效时间和原提问人将设置证据关联到business_case_ids；AI查询在生效后新建空会话。UI切换成功本身不能证明AI读取受限。",
+                  "notes": "受控故障标明注入位置且不冒充真实服务故障。新场景没有继承通过结果；定义和执行记录分离。",
+                  "definition_version": "2026-12-09.1"
+                },
+                "source": "用户2026-12-09提供Figma并明确删除例外人员仍可读取说明"
+              }
+            ],
+            "ui_design_source": {
+              "url": "https://www.figma.com/design/aZJBYDlF6vqOqMZGrq9IB9/?node-id=142267-117032",
+              "report_frame_url": "https://www.figma.com/design/aZJBYDlF6vqOqMZGrq9IB9/?node-id=142468-186862",
+              "user_copy_override": "用户2026-12-09：例外人员仍可读取这句话需要去掉",
+              "changes_business_results": false
+            }
+          }
         }
       ],
       "ui_design_source": {
         "url": "https://www.figma.com/design/aZJBYDlF6vqOqMZGrq9IB9/?node-id=142267-117032",
         "report_frame_url": "https://www.figma.com/design/aZJBYDlF6vqOqMZGrq9IB9/?node-id=142468-186862",
-        "user_copy_override": "用户2026-12-09：例外人员仍可读取这句话需要去掉",
+        "user_copy_override": "用户2026-12-10：群设置弹层标题“不允许”正确，当前只需删除“例外人员仍可读取”说明。",
         "changes_business_results": false
       }
     },
