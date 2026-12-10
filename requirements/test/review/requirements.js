@@ -8,7 +8,7 @@ const data=await Promise.all((panel?[panel]:['agent','mac','ios']).map(name=>fet
 const base=data[0],allRows=data.flatMap(d=>d.rows),sources=[...new Map(data.flatMap(d=>d.sources).map(r=>[r.id,r])).values()];
 const sourceMap=new Map(sources.map(s=>[s.id,s])),snapshots=new Map();let stale='',syncing=false,ready=false;
 const tools=document.createElement('nav');tools.className='requirement-tools';tools.setAttribute('aria-label','需求报告导航');
-tools.innerHTML='<a href="/Agent_Ealuation_tests_reports/requirements/'+env+'/">需求首页</a><a href="/Agent_Ealuation_tests_reports/requirements/test/"'+(env==='test'?' aria-current="page"':'')+'>TEST</a><a href="/Agent_Ealuation_tests_reports/requirements/pre/"'+(env==='pre'?' aria-current="page"':'')+'>PRE</a><small role="status">原始执行快照</small><button type="button">登录复核</button>';
+tools.innerHTML='<a href="/Agent_Ealuation_tests_reports/requirements/test/"'+(env==='test'?' aria-current="page"':'')+'>TEST</a><small role="status">原始执行快照</small><button type="button">登录复核</button>';
 const stateLabel=tools.querySelector('small'),login=tools.querySelector('button');
 const auth=new window.AIReviewSession(base.config,{onInvalidated(){snapshots.clear();stale='登录已结束；显示原始执行快照';update();}});
 const host=new window.AgentReviewControls.DialogHost({onSaved:()=>sync(),onAuth:()=>sync()});
