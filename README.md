@@ -12,17 +12,16 @@ evidence. Cases without an execution are shown separately from pending review.
 Internal pages use a grouped case tree on the left and selected-case details on
 the right, with overview, history, retries, attachments and environment tabs.
 
-The previous date/module template remains available at `regression/index.html`.
-Its date window defaults to today's Asia/Tokyo 00:00 to tomorrow's 00:00. Explicit
-historical date/hour routes, original report identities, evidence and authorized
-cloud reviews remain available. Old root URLs with date or case parameters route
-to this regression template.
+There is no Agent regression entry or automatic regression selection/sync/run.
+The independent Agent and UI requirement Excel libraries remain the active
+sources, one requirement per sheet. Previous libraries and URLs are retained only
+as history and audit.
 
-Requirement definitions live in separate Agent and UI Excel libraries, one
-requirement per sheet. The private source workspace automatically selects
-representative definitions into its full regression library and retains a source
-mapping. This publication reorganizes saved results; it does not run business
-cases or fabricate new regression/iOS executions.
+The homepage keeps native Allure status badges, charts and colored statistics.
+Every selected historical execution is displayed in full inside the new case:
+steps, actual answers, expected results, request/response evidence and screenshots.
+Original source links are supplementary. Old filter-hidden attributes are removed
+during import, and a missing execution article blocks publication.
 
 Cloud review uses the original report identities. The latest saved review/reset
 is applied consistently to details, groups, filters and homepage counts after
