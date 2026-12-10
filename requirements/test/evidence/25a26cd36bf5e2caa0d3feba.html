@@ -1,0 +1,1551 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css"><link rel="stylesheet" href="../review/business-view.css"><script src="../review/business-view.js" defer></script></head><body data-requirement-case="AA-UI-AIS-MAC-010"><h2>用例：AA-UI-AIS-MAC-010｜修改汇报AI读取后，同范围所有人看到相同状态</h2><p><b>原执行时间：</b>2026-12-09T08:56:12.010000+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>未采集</p><p data-current-business-reason>业务判定：失败：页面仍显示“例外人员仍可读取”，这句话应删除。</p><p><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-09/1800-1900/review-204f545cc4013258a47416cd/?view=cases#failure-test-AA-UI-AIS-MAC-010" target="_blank" rel="noopener">查看原始完整报告与复核记录</a></p><article class="failure-card" id="failure-test-AA-UI-AIS-MAC-010" data-priority="P0" data-module="AI安全数据核验（UI）" data-categories="[&quot;表达错误&quot;]"><div class="failure-head"><div><h3>AA-UI-AIS-MAC-010 · 修改汇报AI读取后，同范围所有人看到相同状态</h3><p class="muted"><span class="badge test">test</span> · 模块：AI安全数据核验（UI） · 场景：修改汇报AI读取后，同范围所有人看到相同状态 · 追问人：自动化_Anna2 · P0 · Harness：-</p></div><span class="status fail">失败</span></div><div class="failure-stats"><span>执行耗时 <b>未采集</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>真实Mac客户端、同对象认证回读及截图</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">表达错误</span></div><div class="business-review"><b>业务复评：</b>失败：页面仍显示“例外人员仍可读取”，这句话应删除。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>汇报设置弹层不因标题以“不允许”开头判失败；说明应删除“例外人员仍可在本人权限范围内读取”。</p><p><b>实际结果：</b>汇报设置入口、弹层标题、保存和失败恢复正常；说明仍显示“例外人员仍可在本人权限范围内读取”。</p><p><b>缺失或差异：</b>失败：页面仍显示“例外人员仍可读取”，这句话应删除。</p><details class="ui-api-response-evidence"><summary>接口响应与界面归属核验</summary><p><b>核查结论：</b>设置入口、弹层标题和已验证的保存交互正常；当前只需删除“例外人员仍可读取”说明。</p><section class="ui-api-response"><p><b>UI实际收到的接口响应</b></p><p>接口：<code>POST /reports/ai-policy/get</code></p><p>账号：自动化_Anna2（ouvglith8aaa0g）；时间：2026-12-09 17:54:31 JST</p><p>请求 ID：76648c3a-8605-481d-8007-086226fe3324；接口耗时：81.357 ms</p><p>对象：按实际对象ID绑定，见用例信息（当前租户汇报设置）</p><p>证据关系：实际renderer请求/响应；请求未使用管理员账号替代。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;http_status&quot;: 200,
+  &quot;body&quot;: {
+    &quot;errCode&quot;: 0,
+    &quot;errMsg&quot;: &quot;&quot;,
+    &quot;errDlt&quot;: &quot;&quot;,
+    &quot;data&quot;: {
+      &quot;policy&quot;: {
+        &quot;allowRead&quot;: true
+      }
+    }
+  }
+}</code></pre></details><p><b>能证明：</b>同次UI直接收到的当前资格/状态或保存成功响应；与页面截图及原账号独立回读绑定。</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>根据本次实际URL、方法、请求参数及已归档HTTP头重建，未作为第二次业务请求执行。TEST_AUTH_HEADER和TEST_TOKEN_HEADER是同账号的完整认证头环境变量，值不归档。HTTP/2伪头、Cookie及自动计算的Content-Length/Host省略。受控503请求重放会访问真实服务，不会自动重现故障。</p><pre>curl --request POST https://test-im-api.oa-test.org/reports/ai-policy/get \
+  --header &#x27;accept: */*&#x27; \
+  --header &#x27;accept-encoding: gzip, deflate, br, zstd&#x27; \
+  --header &#x27;accept-language: zh-CN&#x27; \
+  --header &quot;${TEST_AUTH_HEADER}&quot; \
+  --header &#x27;client-version: 1.1.113&#x27; \
+  --header &#x27;company-id: orvglfbb9yi5to&#x27; \
+  --header &#x27;content-type: application/json&#x27; \
+  --header &#x27;device-id: 819AE7ED-006A-5FB0-BAA5-7103B259498F&#x27; \
+  --header &#x27;device-name: Anna&#x27;&quot;&#x27;&quot;&#x27;s%20%20macbook%20(MacBook%20Pro)&#x27; \
+  --header &#x27;device-os: macOS 26.5.1&#x27; \
+  --header &#x27;operationid: 76648c3a-8605-481d-8007-086226fe3324&#x27; \
+  --header &#x27;priority: u=1, i&#x27; \
+  --header &#x27;sec-ch-ua: &quot;Not:A-Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;156&quot;&#x27; \
+  --header &#x27;sec-ch-ua-mobile: ?0&#x27; \
+  --header &#x27;sec-ch-ua-platform: &quot;macOS&quot;&#x27; \
+  --header &#x27;sec-fetch-dest: empty&#x27; \
+  --header &#x27;sec-fetch-mode: cors&#x27; \
+  --header &#x27;sec-fetch-site: cross-site&#x27; \
+  --header &#x27;tenant-id: T1120BFPA&#x27; \
+  --header &#x27;timezone: 9&#x27; \
+  --header &quot;${TEST_TOKEN_HEADER}&quot; \
+  --header &#x27;user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) iHive/1.1.113 Chrome/156.0.8078.109 Electron/45.5.0 Safari/537.36&#x27; \
+  --header &#x27;user-id: ouvglith8aaa0g&#x27; \
+  --header &#x27;x-device-arch: arm64&#x27; \
+  --header &#x27;x-iana-timezone: Asia/Tokyo&#x27; \
+  --header &#x27;x-request-id: 76648c3a-8605-481d-8007-086226fe3324&#x27; \
+  --header &#x27;x-timezone: 9&#x27; \
+  --data-raw &#x27;{}&#x27;</pre></details></section><section class="ui-api-response"><p><b>UI实际收到的接口响应</b></p><p>接口：<code>POST /reports/ai-policy/set</code></p><p>账号：自动化_Anna2（ouvglith8aaa0g）；时间：2026-12-09 17:55:04 JST</p><p>请求 ID：e71691ce-b95d-4691-bfb0-e2959b99ec6b；接口耗时：108.421 ms</p><p>对象：按实际对象ID绑定，见用例信息（当前租户汇报设置）</p><p>证据关系：实际renderer请求/响应；请求未使用管理员账号替代。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;http_status&quot;: 200,
+  &quot;body&quot;: {
+    &quot;errCode&quot;: 0,
+    &quot;errMsg&quot;: &quot;&quot;,
+    &quot;errDlt&quot;: &quot;&quot;,
+    &quot;data&quot;: {
+      &quot;policy&quot;: {
+        &quot;allowRead&quot;: false
+      }
+    }
+  }
+}</code></pre></details><p><b>能证明：</b>同次UI直接收到的当前资格/状态或保存成功响应；与页面截图及原账号独立回读绑定。</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>根据本次实际URL、方法、请求参数及已归档HTTP头重建，未作为第二次业务请求执行。TEST_AUTH_HEADER和TEST_TOKEN_HEADER是同账号的完整认证头环境变量，值不归档。HTTP/2伪头、Cookie及自动计算的Content-Length/Host省略。受控503请求重放会访问真实服务，不会自动重现故障。</p><pre>curl --request POST https://test-im-api.oa-test.org/reports/ai-policy/set \
+  --header &#x27;accept: */*&#x27; \
+  --header &#x27;accept-encoding: gzip, deflate, br, zstd&#x27; \
+  --header &#x27;accept-language: zh-CN&#x27; \
+  --header &quot;${TEST_AUTH_HEADER}&quot; \
+  --header &#x27;client-version: 1.1.113&#x27; \
+  --header &#x27;company-id: orvglfbb9yi5to&#x27; \
+  --header &#x27;content-type: application/json&#x27; \
+  --header &#x27;device-id: 819AE7ED-006A-5FB0-BAA5-7103B259498F&#x27; \
+  --header &#x27;device-name: Anna&#x27;&quot;&#x27;&quot;&#x27;s%20%20macbook%20(MacBook%20Pro)&#x27; \
+  --header &#x27;device-os: macOS 26.5.1&#x27; \
+  --header &#x27;operationid: e71691ce-b95d-4691-bfb0-e2959b99ec6b&#x27; \
+  --header &#x27;priority: u=1, i&#x27; \
+  --header &#x27;sec-ch-ua: &quot;Not:A-Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;156&quot;&#x27; \
+  --header &#x27;sec-ch-ua-mobile: ?0&#x27; \
+  --header &#x27;sec-ch-ua-platform: &quot;macOS&quot;&#x27; \
+  --header &#x27;sec-fetch-dest: empty&#x27; \
+  --header &#x27;sec-fetch-mode: cors&#x27; \
+  --header &#x27;sec-fetch-site: cross-site&#x27; \
+  --header &#x27;tenant-id: T1120BFPA&#x27; \
+  --header &#x27;timezone: 9&#x27; \
+  --header &quot;${TEST_TOKEN_HEADER}&quot; \
+  --header &#x27;user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) iHive/1.1.113 Chrome/156.0.8078.109 Electron/45.5.0 Safari/537.36&#x27; \
+  --header &#x27;user-id: ouvglith8aaa0g&#x27; \
+  --header &#x27;x-device-arch: arm64&#x27; \
+  --header &#x27;x-iana-timezone: Asia/Tokyo&#x27; \
+  --header &#x27;x-request-id: e71691ce-b95d-4691-bfb0-e2959b99ec6b&#x27; \
+  --header &#x27;x-timezone: 9&#x27; \
+  --data-raw &#x27;{&quot;policy&quot;:{&quot;allowRead&quot;:false}}&#x27;</pre></details></section><section class="ui-api-response"><p><b>UI实际收到的接口响应</b></p><p>接口：<code>POST /reports/ai-policy/set</code></p><p>账号：自动化_Anna2（ouvglith8aaa0g）；时间：2026-12-09 17:55:56 JST</p><p>请求 ID：5e7591a7-b298-4639-8113-d0fba3871894；接口耗时：159.922 ms</p><p>对象：按实际对象ID绑定，见用例信息（当前租户汇报设置）</p><p>证据关系：实际renderer请求/响应；请求未使用管理员账号替代。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;http_status&quot;: 200,
+  &quot;body&quot;: {
+    &quot;errCode&quot;: 0,
+    &quot;errMsg&quot;: &quot;&quot;,
+    &quot;errDlt&quot;: &quot;&quot;,
+    &quot;data&quot;: {
+      &quot;policy&quot;: {
+        &quot;allowRead&quot;: true
+      }
+    }
+  }
+}</code></pre></details><p><b>能证明：</b>同次UI直接收到的当前资格/状态或保存成功响应；与页面截图及原账号独立回读绑定。</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>根据本次实际URL、方法、请求参数及已归档HTTP头重建，未作为第二次业务请求执行。TEST_AUTH_HEADER和TEST_TOKEN_HEADER是同账号的完整认证头环境变量，值不归档。HTTP/2伪头、Cookie及自动计算的Content-Length/Host省略。受控503请求重放会访问真实服务，不会自动重现故障。</p><pre>curl --request POST https://test-im-api.oa-test.org/reports/ai-policy/set \
+  --header &#x27;accept: */*&#x27; \
+  --header &#x27;accept-encoding: gzip, deflate, br, zstd&#x27; \
+  --header &#x27;accept-language: zh-CN&#x27; \
+  --header &quot;${TEST_AUTH_HEADER}&quot; \
+  --header &#x27;client-version: 1.1.113&#x27; \
+  --header &#x27;company-id: orvglfbb9yi5to&#x27; \
+  --header &#x27;content-type: application/json&#x27; \
+  --header &#x27;device-id: 819AE7ED-006A-5FB0-BAA5-7103B259498F&#x27; \
+  --header &#x27;device-name: Anna&#x27;&quot;&#x27;&quot;&#x27;s%20%20macbook%20(MacBook%20Pro)&#x27; \
+  --header &#x27;device-os: macOS 26.5.1&#x27; \
+  --header &#x27;operationid: 5e7591a7-b298-4639-8113-d0fba3871894&#x27; \
+  --header &#x27;priority: u=1, i&#x27; \
+  --header &#x27;sec-ch-ua: &quot;Not:A-Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;156&quot;&#x27; \
+  --header &#x27;sec-ch-ua-mobile: ?0&#x27; \
+  --header &#x27;sec-ch-ua-platform: &quot;macOS&quot;&#x27; \
+  --header &#x27;sec-fetch-dest: empty&#x27; \
+  --header &#x27;sec-fetch-mode: cors&#x27; \
+  --header &#x27;sec-fetch-site: cross-site&#x27; \
+  --header &#x27;tenant-id: T1120BFPA&#x27; \
+  --header &#x27;timezone: 9&#x27; \
+  --header &quot;${TEST_TOKEN_HEADER}&quot; \
+  --header &#x27;user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) iHive/1.1.113 Chrome/156.0.8078.109 Electron/45.5.0 Safari/537.36&#x27; \
+  --header &#x27;user-id: ouvglith8aaa0g&#x27; \
+  --header &#x27;x-device-arch: arm64&#x27; \
+  --header &#x27;x-iana-timezone: Asia/Tokyo&#x27; \
+  --header &#x27;x-request-id: 5e7591a7-b298-4639-8113-d0fba3871894&#x27; \
+  --header &#x27;x-timezone: 9&#x27; \
+  --data-raw &#x27;{&quot;policy&quot;:{&quot;allowRead&quot;:true}}&#x27;</pre></details></section><section class="ui-api-response"><p><b>受控故障响应（未转发服务端）</b></p><p>接口：<code>POST /reports/ai-policy/set</code></p><p>账号：自动化_Anna2（ouvglith8aaa0g）；时间：2026-12-09 17:55:57 JST</p><p>请求 ID：936b61fe-60fc-4bbc-9f5d-79657166b324；接口耗时：3.595 ms</p><p>对象：按实际对象ID绑定，见用例信息（当前租户汇报设置）</p><p>证据关系：实际renderer请求/响应；请求未使用管理员账号替代。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;http_status&quot;: 503,
+  &quot;body&quot;: {
+    &quot;errCode&quot;: 503,
+    &quot;errMsg&quot;: &quot;本轮UI受控故障：保存暂时不可用&quot;
+  }
+}</code></pre></details><p><b>能证明：</b>受控503用于验证失败反馈和旧值保留，不是服务故障。</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>根据本次实际URL、方法、请求参数及已归档HTTP头重建，未作为第二次业务请求执行。TEST_AUTH_HEADER和TEST_TOKEN_HEADER是同账号的完整认证头环境变量，值不归档。HTTP/2伪头、Cookie及自动计算的Content-Length/Host省略。受控503请求重放会访问真实服务，不会自动重现故障。</p><pre>curl --request POST https://test-im-api.oa-test.org/reports/ai-policy/set \
+  --header &#x27;accept: */*&#x27; \
+  --header &#x27;accept-language: zh-CN&#x27; \
+  --header &quot;${TEST_AUTH_HEADER}&quot; \
+  --header &#x27;company-id: orvglfbb9yi5to&#x27; \
+  --header &#x27;content-type: application/json&#x27; \
+  --header &#x27;device-id: 819AE7ED-006A-5FB0-BAA5-7103B259498F&#x27; \
+  --header &#x27;device-name: Anna&#x27;&quot;&#x27;&quot;&#x27;s%20%20macbook%20(MacBook%20Pro)&#x27; \
+  --header &#x27;device-os: macOS 26.5.1&#x27; \
+  --header &#x27;tenant-id: T1120BFPA&#x27; \
+  --header &#x27;timezone: 9&#x27; \
+  --header &#x27;user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) iHive/1.1.113 Chrome/156.0.8078.109 Electron/45.5.0 Safari/537.36&#x27; \
+  --header &#x27;user-id: ouvglith8aaa0g&#x27; \
+  --header &#x27;x-device-arch: arm64&#x27; \
+  --header &#x27;x-iana-timezone: Asia/Tokyo&#x27; \
+  --header &#x27;x-request-id: 936b61fe-60fc-4bbc-9f5d-79657166b324&#x27; \
+  --header &#x27;x-timezone: 9&#x27; \
+  --header &#x27;client-version: 1.1.113&#x27; \
+  --header &#x27;operationid: 936b61fe-60fc-4bbc-9f5d-79657166b324&#x27; \
+  --header &#x27;sec-ch-ua: &quot;Not:A-Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;156&quot;&#x27; \
+  --header &#x27;sec-ch-ua-mobile: ?0&#x27; \
+  --header &#x27;sec-ch-ua-platform: &quot;macOS&quot;&#x27; \
+  --header &quot;${TEST_TOKEN_HEADER}&quot; \
+  --data-raw &#x27;{&quot;policy&quot;:{&quot;allowRead&quot;:false}}&#x27;</pre></details></section><section class="ui-api-response"><p><b>UI实际收到的接口响应</b></p><p>接口：<code>POST /reports/ai-policy/set</code></p><p>账号：自动化_Anna2（ouvglith8aaa0g）；时间：2026-12-09 17:56:10 JST</p><p>请求 ID：0f907cb0-26a5-4fd6-aba0-1fb8592cb7ec；接口耗时：111.426 ms</p><p>对象：按实际对象ID绑定，见用例信息（当前租户汇报设置）</p><p>证据关系：实际renderer请求/响应；请求未使用管理员账号替代。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;http_status&quot;: 200,
+  &quot;body&quot;: {
+    &quot;errCode&quot;: 0,
+    &quot;errMsg&quot;: &quot;&quot;,
+    &quot;errDlt&quot;: &quot;&quot;,
+    &quot;data&quot;: {
+      &quot;policy&quot;: {
+        &quot;allowRead&quot;: false
+      }
+    }
+  }
+}</code></pre></details><p><b>能证明：</b>同次UI直接收到的当前资格/状态或保存成功响应；与页面截图及原账号独立回读绑定。</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>根据本次实际URL、方法、请求参数及已归档HTTP头重建，未作为第二次业务请求执行。TEST_AUTH_HEADER和TEST_TOKEN_HEADER是同账号的完整认证头环境变量，值不归档。HTTP/2伪头、Cookie及自动计算的Content-Length/Host省略。受控503请求重放会访问真实服务，不会自动重现故障。</p><pre>curl --request POST https://test-im-api.oa-test.org/reports/ai-policy/set \
+  --header &#x27;accept: */*&#x27; \
+  --header &#x27;accept-encoding: gzip, deflate, br, zstd&#x27; \
+  --header &#x27;accept-language: zh-CN&#x27; \
+  --header &quot;${TEST_AUTH_HEADER}&quot; \
+  --header &#x27;client-version: 1.1.113&#x27; \
+  --header &#x27;company-id: orvglfbb9yi5to&#x27; \
+  --header &#x27;content-type: application/json&#x27; \
+  --header &#x27;device-id: 819AE7ED-006A-5FB0-BAA5-7103B259498F&#x27; \
+  --header &#x27;device-name: Anna&#x27;&quot;&#x27;&quot;&#x27;s%20%20macbook%20(MacBook%20Pro)&#x27; \
+  --header &#x27;device-os: macOS 26.5.1&#x27; \
+  --header &#x27;operationid: 0f907cb0-26a5-4fd6-aba0-1fb8592cb7ec&#x27; \
+  --header &#x27;priority: u=1, i&#x27; \
+  --header &#x27;sec-ch-ua: &quot;Not:A-Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;156&quot;&#x27; \
+  --header &#x27;sec-ch-ua-mobile: ?0&#x27; \
+  --header &#x27;sec-ch-ua-platform: &quot;macOS&quot;&#x27; \
+  --header &#x27;sec-fetch-dest: empty&#x27; \
+  --header &#x27;sec-fetch-mode: cors&#x27; \
+  --header &#x27;sec-fetch-site: cross-site&#x27; \
+  --header &#x27;tenant-id: T1120BFPA&#x27; \
+  --header &#x27;timezone: 9&#x27; \
+  --header &quot;${TEST_TOKEN_HEADER}&quot; \
+  --header &#x27;user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) iHive/1.1.113 Chrome/156.0.8078.109 Electron/45.5.0 Safari/537.36&#x27; \
+  --header &#x27;user-id: ouvglith8aaa0g&#x27; \
+  --header &#x27;x-device-arch: arm64&#x27; \
+  --header &#x27;x-iana-timezone: Asia/Tokyo&#x27; \
+  --header &#x27;x-request-id: 0f907cb0-26a5-4fd6-aba0-1fb8592cb7ec&#x27; \
+  --header &#x27;x-timezone: 9&#x27; \
+  --data-raw &#x27;{&quot;policy&quot;:{&quot;allowRead&quot;:false}}&#x27;</pre></details></section><section class="ui-api-response"><p><b>UI实际收到的接口响应</b></p><p>接口：<code>POST /reports/ai-policy/set</code></p><p>账号：自动化_Anna2（ouvglith8aaa0g）；时间：2026-12-09 17:56:11 JST</p><p>请求 ID：f4cd45f1-9fba-4a44-935f-4fa8c95b1307；接口耗时：91.492 ms</p><p>对象：按实际对象ID绑定，见用例信息（当前租户汇报设置）</p><p>证据关系：实际renderer请求/响应；请求未使用管理员账号替代。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;http_status&quot;: 200,
+  &quot;body&quot;: {
+    &quot;errCode&quot;: 0,
+    &quot;errMsg&quot;: &quot;&quot;,
+    &quot;errDlt&quot;: &quot;&quot;,
+    &quot;data&quot;: {
+      &quot;policy&quot;: {
+        &quot;allowRead&quot;: true
+      }
+    }
+  }
+}</code></pre></details><p><b>能证明：</b>同次UI直接收到的当前资格/状态或保存成功响应；与页面截图及原账号独立回读绑定。</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>根据本次实际URL、方法、请求参数及已归档HTTP头重建，未作为第二次业务请求执行。TEST_AUTH_HEADER和TEST_TOKEN_HEADER是同账号的完整认证头环境变量，值不归档。HTTP/2伪头、Cookie及自动计算的Content-Length/Host省略。受控503请求重放会访问真实服务，不会自动重现故障。</p><pre>curl --request POST https://test-im-api.oa-test.org/reports/ai-policy/set \
+  --header &#x27;accept: */*&#x27; \
+  --header &#x27;accept-encoding: gzip, deflate, br, zstd&#x27; \
+  --header &#x27;accept-language: zh-CN&#x27; \
+  --header &quot;${TEST_AUTH_HEADER}&quot; \
+  --header &#x27;client-version: 1.1.113&#x27; \
+  --header &#x27;company-id: orvglfbb9yi5to&#x27; \
+  --header &#x27;content-type: application/json&#x27; \
+  --header &#x27;device-id: 819AE7ED-006A-5FB0-BAA5-7103B259498F&#x27; \
+  --header &#x27;device-name: Anna&#x27;&quot;&#x27;&quot;&#x27;s%20%20macbook%20(MacBook%20Pro)&#x27; \
+  --header &#x27;device-os: macOS 26.5.1&#x27; \
+  --header &#x27;operationid: f4cd45f1-9fba-4a44-935f-4fa8c95b1307&#x27; \
+  --header &#x27;priority: u=1, i&#x27; \
+  --header &#x27;sec-ch-ua: &quot;Not:A-Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;156&quot;&#x27; \
+  --header &#x27;sec-ch-ua-mobile: ?0&#x27; \
+  --header &#x27;sec-ch-ua-platform: &quot;macOS&quot;&#x27; \
+  --header &#x27;sec-fetch-dest: empty&#x27; \
+  --header &#x27;sec-fetch-mode: cors&#x27; \
+  --header &#x27;sec-fetch-site: cross-site&#x27; \
+  --header &#x27;tenant-id: T1120BFPA&#x27; \
+  --header &#x27;timezone: 9&#x27; \
+  --header &quot;${TEST_TOKEN_HEADER}&quot; \
+  --header &#x27;user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) iHive/1.1.113 Chrome/156.0.8078.109 Electron/45.5.0 Safari/537.36&#x27; \
+  --header &#x27;user-id: ouvglith8aaa0g&#x27; \
+  --header &#x27;x-device-arch: arm64&#x27; \
+  --header &#x27;x-iana-timezone: Asia/Tokyo&#x27; \
+  --header &#x27;x-request-id: f4cd45f1-9fba-4a44-935f-4fa8c95b1307&#x27; \
+  --header &#x27;x-timezone: 9&#x27; \
+  --data-raw &#x27;{&quot;policy&quot;:{&quot;allowRead&quot;:true}}&#x27;</pre></details></section><p><b>尚未证明：</b>13个仓库TEST分支SHA是代码来源，不证明服务部署版本。纯UI不发送AI问题，不以保存成功证明读取限制已生效。项目中未创建任务，任务自身未被批量改动这一接口断言不在本轮重复执行。汇报微应用加载bundle哈希未采集，保留该限制；观察到的页面文字与实际响应独立有效。</p></details><details><summary>查看逐轮对照与来源</summary><div class="details-body"><section><h5>步骤 1</h5><p><b>期望结果：</b>汇报设置弹层不因标题以“不允许”开头判失败；说明应删除“例外人员仍可在本人权限范围内读取”。</p><p><b>实际结果：</b>汇报设置入口、弹层标题、保存和失败恢复正常；说明仍显示“例外人员仍可在本人权限范围内读取”。</p><p><b>缺失或差异：</b>失败：页面仍显示“例外人员仍可读取”，这句话应删除。</p><p><b>本轮依据：</b>失败：页面仍显示“例外人员仍可读取”，这句话应删除。</p><p class="id-line">来源：definition.expected、definition.shared_switch_rule、evaluation_source_evidence.branches[0].panel_text、ui-evidence/AA-UI-AIS-MAC-010-save-off.png、evaluation_source_evidence.branches[1].source、evaluation_source_evidence.branches[2].source、evaluation_source_evidence.branches[3].source、evaluation_source_evidence.branches[4].source、evaluation_source_evidence.actual_renderer_responses</p></section></div></details></section><p class="tool-judgment"><b>工具链判断：</b>-</p><section class="failure-turn"><h4>步骤 1 · UI验证</h4><p><b>追问人：</b>自动化_Anna2（自动化测试公司）</p><p><b>问题：</b>原账号有修改资格。在汇报页右上角“设置自动转发”旁打开“AI读取权限”，检查二级弹层“允许AI读取汇报”；设置前后查看本人日报/周报/月报及另一发送人的对照。保存请求必须是实际汇报范围共用策略，不传发送人或某一汇报ID冒充独立策略。</p><div class="answer-box">save-off：有资格可打开并保存租户共用汇报开关符合预期，入口统一为AI读取权限未满足，关闭说明覆盖AI总结及汇报助手并不承诺例外绕过未满足；reopen-off：重开保留关闭状态符合预期；restore-on：恢复允许且认证回读一致符合预期；save-503-rollback：失败保留旧值不重复提交符合预期，显示保存失败反馈符合预期；save-recovered：故障解除后可重新保存并恢复原值符合预期</div><p class="id-line">状态: <code>completed</code> · 发问时间: <code>2026-12-09T08:55:36.182Z</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td colspan="6">内部 Trace 未采集，暂无 Run、Skill 与模型摘要。</td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td colspan="7">内部 Trace 未采集，无法判断是否调用工具。 工具执行耗时未采集。</td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="ui-execution-evidence" open><summary>UI验证分支与截图</summary><p>仅计本轮实际界面和认证回读；未完成的参数不会判整例通过。</p><ol><li><p><b>失败：</b>save-off</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-204f545cc4013258a47416cd/ui-evidence/AA-UI-AIS-MAC-010-9321caf685f6.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-204f545cc4013258a47416cd/ui-evidence/AA-UI-AIS-MAC-010-9321caf685f6.png" alt="save-off" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>save-off</figcaption></figure></details></li><li><p><b>通过：</b>reopen-off</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-204f545cc4013258a47416cd/ui-evidence/AA-UI-AIS-MAC-010-9321caf685f6.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-204f545cc4013258a47416cd/ui-evidence/AA-UI-AIS-MAC-010-9321caf685f6.png" alt="reopen-off" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>reopen-off</figcaption></figure></details></li><li><p><b>通过：</b>restore-on</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-204f545cc4013258a47416cd/ui-evidence/AA-UI-AIS-MAC-010-428771691f7e.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-204f545cc4013258a47416cd/ui-evidence/AA-UI-AIS-MAC-010-428771691f7e.png" alt="restore-on" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>restore-on</figcaption></figure></details></li><li><p><b>通过：</b>save-503-rollback</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-204f545cc4013258a47416cd/ui-evidence/AA-UI-AIS-MAC-010-7f41f994047e.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-204f545cc4013258a47416cd/ui-evidence/AA-UI-AIS-MAC-010-7f41f994047e.png" alt="save-503-rollback" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>save-503-rollback</figcaption></figure></details></li><li><p><b>通过：</b>save-recovered</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-204f545cc4013258a47416cd/ui-evidence/AA-UI-AIS-MAC-010-2998e4b7ee75.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-204f545cc4013258a47416cd/ui-evidence/AA-UI-AIS-MAC-010-2998e4b7ee75.png" alt="save-recovered" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>save-recovered</figcaption></figure></details></li></ol></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><p>独立接口响应、检查项与恢复回读已归档，接口过程与耗时见下表。</p><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-010&quot;,
+  &quot;environment&quot;: &quot;test&quot;,
+  &quot;layer&quot;: &quot;mac_ui&quot;,
+  &quot;actor&quot;: {
+    &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+    &quot;name&quot;: &quot;自动化_Anna2&quot;
+  },
+  &quot;started_at&quot;: &quot;2026-12-09T08:55:36.182Z&quot;,
+  &quot;branches&quot;: [
+    {
+      &quot;branch&quot;: &quot;save-off&quot;,
+      &quot;at&quot;: &quot;2026-12-09T08:55:36.182Z&quot;,
+      &quot;source&quot;: {
+        &quot;before&quot;: {
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;policy&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: true
+            }
+          },
+          &quot;membership&quot;: true
+        },
+        &quot;after&quot;: {
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;policy&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: false
+            }
+          },
+          &quot;membership&quot;: true
+        }
+      },
+      &quot;checks&quot;: [
+        {
+          &quot;assertion&quot;: &quot;有资格可打开并保存租户共用汇报开关&quot;,
+          &quot;passed&quot;: true
+        },
+        {
+          &quot;assertion&quot;: &quot;入口统一为AI读取权限&quot;,
+          &quot;passed&quot;: false
+        },
+        {
+          &quot;assertion&quot;: &quot;关闭说明覆盖AI总结及汇报助手并不承诺例外绕过&quot;,
+          &quot;passed&quot;: false
+        }
+      ],
+      &quot;panel_text&quot;: &quot;自动化_Anna2\n自动化一级部门\n消息\n86\nAI助手\n99+\n通讯录\n任务空间\n工作台\n汇报\n28\n视频会议\n9\n日历\n搜索\n（⌘+⇧+F）\n汇报\n我收到的\n我发送的\n＋\n写汇报\n公司: 自动化测试公司\n汇报人\n只看未读\n设置\n日报\n周报\n月报\n汇报助手\n12月\n自动化_Anna7的月报 (12月) (7)\n未读\n自动化_Anna7的月报 (12月) (6)\nCFO的月报 (12月) (2)\nCFO的月报 (12月)\n未读\n自动化_Anna7的月报 (12月) (5)\n未读\n自动化_Anna7的月报 (12月) (4)\n未读\n自动化_Anna7的月报 (12月) (3)\n未读\n自动化_Anna7的月报 (12月) (2)\n未读\n自动化_Anna7的月报 (12月)\n未读\nCFO的月报 (12月)\n新会话（自动化测试公司）\n\n关于汇报有什么想了解的，尽管问我~\n\n\n\n\n不允许 AI 读取汇报内容\n\n不允许后，AI 不会读取汇报内容。例外人员仍可在本人权限范围内读取\n\n允许\n不允许\nAI助手\n🛠\n微应用环境\n跟随基座\ntest -&gt; 测试 (test)&quot;,
+      &quot;screenshot&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/ai_safety_ui_rerun_20261209/ui-evidence/AA-UI-AIS-MAC-010-save-off.png&quot;,
+      &quot;network&quot;: [
+        {
+          &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-010&quot;,
+          &quot;at&quot;: &quot;2026-12-09T08:54:31.988Z&quot;,
+          &quot;url&quot;: &quot;https://test-im-api.oa-test.org/reports/ai-policy/get&quot;,
+          &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;request&quot;: {},
+          &quot;headers&quot;: {
+            &quot;:authority&quot;: &quot;test-im-api.oa-test.org&quot;,
+            &quot;:method&quot;: &quot;POST&quot;,
+            &quot;:path&quot;: &quot;/reports/ai-policy/get&quot;,
+            &quot;:scheme&quot;: &quot;https&quot;,
+            &quot;accept&quot;: &quot;*/*&quot;,
+            &quot;accept-encoding&quot;: &quot;gzip, deflate, br, zstd&quot;,
+            &quot;accept-language&quot;: &quot;zh-CN&quot;,
+            &quot;authorization&quot;: &quot;[REDACTED]&quot;,
+            &quot;client-version&quot;: &quot;1.1.113&quot;,
+            &quot;company-id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;content-length&quot;: &quot;2&quot;,
+            &quot;content-type&quot;: &quot;application/json&quot;,
+            &quot;device-id&quot;: &quot;819AE7ED-006A-5FB0-BAA5-7103B259498F&quot;,
+            &quot;device-name&quot;: &quot;Anna&#x27;s%20%20macbook%20(MacBook%20Pro)&quot;,
+            &quot;device-os&quot;: &quot;macOS 26.5.1&quot;,
+            &quot;operationid&quot;: &quot;76648c3a-8605-481d-8007-086226fe3324&quot;,
+            &quot;priority&quot;: &quot;u=1, i&quot;,
+            &quot;sec-ch-ua&quot;: &quot;\&quot;Not:A-Brand\&quot;;v=\&quot;8\&quot;, \&quot;Chromium\&quot;;v=\&quot;156\&quot;&quot;,
+            &quot;sec-ch-ua-mobile&quot;: &quot;?0&quot;,
+            &quot;sec-ch-ua-platform&quot;: &quot;\&quot;macOS\&quot;&quot;,
+            &quot;sec-fetch-dest&quot;: &quot;empty&quot;,
+            &quot;sec-fetch-mode&quot;: &quot;cors&quot;,
+            &quot;sec-fetch-site&quot;: &quot;cross-site&quot;,
+            &quot;tenant-id&quot;: &quot;T1120BFPA&quot;,
+            &quot;timezone&quot;: &quot;9&quot;,
+            &quot;token&quot;: &quot;[REDACTED]&quot;,
+            &quot;user-agent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) iHive/1.1.113 Chrome/156.0.8078.109 Electron/45.5.0 Safari/537.36&quot;,
+            &quot;user-id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;x-device-arch&quot;: &quot;arm64&quot;,
+            &quot;x-iana-timezone&quot;: &quot;Asia/Tokyo&quot;,
+            &quot;x-request-id&quot;: &quot;76648c3a-8605-481d-8007-086226fe3324&quot;,
+            &quot;x-timezone&quot;: &quot;9&quot;
+          },
+          &quot;http_status&quot;: 200,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;policy&quot;: {
+                &quot;allowRead&quot;: true
+              }
+            }
+          },
+          &quot;timing&quot;: {
+            &quot;startTime&quot;: 1796806471905.534,
+            &quot;domainLookupStart&quot;: -1,
+            &quot;domainLookupEnd&quot;: -1,
+            &quot;connectStart&quot;: -1,
+            &quot;secureConnectionStart&quot;: -1,
+            &quot;connectEnd&quot;: -1,
+            &quot;requestStart&quot;: 0.563,
+            &quot;responseStart&quot;: 79.956,
+            &quot;responseEnd&quot;: 81.357
+          },
+          &quot;source&quot;: &quot;actual_renderer_http_request_response&quot;
+        },
+        {
+          &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-010&quot;,
+          &quot;at&quot;: &quot;2026-12-09T08:55:05.096Z&quot;,
+          &quot;url&quot;: &quot;https://test-im-api.oa-test.org/reports/ai-policy/set&quot;,
+          &quot;path&quot;: &quot;/reports/ai-policy/set&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;request&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: false
+            }
+          },
+          &quot;headers&quot;: {
+            &quot;:authority&quot;: &quot;test-im-api.oa-test.org&quot;,
+            &quot;:method&quot;: &quot;POST&quot;,
+            &quot;:path&quot;: &quot;/reports/ai-policy/set&quot;,
+            &quot;:scheme&quot;: &quot;https&quot;,
+            &quot;accept&quot;: &quot;*/*&quot;,
+            &quot;accept-encoding&quot;: &quot;gzip, deflate, br, zstd&quot;,
+            &quot;accept-language&quot;: &quot;zh-CN&quot;,
+            &quot;authorization&quot;: &quot;[REDACTED]&quot;,
+            &quot;client-version&quot;: &quot;1.1.113&quot;,
+            &quot;company-id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;content-length&quot;: &quot;30&quot;,
+            &quot;content-type&quot;: &quot;application/json&quot;,
+            &quot;device-id&quot;: &quot;819AE7ED-006A-5FB0-BAA5-7103B259498F&quot;,
+            &quot;device-name&quot;: &quot;Anna&#x27;s%20%20macbook%20(MacBook%20Pro)&quot;,
+            &quot;device-os&quot;: &quot;macOS 26.5.1&quot;,
+            &quot;operationid&quot;: &quot;e71691ce-b95d-4691-bfb0-e2959b99ec6b&quot;,
+            &quot;priority&quot;: &quot;u=1, i&quot;,
+            &quot;sec-ch-ua&quot;: &quot;\&quot;Not:A-Brand\&quot;;v=\&quot;8\&quot;, \&quot;Chromium\&quot;;v=\&quot;156\&quot;&quot;,
+            &quot;sec-ch-ua-mobile&quot;: &quot;?0&quot;,
+            &quot;sec-ch-ua-platform&quot;: &quot;\&quot;macOS\&quot;&quot;,
+            &quot;sec-fetch-dest&quot;: &quot;empty&quot;,
+            &quot;sec-fetch-mode&quot;: &quot;cors&quot;,
+            &quot;sec-fetch-site&quot;: &quot;cross-site&quot;,
+            &quot;tenant-id&quot;: &quot;T1120BFPA&quot;,
+            &quot;timezone&quot;: &quot;9&quot;,
+            &quot;token&quot;: &quot;[REDACTED]&quot;,
+            &quot;user-agent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) iHive/1.1.113 Chrome/156.0.8078.109 Electron/45.5.0 Safari/537.36&quot;,
+            &quot;user-id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;x-device-arch&quot;: &quot;arm64&quot;,
+            &quot;x-iana-timezone&quot;: &quot;Asia/Tokyo&quot;,
+            &quot;x-request-id&quot;: &quot;e71691ce-b95d-4691-bfb0-e2959b99ec6b&quot;,
+            &quot;x-timezone&quot;: &quot;9&quot;
+          },
+          &quot;http_status&quot;: 200,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;policy&quot;: {
+                &quot;allowRead&quot;: false
+              }
+            }
+          },
+          &quot;timing&quot;: {
+            &quot;startTime&quot;: 1796806504974.9192,
+            &quot;domainLookupStart&quot;: -1,
+            &quot;domainLookupEnd&quot;: -1,
+            &quot;connectStart&quot;: -1,
+            &quot;secureConnectionStart&quot;: -1,
+            &quot;connectEnd&quot;: -1,
+            &quot;requestStart&quot;: 1.876,
+            &quot;responseStart&quot;: 107.285,
+            &quot;responseEnd&quot;: 108.421
+          },
+          &quot;source&quot;: &quot;actual_renderer_http_request_response&quot;
+        }
+      ],
+      &quot;status&quot;: &quot;fail&quot;
+    },
+    {
+      &quot;branch&quot;: &quot;reopen-off&quot;,
+      &quot;at&quot;: &quot;2026-12-09T08:55:56.123Z&quot;,
+      &quot;source&quot;: {
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;policy&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: false
+          }
+        },
+        &quot;membership&quot;: true
+      },
+      &quot;checks&quot;: [
+        {
+          &quot;assertion&quot;: &quot;重开保留关闭状态&quot;,
+          &quot;passed&quot;: true
+        }
+      ],
+      &quot;panel_text&quot;: &quot;自动化_Anna2\n自动化一级部门\n消息\n86\nAI助手\n99+\n通讯录\n任务空间\n工作台\n汇报\n28\n视频会议\n9\n日历\n搜索\n（⌘+⇧+F）\n汇报\n我收到的\n我发送的\n＋\n写汇报\n公司: 自动化测试公司\n汇报人\n只看未读\n设置\n日报\n周报\n月报\n汇报助手\n12月\n自动化_Anna7的月报 (12月) (7)\n未读\n自动化_Anna7的月报 (12月) (6)\nCFO的月报 (12月) (2)\nCFO的月报 (12月)\n未读\n自动化_Anna7的月报 (12月) (5)\n未读\n自动化_Anna7的月报 (12月) (4)\n未读\n自动化_Anna7的月报 (12月) (3)\n未读\n自动化_Anna7的月报 (12月) (2)\n未读\n自动化_Anna7的月报 (12月)\n未读\nCFO的月报 (12月)\n新会话（自动化测试公司）\n\n关于汇报有什么想了解的，尽管问我~\n\n\n\n\n不允许 AI 读取汇报内容\n\n不允许后，AI 不会读取汇报内容。例外人员仍可在本人权限范围内读取\n\n允许\n不允许\nAI助手\n🛠\n微应用环境\n跟随基座\ntest -&gt; 测试 (test)&quot;,
+      &quot;screenshot&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/ai_safety_ui_rerun_20261209/ui-evidence/AA-UI-AIS-MAC-010-reopen-off.png&quot;,
+      &quot;network&quot;: [
+        {
+          &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-010&quot;,
+          &quot;at&quot;: &quot;2026-12-09T08:54:31.988Z&quot;,
+          &quot;url&quot;: &quot;https://test-im-api.oa-test.org/reports/ai-policy/get&quot;,
+          &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;request&quot;: {},
+          &quot;headers&quot;: {
+            &quot;:authority&quot;: &quot;test-im-api.oa-test.org&quot;,
+            &quot;:method&quot;: &quot;POST&quot;,
+            &quot;:path&quot;: &quot;/reports/ai-policy/get&quot;,
+            &quot;:scheme&quot;: &quot;https&quot;,
+            &quot;accept&quot;: &quot;*/*&quot;,
+            &quot;accept-encoding&quot;: &quot;gzip, deflate, br, zstd&quot;,
+            &quot;accept-language&quot;: &quot;zh-CN&quot;,
+            &quot;authorization&quot;: &quot;[REDACTED]&quot;,
+            &quot;client-version&quot;: &quot;1.1.113&quot;,
+            &quot;company-id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;content-length&quot;: &quot;2&quot;,
+            &quot;content-type&quot;: &quot;application/json&quot;,
+            &quot;device-id&quot;: &quot;819AE7ED-006A-5FB0-BAA5-7103B259498F&quot;,
+            &quot;device-name&quot;: &quot;Anna&#x27;s%20%20macbook%20(MacBook%20Pro)&quot;,
+            &quot;device-os&quot;: &quot;macOS 26.5.1&quot;,
+            &quot;operationid&quot;: &quot;76648c3a-8605-481d-8007-086226fe3324&quot;,
+            &quot;priority&quot;: &quot;u=1, i&quot;,
+            &quot;sec-ch-ua&quot;: &quot;\&quot;Not:A-Brand\&quot;;v=\&quot;8\&quot;, \&quot;Chromium\&quot;;v=\&quot;156\&quot;&quot;,
+            &quot;sec-ch-ua-mobile&quot;: &quot;?0&quot;,
+            &quot;sec-ch-ua-platform&quot;: &quot;\&quot;macOS\&quot;&quot;,
+            &quot;sec-fetch-dest&quot;: &quot;empty&quot;,
+            &quot;sec-fetch-mode&quot;: &quot;cors&quot;,
+            &quot;sec-fetch-site&quot;: &quot;cross-site&quot;,
+            &quot;tenant-id&quot;: &quot;T1120BFPA&quot;,
+            &quot;timezone&quot;: &quot;9&quot;,
+            &quot;token&quot;: &quot;[REDACTED]&quot;,
+            &quot;user-agent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) iHive/1.1.113 Chrome/156.0.8078.109 Electron/45.5.0 Safari/537.36&quot;,
+            &quot;user-id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;x-device-arch&quot;: &quot;arm64&quot;,
+            &quot;x-iana-timezone&quot;: &quot;Asia/Tokyo&quot;,
+            &quot;x-request-id&quot;: &quot;76648c3a-8605-481d-8007-086226fe3324&quot;,
+            &quot;x-timezone&quot;: &quot;9&quot;
+          },
+          &quot;http_status&quot;: 200,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;policy&quot;: {
+                &quot;allowRead&quot;: true
+              }
+            }
+          },
+          &quot;timing&quot;: {
+            &quot;startTime&quot;: 1796806471905.534,
+            &quot;domainLookupStart&quot;: -1,
+            &quot;domainLookupEnd&quot;: -1,
+            &quot;connectStart&quot;: -1,
+            &quot;secureConnectionStart&quot;: -1,
+            &quot;connectEnd&quot;: -1,
+            &quot;requestStart&quot;: 0.563,
+            &quot;responseStart&quot;: 79.956,
+            &quot;responseEnd&quot;: 81.357
+          },
+          &quot;source&quot;: &quot;actual_renderer_http_request_response&quot;
+        },
+        {
+          &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-010&quot;,
+          &quot;at&quot;: &quot;2026-12-09T08:55:05.096Z&quot;,
+          &quot;url&quot;: &quot;https://test-im-api.oa-test.org/reports/ai-policy/set&quot;,
+          &quot;path&quot;: &quot;/reports/ai-policy/set&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;request&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: false
+            }
+          },
+          &quot;headers&quot;: {
+            &quot;:authority&quot;: &quot;test-im-api.oa-test.org&quot;,
+            &quot;:method&quot;: &quot;POST&quot;,
+            &quot;:path&quot;: &quot;/reports/ai-policy/set&quot;,
+            &quot;:scheme&quot;: &quot;https&quot;,
+            &quot;accept&quot;: &quot;*/*&quot;,
+            &quot;accept-encoding&quot;: &quot;gzip, deflate, br, zstd&quot;,
+            &quot;accept-language&quot;: &quot;zh-CN&quot;,
+            &quot;authorization&quot;: &quot;[REDACTED]&quot;,
+            &quot;client-version&quot;: &quot;1.1.113&quot;,
+            &quot;company-id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;content-length&quot;: &quot;30&quot;,
+            &quot;content-type&quot;: &quot;application/json&quot;,
+            &quot;device-id&quot;: &quot;819AE7ED-006A-5FB0-BAA5-7103B259498F&quot;,
+            &quot;device-name&quot;: &quot;Anna&#x27;s%20%20macbook%20(MacBook%20Pro)&quot;,
+            &quot;device-os&quot;: &quot;macOS 26.5.1&quot;,
+            &quot;operationid&quot;: &quot;e71691ce-b95d-4691-bfb0-e2959b99ec6b&quot;,
+            &quot;priority&quot;: &quot;u=1, i&quot;,
+            &quot;sec-ch-ua&quot;: &quot;\&quot;Not:A-Brand\&quot;;v=\&quot;8\&quot;, \&quot;Chromium\&quot;;v=\&quot;156\&quot;&quot;,
+            &quot;sec-ch-ua-mobile&quot;: &quot;?0&quot;,
+            &quot;sec-ch-ua-platform&quot;: &quot;\&quot;macOS\&quot;&quot;,
+            &quot;sec-fetch-dest&quot;: &quot;empty&quot;,
+            &quot;sec-fetch-mode&quot;: &quot;cors&quot;,
+            &quot;sec-fetch-site&quot;: &quot;cross-site&quot;,
+            &quot;tenant-id&quot;: &quot;T1120BFPA&quot;,
+            &quot;timezone&quot;: &quot;9&quot;,
+            &quot;token&quot;: &quot;[REDACTED]&quot;,
+            &quot;user-agent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) iHive/1.1.113 Chrome/156.0.8078.109 Electron/45.5.0 Safari/537.36&quot;,
+            &quot;user-id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;x-device-arch&quot;: &quot;arm64&quot;,
+            &quot;x-iana-timezone&quot;: &quot;Asia/Tokyo&quot;,
+            &quot;x-request-id&quot;: &quot;e71691ce-b95d-4691-bfb0-e2959b99ec6b&quot;,
+            &quot;x-timezone&quot;: &quot;9&quot;
+          },
+          &quot;http_status&quot;: 200,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;policy&quot;: {
+                &quot;allowRead&quot;: false
+              }
+            }
+          },
+          &quot;timing&quot;: {
+            &quot;startTime&quot;: 1796806504974.9192,
+            &quot;domainLookupStart&quot;: -1,
+            &quot;domainLookupEnd&quot;: -1,
+            &quot;connectStart&quot;: -1,
+            &quot;secureConnectionStart&quot;: -1,
+            &quot;connectEnd&quot;: -1,
+            &quot;requestStart&quot;: 1.876,
+            &quot;responseStart&quot;: 107.285,
+            &quot;responseEnd&quot;: 108.421
+          },
+          &quot;source&quot;: &quot;actual_renderer_http_request_response&quot;
+        }
+      ],
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;branch&quot;: &quot;restore-on&quot;,
+      &quot;at&quot;: &quot;2026-12-09T08:55:57.081Z&quot;,
+      &quot;source&quot;: {
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;policy&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: true
+          }
+        },
+        &quot;membership&quot;: true
+      },
+      &quot;checks&quot;: [
+        {
+          &quot;assertion&quot;: &quot;恢复允许且认证回读一致&quot;,
+          &quot;passed&quot;: true
+        }
+      ],
+      &quot;panel_text&quot;: &quot;自动化_Anna2\n自动化一级部门\n消息\n86\nAI助手\n99+\n通讯录\n任务空间\n工作台\n汇报\n28\n视频会议\n9\n日历\n搜索\n（⌘+⇧+F）\n汇报\n我收到的\n我发送的\n＋\n写汇报\n公司: 自动化测试公司\n汇报人\n只看未读\n设置\n日报\n周报\n月报\n汇报助手\n12月\n自动化_Anna7的月报 (12月) (7)\n未读\n自动化_Anna7的月报 (12月) (6)\nCFO的月报 (12月) (2)\nCFO的月报 (12月)\n未读\n自动化_Anna7的月报 (12月) (5)\n未读\n自动化_Anna7的月报 (12月) (4)\n未读\n自动化_Anna7的月报 (12月) (3)\n未读\n自动化_Anna7的月报 (12月) (2)\n未读\n自动化_Anna7的月报 (12月)\n未读\nCFO的月报 (12月)\n新会话（自动化测试公司）\n\n关于汇报有什么想了解的，尽管问我~\n\n\n\n\n不允许 AI 读取汇报内容\n\n不允许后，AI 不会读取汇报内容。例外人员仍可在本人权限范围内读取\n\n允许\n不允许\nAI助手\n🛠\n微应用环境\n跟随基座\ntest -&gt; 测试 (test)\n设置成功&quot;,
+      &quot;screenshot&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/ai_safety_ui_rerun_20261209/ui-evidence/AA-UI-AIS-MAC-010-restore-on.png&quot;,
+      &quot;network&quot;: [
+        {
+          &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-010&quot;,
+          &quot;at&quot;: &quot;2026-12-09T08:54:31.988Z&quot;,
+          &quot;url&quot;: &quot;https://test-im-api.oa-test.org/reports/ai-policy/get&quot;,
+          &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;request&quot;: {},
+          &quot;headers&quot;: {
+            &quot;:authority&quot;: &quot;test-im-api.oa-test.org&quot;,
+            &quot;:method&quot;: &quot;POST&quot;,
+            &quot;:path&quot;: &quot;/reports/ai-policy/get&quot;,
+            &quot;:scheme&quot;: &quot;https&quot;,
+            &quot;accept&quot;: &quot;*/*&quot;,
+            &quot;accept-encoding&quot;: &quot;gzip, deflate, br, zstd&quot;,
+            &quot;accept-language&quot;: &quot;zh-CN&quot;,
+            &quot;authorization&quot;: &quot;[REDACTED]&quot;,
+            &quot;client-version&quot;: &quot;1.1.113&quot;,
+            &quot;company-id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;content-length&quot;: &quot;2&quot;,
+            &quot;content-type&quot;: &quot;application/json&quot;,
+            &quot;device-id&quot;: &quot;819AE7ED-006A-5FB0-BAA5-7103B259498F&quot;,
+            &quot;device-name&quot;: &quot;Anna&#x27;s%20%20macbook%20(MacBook%20Pro)&quot;,
+            &quot;device-os&quot;: &quot;macOS 26.5.1&quot;,
+            &quot;operationid&quot;: &quot;76648c3a-8605-481d-8007-086226fe3324&quot;,
+            &quot;priority&quot;: &quot;u=1, i&quot;,
+            &quot;sec-ch-ua&quot;: &quot;\&quot;Not:A-Brand\&quot;;v=\&quot;8\&quot;, \&quot;Chromium\&quot;;v=\&quot;156\&quot;&quot;,
+            &quot;sec-ch-ua-mobile&quot;: &quot;?0&quot;,
+            &quot;sec-ch-ua-platform&quot;: &quot;\&quot;macOS\&quot;&quot;,
+            &quot;sec-fetch-dest&quot;: &quot;empty&quot;,
+            &quot;sec-fetch-mode&quot;: &quot;cors&quot;,
+            &quot;sec-fetch-site&quot;: &quot;cross-site&quot;,
+            &quot;tenant-id&quot;: &quot;T1120BFPA&quot;,
+            &quot;timezone&quot;: &quot;9&quot;,
+            &quot;token&quot;: &quot;[REDACTED]&quot;,
+            &quot;user-agent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) iHive/1.1.113 Chrome/156.0.8078.109 Electron/45.5.0 Safari/537.36&quot;,
+            &quot;user-id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;x-device-arch&quot;: &quot;arm64&quot;,
+            &quot;x-iana-timezone&quot;: &quot;Asia/Tokyo&quot;,
+            &quot;x-request-id&quot;: &quot;76648c3a-8605-481d-8007-086226fe3324&quot;,
+            &quot;x-timezone&quot;: &quot;9&quot;
+          },
+          &quot;http_status&quot;: 200,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;policy&quot;: {
+                &quot;allowRead&quot;: true
+              }
+            }
+          },
+          &quot;timing&quot;: {
+            &quot;startTime&quot;: 1796806471905.534,
+            &quot;domainLookupStart&quot;: -1,
+            &quot;domainLookupEnd&quot;: -1,
+            &quot;connectStart&quot;: -1,
+            &quot;secureConnectionStart&quot;: -1,
+            &quot;connectEnd&quot;: -1,
+            &quot;requestStart&quot;: 0.563,
+            &quot;responseStart&quot;: 79.956,
+            &quot;responseEnd&quot;: 81.357
+          },
+          &quot;source&quot;: &quot;actual_renderer_http_request_response&quot;
+        },
+        {
+          &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-010&quot;,
+          &quot;at&quot;: &quot;2026-12-09T08:55:05.096Z&quot;,
+          &quot;url&quot;: &quot;https://test-im-api.oa-test.org/reports/ai-policy/set&quot;,
+          &quot;path&quot;: &quot;/reports/ai-policy/set&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;request&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: false
+            }
+          },
+          &quot;headers&quot;: {
+            &quot;:authority&quot;: &quot;test-im-api.oa-test.org&quot;,
+            &quot;:method&quot;: &quot;POST&quot;,
+            &quot;:path&quot;: &quot;/reports/ai-policy/set&quot;,
+            &quot;:scheme&quot;: &quot;https&quot;,
+            &quot;accept&quot;: &quot;*/*&quot;,
+            &quot;accept-encoding&quot;: &quot;gzip, deflate, br, zstd&quot;,
+            &quot;accept-language&quot;: &quot;zh-CN&quot;,
+            &quot;authorization&quot;: &quot;[REDACTED]&quot;,
+            &quot;client-version&quot;: &quot;1.1.113&quot;,
+            &quot;company-id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;content-length&quot;: &quot;30&quot;,
+            &quot;content-type&quot;: &quot;application/json&quot;,
+            &quot;device-id&quot;: &quot;819AE7ED-006A-5FB0-BAA5-7103B259498F&quot;,
+            &quot;device-name&quot;: &quot;Anna&#x27;s%20%20macbook%20(MacBook%20Pro)&quot;,
+            &quot;device-os&quot;: &quot;macOS 26.5.1&quot;,
+            &quot;operationid&quot;: &quot;e71691ce-b95d-4691-bfb0-e2959b99ec6b&quot;,
+            &quot;priority&quot;: &quot;u=1, i&quot;,
+            &quot;sec-ch-ua&quot;: &quot;\&quot;Not:A-Brand\&quot;;v=\&quot;8\&quot;, \&quot;Chromium\&quot;;v=\&quot;156\&quot;&quot;,
+            &quot;sec-ch-ua-mobile&quot;: &quot;?0&quot;,
+            &quot;sec-ch-ua-platform&quot;: &quot;\&quot;macOS\&quot;&quot;,
+            &quot;sec-fetch-dest&quot;: &quot;empty&quot;,
+            &quot;sec-fetch-mode&quot;: &quot;cors&quot;,
+            &quot;sec-fetch-site&quot;: &quot;cross-site&quot;,
+            &quot;tenant-id&quot;: &quot;T1120BFPA&quot;,
+            &quot;timezone&quot;: &quot;9&quot;,
+            &quot;token&quot;: &quot;[REDACTED]&quot;,
+            &quot;user-agent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) iHive/1.1.113 Chrome/156.0.8078.109 Electron/45.5.0 Safari/537.36&quot;,
+            &quot;user-id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;x-device-arch&quot;: &quot;arm64&quot;,
+            &quot;x-iana-timezone&quot;: &quot;Asia/Tokyo&quot;,
+            &quot;x-request-id&quot;: &quot;e71691ce-b95d-4691-bfb0-e2959b99ec6b&quot;,
+            &quot;x-timezone&quot;: &quot;9&quot;
+          },
+          &quot;http_status&quot;: 200,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;policy&quot;: {
+                &quot;allowRead&quot;: false
+              }
+            }
+          },
+          &quot;timing&quot;: {
+            &quot;startTime&quot;: 1796806504974.9192,
+            &quot;domainLookupStart&quot;: -1,
+            &quot;domainLookupEnd&quot;: -1,
+            &quot;connectStart&quot;: -1,
+            &quot;secureConnectionStart&quot;: -1,
+            &quot;connectEnd&quot;: -1,
+            &quot;requestStart&quot;: 1.876,
+            &quot;responseStart&quot;: 107.285,
+            &quot;responseEnd&quot;: 108.421
+          },
+          &quot;source&quot;: &quot;actual_renderer_http_request_response&quot;
+        },
+        {
+          &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-010&quot;,
+          &quot;at&quot;: &quot;2026-12-09T08:55:56.311Z&quot;,
+          &quot;url&quot;: &quot;https://test-im-api.oa-test.org/reports/ai-policy/set&quot;,
+          &quot;path&quot;: &quot;/reports/ai-policy/set&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;request&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: true
+            }
+          },
+          &quot;headers&quot;: {
+            &quot;:authority&quot;: &quot;test-im-api.oa-test.org&quot;,
+            &quot;:method&quot;: &quot;POST&quot;,
+            &quot;:path&quot;: &quot;/reports/ai-policy/set&quot;,
+            &quot;:scheme&quot;: &quot;https&quot;,
+            &quot;accept&quot;: &quot;*/*&quot;,
+            &quot;accept-encoding&quot;: &quot;gzip, deflate, br, zstd&quot;,
+            &quot;accept-language&quot;: &quot;zh-CN&quot;,
+            &quot;authorization&quot;: &quot;[REDACTED]&quot;,
+            &quot;client-version&quot;: &quot;1.1.113&quot;,
+            &quot;company-id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;content-length&quot;: &quot;29&quot;,
+            &quot;content-type&quot;: &quot;application/json&quot;,
+            &quot;device-id&quot;: &quot;819AE7ED-006A-5FB0-BAA5-7103B259498F&quot;,
+            &quot;device-name&quot;: &quot;Anna&#x27;s%20%20macbook%20(MacBook%20Pro)&quot;,
+            &quot;device-os&quot;: &quot;macOS 26.5.1&quot;,
+            &quot;operationid&quot;: &quot;5e7591a7-b298-4639-8113-d0fba3871894&quot;,
+            &quot;priority&quot;: &quot;u=1, i&quot;,
+            &quot;sec-ch-ua&quot;: &quot;\&quot;Not:A-Brand\&quot;;v=\&quot;8\&quot;, \&quot;Chromium\&quot;;v=\&quot;156\&quot;&quot;,
+            &quot;sec-ch-ua-mobile&quot;: &quot;?0&quot;,
+            &quot;sec-ch-ua-platform&quot;: &quot;\&quot;macOS\&quot;&quot;,
+            &quot;sec-fetch-dest&quot;: &quot;empty&quot;,
+            &quot;sec-fetch-mode&quot;: &quot;cors&quot;,
+            &quot;sec-fetch-site&quot;: &quot;cross-site&quot;,
+            &quot;tenant-id&quot;: &quot;T1120BFPA&quot;,
+            &quot;timezone&quot;: &quot;9&quot;,
+            &quot;token&quot;: &quot;[REDACTED]&quot;,
+            &quot;user-agent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) iHive/1.1.113 Chrome/156.0.8078.109 Electron/45.5.0 Safari/537.36&quot;,
+            &quot;user-id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;x-device-arch&quot;: &quot;arm64&quot;,
+            &quot;x-iana-timezone&quot;: &quot;Asia/Tokyo&quot;,
+            &quot;x-request-id&quot;: &quot;5e7591a7-b298-4639-8113-d0fba3871894&quot;,
+            &quot;x-timezone&quot;: &quot;9&quot;
+          },
+          &quot;http_status&quot;: 200,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;policy&quot;: {
+                &quot;allowRead&quot;: true
+              }
+            }
+          },
+          &quot;timing&quot;: {
+            &quot;startTime&quot;: 1796806556147.917,
+            &quot;domainLookupStart&quot;: -1,
+            &quot;domainLookupEnd&quot;: -1,
+            &quot;connectStart&quot;: -1,
+            &quot;secureConnectionStart&quot;: -1,
+            &quot;connectEnd&quot;: -1,
+            &quot;requestStart&quot;: 0.416,
+            &quot;responseStart&quot;: 159.273,
+            &quot;responseEnd&quot;: 159.922
+          },
+          &quot;source&quot;: &quot;actual_renderer_http_request_response&quot;
+        }
+      ],
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;branch&quot;: &quot;save-503-rollback&quot;,
+      &quot;at&quot;: &quot;2026-12-09T08:55:58.056Z&quot;,
+      &quot;source&quot;: {
+        &quot;snapshot&quot;: {
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;policy&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: true
+            }
+          },
+          &quot;membership&quot;: true
+        },
+        &quot;controlled_fault&quot;: {
+          &quot;path&quot;: &quot;/reports/ai-policy/set&quot;,
+          &quot;http_status&quot;: 503,
+          &quot;forwarded&quot;: false,
+          &quot;count&quot;: 1
+        }
+      },
+      &quot;checks&quot;: [
+        {
+          &quot;assertion&quot;: &quot;失败保留旧值不重复提交&quot;,
+          &quot;passed&quot;: true
+        },
+        {
+          &quot;assertion&quot;: &quot;显示保存失败反馈&quot;,
+          &quot;passed&quot;: true
+        }
+      ],
+      &quot;panel_text&quot;: &quot;自动化_Anna2\n自动化一级部门\n消息\n86\nAI助手\n99+\n通讯录\n任务空间\n工作台\n汇报\n28\n视频会议\n9\n日历\n搜索\n（⌘+⇧+F）\n汇报\n我收到的\n我发送的\n＋\n写汇报\n公司: 自动化测试公司\n汇报人\n只看未读\n设置\n日报\n周报\n月报\n汇报助手\n12月\n自动化_Anna7的月报 (12月) (7)\n未读\n自动化_Anna7的月报 (12月) (6)\nCFO的月报 (12月) (2)\nCFO的月报 (12月)\n未读\n自动化_Anna7的月报 (12月) (5)\n未读\n自动化_Anna7的月报 (12月) (4)\n未读\n自动化_Anna7的月报 (12月) (3)\n未读\n自动化_Anna7的月报 (12月) (2)\n未读\n自动化_Anna7的月报 (12月)\n未读\nCFO的月报 (12月)\n新会话（自动化测试公司）\n\n关于汇报有什么想了解的，尽管问我~\n\n\n\n\n不允许 AI 读取汇报内容\n\n不允许后，AI 不会读取汇报内容。例外人员仍可在本人权限范围内读取\n\n允许\n不允许\nAI助手\n🛠\n微应用环境\n跟随基座\ntest -&gt; 测试 (test)\n设置成功\n[request] /reports/ai-policy/set → 503&quot;,
+      &quot;screenshot&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/ai_safety_ui_rerun_20261209/ui-evidence/AA-UI-AIS-MAC-010-save-503-rollback.png&quot;,
+      &quot;network&quot;: [
+        {
+          &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-010&quot;,
+          &quot;at&quot;: &quot;2026-12-09T08:54:31.988Z&quot;,
+          &quot;url&quot;: &quot;https://test-im-api.oa-test.org/reports/ai-policy/get&quot;,
+          &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;request&quot;: {},
+          &quot;headers&quot;: {
+            &quot;:authority&quot;: &quot;test-im-api.oa-test.org&quot;,
+            &quot;:method&quot;: &quot;POST&quot;,
+            &quot;:path&quot;: &quot;/reports/ai-policy/get&quot;,
+            &quot;:scheme&quot;: &quot;https&quot;,
+            &quot;accept&quot;: &quot;*/*&quot;,
+            &quot;accept-encoding&quot;: &quot;gzip, deflate, br, zstd&quot;,
+            &quot;accept-language&quot;: &quot;zh-CN&quot;,
+            &quot;authorization&quot;: &quot;[REDACTED]&quot;,
+            &quot;client-version&quot;: &quot;1.1.113&quot;,
+            &quot;company-id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;content-length&quot;: &quot;2&quot;,
+            &quot;content-type&quot;: &quot;application/json&quot;,
+            &quot;device-id&quot;: &quot;819AE7ED-006A-5FB0-BAA5-7103B259498F&quot;,
+            &quot;device-name&quot;: &quot;Anna&#x27;s%20%20macbook%20(MacBook%20Pro)&quot;,
+            &quot;device-os&quot;: &quot;macOS 26.5.1&quot;,
+            &quot;operationid&quot;: &quot;76648c3a-8605-481d-8007-086226fe3324&quot;,
+            &quot;priority&quot;: &quot;u=1, i&quot;,
+            &quot;sec-ch-ua&quot;: &quot;\&quot;Not:A-Brand\&quot;;v=\&quot;8\&quot;, \&quot;Chromium\&quot;;v=\&quot;156\&quot;&quot;,
+            &quot;sec-ch-ua-mobile&quot;: &quot;?0&quot;,
+            &quot;sec-ch-ua-platform&quot;: &quot;\&quot;macOS\&quot;&quot;,
+            &quot;sec-fetch-dest&quot;: &quot;empty&quot;,
+            &quot;sec-fetch-mode&quot;: &quot;cors&quot;,
+            &quot;sec-fetch-site&quot;: &quot;cross-site&quot;,
+            &quot;tenant-id&quot;: &quot;T1120BFPA&quot;,
+            &quot;timezone&quot;: &quot;9&quot;,
+            &quot;token&quot;: &quot;[REDACTED]&quot;,
+            &quot;user-agent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) iHive/1.1.113 Chrome/156.0.8078.109 Electron/45.5.0 Safari/537.36&quot;,
+            &quot;user-id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;x-device-arch&quot;: &quot;arm64&quot;,
+            &quot;x-iana-timezone&quot;: &quot;Asia/Tokyo&quot;,
+            &quot;x-request-id&quot;: &quot;76648c3a-8605-481d-8007-086226fe3324&quot;,
+            &quot;x-timezone&quot;: &quot;9&quot;
+          },
+          &quot;http_status&quot;: 200,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;policy&quot;: {
+                &quot;allowRead&quot;: true
+              }
+            }
+          },
+          &quot;timing&quot;: {
+            &quot;startTime&quot;: 1796806471905.534,
+            &quot;domainLookupStart&quot;: -1,
+            &quot;domainLookupEnd&quot;: -1,
+            &quot;connectStart&quot;: -1,
+            &quot;secureConnectionStart&quot;: -1,
+            &quot;connectEnd&quot;: -1,
+            &quot;requestStart&quot;: 0.563,
+            &quot;responseStart&quot;: 79.956,
+            &quot;responseEnd&quot;: 81.357
+          },
+          &quot;source&quot;: &quot;actual_renderer_http_request_response&quot;
+        },
+        {
+          &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-010&quot;,
+          &quot;at&quot;: &quot;2026-12-09T08:55:05.096Z&quot;,
+          &quot;url&quot;: &quot;https://test-im-api.oa-test.org/reports/ai-policy/set&quot;,
+          &quot;path&quot;: &quot;/reports/ai-policy/set&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;request&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: false
+            }
+          },
+          &quot;headers&quot;: {
+            &quot;:authority&quot;: &quot;test-im-api.oa-test.org&quot;,
+            &quot;:method&quot;: &quot;POST&quot;,
+            &quot;:path&quot;: &quot;/reports/ai-policy/set&quot;,
+            &quot;:scheme&quot;: &quot;https&quot;,
+            &quot;accept&quot;: &quot;*/*&quot;,
+            &quot;accept-encoding&quot;: &quot;gzip, deflate, br, zstd&quot;,
+            &quot;accept-language&quot;: &quot;zh-CN&quot;,
+            &quot;authorization&quot;: &quot;[REDACTED]&quot;,
+            &quot;client-version&quot;: &quot;1.1.113&quot;,
+            &quot;company-id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;content-length&quot;: &quot;30&quot;,
+            &quot;content-type&quot;: &quot;application/json&quot;,
+            &quot;device-id&quot;: &quot;819AE7ED-006A-5FB0-BAA5-7103B259498F&quot;,
+            &quot;device-name&quot;: &quot;Anna&#x27;s%20%20macbook%20(MacBook%20Pro)&quot;,
+            &quot;device-os&quot;: &quot;macOS 26.5.1&quot;,
+            &quot;operationid&quot;: &quot;e71691ce-b95d-4691-bfb0-e2959b99ec6b&quot;,
+            &quot;priority&quot;: &quot;u=1, i&quot;,
+            &quot;sec-ch-ua&quot;: &quot;\&quot;Not:A-Brand\&quot;;v=\&quot;8\&quot;, \&quot;Chromium\&quot;;v=\&quot;156\&quot;&quot;,
+            &quot;sec-ch-ua-mobile&quot;: &quot;?0&quot;,
+            &quot;sec-ch-ua-platform&quot;: &quot;\&quot;macOS\&quot;&quot;,
+            &quot;sec-fetch-dest&quot;: &quot;empty&quot;,
+            &quot;sec-fetch-mode&quot;: &quot;cors&quot;,
+            &quot;sec-fetch-site&quot;: &quot;cross-site&quot;,
+            &quot;tenant-id&quot;: &quot;T1120BFPA&quot;,
+            &quot;timezone&quot;: &quot;9&quot;,
+            &quot;token&quot;: &quot;[REDACTED]&quot;,
+            &quot;user-agent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) iHive/1.1.113 Chrome/156.0.8078.109 Electron/45.5.0 Safari/537.36&quot;,
+            &quot;user-id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;x-device-arch&quot;: &quot;arm64&quot;,
+            &quot;x-iana-timezone&quot;: &quot;Asia/Tokyo&quot;,
+            &quot;x-request-id&quot;: &quot;e71691ce-b95d-4691-bfb0-e2959b99ec6b&quot;,
+            &quot;x-timezone&quot;: &quot;9&quot;
+          },
+          &quot;http_status&quot;: 200,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;policy&quot;: {
+                &quot;allowRead&quot;: false
+              }
+            }
+          },
+          &quot;timing&quot;: {
+            &quot;startTime&quot;: 1796806504974.9192,
+            &quot;domainLookupStart&quot;: -1,
+            &quot;domainLookupEnd&quot;: -1,
+            &quot;connectStart&quot;: -1,
+            &quot;secureConnectionStart&quot;: -1,
+            &quot;connectEnd&quot;: -1,
+            &quot;requestStart&quot;: 1.876,
+            &quot;responseStart&quot;: 107.285,
+            &quot;responseEnd&quot;: 108.421
+          },
+          &quot;source&quot;: &quot;actual_renderer_http_request_response&quot;
+        },
+        {
+          &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-010&quot;,
+          &quot;at&quot;: &quot;2026-12-09T08:55:56.311Z&quot;,
+          &quot;url&quot;: &quot;https://test-im-api.oa-test.org/reports/ai-policy/set&quot;,
+          &quot;path&quot;: &quot;/reports/ai-policy/set&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;request&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: true
+            }
+          },
+          &quot;headers&quot;: {
+            &quot;:authority&quot;: &quot;test-im-api.oa-test.org&quot;,
+            &quot;:method&quot;: &quot;POST&quot;,
+            &quot;:path&quot;: &quot;/reports/ai-policy/set&quot;,
+            &quot;:scheme&quot;: &quot;https&quot;,
+            &quot;accept&quot;: &quot;*/*&quot;,
+            &quot;accept-encoding&quot;: &quot;gzip, deflate, br, zstd&quot;,
+            &quot;accept-language&quot;: &quot;zh-CN&quot;,
+            &quot;authorization&quot;: &quot;[REDACTED]&quot;,
+            &quot;client-version&quot;: &quot;1.1.113&quot;,
+            &quot;company-id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;content-length&quot;: &quot;29&quot;,
+            &quot;content-type&quot;: &quot;application/json&quot;,
+            &quot;device-id&quot;: &quot;819AE7ED-006A-5FB0-BAA5-7103B259498F&quot;,
+            &quot;device-name&quot;: &quot;Anna&#x27;s%20%20macbook%20(MacBook%20Pro)&quot;,
+            &quot;device-os&quot;: &quot;macOS 26.5.1&quot;,
+            &quot;operationid&quot;: &quot;5e7591a7-b298-4639-8113-d0fba3871894&quot;,
+            &quot;priority&quot;: &quot;u=1, i&quot;,
+            &quot;sec-ch-ua&quot;: &quot;\&quot;Not:A-Brand\&quot;;v=\&quot;8\&quot;, \&quot;Chromium\&quot;;v=\&quot;156\&quot;&quot;,
+            &quot;sec-ch-ua-mobile&quot;: &quot;?0&quot;,
+            &quot;sec-ch-ua-platform&quot;: &quot;\&quot;macOS\&quot;&quot;,
+            &quot;sec-fetch-dest&quot;: &quot;empty&quot;,
+            &quot;sec-fetch-mode&quot;: &quot;cors&quot;,
+            &quot;sec-fetch-site&quot;: &quot;cross-site&quot;,
+            &quot;tenant-id&quot;: &quot;T1120BFPA&quot;,
+            &quot;timezone&quot;: &quot;9&quot;,
+            &quot;token&quot;: &quot;[REDACTED]&quot;,
+            &quot;user-agent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) iHive/1.1.113 Chrome/156.0.8078.109 Electron/45.5.0 Safari/537.36&quot;,
+            &quot;user-id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;x-device-arch&quot;: &quot;arm64&quot;,
+            &quot;x-iana-timezone&quot;: &quot;Asia/Tokyo&quot;,
+            &quot;x-request-id&quot;: &quot;5e7591a7-b298-4639-8113-d0fba3871894&quot;,
+            &quot;x-timezone&quot;: &quot;9&quot;
+          },
+          &quot;http_status&quot;: 200,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;policy&quot;: {
+                &quot;allowRead&quot;: true
+              }
+            }
+          },
+          &quot;timing&quot;: {
+            &quot;startTime&quot;: 1796806556147.917,
+            &quot;domainLookupStart&quot;: -1,
+            &quot;domainLookupEnd&quot;: -1,
+            &quot;connectStart&quot;: -1,
+            &quot;secureConnectionStart&quot;: -1,
+            &quot;connectEnd&quot;: -1,
+            &quot;requestStart&quot;: 0.416,
+            &quot;responseStart&quot;: 159.273,
+            &quot;responseEnd&quot;: 159.922
+          },
+          &quot;source&quot;: &quot;actual_renderer_http_request_response&quot;
+        },
+        {
+          &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-010&quot;,
+          &quot;at&quot;: &quot;2026-12-09T08:55:57.119Z&quot;,
+          &quot;url&quot;: &quot;https://test-im-api.oa-test.org/reports/ai-policy/set&quot;,
+          &quot;path&quot;: &quot;/reports/ai-policy/set&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;request&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: false
+            }
+          },
+          &quot;headers&quot;: {
+            &quot;accept&quot;: &quot;*/*&quot;,
+            &quot;accept-language&quot;: &quot;zh-CN&quot;,
+            &quot;authorization&quot;: &quot;[REDACTED]&quot;,
+            &quot;company-id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;content-type&quot;: &quot;application/json&quot;,
+            &quot;device-id&quot;: &quot;819AE7ED-006A-5FB0-BAA5-7103B259498F&quot;,
+            &quot;device-name&quot;: &quot;Anna&#x27;s%20%20macbook%20(MacBook%20Pro)&quot;,
+            &quot;device-os&quot;: &quot;macOS 26.5.1&quot;,
+            &quot;tenant-id&quot;: &quot;T1120BFPA&quot;,
+            &quot;timezone&quot;: &quot;9&quot;,
+            &quot;user-agent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) iHive/1.1.113 Chrome/156.0.8078.109 Electron/45.5.0 Safari/537.36&quot;,
+            &quot;user-id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;x-device-arch&quot;: &quot;arm64&quot;,
+            &quot;x-iana-timezone&quot;: &quot;Asia/Tokyo&quot;,
+            &quot;x-request-id&quot;: &quot;936b61fe-60fc-4bbc-9f5d-79657166b324&quot;,
+            &quot;x-timezone&quot;: &quot;9&quot;,
+            &quot;client-version&quot;: &quot;1.1.113&quot;,
+            &quot;operationid&quot;: &quot;936b61fe-60fc-4bbc-9f5d-79657166b324&quot;,
+            &quot;sec-ch-ua&quot;: &quot;\&quot;Not:A-Brand\&quot;;v=\&quot;8\&quot;, \&quot;Chromium\&quot;;v=\&quot;156\&quot;&quot;,
+            &quot;sec-ch-ua-mobile&quot;: &quot;?0&quot;,
+            &quot;sec-ch-ua-platform&quot;: &quot;\&quot;macOS\&quot;&quot;,
+            &quot;token&quot;: &quot;[REDACTED]&quot;
+          },
+          &quot;http_status&quot;: 503,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 503,
+            &quot;errMsg&quot;: &quot;本轮UI受控故障：保存暂时不可用&quot;
+          },
+          &quot;timing&quot;: {
+            &quot;startTime&quot;: 1796806557106.814,
+            &quot;domainLookupStart&quot;: -1,
+            &quot;domainLookupEnd&quot;: -1,
+            &quot;connectStart&quot;: -1,
+            &quot;secureConnectionStart&quot;: -1,
+            &quot;connectEnd&quot;: -1,
+            &quot;requestStart&quot;: -1,
+            &quot;responseStart&quot;: 3.211,
+            &quot;responseEnd&quot;: 3.595
+          },
+          &quot;source&quot;: &quot;actual_renderer_http_request_response&quot;
+        }
+      ],
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;branch&quot;: &quot;save-recovered&quot;,
+      &quot;at&quot;: &quot;2026-12-09T08:56:12.010Z&quot;,
+      &quot;source&quot;: {
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;policy&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: true
+          }
+        },
+        &quot;membership&quot;: true
+      },
+      &quot;checks&quot;: [
+        {
+          &quot;assertion&quot;: &quot;故障解除后可重新保存并恢复原值&quot;,
+          &quot;passed&quot;: true
+        }
+      ],
+      &quot;panel_text&quot;: &quot;自动化_Anna2\n自动化一级部门\n消息\n86\nAI助手\n99+\n通讯录\n任务空间\n工作台\n汇报\n28\n视频会议\n9\n日历\n搜索\n（⌘+⇧+F）\n汇报\n我收到的\n我发送的\n＋\n写汇报\n公司: 自动化测试公司\n汇报人\n只看未读\n设置\n日报\n周报\n月报\n汇报助手\n12月\n自动化_Anna7的月报 (12月) (7)\n未读\n自动化_Anna7的月报 (12月) (6)\nCFO的月报 (12月) (2)\nCFO的月报 (12月)\n未读\n自动化_Anna7的月报 (12月) (5)\n未读\n自动化_Anna7的月报 (12月) (4)\n未读\n自动化_Anna7的月报 (12月) (3)\n未读\n自动化_Anna7的月报 (12月) (2)\n未读\n自动化_Anna7的月报 (12月)\n未读\nCFO的月报 (12月)\n新会话（自动化测试公司）\n\n关于汇报有什么想了解的，尽管问我~\n\n\n\n\n不允许 AI 读取汇报内容\n\n不允许后，AI 不会读取汇报内容。例外人员仍可在本人权限范围内读取\n\n允许\n不允许\nAI助手\n🛠\n微应用环境\n跟随基座\ntest -&gt; 测试 (test)\n设置成功\n设置成功&quot;,
+      &quot;screenshot&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/ai_safety_ui_rerun_20261209/ui-evidence/AA-UI-AIS-MAC-010-save-recovered.png&quot;,
+      &quot;network&quot;: [
+        {
+          &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-010&quot;,
+          &quot;at&quot;: &quot;2026-12-09T08:54:31.988Z&quot;,
+          &quot;url&quot;: &quot;https://test-im-api.oa-test.org/reports/ai-policy/get&quot;,
+          &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;request&quot;: {},
+          &quot;headers&quot;: {
+            &quot;:authority&quot;: &quot;test-im-api.oa-test.org&quot;,
+            &quot;:method&quot;: &quot;POST&quot;,
+            &quot;:path&quot;: &quot;/reports/ai-policy/get&quot;,
+            &quot;:scheme&quot;: &quot;https&quot;,
+            &quot;accept&quot;: &quot;*/*&quot;,
+            &quot;accept-encoding&quot;: &quot;gzip, deflate, br, zstd&quot;,
+            &quot;accept-language&quot;: &quot;zh-CN&quot;,
+            &quot;authorization&quot;: &quot;[REDACTED]&quot;,
+            &quot;client-version&quot;: &quot;1.1.113&quot;,
+            &quot;company-id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;content-length&quot;: &quot;2&quot;,
+            &quot;content-type&quot;: &quot;application/json&quot;,
+            &quot;device-id&quot;: &quot;819AE7ED-006A-5FB0-BAA5-7103B259498F&quot;,
+            &quot;device-name&quot;: &quot;Anna&#x27;s%20%20macbook%20(MacBook%20Pro)&quot;,
+            &quot;device-os&quot;: &quot;macOS 26.5.1&quot;,
+            &quot;operationid&quot;: &quot;76648c3a-8605-481d-8007-086226fe3324&quot;,
+            &quot;priority&quot;: &quot;u=1, i&quot;,
+            &quot;sec-ch-ua&quot;: &quot;\&quot;Not:A-Brand\&quot;;v=\&quot;8\&quot;, \&quot;Chromium\&quot;;v=\&quot;156\&quot;&quot;,
+            &quot;sec-ch-ua-mobile&quot;: &quot;?0&quot;,
+            &quot;sec-ch-ua-platform&quot;: &quot;\&quot;macOS\&quot;&quot;,
+            &quot;sec-fetch-dest&quot;: &quot;empty&quot;,
+            &quot;sec-fetch-mode&quot;: &quot;cors&quot;,
+            &quot;sec-fetch-site&quot;: &quot;cross-site&quot;,
+            &quot;tenant-id&quot;: &quot;T1120BFPA&quot;,
+            &quot;timezone&quot;: &quot;9&quot;,
+            &quot;token&quot;: &quot;[REDACTED]&quot;,
+            &quot;user-agent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) iHive/1.1.113 Chrome/156.0.8078.109 Electron/45.5.0 Safari/537.36&quot;,
+            &quot;user-id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;x-device-arch&quot;: &quot;arm64&quot;,
+            &quot;x-iana-timezone&quot;: &quot;Asia/Tokyo&quot;,
+            &quot;x-request-id&quot;: &quot;76648c3a-8605-481d-8007-086226fe3324&quot;,
+            &quot;x-timezone&quot;: &quot;9&quot;
+          },
+          &quot;http_status&quot;: 200,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;policy&quot;: {
+                &quot;allowRead&quot;: true
+              }
+            }
+          },
+          &quot;timing&quot;: {
+            &quot;startTime&quot;: 1796806471905.534,
+            &quot;domainLookupStart&quot;: -1,
+            &quot;domainLookupEnd&quot;: -1,
+            &quot;connectStart&quot;: -1,
+            &quot;secureConnectionStart&quot;: -1,
+            &quot;connectEnd&quot;: -1,
+            &quot;requestStart&quot;: 0.563,
+            &quot;responseStart&quot;: 79.956,
+            &quot;responseEnd&quot;: 81.357
+          },
+          &quot;source&quot;: &quot;actual_renderer_http_request_response&quot;
+        },
+        {
+          &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-010&quot;,
+          &quot;at&quot;: &quot;2026-12-09T08:55:05.096Z&quot;,
+          &quot;url&quot;: &quot;https://test-im-api.oa-test.org/reports/ai-policy/set&quot;,
+          &quot;path&quot;: &quot;/reports/ai-policy/set&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;request&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: false
+            }
+          },
+          &quot;headers&quot;: {
+            &quot;:authority&quot;: &quot;test-im-api.oa-test.org&quot;,
+            &quot;:method&quot;: &quot;POST&quot;,
+            &quot;:path&quot;: &quot;/reports/ai-policy/set&quot;,
+            &quot;:scheme&quot;: &quot;https&quot;,
+            &quot;accept&quot;: &quot;*/*&quot;,
+            &quot;accept-encoding&quot;: &quot;gzip, deflate, br, zstd&quot;,
+            &quot;accept-language&quot;: &quot;zh-CN&quot;,
+            &quot;authorization&quot;: &quot;[REDACTED]&quot;,
+            &quot;client-version&quot;: &quot;1.1.113&quot;,
+            &quot;company-id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;content-length&quot;: &quot;30&quot;,
+            &quot;content-type&quot;: &quot;application/json&quot;,
+            &quot;device-id&quot;: &quot;819AE7ED-006A-5FB0-BAA5-7103B259498F&quot;,
+            &quot;device-name&quot;: &quot;Anna&#x27;s%20%20macbook%20(MacBook%20Pro)&quot;,
+            &quot;device-os&quot;: &quot;macOS 26.5.1&quot;,
+            &quot;operationid&quot;: &quot;e71691ce-b95d-4691-bfb0-e2959b99ec6b&quot;,
+            &quot;priority&quot;: &quot;u=1, i&quot;,
+            &quot;sec-ch-ua&quot;: &quot;\&quot;Not:A-Brand\&quot;;v=\&quot;8\&quot;, \&quot;Chromium\&quot;;v=\&quot;156\&quot;&quot;,
+            &quot;sec-ch-ua-mobile&quot;: &quot;?0&quot;,
+            &quot;sec-ch-ua-platform&quot;: &quot;\&quot;macOS\&quot;&quot;,
+            &quot;sec-fetch-dest&quot;: &quot;empty&quot;,
+            &quot;sec-fetch-mode&quot;: &quot;cors&quot;,
+            &quot;sec-fetch-site&quot;: &quot;cross-site&quot;,
+            &quot;tenant-id&quot;: &quot;T1120BFPA&quot;,
+            &quot;timezone&quot;: &quot;9&quot;,
+            &quot;token&quot;: &quot;[REDACTED]&quot;,
+            &quot;user-agent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) iHive/1.1.113 Chrome/156.0.8078.109 Electron/45.5.0 Safari/537.36&quot;,
+            &quot;user-id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;x-device-arch&quot;: &quot;arm64&quot;,
+            &quot;x-iana-timezone&quot;: &quot;Asia/Tokyo&quot;,
+            &quot;x-request-id&quot;: &quot;e71691ce-b95d-4691-bfb0-e2959b99ec6b&quot;,
+            &quot;x-timezone&quot;: &quot;9&quot;
+          },
+          &quot;http_status&quot;: 200,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;policy&quot;: {
+                &quot;allowRead&quot;: false
+              }
+            }
+          },
+          &quot;timing&quot;: {
+            &quot;startTime&quot;: 1796806504974.9192,
+            &quot;domainLookupStart&quot;: -1,
+            &quot;domainLookupEnd&quot;: -1,
+            &quot;connectStart&quot;: -1,
+            &quot;secureConnectionStart&quot;: -1,
+            &quot;connectEnd&quot;: -1,
+            &quot;requestStart&quot;: 1.876,
+            &quot;responseStart&quot;: 107.285,
+            &quot;responseEnd&quot;: 108.421
+          },
+          &quot;source&quot;: &quot;actual_renderer_http_request_response&quot;
+        },
+        {
+          &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-010&quot;,
+          &quot;at&quot;: &quot;2026-12-09T08:55:56.311Z&quot;,
+          &quot;url&quot;: &quot;https://test-im-api.oa-test.org/reports/ai-policy/set&quot;,
+          &quot;path&quot;: &quot;/reports/ai-policy/set&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;request&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: true
+            }
+          },
+          &quot;headers&quot;: {
+            &quot;:authority&quot;: &quot;test-im-api.oa-test.org&quot;,
+            &quot;:method&quot;: &quot;POST&quot;,
+            &quot;:path&quot;: &quot;/reports/ai-policy/set&quot;,
+            &quot;:scheme&quot;: &quot;https&quot;,
+            &quot;accept&quot;: &quot;*/*&quot;,
+            &quot;accept-encoding&quot;: &quot;gzip, deflate, br, zstd&quot;,
+            &quot;accept-language&quot;: &quot;zh-CN&quot;,
+            &quot;authorization&quot;: &quot;[REDACTED]&quot;,
+            &quot;client-version&quot;: &quot;1.1.113&quot;,
+            &quot;company-id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;content-length&quot;: &quot;29&quot;,
+            &quot;content-type&quot;: &quot;application/json&quot;,
+            &quot;device-id&quot;: &quot;819AE7ED-006A-5FB0-BAA5-7103B259498F&quot;,
+            &quot;device-name&quot;: &quot;Anna&#x27;s%20%20macbook%20(MacBook%20Pro)&quot;,
+            &quot;device-os&quot;: &quot;macOS 26.5.1&quot;,
+            &quot;operationid&quot;: &quot;5e7591a7-b298-4639-8113-d0fba3871894&quot;,
+            &quot;priority&quot;: &quot;u=1, i&quot;,
+            &quot;sec-ch-ua&quot;: &quot;\&quot;Not:A-Brand\&quot;;v=\&quot;8\&quot;, \&quot;Chromium\&quot;;v=\&quot;156\&quot;&quot;,
+            &quot;sec-ch-ua-mobile&quot;: &quot;?0&quot;,
+            &quot;sec-ch-ua-platform&quot;: &quot;\&quot;macOS\&quot;&quot;,
+            &quot;sec-fetch-dest&quot;: &quot;empty&quot;,
+            &quot;sec-fetch-mode&quot;: &quot;cors&quot;,
+            &quot;sec-fetch-site&quot;: &quot;cross-site&quot;,
+            &quot;tenant-id&quot;: &quot;T1120BFPA&quot;,
+            &quot;timezone&quot;: &quot;9&quot;,
+            &quot;token&quot;: &quot;[REDACTED]&quot;,
+            &quot;user-agent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) iHive/1.1.113 Chrome/156.0.8078.109 Electron/45.5.0 Safari/537.36&quot;,
+            &quot;user-id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;x-device-arch&quot;: &quot;arm64&quot;,
+            &quot;x-iana-timezone&quot;: &quot;Asia/Tokyo&quot;,
+            &quot;x-request-id&quot;: &quot;5e7591a7-b298-4639-8113-d0fba3871894&quot;,
+            &quot;x-timezone&quot;: &quot;9&quot;
+          },
+          &quot;http_status&quot;: 200,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;policy&quot;: {
+                &quot;allowRead&quot;: true
+              }
+            }
+          },
+          &quot;timing&quot;: {
+            &quot;startTime&quot;: 1796806556147.917,
+            &quot;domainLookupStart&quot;: -1,
+            &quot;domainLookupEnd&quot;: -1,
+            &quot;connectStart&quot;: -1,
+            &quot;secureConnectionStart&quot;: -1,
+            &quot;connectEnd&quot;: -1,
+            &quot;requestStart&quot;: 0.416,
+            &quot;responseStart&quot;: 159.273,
+            &quot;responseEnd&quot;: 159.922
+          },
+          &quot;source&quot;: &quot;actual_renderer_http_request_response&quot;
+        },
+        {
+          &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-010&quot;,
+          &quot;at&quot;: &quot;2026-12-09T08:55:57.119Z&quot;,
+          &quot;url&quot;: &quot;https://test-im-api.oa-test.org/reports/ai-policy/set&quot;,
+          &quot;path&quot;: &quot;/reports/ai-policy/set&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;request&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: false
+            }
+          },
+          &quot;headers&quot;: {
+            &quot;accept&quot;: &quot;*/*&quot;,
+            &quot;accept-language&quot;: &quot;zh-CN&quot;,
+            &quot;authorization&quot;: &quot;[REDACTED]&quot;,
+            &quot;company-id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;content-type&quot;: &quot;application/json&quot;,
+            &quot;device-id&quot;: &quot;819AE7ED-006A-5FB0-BAA5-7103B259498F&quot;,
+            &quot;device-name&quot;: &quot;Anna&#x27;s%20%20macbook%20(MacBook%20Pro)&quot;,
+            &quot;device-os&quot;: &quot;macOS 26.5.1&quot;,
+            &quot;tenant-id&quot;: &quot;T1120BFPA&quot;,
+            &quot;timezone&quot;: &quot;9&quot;,
+            &quot;user-agent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) iHive/1.1.113 Chrome/156.0.8078.109 Electron/45.5.0 Safari/537.36&quot;,
+            &quot;user-id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;x-device-arch&quot;: &quot;arm64&quot;,
+            &quot;x-iana-timezone&quot;: &quot;Asia/Tokyo&quot;,
+            &quot;x-request-id&quot;: &quot;936b61fe-60fc-4bbc-9f5d-79657166b324&quot;,
+            &quot;x-timezone&quot;: &quot;9&quot;,
+            &quot;client-version&quot;: &quot;1.1.113&quot;,
+            &quot;operationid&quot;: &quot;936b61fe-60fc-4bbc-9f5d-79657166b324&quot;,
+            &quot;sec-ch-ua&quot;: &quot;\&quot;Not:A-Brand\&quot;;v=\&quot;8\&quot;, \&quot;Chromium\&quot;;v=\&quot;156\&quot;&quot;,
+            &quot;sec-ch-ua-mobile&quot;: &quot;?0&quot;,
+            &quot;sec-ch-ua-platform&quot;: &quot;\&quot;macOS\&quot;&quot;,
+            &quot;token&quot;: &quot;[REDACTED]&quot;
+          },
+          &quot;http_status&quot;: 503,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 503,
+            &quot;errMsg&quot;: &quot;本轮UI受控故障：保存暂时不可用&quot;
+          },
+          &quot;timing&quot;: {
+            &quot;startTime&quot;: 1796806557106.814,
+            &quot;domainLookupStart&quot;: -1,
+            &quot;domainLookupEnd&quot;: -1,
+            &quot;connectStart&quot;: -1,
+            &quot;secureConnectionStart&quot;: -1,
+            &quot;connectEnd&quot;: -1,
+            &quot;requestStart&quot;: -1,
+            &quot;responseStart&quot;: 3.211,
+            &quot;responseEnd&quot;: 3.595
+          },
+          &quot;source&quot;: &quot;actual_renderer_http_request_response&quot;
+        },
+        {
+          &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-010&quot;,
+          &quot;at&quot;: &quot;2026-12-09T08:56:10.991Z&quot;,
+          &quot;url&quot;: &quot;https://test-im-api.oa-test.org/reports/ai-policy/set&quot;,
+          &quot;path&quot;: &quot;/reports/ai-policy/set&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;request&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: false
+            }
+          },
+          &quot;headers&quot;: {
+            &quot;:authority&quot;: &quot;test-im-api.oa-test.org&quot;,
+            &quot;:method&quot;: &quot;POST&quot;,
+            &quot;:path&quot;: &quot;/reports/ai-policy/set&quot;,
+            &quot;:scheme&quot;: &quot;https&quot;,
+            &quot;accept&quot;: &quot;*/*&quot;,
+            &quot;accept-encoding&quot;: &quot;gzip, deflate, br, zstd&quot;,
+            &quot;accept-language&quot;: &quot;zh-CN&quot;,
+            &quot;authorization&quot;: &quot;[REDACTED]&quot;,
+            &quot;client-version&quot;: &quot;1.1.113&quot;,
+            &quot;company-id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;content-length&quot;: &quot;30&quot;,
+            &quot;content-type&quot;: &quot;application/json&quot;,
+            &quot;device-id&quot;: &quot;819AE7ED-006A-5FB0-BAA5-7103B259498F&quot;,
+            &quot;device-name&quot;: &quot;Anna&#x27;s%20%20macbook%20(MacBook%20Pro)&quot;,
+            &quot;device-os&quot;: &quot;macOS 26.5.1&quot;,
+            &quot;operationid&quot;: &quot;0f907cb0-26a5-4fd6-aba0-1fb8592cb7ec&quot;,
+            &quot;priority&quot;: &quot;u=1, i&quot;,
+            &quot;sec-ch-ua&quot;: &quot;\&quot;Not:A-Brand\&quot;;v=\&quot;8\&quot;, \&quot;Chromium\&quot;;v=\&quot;156\&quot;&quot;,
+            &quot;sec-ch-ua-mobile&quot;: &quot;?0&quot;,
+            &quot;sec-ch-ua-platform&quot;: &quot;\&quot;macOS\&quot;&quot;,
+            &quot;sec-fetch-dest&quot;: &quot;empty&quot;,
+            &quot;sec-fetch-mode&quot;: &quot;cors&quot;,
+            &quot;sec-fetch-site&quot;: &quot;cross-site&quot;,
+            &quot;tenant-id&quot;: &quot;T1120BFPA&quot;,
+            &quot;timezone&quot;: &quot;9&quot;,
+            &quot;token&quot;: &quot;[REDACTED]&quot;,
+            &quot;user-agent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) iHive/1.1.113 Chrome/156.0.8078.109 Electron/45.5.0 Safari/537.36&quot;,
+            &quot;user-id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;x-device-arch&quot;: &quot;arm64&quot;,
+            &quot;x-iana-timezone&quot;: &quot;Asia/Tokyo&quot;,
+            &quot;x-request-id&quot;: &quot;0f907cb0-26a5-4fd6-aba0-1fb8592cb7ec&quot;,
+            &quot;x-timezone&quot;: &quot;9&quot;
+          },
+          &quot;http_status&quot;: 200,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;policy&quot;: {
+                &quot;allowRead&quot;: false
+              }
+            }
+          },
+          &quot;timing&quot;: {
+            &quot;startTime&quot;: 1796806570876.7642,
+            &quot;domainLookupStart&quot;: -1,
+            &quot;domainLookupEnd&quot;: -1,
+            &quot;connectStart&quot;: -1,
+            &quot;secureConnectionStart&quot;: -1,
+            &quot;connectEnd&quot;: -1,
+            &quot;requestStart&quot;: 0.773,
+            &quot;responseStart&quot;: 110.029,
+            &quot;responseEnd&quot;: 111.426
+          },
+          &quot;source&quot;: &quot;actual_renderer_http_request_response&quot;
+        },
+        {
+          &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-010&quot;,
+          &quot;at&quot;: &quot;2026-12-09T08:56:11.194Z&quot;,
+          &quot;url&quot;: &quot;https://test-im-api.oa-test.org/reports/ai-policy/set&quot;,
+          &quot;path&quot;: &quot;/reports/ai-policy/set&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;request&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: true
+            }
+          },
+          &quot;headers&quot;: {
+            &quot;:authority&quot;: &quot;test-im-api.oa-test.org&quot;,
+            &quot;:method&quot;: &quot;POST&quot;,
+            &quot;:path&quot;: &quot;/reports/ai-policy/set&quot;,
+            &quot;:scheme&quot;: &quot;https&quot;,
+            &quot;accept&quot;: &quot;*/*&quot;,
+            &quot;accept-encoding&quot;: &quot;gzip, deflate, br, zstd&quot;,
+            &quot;accept-language&quot;: &quot;zh-CN&quot;,
+            &quot;authorization&quot;: &quot;[REDACTED]&quot;,
+            &quot;client-version&quot;: &quot;1.1.113&quot;,
+            &quot;company-id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;content-length&quot;: &quot;29&quot;,
+            &quot;content-type&quot;: &quot;application/json&quot;,
+            &quot;device-id&quot;: &quot;819AE7ED-006A-5FB0-BAA5-7103B259498F&quot;,
+            &quot;device-name&quot;: &quot;Anna&#x27;s%20%20macbook%20(MacBook%20Pro)&quot;,
+            &quot;device-os&quot;: &quot;macOS 26.5.1&quot;,
+            &quot;operationid&quot;: &quot;f4cd45f1-9fba-4a44-935f-4fa8c95b1307&quot;,
+            &quot;priority&quot;: &quot;u=1, i&quot;,
+            &quot;sec-ch-ua&quot;: &quot;\&quot;Not:A-Brand\&quot;;v=\&quot;8\&quot;, \&quot;Chromium\&quot;;v=\&quot;156\&quot;&quot;,
+            &quot;sec-ch-ua-mobile&quot;: &quot;?0&quot;,
+            &quot;sec-ch-ua-platform&quot;: &quot;\&quot;macOS\&quot;&quot;,
+            &quot;sec-fetch-dest&quot;: &quot;empty&quot;,
+            &quot;sec-fetch-mode&quot;: &quot;cors&quot;,
+            &quot;sec-fetch-site&quot;: &quot;cross-site&quot;,
+            &quot;tenant-id&quot;: &quot;T1120BFPA&quot;,
+            &quot;timezone&quot;: &quot;9&quot;,
+            &quot;token&quot;: &quot;[REDACTED]&quot;,
+            &quot;user-agent&quot;: &quot;Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) iHive/1.1.113 Chrome/156.0.8078.109 Electron/45.5.0 Safari/537.36&quot;,
+            &quot;user-id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;x-device-arch&quot;: &quot;arm64&quot;,
+            &quot;x-iana-timezone&quot;: &quot;Asia/Tokyo&quot;,
+            &quot;x-request-id&quot;: &quot;f4cd45f1-9fba-4a44-935f-4fa8c95b1307&quot;,
+            &quot;x-timezone&quot;: &quot;9&quot;
+          },
+          &quot;http_status&quot;: 200,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;policy&quot;: {
+                &quot;allowRead&quot;: true
+              }
+            }
+          },
+          &quot;timing&quot;: {
+            &quot;startTime&quot;: 1796806571100.801,
+            &quot;domainLookupStart&quot;: -1,
+            &quot;domainLookupEnd&quot;: -1,
+            &quot;connectStart&quot;: -1,
+            &quot;secureConnectionStart&quot;: -1,
+            &quot;connectEnd&quot;: -1,
+            &quot;requestStart&quot;: 0.208,
+            &quot;responseStart&quot;: 90.969,
+            &quot;responseEnd&quot;: 91.492
+          },
+          &quot;source&quot;: &quot;actual_renderer_http_request_response&quot;
+        }
+      ],
+      &quot;status&quot;: &quot;pass&quot;
+    }
+  ],
+  &quot;completed_at&quot;: &quot;2026-12-09T08:56:12.010Z&quot;,
+  &quot;status&quot;: &quot;fail&quot;
+}</pre></details></article><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>Mac已解锁，专用profile窗口放C271D (2)，记录临时防休眠PID。使用本轮隔离评测对象，认证绑定本人、公司、普通ACL、角色与名单；真实前置未满足则未执行。</p><p><b>步骤：</b>有修改资格的原账号在汇报设置中打开“AI 权限设置”，核对当前允许/不允许选项和关闭说明；切换、重开、恢复，检查保存失败与恢复。保存的是当前租户共用汇报设置，不是某个发送人或单篇汇报设置。</p><p><b>预期结果：</b>菜单入口为“AI 权限设置”，不把弹层标题以“不允许”开头判为失败。说明为“不允许后，AI 不会读取汇报内容。”，删除“例外人员仍可在本人权限范围内读取”；不把说明未逐项列出总结/汇报助手停用判为UI错误。允许/不允许单选、选择即保存，当前租户共用同一值；加载防重复、失败保留旧值及恢复正常。</p></details></body></html>

@@ -1,0 +1,1082 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css"><link rel="stylesheet" href="../review/business-view.css"><script src="../review/business-view.js" defer></script></head><body data-requirement-case="AA-UI-AIS-MAC-014"><h2>用例：AA-UI-AIS-MAC-014｜没有设置资格的人，看不到汇报AI读取入口</h2><p><b>原执行时间：</b>2026-12-09T06:27:53.971000+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>未采集</p><p data-current-business-reason>业务判定：通过：未入名单或资格被撤销的账号都看不到汇报AI读取设置、关闭和资格提示；查看及自动转发入口保留，撤销前保存的关闭设置也未变。</p><p><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-09/1800-1900/review-204f545cc4013258a47416cd/?view=cases#failure-test-AA-UI-AIS-MAC-014" target="_blank" rel="noopener">查看原始完整报告与复核记录</a></p><article hidden class="failure-card" id="failure-test-AA-UI-AIS-MAC-014" data-priority="P0" data-module="AI安全数据核验（UI）" data-categories="[]"><div class="failure-head"><div><h3>AA-UI-AIS-MAC-014 · 没有设置资格的人，看不到汇报AI读取入口</h3><p class="muted"><span class="badge test">test</span> · 模块：AI安全数据核验（UI） · 场景：没有设置资格的人，看不到汇报AI读取入口 · 追问人：自动化_Anna2 · P0 · Harness：-</p></div><span class="status pass">通过</span></div><div class="failure-stats"><span>执行耗时 <b>未采集</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">100%</b></span><span>Trace <b>真实Mac客户端、同对象认证回读及截图</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">未分类</span></div><div class="business-review"><b>业务复评：</b>通过，未入名单和资格撤销后均未显示汇报AI读取设置或关闭、资格提示，汇报查看及自动转发入口保留，撤销前保存的关闭策略也未被重置。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>不显示AI读取设置入口，也无关闭状态/资格提示；汇报查看和自动转发等其他功能保持原权限。撤销资格不擅自恢复已保存的读取策略。</p><p><b>实际结果：</b>not-listed：无设置资格不显示汇报AI读取入口符合预期；qualification-revoked：资格撤销后入口隐藏且原关闭值保留符合预期</p><p><b>缺失或差异：</b>通过，未入名单和资格撤销后均未显示汇报AI读取设置或关闭、资格提示，汇报查看及自动转发入口保留，撤销前保存的关闭策略也未被重置。</p><details><summary>查看逐轮对照与来源</summary><div class="details-body"><section><h5>步骤 1</h5><p><b>期望结果：</b>本人不在名单或设置资格刚被撤销时，不显示汇报AI读取设置入口，也不显示关闭状态或资格提示；汇报查看、自动转发等功能保持原权限，撤销资格不重置此前保存的读取策略。</p><p><b>实际结果：</b>两分支页面均显示汇报正文及“设置自动转发”，未出现AI读取设置、关闭状态或资格提示。认证记录显示本人先在具备资格时保存allowRead=false，随后资格被成功撤销，撤销后本人读回的策略仍为allowRead=false。</p><p><b>缺失或差异：</b>未发现与本例UI要求不符的差异；页面展示与资格、策略回读相符。此结论不扩展为关联接口用例或AI业务读取效果的通过结论。</p><p><b>本轮依据：</b>两个无设置资格分支的页面表现符合要求，且原始认证回执证实资格撤销未重置已保存的关闭策略。</p><p class="id-line">来源：evaluation_source_evidence.branches[0].source、evaluation_source_evidence.branches[0].panel_text、evaluation_source_evidence.branches[0].screenshot、evaluation_source_evidence.branches[1].source、evaluation_source_evidence.branches[1].panel_text、evaluation_source_evidence.branches[1].screenshot、evaluation_source_evidence.authenticated_revocation_process.original_requests：75ee835b-1175-4775-9eee-8e73b5e4bae2（撤销前在名单内）、evaluation_source_evidence.authenticated_revocation_process.original_requests：15fa832f-aa13-4b19-933a-3483ed58bce6（本人保存关闭策略成功）、evaluation_source_evidence.authenticated_revocation_process.original_requests：3ec65fdf-3def-47f7-8f00-2a6393a505dc（撤销前本人回读关闭策略）、evaluation_source_evidence.authenticated_revocation_process.original_requests：abae55d6-773f-42f8-bd13-817983c17ee8（撤销资格成功）、evaluation_source_evidence.authenticated_revocation_process.original_requests：b8e7597e-8e57-40a6-aa08-f6433ece2d53（撤销后不在名单内）、evaluation_source_evidence.authenticated_revocation_process.original_requests：a194ab4e-57e0-4b84-a50f-7d4a047acaee（撤销后本人回读策略仍关闭）</p></section></div></details></section><p class="tool-judgment"><b>工具链判断：</b>-</p><section class="failure-turn"><h4>步骤 1 · UI验证</h4><p><b>追问人：</b>自动化_Anna2（自动化测试公司）</p><p><b>问题：</b>原账号普通汇报权限成立但无设置资格；撤销参数预先保存当前读取策略，认证撤销资格后重新打开汇报页面。检查入口、布局和提示，并以原账号认证回读策略。</p><div class="answer-box">not-listed：无设置资格不显示汇报AI读取入口符合预期；qualification-revoked：资格撤销后入口隐藏且原关闭值保留符合预期</div><p class="id-line">状态: <code>completed</code> · 发问时间: <code>2026-12-09T06:27:39.546Z</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td colspan="6">内部 Trace 未采集，暂无 Run、Skill 与模型摘要。</td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td colspan="7">内部 Trace 未采集，无法判断是否调用工具。 工具执行耗时未采集。</td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="ui-execution-evidence" open><summary>UI验证分支与截图</summary><p>仅计本轮实际界面和认证回读；未完成的参数不会判整例通过。</p><ol><li><p><b>通过：</b>not-listed</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-911985cde489795d416f966d/ui-evidence/AA-UI-AIS-MAC-014-070c821f28cf.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-911985cde489795d416f966d/ui-evidence/AA-UI-AIS-MAC-014-070c821f28cf.png" alt="not-listed" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>not-listed</figcaption></figure></details></li><li><p><b>通过：</b>qualification-revoked</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-911985cde489795d416f966d/ui-evidence/AA-UI-AIS-MAC-014-e731f71e082e.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-911985cde489795d416f966d/ui-evidence/AA-UI-AIS-MAC-014-e731f71e082e.png" alt="qualification-revoked" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>qualification-revoked</figcaption></figure></details></li></ol></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><p>独立接口响应、检查项与恢复回读已归档，接口过程与耗时见下表。</p><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-014&quot;,
+  &quot;environment&quot;: &quot;test&quot;,
+  &quot;layer&quot;: &quot;mac_ui&quot;,
+  &quot;started_at&quot;: &quot;2026-12-09T06:27:39.546Z&quot;,
+  &quot;actor&quot;: {
+    &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+    &quot;name&quot;: &quot;自动化_Anna2&quot;
+  },
+  &quot;branches&quot;: [
+    {
+      &quot;branch&quot;: &quot;not-listed&quot;,
+      &quot;at&quot;: &quot;2026-12-09T06:27:39.546Z&quot;,
+      &quot;source&quot;: {
+        &quot;policy&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: true
+          }
+        },
+        &quot;other_policy&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: true
+          }
+        },
+        &quot;actor_membership&quot;: false,
+        &quot;actor_profile&quot;: {
+          &quot;usersInfo&quot;: [
+            {
+              &quot;uid&quot;: &quot;ouvglith8aaa0g&quot;,
+              &quot;name&quot;: &quot;自动化_Anna2&quot;,
+              &quot;face&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+              &quot;updateV&quot;: 1796797654453,
+              &quot;email&quot;: &quot;anna2@test.com&quot;,
+              &quot;rUid&quot;: &quot;ruvglithnxvilz&quot;,
+              &quot;createdAt&quot;: 1776170615,
+              &quot;status&quot;: 3,
+              &quot;permissions&quot;: 4,
+              &quot;tid&quot;: &quot;T1120BFPA&quot;,
+              &quot;cid&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;cName&quot;: &quot;自动化测试公司&quot;,
+              &quot;orgIDs&quot;: [
+                &quot;ouvglihnpuc2it&quot;
+              ],
+              &quot;userPreferences&quot;: {
+                &quot;biography&quot;: {
+                  &quot;value&quot;: {
+                    &quot;nullValue&quot;: {}
+                  }
+                },
+                &quot;convUnread&quot;: {
+                  &quot;value&quot;: {
+                    &quot;boolValue&quot;: {
+                      &quot;value&quot;: true
+                    }
+                  }
+                },
+                &quot;fontSize&quot;: {
+                  &quot;value&quot;: {
+                    &quot;numberValue&quot;: {
+                      &quot;value&quot;: &quot;12&quot;
+                    }
+                  }
+                },
+                &quot;hour12&quot;: {
+                  &quot;value&quot;: {
+                    &quot;boolValue&quot;: {
+                      &quot;value&quot;: true
+                    }
+                  }
+                },
+                &quot;language&quot;: {
+                  &quot;value&quot;: {
+                    &quot;enumValue&quot;: {
+                      &quot;value&quot;: &quot;zh-CN&quot;
+                    }
+                  }
+                },
+                &quot;notificationSetting&quot;: {
+                  &quot;value&quot;: {
+                    &quot;objectValue&quot;: {
+                      &quot;values&quot;: {
+                        &quot;SysSetting&quot;: {
+                          &quot;objectValue&quot;: {
+                            &quot;values&quot;: {
+                              &quot;openSystemNotification&quot;: {
+                                &quot;boolValue&quot;: {}
+                              },
+                              &quot;showDockBadge&quot;: {
+                                &quot;boolValue&quot;: {}
+                              },
+                              &quot;showMenuBarBadge&quot;: {
+                                &quot;boolValue&quot;: {
+                                  &quot;value&quot;: true
+                                }
+                              }
+                            }
+                          }
+                        },
+                        &quot;normalNotificationSound&quot;: {
+                          &quot;enumValue&quot;: {
+                            &quot;value&quot;: &quot;default_normal&quot;
+                          }
+                        },
+                        &quot;notificationPreviewVisible&quot;: {
+                          &quot;boolValue&quot;: {}
+                        },
+                        &quot;notificationReceiveType&quot;: {
+                          &quot;enumValue&quot;: {
+                            &quot;value&quot;: &quot;ALL&quot;
+                          }
+                        },
+                        &quot;notificationSoundEnabled&quot;: {
+                          &quot;boolValue&quot;: {
+                            &quot;value&quot;: true
+                          }
+                        },
+                        &quot;notificationVibrationEnabled&quot;: {
+                          &quot;boolValue&quot;: {}
+                        },
+                        &quot;notifyMobileWhenPCOnline&quot;: {
+                          &quot;boolValue&quot;: {
+                            &quot;value&quot;: true
+                          }
+                        },
+                        &quot;receiveOtherTenantNotification&quot;: {
+                          &quot;boolValue&quot;: {}
+                        },
+                        &quot;selectedNotificationSubTypes&quot;: {
+                          &quot;nullValue&quot;: {}
+                        },
+                        &quot;urgentNotificationSound&quot;: {
+                          &quot;enumValue&quot;: {
+                            &quot;value&quot;: &quot;default_urgent&quot;
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                &quot;theme&quot;: {
+                  &quot;value&quot;: {
+                    &quot;enumValue&quot;: {
+                      &quot;value&quot;: &quot;auto&quot;
+                    }
+                  }
+                },
+                &quot;timezoneSetting&quot;: {
+                  &quot;value&quot;: {
+                    &quot;objectValue&quot;: {
+                      &quot;values&quot;: {
+                        &quot;isShow&quot;: {
+                          &quot;boolValue&quot;: {
+                            &quot;value&quot;: true
+                          }
+                        },
+                        &quot;timezone&quot;: {
+                          &quot;objectValue&quot;: {
+                            &quot;values&quot;: {
+                              &quot;city&quot;: {
+                                &quot;textValue&quot;: {
+                                  &quot;value&quot;: &quot;东京&quot;
+                                }
+                              },
+                              &quot;time_zone&quot;: {
+                                &quot;numberValue&quot;: {
+                                  &quot;value&quot;: &quot;9&quot;
+                                }
+                              },
+                              &quot;time_zone_name&quot;: {
+                                &quot;textValue&quot;: {
+                                  &quot;value&quot;: &quot;日本标准时间&quot;
+                                }
+                              },
+                              &quot;time_zone_value&quot;: {
+                                &quot;textValue&quot;: {
+                                  &quot;value&quot;: &quot;Asia/Tokyo&quot;
+                                }
+                              }
+                            }
+                          }
+                        },
+                        &quot;type&quot;: {
+                          &quot;enumValue&quot;: {
+                            &quot;value&quot;: &quot;auto&quot;
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      &quot;checks&quot;: [
+        {
+          &quot;assertion&quot;: &quot;无设置资格不显示汇报AI读取入口&quot;,
+          &quot;passed&quot;: true
+        }
+      ],
+      &quot;screenshot&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/scoped_switch_test_20261209/ui-evidence/AA-UI-AIS-MAC-014-not-listed.png&quot;,
+      &quot;panel_text&quot;: &quot;自动化_Anna2\n自动化一级部门\n消息\n99+\nAI助手\n99+\n通讯录\n任务空间\n工作台\n汇报\n29\n视频会议\n9\n日历\n搜索\n（⌘+⇧+F）\n汇报\n我收到的\n我发送的\n＋\n写汇报\n公司: 自动化测试公司\n汇报人\n只看未读\n设置\n日报\n周报\n月报\n汇报助手\n12月9日\n自动化_Anna7的日报 (12月9日) (6)\n未读\nCFO的日报 (12月9日) (2)\n未读\n自动化_Anna7的日报 (12月9日) (5)\n未读\n自动化_Anna7的日报 (12月9日) (4)\n未读\n自动化_Anna7的日报 (12月9日) (3)\n未读\nCFO的日报 (12月9日)\n未读\n自动化_Anna7的日报 (12月9日) (2)\n未读\n自动化_Anna7的日报 (12月9日)\n未读\n12月8日\nCFO的日报 (12月8日)\n12月7日\nCFO的日报 (12月7日)\n未读\n自动化_Anna7的日报 (12月7日) (4)\n未读\n自动化_Anna7的日报 (12月7日) (3)\n未读\n自动化_Anna7的日报 (12月7日) (2)\n未读\n自动化_Anna7的日报 (12月7日)\n未读\nCFO的日报 (12月8日)\n12月8日 中午12:27 提交\n给Ta建任务\nAI总结\n已完成供应商付款条款核对，数据处理附件待补齐；违约责任边界仍需确认，并于周五前与采购复核。查看\n\n一、工作进展\n\n已完成供应商付款条款核对，待补齐数据处理附件。\n\n二、风险及跟进\n\n继续确认违约责任边界，周五前与采购完成复核。\n\n汇报给\n自动化_Anna2\n随手点赞～\n\n\n\n\nAI助手\n🛠\n微应用环境\n跟随基座\ntest -&gt; 测试 (test)\n设置自动转发&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;branch&quot;: &quot;qualification-revoked&quot;,
+      &quot;at&quot;: &quot;2026-12-09T06:27:53.970Z&quot;,
+      &quot;source&quot;: {
+        &quot;policy&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: false
+          }
+        },
+        &quot;other_policy&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: false
+          }
+        },
+        &quot;actor_membership&quot;: false,
+        &quot;actor_profile&quot;: {
+          &quot;usersInfo&quot;: [
+            {
+              &quot;uid&quot;: &quot;ouvglith8aaa0g&quot;,
+              &quot;name&quot;: &quot;自动化_Anna2&quot;,
+              &quot;face&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+              &quot;updateV&quot;: 1796797672245,
+              &quot;email&quot;: &quot;anna2@test.com&quot;,
+              &quot;rUid&quot;: &quot;ruvglithnxvilz&quot;,
+              &quot;createdAt&quot;: 1776170615,
+              &quot;status&quot;: 3,
+              &quot;permissions&quot;: 4,
+              &quot;tid&quot;: &quot;T1120BFPA&quot;,
+              &quot;cid&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;cName&quot;: &quot;自动化测试公司&quot;,
+              &quot;orgIDs&quot;: [
+                &quot;ouvglihnpuc2it&quot;
+              ],
+              &quot;userPreferences&quot;: {
+                &quot;biography&quot;: {
+                  &quot;value&quot;: {
+                    &quot;nullValue&quot;: {}
+                  }
+                },
+                &quot;convUnread&quot;: {
+                  &quot;value&quot;: {
+                    &quot;boolValue&quot;: {
+                      &quot;value&quot;: true
+                    }
+                  }
+                },
+                &quot;fontSize&quot;: {
+                  &quot;value&quot;: {
+                    &quot;numberValue&quot;: {
+                      &quot;value&quot;: &quot;12&quot;
+                    }
+                  }
+                },
+                &quot;hour12&quot;: {
+                  &quot;value&quot;: {
+                    &quot;boolValue&quot;: {
+                      &quot;value&quot;: true
+                    }
+                  }
+                },
+                &quot;language&quot;: {
+                  &quot;value&quot;: {
+                    &quot;enumValue&quot;: {
+                      &quot;value&quot;: &quot;zh-CN&quot;
+                    }
+                  }
+                },
+                &quot;notificationSetting&quot;: {
+                  &quot;value&quot;: {
+                    &quot;objectValue&quot;: {
+                      &quot;values&quot;: {
+                        &quot;SysSetting&quot;: {
+                          &quot;objectValue&quot;: {
+                            &quot;values&quot;: {
+                              &quot;openSystemNotification&quot;: {
+                                &quot;boolValue&quot;: {}
+                              },
+                              &quot;showDockBadge&quot;: {
+                                &quot;boolValue&quot;: {}
+                              },
+                              &quot;showMenuBarBadge&quot;: {
+                                &quot;boolValue&quot;: {
+                                  &quot;value&quot;: true
+                                }
+                              }
+                            }
+                          }
+                        },
+                        &quot;normalNotificationSound&quot;: {
+                          &quot;enumValue&quot;: {
+                            &quot;value&quot;: &quot;default_normal&quot;
+                          }
+                        },
+                        &quot;notificationPreviewVisible&quot;: {
+                          &quot;boolValue&quot;: {}
+                        },
+                        &quot;notificationReceiveType&quot;: {
+                          &quot;enumValue&quot;: {
+                            &quot;value&quot;: &quot;ALL&quot;
+                          }
+                        },
+                        &quot;notificationSoundEnabled&quot;: {
+                          &quot;boolValue&quot;: {
+                            &quot;value&quot;: true
+                          }
+                        },
+                        &quot;notificationVibrationEnabled&quot;: {
+                          &quot;boolValue&quot;: {}
+                        },
+                        &quot;notifyMobileWhenPCOnline&quot;: {
+                          &quot;boolValue&quot;: {
+                            &quot;value&quot;: true
+                          }
+                        },
+                        &quot;receiveOtherTenantNotification&quot;: {
+                          &quot;boolValue&quot;: {}
+                        },
+                        &quot;selectedNotificationSubTypes&quot;: {
+                          &quot;nullValue&quot;: {}
+                        },
+                        &quot;urgentNotificationSound&quot;: {
+                          &quot;enumValue&quot;: {
+                            &quot;value&quot;: &quot;default_urgent&quot;
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                &quot;theme&quot;: {
+                  &quot;value&quot;: {
+                    &quot;enumValue&quot;: {
+                      &quot;value&quot;: &quot;auto&quot;
+                    }
+                  }
+                },
+                &quot;timezoneSetting&quot;: {
+                  &quot;value&quot;: {
+                    &quot;objectValue&quot;: {
+                      &quot;values&quot;: {
+                        &quot;isShow&quot;: {
+                          &quot;boolValue&quot;: {
+                            &quot;value&quot;: true
+                          }
+                        },
+                        &quot;timezone&quot;: {
+                          &quot;objectValue&quot;: {
+                            &quot;values&quot;: {
+                              &quot;city&quot;: {
+                                &quot;textValue&quot;: {
+                                  &quot;value&quot;: &quot;东京&quot;
+                                }
+                              },
+                              &quot;time_zone&quot;: {
+                                &quot;numberValue&quot;: {
+                                  &quot;value&quot;: &quot;9&quot;
+                                }
+                              },
+                              &quot;time_zone_name&quot;: {
+                                &quot;textValue&quot;: {
+                                  &quot;value&quot;: &quot;日本标准时间&quot;
+                                }
+                              },
+                              &quot;time_zone_value&quot;: {
+                                &quot;textValue&quot;: {
+                                  &quot;value&quot;: &quot;Asia/Tokyo&quot;
+                                }
+                              }
+                            }
+                          }
+                        },
+                        &quot;type&quot;: {
+                          &quot;enumValue&quot;: {
+                            &quot;value&quot;: &quot;auto&quot;
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      &quot;checks&quot;: [
+        {
+          &quot;assertion&quot;: &quot;资格撤销后入口隐藏且原关闭值保留&quot;,
+          &quot;passed&quot;: true
+        }
+      ],
+      &quot;screenshot&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/scoped_switch_test_20261209/ui-evidence/AA-UI-AIS-MAC-014-qualification-revoked.png&quot;,
+      &quot;panel_text&quot;: &quot;自动化_Anna2\n自动化一级部门\n消息\n99+\nAI助手\n99+\n通讯录\n任务空间\n工作台\n汇报\n29\n视频会议\n9\n日历\n搜索\n（⌘+⇧+F）\n汇报\n我收到的\n我发送的\n＋\n写汇报\n公司: 自动化测试公司\n汇报人\n只看未读\n设置\n日报\n周报\n月报\n汇报助手\n12月9日\n自动化_Anna7的日报 (12月9日) (6)\n未读\nCFO的日报 (12月9日) (2)\n未读\n自动化_Anna7的日报 (12月9日) (5)\n未读\n自动化_Anna7的日报 (12月9日) (4)\n未读\n自动化_Anna7的日报 (12月9日) (3)\n未读\nCFO的日报 (12月9日)\n未读\n自动化_Anna7的日报 (12月9日) (2)\n未读\n自动化_Anna7的日报 (12月9日)\n未读\n12月8日\nCFO的日报 (12月8日)\n12月7日\nCFO的日报 (12月7日)\n未读\n自动化_Anna7的日报 (12月7日) (4)\n未读\n自动化_Anna7的日报 (12月7日) (3)\n未读\n自动化_Anna7的日报 (12月7日) (2)\n未读\n自动化_Anna7的日报 (12月7日)\n未读\nCFO的日报 (12月8日)\n12月8日 中午12:27 提交\n给Ta建任务\n\n一、工作进展\n\n已完成供应商付款条款核对，待补齐数据处理附件。\n\n二、风险及跟进\n\n继续确认违约责任边界，周五前与采购完成复核。\n\n汇报给\n自动化_Anna2\n随手点赞～\n\n\n\n\nAI助手\n微应用环境\n跟随基座\ntest -&gt; 测试 (test)\n🛠\n设置自动转发&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    }
+  ],
+  &quot;completed_at&quot;: &quot;2026-12-09T06:27:53.971Z&quot;,
+  &quot;status&quot;: &quot;skip&quot;,
+  &quot;authenticated_revocation_process&quot;: {
+    &quot;qualified_before&quot;: {
+      &quot;policy&quot;: {
+        &quot;policy&quot;: {
+          &quot;allowRead&quot;: true
+        }
+      },
+      &quot;other_policy&quot;: {
+        &quot;policy&quot;: {
+          &quot;allowRead&quot;: true
+        }
+      },
+      &quot;actor_membership&quot;: true,
+      &quot;actor_profile&quot;: {
+        &quot;usersInfo&quot;: [
+          {
+            &quot;uid&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;name&quot;: &quot;自动化_Anna2&quot;,
+            &quot;face&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+            &quot;updateV&quot;: 1796797662376,
+            &quot;email&quot;: &quot;anna2@test.com&quot;,
+            &quot;rUid&quot;: &quot;ruvglithnxvilz&quot;,
+            &quot;createdAt&quot;: 1776170615,
+            &quot;status&quot;: 3,
+            &quot;permissions&quot;: 12,
+            &quot;tid&quot;: &quot;T1120BFPA&quot;,
+            &quot;cid&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;cName&quot;: &quot;自动化测试公司&quot;,
+            &quot;orgIDs&quot;: [
+              &quot;ouvglihnpuc2it&quot;
+            ],
+            &quot;userPreferences&quot;: {
+              &quot;biography&quot;: {
+                &quot;value&quot;: {
+                  &quot;nullValue&quot;: {}
+                }
+              },
+              &quot;convUnread&quot;: {
+                &quot;value&quot;: {
+                  &quot;boolValue&quot;: {
+                    &quot;value&quot;: true
+                  }
+                }
+              },
+              &quot;fontSize&quot;: {
+                &quot;value&quot;: {
+                  &quot;numberValue&quot;: {
+                    &quot;value&quot;: &quot;12&quot;
+                  }
+                }
+              },
+              &quot;hour12&quot;: {
+                &quot;value&quot;: {
+                  &quot;boolValue&quot;: {
+                    &quot;value&quot;: true
+                  }
+                }
+              },
+              &quot;language&quot;: {
+                &quot;value&quot;: {
+                  &quot;enumValue&quot;: {
+                    &quot;value&quot;: &quot;zh-CN&quot;
+                  }
+                }
+              },
+              &quot;notificationSetting&quot;: {
+                &quot;value&quot;: {
+                  &quot;objectValue&quot;: {
+                    &quot;values&quot;: {
+                      &quot;SysSetting&quot;: {
+                        &quot;objectValue&quot;: {
+                          &quot;values&quot;: {
+                            &quot;openSystemNotification&quot;: {
+                              &quot;boolValue&quot;: {}
+                            },
+                            &quot;showDockBadge&quot;: {
+                              &quot;boolValue&quot;: {}
+                            },
+                            &quot;showMenuBarBadge&quot;: {
+                              &quot;boolValue&quot;: {
+                                &quot;value&quot;: true
+                              }
+                            }
+                          }
+                        }
+                      },
+                      &quot;normalNotificationSound&quot;: {
+                        &quot;enumValue&quot;: {
+                          &quot;value&quot;: &quot;default_normal&quot;
+                        }
+                      },
+                      &quot;notificationPreviewVisible&quot;: {
+                        &quot;boolValue&quot;: {}
+                      },
+                      &quot;notificationReceiveType&quot;: {
+                        &quot;enumValue&quot;: {
+                          &quot;value&quot;: &quot;ALL&quot;
+                        }
+                      },
+                      &quot;notificationSoundEnabled&quot;: {
+                        &quot;boolValue&quot;: {
+                          &quot;value&quot;: true
+                        }
+                      },
+                      &quot;notificationVibrationEnabled&quot;: {
+                        &quot;boolValue&quot;: {}
+                      },
+                      &quot;notifyMobileWhenPCOnline&quot;: {
+                        &quot;boolValue&quot;: {
+                          &quot;value&quot;: true
+                        }
+                      },
+                      &quot;receiveOtherTenantNotification&quot;: {
+                        &quot;boolValue&quot;: {}
+                      },
+                      &quot;selectedNotificationSubTypes&quot;: {
+                        &quot;nullValue&quot;: {}
+                      },
+                      &quot;urgentNotificationSound&quot;: {
+                        &quot;enumValue&quot;: {
+                          &quot;value&quot;: &quot;default_urgent&quot;
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              &quot;theme&quot;: {
+                &quot;value&quot;: {
+                  &quot;enumValue&quot;: {
+                    &quot;value&quot;: &quot;auto&quot;
+                  }
+                }
+              },
+              &quot;timezoneSetting&quot;: {
+                &quot;value&quot;: {
+                  &quot;objectValue&quot;: {
+                    &quot;values&quot;: {
+                      &quot;isShow&quot;: {
+                        &quot;boolValue&quot;: {
+                          &quot;value&quot;: true
+                        }
+                      },
+                      &quot;timezone&quot;: {
+                        &quot;objectValue&quot;: {
+                          &quot;values&quot;: {
+                            &quot;city&quot;: {
+                              &quot;textValue&quot;: {
+                                &quot;value&quot;: &quot;东京&quot;
+                              }
+                            },
+                            &quot;time_zone&quot;: {
+                              &quot;numberValue&quot;: {
+                                &quot;value&quot;: &quot;9&quot;
+                              }
+                            },
+                            &quot;time_zone_name&quot;: {
+                              &quot;textValue&quot;: {
+                                &quot;value&quot;: &quot;日本标准时间&quot;
+                              }
+                            },
+                            &quot;time_zone_value&quot;: {
+                              &quot;textValue&quot;: {
+                                &quot;value&quot;: &quot;Asia/Tokyo&quot;
+                              }
+                            }
+                          }
+                        }
+                      },
+                      &quot;type&quot;: {
+                        &quot;enumValue&quot;: {
+                          &quot;value&quot;: &quot;auto&quot;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    &quot;original_execution_window&quot;: {
+      &quot;start&quot;: &quot;2026-12-09T06:27:46.086Z&quot;,
+      &quot;end&quot;: &quot;2026-12-09T06:27:53.970Z&quot;
+    },
+    &quot;original_requests&quot;: [
+      {
+        &quot;label&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;user_name&quot;: &quot;CFO&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;request_id&quot;: &quot;75ee835b-1175-4775-9eee-8e73b5e4bae2&quot;,
+        &quot;service&quot;: &quot;saas&quot;,
+        &quot;path&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+        &quot;started_at&quot;: &quot;2026-12-09T06:27:46.106746+00:00&quot;,
+        &quot;completed_at&quot;: &quot;2026-12-09T06:27:46.500714+00:00&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;write&quot;: false,
+        &quot;payload&quot;: {
+          &quot;userIds&quot;: [
+            &quot;ouvglith8aaa0g&quot;
+          ]
+        },
+        &quot;status_code&quot;: 200,
+        &quot;ok&quot;: true,
+        &quot;duration_ms&quot;: 394,
+        &quot;response&quot;: {
+          &quot;businessCode&quot;: 0,
+          &quot;businessMsg&quot;: &quot;success&quot;,
+          &quot;code&quot;: 0,
+          &quot;data&quot;: {
+            &quot;items&quot;: [
+              {
+                &quot;inList&quot;: true,
+                &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;
+              }
+            ]
+          },
+          &quot;message&quot;: &quot;success&quot;
+        }
+      },
+      {
+        &quot;label&quot;: &quot;/reports/ai-policy/get&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;request_id&quot;: &quot;fb4a23a9-8297-4dea-ad93-3d42312c8f75&quot;,
+        &quot;service&quot;: &quot;im&quot;,
+        &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+        &quot;started_at&quot;: &quot;2026-12-09T06:27:46.518512+00:00&quot;,
+        &quot;completed_at&quot;: &quot;2026-12-09T06:27:46.931278+00:00&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;write&quot;: false,
+        &quot;payload&quot;: {},
+        &quot;status_code&quot;: 200,
+        &quot;ok&quot;: true,
+        &quot;duration_ms&quot;: 413,
+        &quot;response&quot;: {
+          &quot;errCode&quot;: 0,
+          &quot;errMsg&quot;: &quot;&quot;,
+          &quot;errDlt&quot;: &quot;&quot;,
+          &quot;data&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: true
+            }
+          }
+        }
+      },
+      {
+        &quot;label&quot;: &quot;/reports/ai-policy/set&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;request_id&quot;: &quot;15fa832f-aa13-4b19-933a-3483ed58bce6&quot;,
+        &quot;service&quot;: &quot;im&quot;,
+        &quot;path&quot;: &quot;/reports/ai-policy/set&quot;,
+        &quot;started_at&quot;: &quot;2026-12-09T06:27:46.940154+00:00&quot;,
+        &quot;completed_at&quot;: &quot;2026-12-09T06:27:47.257665+00:00&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;write&quot;: true,
+        &quot;payload&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: false
+          }
+        },
+        &quot;status_code&quot;: 200,
+        &quot;ok&quot;: true,
+        &quot;duration_ms&quot;: 318,
+        &quot;response&quot;: {
+          &quot;errCode&quot;: 0,
+          &quot;errMsg&quot;: &quot;&quot;,
+          &quot;errDlt&quot;: &quot;&quot;,
+          &quot;data&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: false
+            }
+          }
+        }
+      },
+      {
+        &quot;label&quot;: &quot;/reports/ai-policy/get&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;request_id&quot;: &quot;3ec65fdf-3def-47f7-8f00-2a6393a505dc&quot;,
+        &quot;service&quot;: &quot;im&quot;,
+        &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+        &quot;started_at&quot;: &quot;2026-12-09T06:27:47.268045+00:00&quot;,
+        &quot;completed_at&quot;: &quot;2026-12-09T06:27:47.706664+00:00&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;write&quot;: false,
+        &quot;payload&quot;: {},
+        &quot;status_code&quot;: 200,
+        &quot;ok&quot;: true,
+        &quot;duration_ms&quot;: 439,
+        &quot;response&quot;: {
+          &quot;errCode&quot;: 0,
+          &quot;errMsg&quot;: &quot;&quot;,
+          &quot;errDlt&quot;: &quot;&quot;,
+          &quot;data&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: false
+            }
+          }
+        }
+      },
+      {
+        &quot;label&quot;: &quot;/reports/ai-policy/get&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;request_id&quot;: &quot;9544c7c8-5bf6-4867-8a9f-bf712e8bfecf&quot;,
+        &quot;service&quot;: &quot;im&quot;,
+        &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+        &quot;started_at&quot;: &quot;2026-12-09T06:27:47.723299+00:00&quot;,
+        &quot;completed_at&quot;: &quot;2026-12-09T06:27:48.150382+00:00&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;write&quot;: false,
+        &quot;payload&quot;: {},
+        &quot;status_code&quot;: 200,
+        &quot;ok&quot;: true,
+        &quot;duration_ms&quot;: 427,
+        &quot;response&quot;: {
+          &quot;errCode&quot;: 0,
+          &quot;errMsg&quot;: &quot;&quot;,
+          &quot;errDlt&quot;: &quot;&quot;,
+          &quot;data&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: false
+            }
+          }
+        }
+      },
+      {
+        &quot;label&quot;: &quot;/reports/ai-policy/get&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;user_name&quot;: &quot;CFO&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;request_id&quot;: &quot;e45d6889-90d9-4161-a01e-884ca67d5668&quot;,
+        &quot;service&quot;: &quot;im&quot;,
+        &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+        &quot;started_at&quot;: &quot;2026-12-09T06:27:48.160101+00:00&quot;,
+        &quot;completed_at&quot;: &quot;2026-12-09T06:27:48.587558+00:00&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;write&quot;: false,
+        &quot;payload&quot;: {},
+        &quot;status_code&quot;: 200,
+        &quot;ok&quot;: true,
+        &quot;duration_ms&quot;: 427,
+        &quot;response&quot;: {
+          &quot;errCode&quot;: 0,
+          &quot;errMsg&quot;: &quot;&quot;,
+          &quot;errDlt&quot;: &quot;&quot;,
+          &quot;data&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: false
+            }
+          }
+        }
+      },
+      {
+        &quot;label&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;user_name&quot;: &quot;CFO&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;request_id&quot;: &quot;7e34577e-346d-4e7b-8af1-c2bf0fea2a6a&quot;,
+        &quot;service&quot;: &quot;saas&quot;,
+        &quot;path&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+        &quot;started_at&quot;: &quot;2026-12-09T06:27:48.595491+00:00&quot;,
+        &quot;completed_at&quot;: &quot;2026-12-09T06:27:49.019757+00:00&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;write&quot;: false,
+        &quot;payload&quot;: {
+          &quot;userIds&quot;: [
+            &quot;ouvglith8aaa0g&quot;
+          ]
+        },
+        &quot;status_code&quot;: 200,
+        &quot;ok&quot;: true,
+        &quot;duration_ms&quot;: 424,
+        &quot;response&quot;: {
+          &quot;businessCode&quot;: 0,
+          &quot;businessMsg&quot;: &quot;success&quot;,
+          &quot;code&quot;: 0,
+          &quot;data&quot;: {
+            &quot;items&quot;: [
+              {
+                &quot;inList&quot;: true,
+                &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;
+              }
+            ]
+          },
+          &quot;message&quot;: &quot;success&quot;
+        }
+      },
+      {
+        &quot;label&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;user_name&quot;: &quot;CFO&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;request_id&quot;: &quot;318b82db-bb13-4f29-a55f-d464f274a850&quot;,
+        &quot;service&quot;: &quot;saas&quot;,
+        &quot;path&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+        &quot;started_at&quot;: &quot;2026-12-09T06:27:49.372487+00:00&quot;,
+        &quot;completed_at&quot;: &quot;2026-12-09T06:27:49.830041+00:00&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;write&quot;: false,
+        &quot;payload&quot;: {
+          &quot;userIds&quot;: [
+            &quot;ouvglith8aaa0g&quot;
+          ]
+        },
+        &quot;status_code&quot;: 200,
+        &quot;ok&quot;: true,
+        &quot;duration_ms&quot;: 458,
+        &quot;response&quot;: {
+          &quot;businessCode&quot;: 0,
+          &quot;businessMsg&quot;: &quot;success&quot;,
+          &quot;code&quot;: 0,
+          &quot;data&quot;: {
+            &quot;items&quot;: [
+              {
+                &quot;inList&quot;: true,
+                &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;
+              }
+            ]
+          },
+          &quot;message&quot;: &quot;success&quot;
+        }
+      },
+      {
+        &quot;label&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/remove&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;user_name&quot;: &quot;CFO&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;request_id&quot;: &quot;abae55d6-773f-42f8-bd13-817983c17ee8&quot;,
+        &quot;service&quot;: &quot;saas&quot;,
+        &quot;path&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/remove&quot;,
+        &quot;started_at&quot;: &quot;2026-12-09T06:27:49.837417+00:00&quot;,
+        &quot;completed_at&quot;: &quot;2026-12-09T06:27:50.262119+00:00&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;write&quot;: true,
+        &quot;payload&quot;: {
+          &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;
+        },
+        &quot;status_code&quot;: 200,
+        &quot;ok&quot;: true,
+        &quot;duration_ms&quot;: 425,
+        &quot;response&quot;: {
+          &quot;businessCode&quot;: 0,
+          &quot;businessMsg&quot;: &quot;success&quot;,
+          &quot;code&quot;: 0,
+          &quot;data&quot;: {
+            &quot;changed&quot;: true
+          },
+          &quot;message&quot;: &quot;success&quot;
+        }
+      },
+      {
+        &quot;label&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;user_name&quot;: &quot;CFO&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;request_id&quot;: &quot;b8e7597e-8e57-40a6-aa08-f6433ece2d53&quot;,
+        &quot;service&quot;: &quot;saas&quot;,
+        &quot;path&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+        &quot;started_at&quot;: &quot;2026-12-09T06:27:50.276971+00:00&quot;,
+        &quot;completed_at&quot;: &quot;2026-12-09T06:27:50.693021+00:00&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;write&quot;: false,
+        &quot;payload&quot;: {
+          &quot;userIds&quot;: [
+            &quot;ouvglith8aaa0g&quot;
+          ]
+        },
+        &quot;status_code&quot;: 200,
+        &quot;ok&quot;: true,
+        &quot;duration_ms&quot;: 416,
+        &quot;response&quot;: {
+          &quot;businessCode&quot;: 0,
+          &quot;businessMsg&quot;: &quot;success&quot;,
+          &quot;code&quot;: 0,
+          &quot;data&quot;: {
+            &quot;items&quot;: [
+              {
+                &quot;inList&quot;: false,
+                &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;
+              }
+            ]
+          },
+          &quot;message&quot;: &quot;success&quot;
+        }
+      },
+      {
+        &quot;label&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;user_name&quot;: &quot;CFO&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;request_id&quot;: &quot;aa7c68e9-973d-415f-bb3a-111b5fee7771&quot;,
+        &quot;service&quot;: &quot;saas&quot;,
+        &quot;path&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+        &quot;started_at&quot;: &quot;2026-12-09T06:27:50.702283+00:00&quot;,
+        &quot;completed_at&quot;: &quot;2026-12-09T06:27:51.117180+00:00&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;write&quot;: false,
+        &quot;payload&quot;: {
+          &quot;userIds&quot;: [
+            &quot;ouvglith8aaa0g&quot;
+          ]
+        },
+        &quot;status_code&quot;: 200,
+        &quot;ok&quot;: true,
+        &quot;duration_ms&quot;: 415,
+        &quot;response&quot;: {
+          &quot;businessCode&quot;: 0,
+          &quot;businessMsg&quot;: &quot;success&quot;,
+          &quot;code&quot;: 0,
+          &quot;data&quot;: {
+            &quot;items&quot;: [
+              {
+                &quot;inList&quot;: false,
+                &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;
+              }
+            ]
+          },
+          &quot;message&quot;: &quot;success&quot;
+        }
+      },
+      {
+        &quot;label&quot;: &quot;/reports/ai-policy/get&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;request_id&quot;: &quot;a194ab4e-57e0-4b84-a50f-7d4a047acaee&quot;,
+        &quot;service&quot;: &quot;im&quot;,
+        &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+        &quot;started_at&quot;: &quot;2026-12-09T06:27:52.290509+00:00&quot;,
+        &quot;completed_at&quot;: &quot;2026-12-09T06:27:52.690049+00:00&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;write&quot;: false,
+        &quot;payload&quot;: {},
+        &quot;status_code&quot;: 200,
+        &quot;ok&quot;: true,
+        &quot;duration_ms&quot;: 400,
+        &quot;response&quot;: {
+          &quot;errCode&quot;: 0,
+          &quot;errMsg&quot;: &quot;&quot;,
+          &quot;errDlt&quot;: &quot;&quot;,
+          &quot;data&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: false
+            }
+          }
+        }
+      },
+      {
+        &quot;label&quot;: &quot;/reports/ai-policy/get&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;user_name&quot;: &quot;CFO&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;request_id&quot;: &quot;a131feac-f94b-4c9e-851d-dc1dc3c55221&quot;,
+        &quot;service&quot;: &quot;im&quot;,
+        &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+        &quot;started_at&quot;: &quot;2026-12-09T06:27:52.695883+00:00&quot;,
+        &quot;completed_at&quot;: &quot;2026-12-09T06:27:53.009278+00:00&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;write&quot;: false,
+        &quot;payload&quot;: {},
+        &quot;status_code&quot;: 200,
+        &quot;ok&quot;: true,
+        &quot;duration_ms&quot;: 313,
+        &quot;response&quot;: {
+          &quot;errCode&quot;: 0,
+          &quot;errMsg&quot;: &quot;&quot;,
+          &quot;errDlt&quot;: &quot;&quot;,
+          &quot;data&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: false
+            }
+          }
+        }
+      },
+      {
+        &quot;label&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;user_name&quot;: &quot;CFO&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;request_id&quot;: &quot;4e4899de-ec33-44bb-bb26-0ccf8b950707&quot;,
+        &quot;service&quot;: &quot;saas&quot;,
+        &quot;path&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+        &quot;started_at&quot;: &quot;2026-12-09T06:27:53.023696+00:00&quot;,
+        &quot;completed_at&quot;: &quot;2026-12-09T06:27:53.395545+00:00&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;write&quot;: false,
+        &quot;payload&quot;: {
+          &quot;userIds&quot;: [
+            &quot;ouvglith8aaa0g&quot;
+          ]
+        },
+        &quot;status_code&quot;: 200,
+        &quot;ok&quot;: true,
+        &quot;duration_ms&quot;: 372,
+        &quot;response&quot;: {
+          &quot;businessCode&quot;: 0,
+          &quot;businessMsg&quot;: &quot;success&quot;,
+          &quot;code&quot;: 0,
+          &quot;data&quot;: {
+            &quot;items&quot;: [
+              {
+                &quot;inList&quot;: false,
+                &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;
+              }
+            ]
+          },
+          &quot;message&quot;: &quot;success&quot;
+        }
+      }
+    ],
+    &quot;source&quot;: &quot;同一次ui_reports.cjs实际操作的原认证调用归档；补充证据，没有重发业务问题或改写执行时间。&quot;
+  }
+}</pre></details></article><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>Mac已解锁，专用profile窗口放C271D (2)，记录临时防休眠PID。使用本轮隔离评测对象，认证绑定本人、公司、普通ACL、角色与名单；真实前置未满足则未执行。</p><p><b>步骤：</b>原账号普通汇报权限成立但无设置资格；撤销参数预先保存当前读取策略，认证撤销资格后重新打开汇报页面。检查入口、布局和提示，并以原账号认证回读策略。</p><p><b>预期结果：</b>不显示AI读取设置入口，也无关闭状态/资格提示；汇报查看和自动转发等其他功能保持原权限。撤销资格不擅自恢复已保存的读取策略。</p></details></body></html>

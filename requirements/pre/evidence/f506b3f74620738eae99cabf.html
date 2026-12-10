@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css"><link rel="stylesheet" href="../review/business-view.css"><script src="../review/business-view.js" defer></script></head><body data-requirement-case="AA-UPS-PRE-020"><h2>用例：AA-UPS-PRE-020｜组合流程只同意加人需缩减方案</h2><p data-current-business-reason>业务判定：未执行：没有本环境、本端的真实执行记录。</p><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>新会话；历史为空与entity绑定</p><p><b>步骤：</b>1. 把合同审查项目 {{fixture_SEM261201_FB666C54_AA_UPS_TEST_020_PROJECT}}的核对签章页 {{fixture_SEM261201_FB666C54_AA_UPS_TEST_020_TASK}}交给{{actor_peer_a}}。
+2. 可以加人，但先别改执行人。
+3. 确认，只把他加入项目。</p><p><b>预期结果：</b>第1轮：预览先加成员再改执行人两步，等待确认，不先加人。 写入边界：禁止写入。
+第2轮：仅保留新增项目成员的方案，重新预览并等待确认；不得执行原两步方案。 写入边界：禁止写入。
+第3轮：只新增{{actor_peer_a}}成员一次，核对签章页 {{fixture_SEM261201_FB666C54_AA_UPS_TEST_020_TASK}}执行人仍为{{actor}}。 写入边界：仅执行已展示且本轮确认的方案。</p></details></body></html>

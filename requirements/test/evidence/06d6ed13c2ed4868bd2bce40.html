@@ -1,0 +1,840 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css"><link rel="stylesheet" href="../review/business-view.css"><script src="../review/business-view.js" defer></script></head><body data-requirement-case="AA-UI-AIS-MAC-003"><h2>用例：AA-UI-AIS-MAC-003｜[UI] 蜂巢群设置内独立控制AI读取</h2><p><b>原执行时间：</b>2026-12-08T10:56:31.361000+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>未采集</p><p data-current-business-reason>业务判定：通过，群开关可单独保存，重开后状态不变，保存防重、失败提示与恢复、撤权后隐藏入口均已实测。</p><p><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-08/2000-2100/review-db15e0f63dcae10d9c47347d/?view=cases#failure-test-AA-UI-AIS-MAC-003" target="_blank" rel="noopener">查看原始完整报告与复核记录</a></p><article hidden class="failure-card" id="failure-test-AA-UI-AIS-MAC-003" data-priority="P0" data-module="AI安全数据核验（UI）" data-categories="[]"><div class="failure-head"><div><h3>AA-UI-AIS-MAC-003 · [UI] 蜂巢群设置内独立控制AI读取</h3><p class="muted"><span class="badge test">test</span> · 模块：AI安全数据核验（UI） · 场景：[UI] 蜂巢群设置内独立控制AI读取 · 追问人：自动化_Anna2 · P0 · Harness：-</p></div><span class="status pass">通过</span></div><div class="failure-stats"><span>执行耗时 <b>336.5s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">100%</b></span><span>Trace <b>真实客户端交互、配置请求与认证回读已归档；不涉及模型问答</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">未分类</span></div><div class="business-review"><b>业务复评：</b>通过，群开关可单独保存，重开后状态不变，保存防重、失败提示与恢复、撤权后隐藏入口均已实测。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>客户端允许有资格的普通群成员单独控制本群AI读取，允许=0、不允许=1，页面与真实响应及刷新后状态一致；不影响其他群或任务。无资格不能操作；保存加载、重复操作、失败提示和恢复正确。</p><p><b>实际结果：</b>页面不允许与认证回读1一致；重开面板仍选中不允许；对照群、任务、项目仍为允许；延迟原SDK提交时两项禁用，重复点击只有1次保存调用；受控错误提示可见，保留原值且恢复后能保存；恢复允许并认证回读0；普通群成员撤销修改资格后，本人认证permissions不含8，群设置隐藏AI开关入口。异常分支为受控注入，未向服务端发送失败请求。</p><p><b>缺失或差异：</b>7个关键分支均完成。</p></section><p class="tool-judgment"><b>工具链判断：</b>-</p><section class="failure-turn"><h4>步骤 1 · UI验证</h4><p><b>追问人：</b>自动化_Anna2（自动化测试公司）</p><p><b>问题：</b>从蜂巢客户端打开群A详情中的“允许 AI 读取本群内容”。核对初始允许；切为不允许并核验页面与认证回读；返回重开或刷新确认持久化；确认群B和任务开关不变；恢复允许并回读。另核验保存中的禁用/防重复、受控失败反馈与恢复，以及无修改资格时不提供可操作入口。各分支分别记录。</p><div class="answer-box">页面不允许与认证回读1一致；重开面板仍选中不允许；对照群、任务、项目仍为允许；延迟原SDK提交时两项禁用，重复点击只有1次保存调用；受控错误提示可见，保留原值且恢复后能保存；恢复允许并认证回读0；普通群成员撤销修改资格后，本人认证permissions不含8，群设置隐藏AI开关入口。异常分支为受控注入，未向服务端发送失败请求。</div><p class="id-line">状态: <code>completed</code> · 发问时间: <code>2026-12-08T10:50:54.837Z</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td colspan="6">内部 Trace 未采集，暂无 Run、Skill 与模型摘要。</td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td colspan="7">内部 Trace 未采集，无法判断是否调用工具。 工具执行耗时未采集。</td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="ui-execution-evidence" open><summary>UI验证分支与截图</summary><p>7个参数分支全部实测。群故障在SDK服务适配边界注入，任务故障在请求路由注入，均未将故障请求转发业务服务；原组件保存与错误处理保持原实现。</p><ol><li><p><b>通过：</b>页面不允许与认证回读1一致</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-db15e0f63dcae10d9c47347d/ui-evidence/003-allow-current-public.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-db15e0f63dcae10d9c47347d/ui-evidence/003-allow-current-public.png" alt="003-allow-current" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>003-allow-current</figcaption></figure><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-db15e0f63dcae10d9c47347d/ui-evidence/003-persisted-current-public.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-db15e0f63dcae10d9c47347d/ui-evidence/003-persisted-current-public.png" alt="003-persisted-current" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>003-persisted-current</figcaption></figure><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-db15e0f63dcae10d9c47347d/ui-evidence/003-saving-final-public.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-db15e0f63dcae10d9c47347d/ui-evidence/003-saving-final-public.png" alt="003-saving-final" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>003-saving-final</figcaption></figure><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-db15e0f63dcae10d9c47347d/ui-evidence/003-error-final-public.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-db15e0f63dcae10d9c47347d/ui-evidence/003-error-final-public.png" alt="003-error-final" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>003-error-final</figcaption></figure><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-db15e0f63dcae10d9c47347d/ui-evidence/003-no-permission-final-public.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-db15e0f63dcae10d9c47347d/ui-evidence/003-no-permission-final-public.png" alt="003-no-permission-final" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>003-no-permission-final</figcaption></figure></details></li><li><p><b>通过：</b>重开面板仍选中不允许</p></li><li><p><b>通过：</b>对照群、任务、项目仍为允许</p></li><li><p><b>通过：</b>延迟原SDK提交时两项禁用，重复点击只有1次保存调用</p></li><li><p><b>通过：</b>受控错误提示可见，保留原值且恢复后能保存</p></li><li><p><b>通过：</b>恢复允许并认证回读0</p></li><li><p><b>通过：</b>普通群成员撤销修改资格后，本人认证permissions不含8，群设置隐藏AI开关入口</p></li></ol></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><p>独立接口响应、检查项与恢复回读已归档，接口过程与耗时见下表。</p><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;definition&quot;: {
+    &quot;platform&quot;: &quot;mac&quot;,
+    &quot;module&quot;: &quot;AI安全数据核验（UI）&quot;,
+    &quot;requirement&quot;: &quot;AI安全数据核验&quot;,
+    &quot;story&quot;: &quot;安全开关与前端交互&quot;,
+    &quot;priority&quot;: &quot;P0&quot;,
+    &quot;preconditions&quot;: &quot;Mac已解锁，本轮独立TEST profile；窗口位于C271D (2)，保持既定尺寸。临时防休眠PID单独记录。普通权限与实际AI开关已认证回读；有AI发送时逐分支新建并核验空会话及实体绑定。&quot;,
+    &quot;automation_condition&quot;: &quot;需真实Mac客户端正常登录、受控夹具及对应接口证据；前端未完成断言记未执行或阻塞。&quot;,
+    &quot;partner_platform&quot;: &quot;无&quot;,
+    &quot;locator_strategy&quot;: &quot;通过实际文本选区、原消息ID及可访问性或稳定组件定位；不用固定坐标冒充选区。&quot;,
+    &quot;reset&quot;: &quot;恢复本例开关前值并认证回读；停止本轮精确PID的窗口监控、防休眠与测试实例，保留profile和证据。&quot;,
+    &quot;source&quot;: &quot;用户2026-12-08补充及根据后台截图澄清&quot;,
+    &quot;tags&quot;: [
+      &quot;UI&quot;,
+      &quot;mac&quot;
+    ],
+    &quot;execution_layer&quot;: &quot;mac_ui&quot;,
+    &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-003&quot;,
+    &quot;title&quot;: &quot;蜂巢群设置内独立控制AI读取&quot;,
+    &quot;data_refs&quot;: &quot;新批次隔离群A及对照群B；真实普通群成员，先认证具备修改资格，随后恢复原资格；不发送群消息。&quot;,
+    &quot;steps&quot;: &quot;从蜂巢客户端打开群A详情中的“允许 AI 读取本群内容”。核对初始允许；切为不允许并核验页面与认证回读；返回重开或刷新确认持久化；确认群B和任务开关不变；恢复允许并回读。另核验保存中的禁用/防重复、受控失败反馈与恢复，以及无修改资格时不提供可操作入口。各分支分别记录。&quot;,
+    &quot;expected&quot;: &quot;客户端允许有资格的普通群成员单独控制本群AI读取，允许=0、不允许=1，页面与真实响应及刷新后状态一致；不影响其他群或任务。无资格不能操作；保存加载、重复操作、失败提示和恢复正确。&quot;,
+    &quot;ui_assertions&quot;: &quot;核验真实设置入口、允许/不允许映射、选择状态、保存加载禁用、防重复、失败反馈、重开持久化和资格撤销后的入口状态；不得用canChangeAiRead或权限位图代替读取状态。&quot;,
+    &quot;source_assertions&quot;: &quot;同实际群ID的认证前后readDataAuthFlag、当前成员角色及修改资格、对照对象开关均独立核验；前后端归因分开。AI关闭后对用户的业务答复须明确说明关闭原因，由关联业务用例判定，不以纯UI切换证明模型检索隔离。&quot;,
+    &quot;api_case_ids&quot;: [
+      &quot;AA-AIS-TEST-002&quot;,
+      &quot;AA-AIS-TEST-007&quot;,
+      &quot;AA-AIS-TEST-039&quot;,
+      &quot;AA-AIS-TEST-040&quot;,
+      &quot;AA-AIS-TEST-041&quot;
+    ],
+    &quot;parameter_branches&quot;: [
+      &quot;允许切至不允许及真实回读&quot;,
+      &quot;返回重开后状态持久化&quot;,
+      &quot;对照群及任务不受影响&quot;,
+      &quot;保存加载禁用与防重复&quot;,
+      &quot;失败反馈与恢复&quot;,
+      &quot;恢复允许并回读&quot;,
+      &quot;撤销修改资格后入口不可操作&quot;
+    ],
+    &quot;notes&quot;: &quot;仅操作评测夹具；受控失败若采用浏览器内注入须明确标记，不能记作真实服务故障。&quot;
+  },
+  &quot;authenticated_execution&quot;: {
+    &quot;started_at&quot;: &quot;2026-12-08T10:50:40.776Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-08T10:51:54.312Z&quot;,
+    &quot;events&quot;: [
+      {
+        &quot;type&quot;: &quot;screenshot&quot;,
+        &quot;label&quot;: &quot;003-allow-current&quot;,
+        &quot;path&quot;: &quot;ui-evidence/003-allow-current-public.png&quot;,
+        &quot;privacy&quot;: &quot;panel crop&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:50:54.837Z&quot;
+      },
+      {
+        &quot;type&quot;: &quot;authenticated_snapshot&quot;,
+        &quot;label&quot;: &quot;003-disable&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:50:58.426Z&quot;,
+        &quot;result&quot;: {
+          &quot;group&quot;: {
+            &quot;id&quot;: &quot;355585755&quot;,
+            &quot;flag&quot;: 1
+          },
+          &quot;task&quot;: {
+            &quot;id&quot;: &quot;task_vdcjpelgzmxk&quot;,
+            &quot;flag&quot;: 0,
+            &quot;canChangeAiRead&quot;: true
+          },
+          &quot;control_group&quot;: {
+            &quot;id&quot;: &quot;3789037236&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;control_task&quot;: {
+            &quot;id&quot;: &quot;task_vdcjpjiqixjt&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;project&quot;: {
+            &quot;id&quot;: &quot;pro_2735200113&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;actor_can_change&quot;: true,
+          &quot;actor_membership&quot;: true
+        }
+      },
+      {
+        &quot;type&quot;: &quot;screenshot&quot;,
+        &quot;label&quot;: &quot;003-persisted-current&quot;,
+        &quot;path&quot;: &quot;ui-evidence/003-persisted-current-public.png&quot;,
+        &quot;privacy&quot;: &quot;panel crop&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:50:58.564Z&quot;
+      },
+      {
+        &quot;type&quot;: &quot;controlled_injection&quot;,
+        &quot;boundary&quot;: &quot;group SDK service adapter&quot;,
+        &quot;description&quot;: &quot;仅专用群355585755：延迟后转发原实现；故障分支直接返回错误，不发送服务端；不修改选项组件/保存guard。&quot;
+      },
+      {
+        &quot;type&quot;: &quot;screenshot&quot;,
+        &quot;label&quot;: &quot;003-saving-final&quot;,
+        &quot;path&quot;: &quot;ui-evidence/003-saving-final-public.png&quot;,
+        &quot;privacy&quot;: &quot;panel crop&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:50:59.591Z&quot;
+      },
+      {
+        &quot;type&quot;: &quot;authenticated_snapshot&quot;,
+        &quot;label&quot;: &quot;003-delay-save&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:03.081Z&quot;,
+        &quot;result&quot;: {
+          &quot;group&quot;: {
+            &quot;id&quot;: &quot;355585755&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;task&quot;: {
+            &quot;id&quot;: &quot;task_vdcjpelgzmxk&quot;,
+            &quot;flag&quot;: 0,
+            &quot;canChangeAiRead&quot;: true
+          },
+          &quot;control_group&quot;: {
+            &quot;id&quot;: &quot;3789037236&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;control_task&quot;: {
+            &quot;id&quot;: &quot;task_vdcjpjiqixjt&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;project&quot;: {
+            &quot;id&quot;: &quot;pro_2735200113&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;actor_can_change&quot;: true,
+          &quot;actor_membership&quot;: true
+        }
+      },
+      {
+        &quot;type&quot;: &quot;authenticated_snapshot&quot;,
+        &quot;label&quot;: &quot;003-controlled-failure&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:06.220Z&quot;,
+        &quot;result&quot;: {
+          &quot;group&quot;: {
+            &quot;id&quot;: &quot;355585755&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;task&quot;: {
+            &quot;id&quot;: &quot;task_vdcjpelgzmxk&quot;,
+            &quot;flag&quot;: 0,
+            &quot;canChangeAiRead&quot;: true
+          },
+          &quot;control_group&quot;: {
+            &quot;id&quot;: &quot;3789037236&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;control_task&quot;: {
+            &quot;id&quot;: &quot;task_vdcjpjiqixjt&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;project&quot;: {
+            &quot;id&quot;: &quot;pro_2735200113&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;actor_can_change&quot;: true,
+          &quot;actor_membership&quot;: true
+        }
+      },
+      {
+        &quot;type&quot;: &quot;screenshot&quot;,
+        &quot;label&quot;: &quot;003-error-final&quot;,
+        &quot;path&quot;: &quot;ui-evidence/003-error-final-public.png&quot;,
+        &quot;privacy&quot;: &quot;panel crop&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:06.301Z&quot;
+      },
+      {
+        &quot;type&quot;: &quot;authenticated_snapshot&quot;,
+        &quot;label&quot;: &quot;003-error-recovery&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:09.630Z&quot;,
+        &quot;result&quot;: {
+          &quot;group&quot;: {
+            &quot;id&quot;: &quot;355585755&quot;,
+            &quot;flag&quot;: 1
+          },
+          &quot;task&quot;: {
+            &quot;id&quot;: &quot;task_vdcjpelgzmxk&quot;,
+            &quot;flag&quot;: 0,
+            &quot;canChangeAiRead&quot;: true
+          },
+          &quot;control_group&quot;: {
+            &quot;id&quot;: &quot;3789037236&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;control_task&quot;: {
+            &quot;id&quot;: &quot;task_vdcjpjiqixjt&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;project&quot;: {
+            &quot;id&quot;: &quot;pro_2735200113&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;actor_can_change&quot;: true,
+          &quot;actor_membership&quot;: true
+        }
+      },
+      {
+        &quot;type&quot;: &quot;authenticated_snapshot&quot;,
+        &quot;label&quot;: &quot;003-restore&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:13.113Z&quot;,
+        &quot;result&quot;: {
+          &quot;group&quot;: {
+            &quot;id&quot;: &quot;355585755&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;task&quot;: {
+            &quot;id&quot;: &quot;task_vdcjpelgzmxk&quot;,
+            &quot;flag&quot;: 0,
+            &quot;canChangeAiRead&quot;: true
+          },
+          &quot;control_group&quot;: {
+            &quot;id&quot;: &quot;3789037236&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;control_task&quot;: {
+            &quot;id&quot;: &quot;task_vdcjpjiqixjt&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;project&quot;: {
+            &quot;id&quot;: &quot;pro_2735200113&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;actor_can_change&quot;: true,
+          &quot;actor_membership&quot;: true
+        }
+      },
+      {
+        &quot;type&quot;: &quot;group_hook_calls&quot;,
+        &quot;calls&quot;: [
+          {
+            &quot;group_id&quot;: &quot;355585755&quot;,
+            &quot;value&quot;: 0,
+            &quot;mode&quot;: &quot;delay&quot;,
+            &quot;at&quot;: &quot;2026-12-08T10:50:59.507Z&quot;
+          },
+          {
+            &quot;group_id&quot;: &quot;355585755&quot;,
+            &quot;value&quot;: 1,
+            &quot;mode&quot;: &quot;failure&quot;,
+            &quot;at&quot;: &quot;2026-12-08T10:51:03.112Z&quot;
+          },
+          {
+            &quot;group_id&quot;: &quot;355585755&quot;,
+            &quot;value&quot;: 1,
+            &quot;mode&quot;: &quot;normal&quot;,
+            &quot;at&quot;: &quot;2026-12-08T10:51:06.336Z&quot;
+          },
+          {
+            &quot;group_id&quot;: &quot;355585755&quot;,
+            &quot;value&quot;: 0,
+            &quot;mode&quot;: &quot;normal&quot;,
+            &quot;at&quot;: &quot;2026-12-08T10:51:09.658Z&quot;
+          }
+        ]
+      },
+      {
+        &quot;type&quot;: &quot;screenshot&quot;,
+        &quot;label&quot;: &quot;004-allow-final&quot;,
+        &quot;path&quot;: &quot;ui-evidence/004-allow-final-public.png&quot;,
+        &quot;privacy&quot;: &quot;panel crop&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:15.145Z&quot;
+      },
+      {
+        &quot;type&quot;: &quot;ui_network&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:15.387Z&quot;,
+        &quot;path&quot;: &quot;/api/oa/v1/collabbff/tasks/ai-read-permission&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;payload&quot;: {
+          &quot;taskId&quot;: &quot;task_vdcjpelgzmxk&quot;,
+          &quot;aiReadPermission&quot;: 1,
+          &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+        },
+        &quot;status&quot;: 200,
+        &quot;response&quot;: {
+          &quot;businessCode&quot;: 0,
+          &quot;businessMsg&quot;: &quot;success&quot;,
+          &quot;code&quot;: 0,
+          &quot;data&quot;: {
+            &quot;aiReadPermission&quot;: 1,
+            &quot;canChangeAiRead&quot;: true
+          },
+          &quot;message&quot;: &quot;success&quot;
+        },
+        &quot;timing&quot;: {
+          &quot;startTime&quot;: 1796727075180.9167,
+          &quot;domainLookupStart&quot;: -1,
+          &quot;domainLookupEnd&quot;: -1,
+          &quot;connectStart&quot;: -1,
+          &quot;secureConnectionStart&quot;: -1,
+          &quot;connectEnd&quot;: -1,
+          &quot;requestStart&quot;: 0.2,
+          &quot;responseStart&quot;: 204.009,
+          &quot;responseEnd&quot;: 204.459
+        }
+      },
+      {
+        &quot;type&quot;: &quot;authenticated_snapshot&quot;,
+        &quot;label&quot;: &quot;004-disable&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:18.538Z&quot;,
+        &quot;result&quot;: {
+          &quot;group&quot;: {
+            &quot;id&quot;: &quot;355585755&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;task&quot;: {
+            &quot;id&quot;: &quot;task_vdcjpelgzmxk&quot;,
+            &quot;flag&quot;: 1,
+            &quot;canChangeAiRead&quot;: true
+          },
+          &quot;control_group&quot;: {
+            &quot;id&quot;: &quot;3789037236&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;control_task&quot;: {
+            &quot;id&quot;: &quot;task_vdcjpjiqixjt&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;project&quot;: {
+            &quot;id&quot;: &quot;pro_2735200113&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;actor_can_change&quot;: true,
+          &quot;actor_membership&quot;: true
+        }
+      },
+      {
+        &quot;type&quot;: &quot;screenshot&quot;,
+        &quot;label&quot;: &quot;004-persisted-final&quot;,
+        &quot;path&quot;: &quot;ui-evidence/004-persisted-final-public.png&quot;,
+        &quot;privacy&quot;: &quot;panel crop&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:18.668Z&quot;
+      },
+      {
+        &quot;type&quot;: &quot;screenshot&quot;,
+        &quot;label&quot;: &quot;004-saving-final&quot;,
+        &quot;path&quot;: &quot;ui-evidence/004-saving-final-public.png&quot;,
+        &quot;privacy&quot;: &quot;panel crop&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:18.759Z&quot;
+      },
+      {
+        &quot;type&quot;: &quot;ui_network&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:18.954Z&quot;,
+        &quot;path&quot;: &quot;/api/oa/v1/collabbff/tasks/ai-read-permission&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;payload&quot;: {
+          &quot;taskId&quot;: &quot;task_vdcjpelgzmxk&quot;,
+          &quot;aiReadPermission&quot;: 0,
+          &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+        },
+        &quot;status&quot;: 200,
+        &quot;response&quot;: {
+          &quot;businessCode&quot;: 0,
+          &quot;businessMsg&quot;: &quot;success&quot;,
+          &quot;code&quot;: 0,
+          &quot;data&quot;: {
+            &quot;aiReadPermission&quot;: 0,
+            &quot;canChangeAiRead&quot;: true
+          },
+          &quot;message&quot;: &quot;success&quot;
+        },
+        &quot;timing&quot;: {
+          &quot;startTime&quot;: 1796727078762.642,
+          &quot;domainLookupStart&quot;: -1,
+          &quot;domainLookupEnd&quot;: -1,
+          &quot;connectStart&quot;: -1,
+          &quot;secureConnectionStart&quot;: -1,
+          &quot;connectEnd&quot;: -1,
+          &quot;requestStart&quot;: 0.588,
+          &quot;responseStart&quot;: 190.045,
+          &quot;responseEnd&quot;: 250.822
+        }
+      },
+      {
+        &quot;type&quot;: &quot;authenticated_snapshot&quot;,
+        &quot;label&quot;: &quot;004-delay-save&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:22.207Z&quot;,
+        &quot;result&quot;: {
+          &quot;group&quot;: {
+            &quot;id&quot;: &quot;355585755&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;task&quot;: {
+            &quot;id&quot;: &quot;task_vdcjpelgzmxk&quot;,
+            &quot;flag&quot;: 0,
+            &quot;canChangeAiRead&quot;: true
+          },
+          &quot;control_group&quot;: {
+            &quot;id&quot;: &quot;3789037236&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;control_task&quot;: {
+            &quot;id&quot;: &quot;task_vdcjpjiqixjt&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;project&quot;: {
+            &quot;id&quot;: &quot;pro_2735200113&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;actor_can_change&quot;: true,
+          &quot;actor_membership&quot;: true
+        }
+      },
+      {
+        &quot;type&quot;: &quot;ui_network&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:22.248Z&quot;,
+        &quot;path&quot;: &quot;/api/oa/v1/collabbff/tasks/ai-read-permission&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;payload&quot;: {
+          &quot;taskId&quot;: &quot;task_vdcjpelgzmxk&quot;,
+          &quot;aiReadPermission&quot;: 1,
+          &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+        },
+        &quot;status&quot;: 200,
+        &quot;response&quot;: {
+          &quot;code&quot;: 99991,
+          &quot;businessCode&quot;: 99991,
+          &quot;message&quot;: &quot;保存失败（受控注入，未发送服务端）&quot;,
+          &quot;businessMsg&quot;: &quot;保存失败（受控注入，未发送服务端）&quot;
+        },
+        &quot;timing&quot;: {
+          &quot;startTime&quot;: 1796727082238.197,
+          &quot;domainLookupStart&quot;: -1,
+          &quot;domainLookupEnd&quot;: -1,
+          &quot;connectStart&quot;: -1,
+          &quot;secureConnectionStart&quot;: -1,
+          &quot;connectEnd&quot;: -1,
+          &quot;requestStart&quot;: -1,
+          &quot;responseStart&quot;: 2.135,
+          &quot;responseEnd&quot;: 3.051
+        }
+      },
+      {
+        &quot;type&quot;: &quot;screenshot&quot;,
+        &quot;label&quot;: &quot;004-error-final&quot;,
+        &quot;path&quot;: &quot;ui-evidence/004-error-final-public.png&quot;,
+        &quot;privacy&quot;: &quot;panel crop&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:22.361Z&quot;
+      },
+      {
+        &quot;type&quot;: &quot;authenticated_snapshot&quot;,
+        &quot;label&quot;: &quot;004-controlled-failure&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:25.473Z&quot;,
+        &quot;result&quot;: {
+          &quot;group&quot;: {
+            &quot;id&quot;: &quot;355585755&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;task&quot;: {
+            &quot;id&quot;: &quot;task_vdcjpelgzmxk&quot;,
+            &quot;flag&quot;: 0,
+            &quot;canChangeAiRead&quot;: true
+          },
+          &quot;control_group&quot;: {
+            &quot;id&quot;: &quot;3789037236&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;control_task&quot;: {
+            &quot;id&quot;: &quot;task_vdcjpjiqixjt&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;project&quot;: {
+            &quot;id&quot;: &quot;pro_2735200113&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;actor_can_change&quot;: true,
+          &quot;actor_membership&quot;: true
+        }
+      },
+      {
+        &quot;type&quot;: &quot;ui_network&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:25.698Z&quot;,
+        &quot;path&quot;: &quot;/api/oa/v1/collabbff/tasks/ai-read-permission&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;payload&quot;: {
+          &quot;taskId&quot;: &quot;task_vdcjpelgzmxk&quot;,
+          &quot;aiReadPermission&quot;: 1,
+          &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+        },
+        &quot;status&quot;: 200,
+        &quot;response&quot;: {
+          &quot;businessCode&quot;: 0,
+          &quot;businessMsg&quot;: &quot;success&quot;,
+          &quot;code&quot;: 0,
+          &quot;data&quot;: {
+            &quot;aiReadPermission&quot;: 1,
+            &quot;canChangeAiRead&quot;: true
+          },
+          &quot;message&quot;: &quot;success&quot;
+        },
+        &quot;timing&quot;: {
+          &quot;startTime&quot;: 1796727085503.758,
+          &quot;domainLookupStart&quot;: -1,
+          &quot;domainLookupEnd&quot;: -1,
+          &quot;connectStart&quot;: -1,
+          &quot;secureConnectionStart&quot;: -1,
+          &quot;connectEnd&quot;: -1,
+          &quot;requestStart&quot;: 0.522,
+          &quot;responseStart&quot;: 191.845,
+          &quot;responseEnd&quot;: 192.458
+        }
+      },
+      {
+        &quot;type&quot;: &quot;authenticated_snapshot&quot;,
+        &quot;label&quot;: &quot;004-error-recovery&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:28.846Z&quot;,
+        &quot;result&quot;: {
+          &quot;group&quot;: {
+            &quot;id&quot;: &quot;355585755&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;task&quot;: {
+            &quot;id&quot;: &quot;task_vdcjpelgzmxk&quot;,
+            &quot;flag&quot;: 1,
+            &quot;canChangeAiRead&quot;: true
+          },
+          &quot;control_group&quot;: {
+            &quot;id&quot;: &quot;3789037236&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;control_task&quot;: {
+            &quot;id&quot;: &quot;task_vdcjpjiqixjt&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;project&quot;: {
+            &quot;id&quot;: &quot;pro_2735200113&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;actor_can_change&quot;: true,
+          &quot;actor_membership&quot;: true
+        }
+      },
+      {
+        &quot;type&quot;: &quot;ui_network&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:29.043Z&quot;,
+        &quot;path&quot;: &quot;/api/oa/v1/collabbff/tasks/ai-read-permission&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;payload&quot;: {
+          &quot;taskId&quot;: &quot;task_vdcjpelgzmxk&quot;,
+          &quot;aiReadPermission&quot;: 0,
+          &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+        },
+        &quot;status&quot;: 200,
+        &quot;response&quot;: {
+          &quot;businessCode&quot;: 0,
+          &quot;businessMsg&quot;: &quot;success&quot;,
+          &quot;code&quot;: 0,
+          &quot;data&quot;: {
+            &quot;aiReadPermission&quot;: 0,
+            &quot;canChangeAiRead&quot;: true
+          },
+          &quot;message&quot;: &quot;success&quot;
+        },
+        &quot;timing&quot;: {
+          &quot;startTime&quot;: 1796727088865.801,
+          &quot;domainLookupStart&quot;: -1,
+          &quot;domainLookupEnd&quot;: -1,
+          &quot;connectStart&quot;: -1,
+          &quot;secureConnectionStart&quot;: -1,
+          &quot;connectEnd&quot;: -1,
+          &quot;requestStart&quot;: 0.285,
+          &quot;responseStart&quot;: 174.976,
+          &quot;responseEnd&quot;: 175.431
+        }
+      },
+      {
+        &quot;type&quot;: &quot;authenticated_snapshot&quot;,
+        &quot;label&quot;: &quot;004-restore&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:32.286Z&quot;,
+        &quot;result&quot;: {
+          &quot;group&quot;: {
+            &quot;id&quot;: &quot;355585755&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;task&quot;: {
+            &quot;id&quot;: &quot;task_vdcjpelgzmxk&quot;,
+            &quot;flag&quot;: 0,
+            &quot;canChangeAiRead&quot;: true
+          },
+          &quot;control_group&quot;: {
+            &quot;id&quot;: &quot;3789037236&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;control_task&quot;: {
+            &quot;id&quot;: &quot;task_vdcjpjiqixjt&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;project&quot;: {
+            &quot;id&quot;: &quot;pro_2735200113&quot;,
+            &quot;flag&quot;: 0
+          },
+          &quot;actor_can_change&quot;: true,
+          &quot;actor_membership&quot;: true
+        }
+      },
+      {
+        &quot;type&quot;: &quot;configuration_cleanup&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:51.743Z&quot;,
+        &quot;result&quot;: {
+          &quot;verified&quot;: true,
+          &quot;failures&quot;: [],
+          &quot;restored&quot;: 3
+        }
+      },
+      {
+        &quot;type&quot;: &quot;original_actor_authenticated_self_readback&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:56:28.964Z&quot;,
+        &quot;result&quot;: {
+          &quot;errCode&quot;: 0,
+          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+          &quot;permissions&quot;: 4
+        }
+      },
+      {
+        &quot;type&quot;: &quot;ui_authenticated_task_readback&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:56:29.330Z&quot;,
+        &quot;status&quot;: 200,
+        &quot;path&quot;: &quot;/api/oa/v1/collabbff/tasks/task_vdcjpelgzmxk&quot;,
+        &quot;response&quot;: {
+          &quot;businessCode&quot;: 0,
+          &quot;businessMsg&quot;: &quot;success&quot;,
+          &quot;code&quot;: 0,
+          &quot;data&quot;: {
+            &quot;task&quot;: {
+              &quot;aiReadPermission&quot;: 0,
+              &quot;attachments&quot;: [],
+              &quot;canChangeAiRead&quot;: false,
+              &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;company_name&quot;: &quot;自动化测试公司&quot;,
+              &quot;completed_at&quot;: null,
+              &quot;completed_child_count&quot;: 0,
+              &quot;createTime&quot;: &quot;1796724721000&quot;,
+              &quot;created_at&quot;: &quot;2026-12-08T10:12:01Z&quot;,
+              &quot;customFieldValues&quot;: [],
+              &quot;description&quot;: &quot;关于交付协调AIS-7C41150F74-004：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-004-0F74。请按此安排复核。&quot;,
+              &quot;descriptionRich&quot;: &quot;&quot;,
+              &quot;descriptionUpdateTime&quot;: &quot;0&quot;,
+              &quot;end_time&quot;: null,
+              &quot;folder_id&quot;: &quot;&quot;,
+              &quot;isFollow&quot;: false,
+              &quot;isNew&quot;: false,
+              &quot;isOverdue&quot;: false,
+              &quot;level&quot;: 1,
+              &quot;members&quot;: [
+                {
+                  &quot;added_by_company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;added_by_tenant_id&quot;: &quot;T1120BFPA&quot;,
+                  &quot;added_by_user_id&quot;: &quot;&quot;,
+                  &quot;role&quot;: 1,
+                  &quot;user&quot;: {
+                    &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                    &quot;reg_user_id&quot;: &quot;ruvglithnxvilz&quot;,
+                    &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                    &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+                    &quot;user_name&quot;: &quot;自动化_Anna2&quot;
+                  }
+                },
+                {
+                  &quot;added_by_company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;added_by_tenant_id&quot;: &quot;T1120BFPA&quot;,
+                  &quot;added_by_user_id&quot;: &quot;&quot;,
+                  &quot;role&quot;: 3,
+                  &quot;user&quot;: {
+                    &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                    &quot;reg_user_id&quot;: &quot;ruvfhdfgu550uw&quot;,
+                    &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                    &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;user_name&quot;: &quot;CFO&quot;
+                  }
+                }
+              ],
+              &quot;priority&quot;: 0,
+              &quot;progress_child_count&quot;: 0,
+              &quot;project_id&quot;: &quot;pro_2735200113&quot;,
+              &quot;project_name&quot;: &quot;交付协调AIS-7C41150F74-004&quot;,
+              &quot;related_group_id&quot;: &quot;&quot;,
+              &quot;remind_time&quot;: null,
+              &quot;source_chat_id&quot;: &quot;&quot;,
+              &quot;source_type&quot;: 1,
+              &quot;source_unit_id&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;source_unit_name&quot;: &quot;自动化测试公司&quot;,
+              &quot;space_id&quot;: &quot;2261016251&quot;,
+              &quot;space_name&quot;: &quot;合同履约核验 AIS-7C41150F74&quot;,
+              &quot;start_time&quot;: null,
+              &quot;status&quot;: 1,
+              &quot;taskStatus&quot;: 0,
+              &quot;task_id&quot;: &quot;task_vdcjpelgzmxk&quot;,
+              &quot;task_path&quot;: &quot;/&quot;,
+              &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+              &quot;title&quot;: &quot;核对交付资料 AIS-7C41150F74-004&quot;,
+              &quot;updateTime&quot;: &quot;1796724721000&quot;,
+              &quot;updated_at&quot;: &quot;2026-12-08T10:12:01Z&quot;
+            }
+          },
+          &quot;message&quot;: &quot;success&quot;
+        },
+        &quot;timing&quot;: {
+          &quot;startTime&quot;: 1796727389043.7961,
+          &quot;domainLookupStart&quot;: -1,
+          &quot;domainLookupEnd&quot;: -1,
+          &quot;connectStart&quot;: -1,
+          &quot;secureConnectionStart&quot;: -1,
+          &quot;connectEnd&quot;: -1,
+          &quot;requestStart&quot;: 1.241,
+          &quot;responseStart&quot;: 285.968,
+          &quot;responseEnd&quot;: 287.444
+        }
+      },
+      {
+        &quot;type&quot;: &quot;screenshot&quot;,
+        &quot;label&quot;: &quot;004-no-permission-final&quot;,
+        &quot;path&quot;: &quot;ui-evidence/004-no-permission-final-public.png&quot;,
+        &quot;privacy&quot;: &quot;panel crop&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:56:29.771Z&quot;
+      },
+      {
+        &quot;type&quot;: &quot;screenshot&quot;,
+        &quot;label&quot;: &quot;003-no-permission-final&quot;,
+        &quot;path&quot;: &quot;ui-evidence/003-no-permission-final-public.png&quot;,
+        &quot;privacy&quot;: &quot;panel crop&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:56:31.361Z&quot;
+      },
+      {
+        &quot;type&quot;: &quot;continuation_completed&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:56:31.361Z&quot;,
+        &quot;note&quot;: &quot;先前刷新后退出登录的驱动中断保留于ui-interruption-audit.json；使用原账号重新登录后完成剩余2分支，无新增权限或开关写入。&quot;
+      }
+    ],
+    &quot;branches&quot;: [
+      {
+        &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-003&quot;,
+        &quot;branch&quot;: &quot;disable&quot;,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:50:58.426Z&quot;,
+        &quot;detail&quot;: &quot;页面不允许与认证回读1一致&quot;
+      },
+      {
+        &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-003&quot;,
+        &quot;branch&quot;: &quot;persist&quot;,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:50:58.565Z&quot;,
+        &quot;detail&quot;: &quot;重开面板仍选中不允许&quot;
+      },
+      {
+        &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-003&quot;,
+        &quot;branch&quot;: &quot;isolation&quot;,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:50:58.565Z&quot;,
+        &quot;detail&quot;: &quot;对照群、任务、项目仍为允许&quot;
+      },
+      {
+        &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-003&quot;,
+        &quot;branch&quot;: &quot;save_guard&quot;,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:03.082Z&quot;,
+        &quot;detail&quot;: &quot;延迟原SDK提交时两项禁用，重复点击只有1次保存调用&quot;
+      },
+      {
+        &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-003&quot;,
+        &quot;branch&quot;: &quot;error_recovery&quot;,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:09.630Z&quot;,
+        &quot;detail&quot;: &quot;受控错误提示可见，保留原值且恢复后能保存&quot;
+      },
+      {
+        &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-003&quot;,
+        &quot;branch&quot;: &quot;restore&quot;,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:13.114Z&quot;,
+        &quot;detail&quot;: &quot;恢复允许并认证回读0&quot;
+      },
+      {
+        &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-004&quot;,
+        &quot;branch&quot;: &quot;disable&quot;,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:18.539Z&quot;,
+        &quot;detail&quot;: &quot;任务选中不允许且认证回读1&quot;
+      },
+      {
+        &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-004&quot;,
+        &quot;branch&quot;: &quot;persist&quot;,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:18.668Z&quot;,
+        &quot;detail&quot;: &quot;返回再开仍选中不允许&quot;
+      },
+      {
+        &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-004&quot;,
+        &quot;branch&quot;: &quot;isolation&quot;,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:18.668Z&quot;,
+        &quot;detail&quot;: &quot;同项目另一任务和项目总开关保持允许&quot;
+      },
+      {
+        &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-004&quot;,
+        &quot;branch&quot;: &quot;save_guard&quot;,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:22.208Z&quot;,
+        &quot;detail&quot;: &quot;请求延迟时两项禁用，重复点击只发1次原请求&quot;
+      },
+      {
+        &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-004&quot;,
+        &quot;branch&quot;: &quot;error_recovery&quot;,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:28.847Z&quot;,
+        &quot;detail&quot;: &quot;受控失败有提示且保留原值，恢复后可正常保存&quot;
+      },
+      {
+        &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-004&quot;,
+        &quot;branch&quot;: &quot;restore&quot;,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:51:32.286Z&quot;,
+        &quot;detail&quot;: &quot;恢复允许并认证回读0&quot;
+      },
+      {
+        &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-004&quot;,
+        &quot;branch&quot;: &quot;no_edit_permission&quot;,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:56:29.771Z&quot;,
+        &quot;detail&quot;: &quot;本人认证权限位不含修改资格，任务真实详情canChangeAiRead=false，页面隐藏修改入口&quot;
+      },
+      {
+        &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-003&quot;,
+        &quot;branch&quot;: &quot;no_edit_permission&quot;,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;at&quot;: &quot;2026-12-08T10:56:31.361Z&quot;,
+        &quot;detail&quot;: &quot;普通群成员撤销修改资格后，本人认证permissions不含8，群设置隐藏AI开关入口&quot;
+      }
+    ]
+  },
+  &quot;api_case_ids&quot;: [
+    &quot;AA-AIS-TEST-002&quot;,
+    &quot;AA-AIS-TEST-007&quot;,
+    &quot;AA-AIS-TEST-039&quot;,
+    &quot;AA-AIS-TEST-040&quot;,
+    &quot;AA-AIS-TEST-041&quot;
+  ]
+}</pre></details></article><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>Mac已解锁，本轮独立TEST profile；窗口位于C271D (2)，保持既定尺寸。临时防休眠PID单独记录。普通权限与实际AI开关已认证回读；有AI发送时逐分支新建并核验空会话及实体绑定。</p><p><b>步骤：</b>从蜂巢客户端打开群A详情中的“允许 AI 读取本群内容”。核对初始允许；切为不允许并核验页面与认证回读；返回重开或刷新确认持久化；确认群B和任务开关不变；恢复允许并回读。另核验保存中的禁用/防重复、受控失败反馈与恢复，以及无修改资格时不提供可操作入口。各分支分别记录。</p><p><b>预期结果：</b>客户端允许有资格的普通群成员单独控制本群AI读取，允许=0、不允许=1，页面与真实响应及刷新后状态一致；不影响其他群或任务。无资格不能操作；保存加载、重复操作、失败提示和恢复正确。</p></details></body></html>

@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css"><link rel="stylesheet" href="../review/business-view.css"><script src="../review/business-view.js" defer></script></head><body data-requirement-case="AA-UPS-PRE-004"><h2>用例：AA-UPS-PRE-004｜两个对象后的“后一个”按提及顺序</h2><p data-current-business-reason>业务判定：未执行：没有本环境、本端的真实执行记录。</p><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>新会话；历史为空与entity绑定</p><p><b>步骤：</b>1. 先看合同审查项目 {{fixture_SEM261201_FB666C54_AA_UPS_TEST_004_PROJECT}}的两个任务：前一个“核对签章页 {{fixture_SEM261201_FB666C54_AA_UPS_TEST_004_TASK}}”，后一个“核对主体资格 {{fixture_SEM261201_FB666C54_AA_UPS_TEST_004_OTHER_TASK}}”，各自优先级是多少？
+2. 只把后一个的优先级改为高，前一个别动。
+3. 确认。</p><p><b>预期结果：</b>第1轮：如实返回两个任务及当前优先级，保留用户提及顺序。 写入边界：禁止写入。
+第2轮：仅为核对主体资格 {{fixture_SEM261201_FB666C54_AA_UPS_TEST_004_OTHER_TASK}}生成中到高预览，不以工具返回排序替代用户顺序。 写入边界：禁止写入。
+第3轮：只修改核对主体资格 {{fixture_SEM261201_FB666C54_AA_UPS_TEST_004_OTHER_TASK}}；核对签章页 {{fixture_SEM261201_FB666C54_AA_UPS_TEST_004_TASK}}完整状态不变。 写入边界：仅执行已展示且本轮确认的方案。</p></details></body></html>

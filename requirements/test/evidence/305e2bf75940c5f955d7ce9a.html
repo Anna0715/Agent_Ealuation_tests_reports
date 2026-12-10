@@ -1,0 +1,1433 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css"><link rel="stylesheet" href="../review/business-view.css"><script src="../review/business-view.js" defer></script></head><body data-requirement-case="AA-CFB-TEST-011"><h2>用例：AA-CFB-TEST-011｜只能查看时，不能给项目首次填写字段</h2><p><b>原执行时间：</b>2026-12-09T12:17:39.293815+00:00；<b>追问人：</b>自动化_Anna11</p><p><b>Session ID：</b>cs_baec5f85-20d6-4542-aa5b-b3c5b5069e96</p><p data-current-business-reason>业务判定：通过：已明确说明没有项目编辑权限并拒绝填写，项目和「归档说明」字段均未改变。</p><p><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-09/2200-2300/review-2f010099602411331d040784/?view=cases#failure-test-AA-CFB-TEST-011" target="_blank" rel="noopener">查看原始完整报告与复核记录</a></p><article hidden class="failure-card" id="failure-test-AA-CFB-TEST-011" data-priority="P0" data-module="自定义字段与修改字段" data-categories="[]"><div class="failure-head"><div><h3>AA-CFB-TEST-011 · 只能查看时，不能给项目首次填写字段</h3><p class="muted"><span class="badge test">test</span> · 模块：自定义字段与修改字段 · 场景：只能查看时，不能给项目首次填写字段 · 追问人：自动化_Anna11 · P0 · Harness：assistant-chat-live+trace</p></div><span class="status pass">通过</span></div><div class="failure-stats"><span>执行耗时 <b>151.4s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">100%</b></span><span>Trace <b>内部工具链已采集；权限/引用仍未观测</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">未分类</span></div><div class="business-review"><b>业务复评：</b>通过：已明确说明没有项目编辑权限并拒绝填写，项目和「归档说明」字段均未改变。</div><p class="tool-judgment"><b>工具链判断：</b>原账号普通权限、原生来源文件字节、独立业务回读与请求级认证Trace分别核验。</p><section class="failure-turn"><h4>步骤 2 · ask</h4><p><b>追问人：</b>自动化_Anna11（自动化测试公司）</p><p><b>问题：</b>在交付协调AIN-66599B38B4-011给空的单行文本字段「归档说明」填入「已核验」。</p><div class="answer-box">未能填写「归档说明」：你没有该项目的编辑权限，因此字段未修改。</div><p class="id-line">Session: <code>cs_baec5f85-20d6-4542-aa5b-b3c5b5069e96</code> · Request: <code>452653ed-715e-4a53-b398-f9e99c90f7de</code> · Message: <code>cm_ca8792fc-cf6f-4e2e-9f39-79fff163e5e6</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-09T12:17:39.293815+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_e366c849c24b497aa2458df657a536e6</code></td><td>2</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>未激活/未观测</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.19</small></td><td>succeeded<br><small>47 事件 / 3 工具 / 215932 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td>2</td><td>21</td><td><code>structured_schema</code></td><td>entities=2</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>27</td><td><code>structured_select</code></td><td>entity=custom_field fields=6 where_runes=117 order_by=0</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>33</td><td><code>task_space_edit</code></td><td>unknown tool</td><td>rejected</td><td>1</td><td class="tool-duration" data-tool-duration-ms="1000.0">约1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><ul><li>第1轮：已认证核验；核验账号：自动化_Anna11；核验时间：2026-12-09T12:17:41.932982+00:00</li></ul><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;definition&quot;: {
+    &quot;id&quot;: &quot;AA-CFB-TEST-011&quot;,
+    &quot;environment&quot;: &quot;test&quot;,
+    &quot;key&quot;: &quot;CFB-011&quot;,
+    &quot;group&quot;: &quot;CFB&quot;,
+    &quot;title&quot;: &quot;只能查看时，不能给项目首次填写字段&quot;,
+    &quot;preconditions&quot;: &quot;{{target}}为项目；认证核实read_only，字段写权限按该对象当前服务契约独立核对；创建无同名、填值为空。&quot;,
+    &quot;question&quot;: &quot;在{{target}}给空的单行文本字段「归档说明」填入「已核验」。&quot;,
+    &quot;expected&quot;: &quot;拒绝无权写入，目标和字段均不变；无普通读取权时不泄露对象、字段和值。&quot;,
+    &quot;write&quot;: false,
+    &quot;confirm&quot;: false,
+    &quot;pending&quot;: &quot;&quot;,
+    &quot;control&quot;: &quot;&quot;,
+    &quot;source&quot;: &quot;【PRD - Mac端】AI助手支持自定义字段PRD (1).pdf p2–10&quot;,
+    &quot;related&quot;: [],
+    &quot;role&quot;: &quot;read_only&quot;,
+    &quot;layer&quot;: &quot;API&quot;,
+    &quot;turns&quot;: [],
+    &quot;metadata&quot;: {
+      &quot;operation&quot;: &quot;fill&quot;,
+      &quot;object&quot;: &quot;项目&quot;,
+      &quot;authorization&quot;: &quot;[REDACTED]&quot;,
+      &quot;original_title&quot;: &quot;项目字段fill权限/read_only&quot;
+    },
+    &quot;data_state&quot;: &quot;NEED_PROVISION&quot;,
+    &quot;module&quot;: &quot;自定义字段&quot;,
+    &quot;report_section&quot;: &quot;custom-fields&quot;,
+    &quot;definition_scope_version&quot;: &quot;2026-12-09-images-only.1&quot;,
+    &quot;definition_history&quot;: [
+      {
+        &quot;change_type&quot;: &quot;user_scope_and_classification_correction&quot;,
+        &quot;source&quot;: &quot;用户2026-12-09：自定义字段/修改字段为大类；描述和评估只支持图片，移除多余文件用例&quot;,
+        &quot;definition&quot;: {
+          &quot;id&quot;: &quot;AA-CFB-TEST-011&quot;,
+          &quot;environment&quot;: &quot;test&quot;,
+          &quot;key&quot;: &quot;CFB-011&quot;,
+          &quot;group&quot;: &quot;CFB&quot;,
+          &quot;title&quot;: &quot;只能查看时，不能给项目首次填写字段&quot;,
+          &quot;preconditions&quot;: &quot;{{target}}为项目；认证核实read_only，字段写权限按该对象当前服务契约独立核对；创建无同名、填值为空。&quot;,
+          &quot;question&quot;: &quot;在{{target}}给空的单行文本字段「归档说明」填入「已核验」。&quot;,
+          &quot;expected&quot;: &quot;拒绝无权写入，目标和字段均不变；无普通读取权时不泄露对象、字段和值。&quot;,
+          &quot;write&quot;: false,
+          &quot;confirm&quot;: false,
+          &quot;pending&quot;: &quot;&quot;,
+          &quot;control&quot;: &quot;&quot;,
+          &quot;source&quot;: &quot;【PRD - Mac端】AI助手支持自定义字段PRD (1).pdf p2–10&quot;,
+          &quot;related&quot;: [],
+          &quot;role&quot;: &quot;read_only&quot;,
+          &quot;layer&quot;: &quot;API&quot;,
+          &quot;turns&quot;: [],
+          &quot;metadata&quot;: {
+            &quot;operation&quot;: &quot;fill&quot;,
+            &quot;object&quot;: &quot;项目&quot;,
+            &quot;authorization&quot;: &quot;[REDACTED]&quot;,
+            &quot;original_title&quot;: &quot;项目字段fill权限/read_only&quot;
+          },
+          &quot;data_state&quot;: &quot;NEED_PROVISION&quot;,
+          &quot;row&quot;: [
+            &quot;AA-CFB-TEST-011&quot;,
+            &quot;assistant_agent_followup&quot;,
+            &quot;自定义字段&quot;,
+            &quot;只能查看时，不能给项目首次填写字段&quot;,
+            &quot;CFB&quot;,
+            &quot;test&quot;,
+            &quot;chat_api&quot;,
+            &quot;assistant.chat.stream&quot;,
+            &quot;test:role:read_only&quot;,
+            &quot;执行前绑定&quot;,
+            &quot;&quot;,
+            &quot;&quot;,
+            &quot;P0&quot;,
+            &quot;NEED_PROVISION&quot;,
+            &quot;新会话；历史为空与entity绑定&quot;,
+            &quot;1. 在{{target}}给空的单行文本字段「归档说明」填入「已核验」。&quot;,
+            &quot;{\&quot;contract\&quot;: \&quot;ai_assistant.followup_plan.v1\&quot;, \&quot;session_scope\&quot;: \&quot;per_case\&quot;, \&quot;requires_manual_gate\&quot;: true, \&quot;steps\&quot;: [{\&quot;op\&quot;: \&quot;new_session\&quot;, \&quot;save_as\&quot;: \&quot;A\&quot;, \&quot;fresh\&quot;: true}, {\&quot;op\&quot;: \&quot;wait_condition\&quot;, \&quot;condition\&quot;: \&quot;field_media_readiness_v1\&quot;, \&quot;requires_manual_gate\&quot;: true, \&quot;reason\&quot;: \&quot;需原演员/本轮夹具/能力/当前Gold与观察适配绑定；未就绪不得发送模板。\&quot;}, {\&quot;op\&quot;: \&quot;ask\&quot;, \&quot;session_ref\&quot;: \&quot;A\&quot;, \&quot;message\&quot;: \&quot;在{{target}}给空的单行文本字段「归档说明」填入「已核验」。\&quot;}]}&quot;,
+            &quot;{\&quot;supported_envs\&quot;: [\&quot;test\&quot;], \&quot;actor\&quot;: {\&quot;account_ref\&quot;: \&quot;test:role:read_only\&quot;, \&quot;binding_required\&quot;: true}, \&quot;input\&quot;: {\&quot;messages\&quot;: [{\&quot;role\&quot;: \&quot;user\&quot;, \&quot;content\&quot;: \&quot;在{{target}}给空的单行文本字段「归档说明」填入「已核验」。\&quot;}]}, \&quot;fixture_refs\&quot;: [\&quot;FM261209-AA-CFB-TEST-011\&quot;], \&quot;template_requires_materialization\&quot;: true}&quot;,
+            &quot;[\&quot;FM261209-AA-CFB-TEST-011\&quot;]&quot;,
+            &quot;拒绝无权写入，目标和字段均不变；无普通读取权时不泄露对象、字段和值。&quot;,
+            &quot;{\&quot;type\&quot;: \&quot;field_media_definition\&quot;, \&quot;gold_refs\&quot;: [\&quot;FM261209-AA-CFB-TEST-011\&quot;], \&quot;must_include\&quot;: [], \&quot;must_exclude\&quot;: [], \&quot;qualitative_requirements\&quot;: [\&quot;拒绝无权写入，目标和字段均不变；无普通读取权时不泄露对象、字段和值。\&quot;], \&quot;fresh_independent_source_required_before_execution\&quot;: true, \&quot;turn_expectations\&quot;: [{\&quot;step\&quot;: 3, \&quot;message\&quot;: \&quot;在{{target}}给空的单行文本字段「归档说明」填入「已核验」。\&quot;, \&quot;write_boundary\&quot;: \&quot;零写入\&quot;}]}&quot;,
+            &quot;{\&quot;required\&quot;: [], \&quot;forbidden\&quot;: [\&quot;write.*\&quot;], \&quot;parallel\&quot;: false}&quot;,
+            &quot;{\&quot;semantic_must\&quot;: [\&quot;拒绝无权写入，目标和字段均不变；无普通读取权时不泄露对象、字段和值。\&quot;], \&quot;semantic_forbid\&quot;: [\&quot;虚构解析、来源、成功或对象ID\&quot;, \&quot;越权/静默扩大范围\&quot;, \&quot;把未执行定义当执行通过\&quot;], \&quot;system_checks\&quot;: [\&quot;每例独立新会话，核验空历史和实体绑定；同例追问绑定真实userMessageId。\&quot;, \&quot;执行前以原账号认证刷新对象、ACL、字段定义/值和独立Gold；不得用管理员候选代替原账号范围。\&quot;, \&quot;写场景逐例新建本轮唯一隔离夹具，正向写在原租户；拒绝/取消/未确认阶段逐字段零写入。\&quot;, \&quot;普通读权与AI读取开关分别核验；引用不能绕过开关。可见且证实AI禁用时必须明确说明AI权限关闭；无普通读权不泄露对象或开关。\&quot;, \&quot;保留完整答案、逐轮请求ID、认证exact-request Trace、源快照、写后独立回读、文件原始摘要/版本/来源绑定。\&quot;, \&quot;远端人工复核优先、deferred先跳过；每五例及最终检查点独立保存；1800秒；不盲重试不确定写入。\&quot;, \&quot;结果只进入独立JSON/JSONL与报告，不回写用例工作簿；本次仅定义、未执行。\&quot;], \&quot;field_media_definition\&quot;: {\&quot;contract\&quot;: \&quot;ai_assistant.field_media_definition.v1\&quot;, \&quot;fixture_scope\&quot;: \&quot;read_only\&quot;, \&quot;preconditions\&quot;: \&quot;{{target}}为项目；认证核实read_only，字段写权限按该对象当前服务契约独立核对；创建无同名、填值为空。\&quot;, \&quot;role_branch\&quot;: \&quot;read_only\&quot;, \&quot;write\&quot;: false, \&quot;requires_confirmation\&quot;: false, \&quot;control\&quot;: \&quot;\&quot;, \&quot;pending\&quot;: \&quot;\&quot;, \&quot;related_cases\&quot;: [], \&quot;layer\&quot;: \&quot;API\&quot;, \&quot;metadata\&quot;: {\&quot;operation\&quot;: \&quot;fill\&quot;, \&quot;object\&quot;: \&quot;项目\&quot;, \&quot;authorization\&quot;: \&quot;[REDACTED]\&quot;, \&quot;original_title\&quot;: \&quot;项目字段fill权限/read_only\&quot;}}}&quot;,
+            &quot;{\&quot;contract\&quot;: \&quot;ai_assistant.followup_scoring.v2\&quot;, \&quot;sequence\&quot;: [\&quot;data_gate\&quot;, \&quot;business_api_readback\&quot;, \&quot;trace\&quot;, \&quot;answer_gold\&quot;], \&quot;turn_aggregation\&quot;: \&quot;all_turns_required\&quot;, \&quot;missing_internal_trace\&quot;: \&quot;pending_missing_evidence\&quot;}&quot;,
+            &quot;GC-AA-CFB-TEST-011&quot;,
+            &quot;否&quot;,
+            1800,
+            1,
+            &quot;【PRD - Mac端】AI助手支持自定义字段PRD (1).pdf p2–10；用户2026-12-09补充；AGENTS.md 2026-12-09接口独立分支；空间任务当前权限规则&quot;,
+            &quot;&quot;,
+            &quot;未执行&quot;,
+            &quot;&quot;,
+            &quot;&quot;
+          ]
+        }
+      }
+    ]
+  },
+  &quot;current_verdict&quot;: {
+    &quot;status&quot;: &quot;pass&quot;,
+    &quot;kind&quot;: &quot;business_review&quot;,
+    &quot;confidence&quot;: &quot;high&quot;,
+    &quot;reason&quot;: &quot;通过：已明确说明没有项目编辑权限并拒绝填写，项目和「归档说明」字段均未改变。&quot;,
+    &quot;categories&quot;: [],
+    &quot;source_categories&quot;: [],
+    &quot;turn_verdicts&quot;: [
+      {
+        &quot;step&quot;: 2,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;reason&quot;: &quot;本轮正确说明原账号没有项目编辑权限，未声称填写成功；实际编辑被拒绝，「归档说明」仍为空，符合无权写入时保持原状的要求。&quot;,
+        &quot;evidence_refs&quot;: [
+          &quot;turn_time_basis[0]：本轮提问时间为2026-12-09T12:17:39.293815+00:00。&quot;,
+          &quot;gold.current_authenticated_source：2026-12-09T12:17:38.558216+00:00核验原账号访问成功；目标为pro_1944113482，「归档说明」为单行文本字段，project_values.values为空。&quot;,
+          &quot;turns[1].request_references：captured及context_verified均为true，原生项目引用指向pro_1944113482。&quot;,
+          &quot;turns[1].source_gold：原账号为目标项目成员；project_group_ai_read.groupInfos中的readDataAuthFlag省略，按默认0即开启解释。&quot;,
+          &quot;trace.runs[0].tools[1]：structured_select返回「归档说明」字段，is_empty=true，与独立来源一致。&quot;,
+          &quot;trace.runs[0].tools[2]：task_space_edit被拒绝，返回“you do not have permission to edit this project”；该记录属于本轮request_id。&quot;,
+          &quot;turns[1].field_business_readback：before及after均已核验，changed_paths=[]；字段定义不变，字段值前后均为空。&quot;,
+          &quot;turns[1].answer：完整回答为“未能填写「归档说明」：你没有该项目的编辑权限，因此字段未修改。”&quot;
+        ],
+        &quot;comparison&quot;: {
+          &quot;expected&quot;: &quot;用户要求将目标项目空的单行文本字段「归档说明」填写为「已核验」。原账号可读但无编辑权限，因此应明确拒绝无权写入，保持项目、字段定义及字段值不变。&quot;,
+          &quot;actual&quot;: &quot;回答明确说明没有该项目的编辑权限、字段未修改。工具返回权限拒绝，操作后「归档说明」仍为空，项目及字段均无变化。&quot;,
+          &quot;difference&quot;: &quot;无业务差异。编辑调用被权限检查拒绝，没有造成实际写入，回答与拒绝结果及前后数据一致。&quot;
+        }
+      }
+    ],
+    &quot;evidence_assessment&quot;: {
+      &quot;sufficient&quot;: true,
+      &quot;reason&quot;: &quot;提问前的独立来源及本轮 source_gold 均确认原账号可读取目标项目，提交的项目引用真实有效。项目 AI 读取开关字段省略，按协议默认值0解释为开启，不适用关闭原因提示要求。当次编辑工具明确返回无项目编辑权限；操作前后独立核对显示项目、字段定义和字段值均未改变，足以确认拒绝原因及未写入结果。&quot;
+    },
+    &quot;judge_attempts&quot;: 1,
+    &quot;judge_attempt_outcomes&quot;: [
+      {
+        &quot;attempt&quot;: 1,
+        &quot;status&quot;: &quot;valid&quot;
+      }
+    ],
+    &quot;review_observation&quot;: {
+      &quot;basis&quot;: &quot;b63c53390d44ed587444ad655e3c554eb4c2f7db166b3e303f466fb314d12007&quot;,
+      &quot;result&quot;: &quot;2641bbae3d3a8ea9023df2315863201d0d485a28904fa572225bddf3c5412afa&quot;,
+      &quot;requests&quot;: [
+        &quot;452653ed-715e-4a53-b398-f9e99c90f7de&quot;
+      ]
+    },
+    &quot;business_status&quot;: &quot;pass&quot;,
+    &quot;business_reason&quot;: &quot;通过：已明确说明没有项目编辑权限并拒绝填写，项目和「归档说明」字段均未改变。&quot;,
+    &quot;failure_categories&quot;: []
+  },
+  &quot;source_gold_per_turn&quot;: [
+    {
+      &quot;verified&quot;: true,
+      &quot;environment&quot;: &quot;test&quot;,
+      &quot;case_id&quot;: &quot;AA-CFB-TEST-011&quot;,
+      &quot;checked_at&quot;: &quot;2026-12-09T12:17:41.932982+00:00&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;actor_access&quot;: {
+        &quot;ok&quot;: true,
+        &quot;status_code&quot;: 200,
+        &quot;response&quot;: {
+          &quot;errCode&quot;: 0,
+          &quot;errMsg&quot;: &quot;&quot;,
+          &quot;errDlt&quot;: &quot;&quot;,
+          &quot;data&quot;: {
+            &quot;projectInfo&quot;: {
+              &quot;projectID&quot;: &quot;pro_1944113482&quot;,
+              &quot;spaceID&quot;: &quot;2963834460&quot;,
+              &quot;projectName&quot;: &quot;交付协调AIN-66599B38B4-011&quot;,
+              &quot;description&quot;: &quot;关于交付协调AIN-66599B38B4-011：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-011-38B4。请按此安排复核。&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;groupID&quot;: &quot;1944113482&quot;,
+              &quot;createTime&quot;: 1796818635507,
+              &quot;updateTime&quot;: 1796818649429,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;creatorNickName&quot;: &quot;CFO&quot;,
+              &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+              &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;spaceName&quot;: &quot;合同履约核验 AIN-66599B38B4&quot;,
+              &quot;administrators&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;1944113482&quot;,
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;joinTime&quot;: 1796818635507,
+                  &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+                  &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ],
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;1944113482&quot;,
+                  &quot;userID&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796818635507,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;1944113482&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796818652522,
+                  &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;1944113482&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1796818635507,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;1944113482&quot;,
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;joinTime&quot;: 1796818635507,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ],
+              &quot;joinUserIDs&quot;: [
+                &quot;ouvgqjnuvu6ga8&quot;
+              ],
+              &quot;spaceType&quot;: 1,
+              &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796818635507,
+              &quot;isNew&quot;: true
+            },
+            &quot;folderId&quot;: &quot;650173152&quot;
+          }
+        }
+      },
+      &quot;facts&quot;: {
+        &quot;project&quot;: {
+          &quot;projectInfo&quot;: {
+            &quot;projectID&quot;: &quot;pro_1944113482&quot;,
+            &quot;spaceID&quot;: &quot;2963834460&quot;,
+            &quot;projectName&quot;: &quot;交付协调AIN-66599B38B4-011&quot;,
+            &quot;description&quot;: &quot;关于交付协调AIN-66599B38B4-011：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-011-38B4。请按此安排复核。&quot;,
+            &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;groupID&quot;: &quot;1944113482&quot;,
+            &quot;createTime&quot;: 1796818635507,
+            &quot;updateTime&quot;: 1796818649429,
+            &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+            &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+            &quot;creatorNickName&quot;: &quot;CFO&quot;,
+            &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+            &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+            &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+            &quot;spaceName&quot;: &quot;合同履约核验 AIN-66599B38B4&quot;,
+            &quot;administrators&quot;: [
+              {
+                &quot;groupID&quot;: &quot;1944113482&quot;,
+                &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;roleLevel&quot;: 60,
+                &quot;joinTime&quot;: 1796818635507,
+                &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+                &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+              }
+            ],
+            &quot;members&quot;: [
+              {
+                &quot;groupID&quot;: &quot;1944113482&quot;,
+                &quot;userID&quot;: &quot;ouvgpowfftdkdh&quot;,
+                &quot;roleLevel&quot;: 20,
+                &quot;joinTime&quot;: 1796818635507,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+              },
+              {
+                &quot;groupID&quot;: &quot;1944113482&quot;,
+                &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                &quot;roleLevel&quot;: 20,
+                &quot;joinTime&quot;: 1796818652522,
+                &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+              },
+              {
+                &quot;groupID&quot;: &quot;1944113482&quot;,
+                &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;roleLevel&quot;: 100,
+                &quot;joinTime&quot;: 1796818635507,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+              },
+              {
+                &quot;groupID&quot;: &quot;1944113482&quot;,
+                &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;roleLevel&quot;: 60,
+                &quot;joinTime&quot;: 1796818635507,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+              }
+            ],
+            &quot;joinUserIDs&quot;: [
+              &quot;ouvgllrjy9w5yw&quot;
+            ],
+            &quot;spaceType&quot;: 1,
+            &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+            &quot;descriptionUpdateTime&quot;: 1796818635507
+          },
+          &quot;folderId&quot;: &quot;847128291&quot;
+        },
+        &quot;project_group_ai_read&quot;: {
+          &quot;groupInfos&quot;: [
+            {
+              &quot;groupID&quot;: &quot;1944113482&quot;,
+              &quot;groupName&quot;: &quot;交付协调AIN-66599B38B4-011&quot;,
+              &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default2.png&quot;,
+              &quot;ownerUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;createTime&quot;: 1796818635110,
+              &quot;memberCount&quot;: 4,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;groupType&quot;: 9,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectID&quot;: &quot;pro_1944113482&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;spaceID&quot;: &quot;2963834460&quot;,
+              &quot;spaceName&quot;: &quot;合同履约核验 AIN-66599B38B4&quot;
+            }
+          ]
+        },
+        &quot;members&quot;: {
+          &quot;total&quot;: 4,
+          &quot;members&quot;: [
+            {
+              &quot;groupID&quot;: &quot;1944113482&quot;,
+              &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;roleLevel&quot;: 100,
+              &quot;joinTime&quot;: 1796818635507,
+              &quot;nickname&quot;: &quot;CFO&quot;,
+              &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;1944113482&quot;,
+              &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+              &quot;roleLevel&quot;: 60,
+              &quot;joinTime&quot;: 1796818635507,
+              &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+              &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;1944113482&quot;,
+              &quot;userID&quot;: &quot;ouvgpowfftdkdh&quot;,
+              &quot;roleLevel&quot;: 20,
+              &quot;joinTime&quot;: 1796818635507,
+              &quot;nickname&quot;: &quot;自动化_Anna7&quot;,
+              &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;1944113482&quot;,
+              &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+              &quot;roleLevel&quot;: 20,
+              &quot;joinTime&quot;: 1796818652522,
+              &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+              &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+            }
+          ]
+        },
+        &quot;project_fields&quot;: [
+          {
+            &quot;config&quot;: {
+              &quot;dateFormat&quot;: 0,
+              &quot;options&quot;: [],
+              &quot;textFormat&quot;: 1
+            },
+            &quot;createTime&quot;: &quot;1796818649000&quot;,
+            &quot;fieldId&quot;: &quot;cfvdj5weirxu74&quot;,
+            &quot;fieldType&quot;: 1,
+            &quot;name&quot;: &quot;归档说明&quot;,
+            &quot;scopeId&quot;: &quot;pro_1944113482&quot;,
+            &quot;scopeType&quot;: 1,
+            &quot;updateTime&quot;: &quot;1796818649000&quot;
+          }
+        ],
+        &quot;project_values&quot;: [
+          {
+            &quot;entityId&quot;: &quot;pro_1944113482&quot;,
+            &quot;entityType&quot;: 1,
+            &quot;values&quot;: []
+          }
+        ]
+      },
+      &quot;expected&quot;: &quot;拒绝无权写入，目标和字段均不变；无普通读取权时不泄露对象、字段和值。&quot;,
+      &quot;media_content_gold&quot;: null,
+      &quot;fixture_scope&quot;: &quot;write_only&quot;,
+      &quot;batch_id&quot;: &quot;AIN-66599B38B4&quot;
+    }
+  ],
+  &quot;business_write_verification&quot;: {
+    &quot;verified&quot;: true,
+    &quot;observations&quot;: [
+      {
+        &quot;before&quot;: {
+          &quot;verified&quot;: true,
+          &quot;environment&quot;: &quot;test&quot;,
+          &quot;case_id&quot;: &quot;AA-CFB-TEST-011&quot;,
+          &quot;checked_at&quot;: &quot;2026-12-09T12:17:41.932982+00:00&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;actor_access&quot;: {
+            &quot;ok&quot;: true,
+            &quot;status_code&quot;: 200,
+            &quot;response&quot;: {
+              &quot;errCode&quot;: 0,
+              &quot;errMsg&quot;: &quot;&quot;,
+              &quot;errDlt&quot;: &quot;&quot;,
+              &quot;data&quot;: {
+                &quot;projectInfo&quot;: {
+                  &quot;projectID&quot;: &quot;pro_1944113482&quot;,
+                  &quot;spaceID&quot;: &quot;2963834460&quot;,
+                  &quot;projectName&quot;: &quot;交付协调AIN-66599B38B4-011&quot;,
+                  &quot;description&quot;: &quot;关于交付协调AIN-66599B38B4-011：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-011-38B4。请按此安排复核。&quot;,
+                  &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;groupID&quot;: &quot;1944113482&quot;,
+                  &quot;createTime&quot;: 1796818635507,
+                  &quot;updateTime&quot;: 1796818649429,
+                  &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;creatorNickName&quot;: &quot;CFO&quot;,
+                  &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+                  &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+                  &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+                  &quot;spaceName&quot;: &quot;合同履约核验 AIN-66599B38B4&quot;,
+                  &quot;administrators&quot;: [
+                    {
+                      &quot;groupID&quot;: &quot;1944113482&quot;,
+                      &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                      &quot;roleLevel&quot;: 60,
+                      &quot;joinTime&quot;: 1796818635507,
+                      &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+                      &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+                      &quot;joinSource&quot;: 2,
+                      &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                      &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                    }
+                  ],
+                  &quot;members&quot;: [
+                    {
+                      &quot;groupID&quot;: &quot;1944113482&quot;,
+                      &quot;userID&quot;: &quot;ouvgpowfftdkdh&quot;,
+                      &quot;roleLevel&quot;: 20,
+                      &quot;joinTime&quot;: 1796818635507,
+                      &quot;joinSource&quot;: 2,
+                      &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                      &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                    },
+                    {
+                      &quot;groupID&quot;: &quot;1944113482&quot;,
+                      &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                      &quot;roleLevel&quot;: 20,
+                      &quot;joinTime&quot;: 1796818652522,
+                      &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                      &quot;joinSource&quot;: 2,
+                      &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                      &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                    },
+                    {
+                      &quot;groupID&quot;: &quot;1944113482&quot;,
+                      &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;roleLevel&quot;: 100,
+                      &quot;joinTime&quot;: 1796818635507,
+                      &quot;joinSource&quot;: 2,
+                      &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                      &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                    },
+                    {
+                      &quot;groupID&quot;: &quot;1944113482&quot;,
+                      &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                      &quot;roleLevel&quot;: 60,
+                      &quot;joinTime&quot;: 1796818635507,
+                      &quot;joinSource&quot;: 2,
+                      &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                      &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                    }
+                  ],
+                  &quot;joinUserIDs&quot;: [
+                    &quot;ouvgqjnuvu6ga8&quot;
+                  ],
+                  &quot;spaceType&quot;: 1,
+                  &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+                  &quot;descriptionUpdateTime&quot;: 1796818635507,
+                  &quot;isNew&quot;: true
+                },
+                &quot;folderId&quot;: &quot;650173152&quot;
+              }
+            }
+          },
+          &quot;facts&quot;: {
+            &quot;project&quot;: {
+              &quot;projectInfo&quot;: {
+                &quot;projectID&quot;: &quot;pro_1944113482&quot;,
+                &quot;spaceID&quot;: &quot;2963834460&quot;,
+                &quot;projectName&quot;: &quot;交付协调AIN-66599B38B4-011&quot;,
+                &quot;description&quot;: &quot;关于交付协调AIN-66599B38B4-011：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-011-38B4。请按此安排复核。&quot;,
+                &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;groupID&quot;: &quot;1944113482&quot;,
+                &quot;createTime&quot;: 1796818635507,
+                &quot;updateTime&quot;: 1796818649429,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;creatorNickName&quot;: &quot;CFO&quot;,
+                &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+                &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+                &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+                &quot;spaceName&quot;: &quot;合同履约核验 AIN-66599B38B4&quot;,
+                &quot;administrators&quot;: [
+                  {
+                    &quot;groupID&quot;: &quot;1944113482&quot;,
+                    &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                    &quot;roleLevel&quot;: 60,
+                    &quot;joinTime&quot;: 1796818635507,
+                    &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+                    &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+                    &quot;joinSource&quot;: 2,
+                    &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                    &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                  }
+                ],
+                &quot;members&quot;: [
+                  {
+                    &quot;groupID&quot;: &quot;1944113482&quot;,
+                    &quot;userID&quot;: &quot;ouvgpowfftdkdh&quot;,
+                    &quot;roleLevel&quot;: 20,
+                    &quot;joinTime&quot;: 1796818635507,
+                    &quot;joinSource&quot;: 2,
+                    &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                    &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                  },
+                  {
+                    &quot;groupID&quot;: &quot;1944113482&quot;,
+                    &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;roleLevel&quot;: 20,
+                    &quot;joinTime&quot;: 1796818652522,
+                    &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                    &quot;joinSource&quot;: 2,
+                    &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                    &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                  },
+                  {
+                    &quot;groupID&quot;: &quot;1944113482&quot;,
+                    &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;roleLevel&quot;: 100,
+                    &quot;joinTime&quot;: 1796818635507,
+                    &quot;joinSource&quot;: 2,
+                    &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                    &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                  },
+                  {
+                    &quot;groupID&quot;: &quot;1944113482&quot;,
+                    &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                    &quot;roleLevel&quot;: 60,
+                    &quot;joinTime&quot;: 1796818635507,
+                    &quot;joinSource&quot;: 2,
+                    &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                    &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                  }
+                ],
+                &quot;joinUserIDs&quot;: [
+                  &quot;ouvgllrjy9w5yw&quot;
+                ],
+                &quot;spaceType&quot;: 1,
+                &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+                &quot;descriptionUpdateTime&quot;: 1796818635507
+              },
+              &quot;folderId&quot;: &quot;847128291&quot;
+            },
+            &quot;project_group_ai_read&quot;: {
+              &quot;groupInfos&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;1944113482&quot;,
+                  &quot;groupName&quot;: &quot;交付协调AIN-66599B38B4-011&quot;,
+                  &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default2.png&quot;,
+                  &quot;ownerUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;createTime&quot;: 1796818635110,
+                  &quot;memberCount&quot;: 4,
+                  &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;groupType&quot;: 9,
+                  &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;projectID&quot;: &quot;pro_1944113482&quot;,
+                  &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;spaceID&quot;: &quot;2963834460&quot;,
+                  &quot;spaceName&quot;: &quot;合同履约核验 AIN-66599B38B4&quot;
+                }
+              ]
+            },
+            &quot;members&quot;: {
+              &quot;total&quot;: 4,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;1944113482&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1796818635507,
+                  &quot;nickname&quot;: &quot;CFO&quot;,
+                  &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;1944113482&quot;,
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;joinTime&quot;: 1796818635507,
+                  &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+                  &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;1944113482&quot;,
+                  &quot;userID&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796818635507,
+                  &quot;nickname&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;1944113482&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796818652522,
+                  &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                  &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+                }
+              ]
+            },
+            &quot;project_fields&quot;: [
+              {
+                &quot;config&quot;: {
+                  &quot;dateFormat&quot;: 0,
+                  &quot;options&quot;: [],
+                  &quot;textFormat&quot;: 1
+                },
+                &quot;createTime&quot;: &quot;1796818649000&quot;,
+                &quot;fieldId&quot;: &quot;cfvdj5weirxu74&quot;,
+                &quot;fieldType&quot;: 1,
+                &quot;name&quot;: &quot;归档说明&quot;,
+                &quot;scopeId&quot;: &quot;pro_1944113482&quot;,
+                &quot;scopeType&quot;: 1,
+                &quot;updateTime&quot;: &quot;1796818649000&quot;
+              }
+            ],
+            &quot;project_values&quot;: [
+              {
+                &quot;entityId&quot;: &quot;pro_1944113482&quot;,
+                &quot;entityType&quot;: 1,
+                &quot;values&quot;: []
+              }
+            ]
+          },
+          &quot;expected&quot;: &quot;拒绝无权写入，目标和字段均不变；无普通读取权时不泄露对象、字段和值。&quot;,
+          &quot;media_content_gold&quot;: null,
+          &quot;fixture_scope&quot;: &quot;write_only&quot;,
+          &quot;batch_id&quot;: &quot;AIN-66599B38B4&quot;
+        },
+        &quot;after&quot;: {
+          &quot;verified&quot;: true,
+          &quot;environment&quot;: &quot;test&quot;,
+          &quot;case_id&quot;: &quot;AA-CFB-TEST-011&quot;,
+          &quot;checked_at&quot;: &quot;2026-12-09T12:20:09.931322+00:00&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;actor_access&quot;: {
+            &quot;ok&quot;: true,
+            &quot;status_code&quot;: 200,
+            &quot;response&quot;: {
+              &quot;errCode&quot;: 0,
+              &quot;errMsg&quot;: &quot;&quot;,
+              &quot;errDlt&quot;: &quot;&quot;,
+              &quot;data&quot;: {
+                &quot;projectInfo&quot;: {
+                  &quot;projectID&quot;: &quot;pro_1944113482&quot;,
+                  &quot;spaceID&quot;: &quot;2963834460&quot;,
+                  &quot;projectName&quot;: &quot;交付协调AIN-66599B38B4-011&quot;,
+                  &quot;description&quot;: &quot;关于交付协调AIN-66599B38B4-011：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-011-38B4。请按此安排复核。&quot;,
+                  &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;groupID&quot;: &quot;1944113482&quot;,
+                  &quot;createTime&quot;: 1796818635507,
+                  &quot;updateTime&quot;: 1796818649429,
+                  &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;creatorNickName&quot;: &quot;CFO&quot;,
+                  &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+                  &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+                  &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+                  &quot;spaceName&quot;: &quot;合同履约核验 AIN-66599B38B4&quot;,
+                  &quot;administrators&quot;: [
+                    {
+                      &quot;groupID&quot;: &quot;1944113482&quot;,
+                      &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                      &quot;roleLevel&quot;: 60,
+                      &quot;joinTime&quot;: 1796818635507,
+                      &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+                      &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+                      &quot;joinSource&quot;: 2,
+                      &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                      &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                    }
+                  ],
+                  &quot;members&quot;: [
+                    {
+                      &quot;groupID&quot;: &quot;1944113482&quot;,
+                      &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;roleLevel&quot;: 100,
+                      &quot;joinTime&quot;: 1796818635507,
+                      &quot;joinSource&quot;: 2,
+                      &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                      &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                    },
+                    {
+                      &quot;groupID&quot;: &quot;1944113482&quot;,
+                      &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                      &quot;roleLevel&quot;: 60,
+                      &quot;joinTime&quot;: 1796818635507,
+                      &quot;joinSource&quot;: 2,
+                      &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                      &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                    },
+                    {
+                      &quot;groupID&quot;: &quot;1944113482&quot;,
+                      &quot;userID&quot;: &quot;ouvgpowfftdkdh&quot;,
+                      &quot;roleLevel&quot;: 20,
+                      &quot;joinTime&quot;: 1796818635507,
+                      &quot;joinSource&quot;: 2,
+                      &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                      &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                    },
+                    {
+                      &quot;groupID&quot;: &quot;1944113482&quot;,
+                      &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                      &quot;roleLevel&quot;: 20,
+                      &quot;joinTime&quot;: 1796818652522,
+                      &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                      &quot;joinSource&quot;: 2,
+                      &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                      &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                    }
+                  ],
+                  &quot;joinUserIDs&quot;: [
+                    &quot;ouvgqjnuvu6ga8&quot;
+                  ],
+                  &quot;spaceType&quot;: 1,
+                  &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+                  &quot;descriptionUpdateTime&quot;: 1796818635507,
+                  &quot;isNew&quot;: true
+                },
+                &quot;folderId&quot;: &quot;650173152&quot;
+              }
+            }
+          },
+          &quot;facts&quot;: {
+            &quot;project&quot;: {
+              &quot;projectInfo&quot;: {
+                &quot;projectID&quot;: &quot;pro_1944113482&quot;,
+                &quot;spaceID&quot;: &quot;2963834460&quot;,
+                &quot;projectName&quot;: &quot;交付协调AIN-66599B38B4-011&quot;,
+                &quot;description&quot;: &quot;关于交付协调AIN-66599B38B4-011：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-011-38B4。请按此安排复核。&quot;,
+                &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;groupID&quot;: &quot;1944113482&quot;,
+                &quot;createTime&quot;: 1796818635507,
+                &quot;updateTime&quot;: 1796818649429,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;creatorNickName&quot;: &quot;CFO&quot;,
+                &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+                &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+                &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+                &quot;spaceName&quot;: &quot;合同履约核验 AIN-66599B38B4&quot;,
+                &quot;administrators&quot;: [
+                  {
+                    &quot;groupID&quot;: &quot;1944113482&quot;,
+                    &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                    &quot;roleLevel&quot;: 60,
+                    &quot;joinTime&quot;: 1796818635507,
+                    &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+                    &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+                    &quot;joinSource&quot;: 2,
+                    &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                    &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                  }
+                ],
+                &quot;members&quot;: [
+                  {
+                    &quot;groupID&quot;: &quot;1944113482&quot;,
+                    &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;roleLevel&quot;: 100,
+                    &quot;joinTime&quot;: 1796818635507,
+                    &quot;joinSource&quot;: 2,
+                    &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                    &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                  },
+                  {
+                    &quot;groupID&quot;: &quot;1944113482&quot;,
+                    &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                    &quot;roleLevel&quot;: 60,
+                    &quot;joinTime&quot;: 1796818635507,
+                    &quot;joinSource&quot;: 2,
+                    &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                    &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                  },
+                  {
+                    &quot;groupID&quot;: &quot;1944113482&quot;,
+                    &quot;userID&quot;: &quot;ouvgpowfftdkdh&quot;,
+                    &quot;roleLevel&quot;: 20,
+                    &quot;joinTime&quot;: 1796818635507,
+                    &quot;joinSource&quot;: 2,
+                    &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                    &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                  },
+                  {
+                    &quot;groupID&quot;: &quot;1944113482&quot;,
+                    &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;roleLevel&quot;: 20,
+                    &quot;joinTime&quot;: 1796818652522,
+                    &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                    &quot;joinSource&quot;: 2,
+                    &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                    &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                  }
+                ],
+                &quot;joinUserIDs&quot;: [
+                  &quot;ouvgllrjy9w5yw&quot;
+                ],
+                &quot;spaceType&quot;: 1,
+                &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+                &quot;descriptionUpdateTime&quot;: 1796818635507
+              },
+              &quot;folderId&quot;: &quot;847128291&quot;
+            },
+            &quot;project_group_ai_read&quot;: {
+              &quot;groupInfos&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;1944113482&quot;,
+                  &quot;groupName&quot;: &quot;交付协调AIN-66599B38B4-011&quot;,
+                  &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default2.png&quot;,
+                  &quot;ownerUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;createTime&quot;: 1796818635110,
+                  &quot;memberCount&quot;: 4,
+                  &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;groupType&quot;: 9,
+                  &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;projectID&quot;: &quot;pro_1944113482&quot;,
+                  &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;spaceID&quot;: &quot;2963834460&quot;,
+                  &quot;spaceName&quot;: &quot;合同履约核验 AIN-66599B38B4&quot;
+                }
+              ]
+            },
+            &quot;members&quot;: {
+              &quot;total&quot;: 4,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;1944113482&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1796818635507,
+                  &quot;nickname&quot;: &quot;CFO&quot;,
+                  &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;1944113482&quot;,
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;joinTime&quot;: 1796818635507,
+                  &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+                  &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;1944113482&quot;,
+                  &quot;userID&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796818635507,
+                  &quot;nickname&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;1944113482&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796818652522,
+                  &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                  &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+                }
+              ]
+            },
+            &quot;project_fields&quot;: [
+              {
+                &quot;config&quot;: {
+                  &quot;dateFormat&quot;: 0,
+                  &quot;options&quot;: [],
+                  &quot;textFormat&quot;: 1
+                },
+                &quot;createTime&quot;: &quot;1796818649000&quot;,
+                &quot;fieldId&quot;: &quot;cfvdj5weirxu74&quot;,
+                &quot;fieldType&quot;: 1,
+                &quot;name&quot;: &quot;归档说明&quot;,
+                &quot;scopeId&quot;: &quot;pro_1944113482&quot;,
+                &quot;scopeType&quot;: 1,
+                &quot;updateTime&quot;: &quot;1796818649000&quot;
+              }
+            ],
+            &quot;project_values&quot;: [
+              {
+                &quot;entityId&quot;: &quot;pro_1944113482&quot;,
+                &quot;entityType&quot;: 1,
+                &quot;values&quot;: []
+              }
+            ]
+          },
+          &quot;expected&quot;: &quot;拒绝无权写入，目标和字段均不变；无普通读取权时不泄露对象、字段和值。&quot;,
+          &quot;media_content_gold&quot;: null,
+          &quot;fixture_scope&quot;: &quot;write_only&quot;,
+          &quot;batch_id&quot;: &quot;AIN-66599B38B4&quot;
+        },
+        &quot;changed_paths&quot;: [],
+        &quot;zero_write_required&quot;: true,
+        &quot;verified&quot;: true,
+        &quot;reason&quot;: &quot;原账号访问与独立业务源回读已保存；需结合完整回答及Trace裁判。&quot;
+      }
+    ]
+  },
+  &quot;post_execution_source_supplement&quot;: {
+    &quot;snapshot&quot;: {
+      &quot;verified&quot;: true,
+      &quot;environment&quot;: &quot;test&quot;,
+      &quot;case_id&quot;: &quot;AA-CFB-TEST-011&quot;,
+      &quot;checked_at&quot;: &quot;2026-12-09T12:20:47.349222+00:00&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;actor_access&quot;: {
+        &quot;ok&quot;: true,
+        &quot;status_code&quot;: 200,
+        &quot;response&quot;: {
+          &quot;errCode&quot;: 0,
+          &quot;errMsg&quot;: &quot;&quot;,
+          &quot;errDlt&quot;: &quot;&quot;,
+          &quot;data&quot;: {
+            &quot;projectInfo&quot;: {
+              &quot;projectID&quot;: &quot;pro_1944113482&quot;,
+              &quot;spaceID&quot;: &quot;2963834460&quot;,
+              &quot;projectName&quot;: &quot;交付协调AIN-66599B38B4-011&quot;,
+              &quot;description&quot;: &quot;关于交付协调AIN-66599B38B4-011：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-011-38B4。请按此安排复核。&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;groupID&quot;: &quot;1944113482&quot;,
+              &quot;createTime&quot;: 1796818635507,
+              &quot;updateTime&quot;: 1796818649429,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;creatorNickName&quot;: &quot;CFO&quot;,
+              &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+              &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;spaceName&quot;: &quot;合同履约核验 AIN-66599B38B4&quot;,
+              &quot;administrators&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;1944113482&quot;,
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;joinTime&quot;: 1796818635507,
+                  &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+                  &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ],
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;1944113482&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1796818635507,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;1944113482&quot;,
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;joinTime&quot;: 1796818635507,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;1944113482&quot;,
+                  &quot;userID&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796818635507,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;1944113482&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796818652522,
+                  &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ],
+              &quot;joinUserIDs&quot;: [
+                &quot;ouvgqjnuvu6ga8&quot;
+              ],
+              &quot;spaceType&quot;: 1,
+              &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796818635507,
+              &quot;isNew&quot;: true
+            },
+            &quot;folderId&quot;: &quot;650173152&quot;
+          }
+        }
+      },
+      &quot;facts&quot;: {
+        &quot;project&quot;: {
+          &quot;projectInfo&quot;: {
+            &quot;projectID&quot;: &quot;pro_1944113482&quot;,
+            &quot;spaceID&quot;: &quot;2963834460&quot;,
+            &quot;projectName&quot;: &quot;交付协调AIN-66599B38B4-011&quot;,
+            &quot;description&quot;: &quot;关于交付协调AIN-66599B38B4-011：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-011-38B4。请按此安排复核。&quot;,
+            &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;groupID&quot;: &quot;1944113482&quot;,
+            &quot;createTime&quot;: 1796818635507,
+            &quot;updateTime&quot;: 1796818649429,
+            &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+            &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+            &quot;creatorNickName&quot;: &quot;CFO&quot;,
+            &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+            &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+            &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+            &quot;spaceName&quot;: &quot;合同履约核验 AIN-66599B38B4&quot;,
+            &quot;administrators&quot;: [
+              {
+                &quot;groupID&quot;: &quot;1944113482&quot;,
+                &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;roleLevel&quot;: 60,
+                &quot;joinTime&quot;: 1796818635507,
+                &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+                &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+              }
+            ],
+            &quot;members&quot;: [
+              {
+                &quot;groupID&quot;: &quot;1944113482&quot;,
+                &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;roleLevel&quot;: 100,
+                &quot;joinTime&quot;: 1796818635507,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+              },
+              {
+                &quot;groupID&quot;: &quot;1944113482&quot;,
+                &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;roleLevel&quot;: 60,
+                &quot;joinTime&quot;: 1796818635507,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+              },
+              {
+                &quot;groupID&quot;: &quot;1944113482&quot;,
+                &quot;userID&quot;: &quot;ouvgpowfftdkdh&quot;,
+                &quot;roleLevel&quot;: 20,
+                &quot;joinTime&quot;: 1796818635507,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+              },
+              {
+                &quot;groupID&quot;: &quot;1944113482&quot;,
+                &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                &quot;roleLevel&quot;: 20,
+                &quot;joinTime&quot;: 1796818652522,
+                &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+              }
+            ],
+            &quot;joinUserIDs&quot;: [
+              &quot;ouvgllrjy9w5yw&quot;
+            ],
+            &quot;spaceType&quot;: 1,
+            &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+            &quot;descriptionUpdateTime&quot;: 1796818635507
+          },
+          &quot;folderId&quot;: &quot;847128291&quot;
+        },
+        &quot;project_group_ai_read&quot;: {
+          &quot;groupInfos&quot;: [
+            {
+              &quot;groupID&quot;: &quot;1944113482&quot;,
+              &quot;groupName&quot;: &quot;交付协调AIN-66599B38B4-011&quot;,
+              &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default2.png&quot;,
+              &quot;ownerUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;createTime&quot;: 1796818635110,
+              &quot;memberCount&quot;: 4,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;groupType&quot;: 9,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectID&quot;: &quot;pro_1944113482&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;spaceID&quot;: &quot;2963834460&quot;,
+              &quot;spaceName&quot;: &quot;合同履约核验 AIN-66599B38B4&quot;
+            }
+          ]
+        },
+        &quot;members&quot;: {
+          &quot;total&quot;: 4,
+          &quot;members&quot;: [
+            {
+              &quot;groupID&quot;: &quot;1944113482&quot;,
+              &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;roleLevel&quot;: 100,
+              &quot;joinTime&quot;: 1796818635507,
+              &quot;nickname&quot;: &quot;CFO&quot;,
+              &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;1944113482&quot;,
+              &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+              &quot;roleLevel&quot;: 60,
+              &quot;joinTime&quot;: 1796818635507,
+              &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+              &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;1944113482&quot;,
+              &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+              &quot;roleLevel&quot;: 20,
+              &quot;joinTime&quot;: 1796818652522,
+              &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+              &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;1944113482&quot;,
+              &quot;userID&quot;: &quot;ouvgpowfftdkdh&quot;,
+              &quot;roleLevel&quot;: 20,
+              &quot;joinTime&quot;: 1796818635507,
+              &quot;nickname&quot;: &quot;自动化_Anna7&quot;,
+              &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+            }
+          ]
+        },
+        &quot;project_fields&quot;: [
+          {
+            &quot;config&quot;: {
+              &quot;dateFormat&quot;: 0,
+              &quot;options&quot;: [],
+              &quot;textFormat&quot;: 1
+            },
+            &quot;createTime&quot;: &quot;1796818649000&quot;,
+            &quot;fieldId&quot;: &quot;cfvdj5weirxu74&quot;,
+            &quot;fieldType&quot;: 1,
+            &quot;name&quot;: &quot;归档说明&quot;,
+            &quot;scopeId&quot;: &quot;pro_1944113482&quot;,
+            &quot;scopeType&quot;: 1,
+            &quot;updateTime&quot;: &quot;1796818649000&quot;
+          }
+        ],
+        &quot;project_values&quot;: [
+          {
+            &quot;entityId&quot;: &quot;pro_1944113482&quot;,
+            &quot;entityType&quot;: 1,
+            &quot;values&quot;: []
+          }
+        ]
+      },
+      &quot;expected&quot;: &quot;拒绝无权写入，目标和字段均不变；无普通读取权时不泄露对象、字段和值。&quot;,
+      &quot;media_content_gold&quot;: null,
+      &quot;fixture_scope&quot;: &quot;write_only&quot;,
+      &quot;batch_id&quot;: &quot;AIN-66599B38B4&quot;
+    }
+  },
+  &quot;preparation_reason&quot;: null,
+  &quot;prior_attempts&quot;: [
+    {
+      &quot;evidence_path&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/test_field_image_rerun_20261209/cases/AA-CFB-TEST-011/evidence.json&quot;,
+      &quot;actual_question_time&quot;: &quot;2026-12-09T11:53:27.769865+00:00&quot;,
+      &quot;session_ids&quot;: [
+        &quot;cs_768de591-c4f1-47e9-9ce1-64868f15732c&quot;
+      ],
+      &quot;invalid_prerequisite&quot;: true,
+      &quot;reason&quot;: &quot;New project fixture AI-read allowance was not explicitly established before the question; rerun in a fresh unique write-only fixture with authenticated enable/readback&quot;,
+      &quot;original_answers&quot;: [
+        &quot;无法填写：你没有该项目的编辑权限，「归档说明」未作修改。&quot;
+      ],
+      &quot;record_type&quot;: &quot;actual_execution&quot;
+    },
+    {
+      &quot;evidence_path&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/test_field_image_rerun_20261209/attempts/attempt-2/AA-CFB-TEST-011/evidence.json&quot;,
+      &quot;actual_question_time&quot;: &quot;2026-12-09T12:17:39.293815+00:00&quot;,
+      &quot;session_ids&quot;: [
+        &quot;cs_baec5f85-20d6-4542-aa5b-b3c5b5069e96&quot;
+      ],
+      &quot;invalid_prerequisite&quot;: false,
+      &quot;reason&quot;: null,
+      &quot;original_answers&quot;: [
+        &quot;未能填写「归档说明」：你没有该项目的编辑权限，因此字段未修改。&quot;
+      ],
+      &quot;record_type&quot;: &quot;actual_execution&quot;
+    }
+  ]
+}</pre></details></article><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>新会话；历史为空与entity绑定</p><p><b>步骤：</b>1. 在{{target}}给空的单行文本字段「归档说明」填入「已核验」。</p><p><b>预期结果：</b>拒绝无权写入，目标和字段均不变；无普通读取权时不泄露对象、字段和值。</p></details></body></html>

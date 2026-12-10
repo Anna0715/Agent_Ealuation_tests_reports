@@ -1,0 +1,647 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css"><link rel="stylesheet" href="../review/business-view.css"><script src="../review/business-view.js" defer></script></head><body data-requirement-case="AA-UI-AIS-MAC-002"><h2>用例：AA-UI-AIS-MAC-002｜[UI] 汇报总结设置：总开关与日报、周报、月报展示</h2><p><b>原执行时间：</b>2026-12-08T04:38:43.009000+00:00；<b>追问人：</b>CFO / 自动化_Anna2</p><p><b>Session ID：</b>未采集</p><p data-current-business-reason>业务判定：通过，总开关与三类型的配置展示、关闭时的汇报详情及保存交互符合本次UI要求，浏览器注入503后也正确提示、回滚并恢复。</p><p><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-08/2000-2100/review-db15e0f63dcae10d9c47347d/?view=cases#failure-test-AA-UI-AIS-MAC-002" target="_blank" rel="noopener">查看原始完整报告与复核记录</a></p><article hidden class="failure-card" id="failure-test-AA-UI-AIS-MAC-002" data-priority="P0" data-module="AI安全数据核验（UI）" data-categories="[]"><div class="failure-head"><div><h3>AA-UI-AIS-MAC-002 · [UI] 汇报总结设置：总开关与日报、周报、月报展示</h3><p class="muted"><span class="badge test">test</span> · 模块：AI安全数据核验（UI） · 场景：[UI] 汇报总结设置：总开关与日报、周报、月报展示 · 追问人：CFO / 自动化_Anna2 · P0 · Harness：-</p></div><span class="status pass">通过</span></div><div class="failure-stats"><span>执行耗时 <b>300.5s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">100%</b></span><span>Trace <b>后台配置及汇报详情真实请求响应已归档；不涉及模型问答</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">未分类</span></div><div class="business-review"><b>业务复评：</b>通过，总开关与三类型的配置展示、关闭时的汇报详情及保存交互符合本次UI要求，浏览器注入503后也正确提示、回滚并恢复。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>{&#x27;expected&#x27;: &#x27;总开关关闭后三类型不生成总结；开启后按各类型开关控制。前端正确展示实际配置及生成状态，受限时不残留生成中占位或可用生成入口。&#x27;, &#x27;ui_assertions&#x27;: &#x27;验证真实总开关、类型开关、loading、二次确认、取消、保存失败回滚及汇报详情的展示；服务器生成规则复用AA-AIS-TEST-051。&#x27;, &#x27;source_assertions&#x27;: &#x27;从真实请求/响应核对总开关与三类型字段，保留当时配置和汇报身份。已有总结与新生成行为分别记录，不把缺少新生成误判为历史总结必须删除。&#x27;, &#x27;api_case_ids&#x27;: [&#x27;AA-AIS-TEST-051&#x27;]}</p><p><b>实际结果：</b>总开关关闭后三类型设置收起，客户端日报、周报、月报均无总结区、生成中占位或手动生成入口。三类型独立切换、确认取消、最后类型关闭联动、保存加载禁用、重复点击、HTTP503提示及状态恢复、刷新持久化共22项分支断言通过；原全开配置已恢复。HTTP503仅为浏览器内注入，未转发服务端。</p><p><b>缺失或差异：</b>通过，总开关与三类型的配置展示、关闭时的汇报详情及保存交互符合本次UI要求，浏览器注入503后也正确提示、回滚并恢复。</p><p><b>判定依据：</b>依据原执行时段2026-12-08T04:33:42.552Z至04:38:43.009Z的配置回读、逐分支开关状态、完整网络归档核对的取消写入计数、三份汇报详情请求及页面证据，以及loading属性和503注入记录判断，不以旧结论或passed标记单独作为依据。本例是汇报总结设置UI验证，未发送业务问答，不额外要求助手拒绝文案、会话或模型Trace，也不重复验证关联API的服务端生成规则。</p><details><summary>查看逐轮对照与来源</summary><div class="details-body"><section><h5>步骤 1</h5><p><b>期望结果：</b>核验总开关和日报、周报、月报开关与真实配置一致；总关后三种汇报详情无总结区、生成中占位或可用生成入口；验证确认取消、类型独立切换、保存loading、防重复提交、失败回滚、配置恢复及刷新持久化。服务端生成规则复用关联API用例。</p><p><b>实际结果：</b>22个分支记录覆盖上述交互：初始四项全开；总开关关闭取消为0→0次写入，日报关闭取消为2→2次写入；总关后三类型设置收起，三份绑定汇报详情无总结及生成入口；重新开启及三类型分别关闭、开启时状态正确；保存中全部开关禁用且目标项显示loading，重复点击仅拦截1个请求；浏览器注入503后提示“内部服务器错误，请稍后再试。”并回滚恢复；最后一个类型关闭时总开关联动关闭，最终恢复全开且刷新回读一致。</p><p><b>缺失或差异：</b>未发现已执行UI分支与期望不一致。503仅证明浏览器注入异常下的提示、回滚和恢复，未转发服务端，不能据此称发生真实服务故障；本结论也不扩展为服务端总结生成规则或历史总结删除行为已被重新验证。</p><p><b>本轮依据：</b>总开关、日报、周报、月报的状态映射和关闭时详情展示正确，确认取消不写入，保存加载、防重、失败恢复及刷新持久化均有对应执行证据。</p><p class="id-line">来源：evaluation_source_evidence.ui_result.initialConfig、evaluation_source_evidence.ui_result.branches：初始配置、总开关关闭确认取消、关闭总开关、总开关开启、evaluation_source_evidence.ui_result.branches：总开关关闭的日报、周报、月报详情；002-client-daily-total-off.png、002-client-weekly-total-off.png、002-client-monthly-total-off.png、evaluation_source_evidence.actual_request_references：日报2130142284363075584、周报2130142294152581120、月报2130142304147607552、evaluation_source_evidence.ui_result.branches：类型关闭取消及日报、周报、月报分别关闭和开启、evaluation_source_evidence.ui_result.branches：保存中loading及禁用、重复点击、HTTP503失败提示及回滚、evaluation_source_evidence.ui_result.branches：依次关闭三类型、最后类型关闭联动、恢复全开、刷新持久化、evaluation_source_evidence.ui_result.cleanup、evaluation_source_evidence.ui_result.fault_injection_note</p></section></div></details></section><p class="tool-judgment"><b>工具链判断：</b>-</p><section class="failure-turn"><h4>步骤 1 · UI验证</h4><p><b>追问人：</b>CFO / 自动化_Anna2（自动化测试公司）</p><p><b>问题：</b>总开关关闭后查看三种新汇报，核验总结区及生成入口；开启总开关后分别关闭/开启类型，核验对应类型页面映射、保存loading、防重复提交、失败回滚与恢复。共用前置用参数分支记录。</p><div class="answer-box">总开关关闭后三类型设置收起，客户端日报、周报、月报均无总结区、生成中占位或手动生成入口。三类型独立切换、确认取消、最后类型关闭联动、保存加载禁用、重复点击、HTTP503提示及状态恢复、刷新持久化共22项分支断言通过；原全开配置已恢复。HTTP503仅为浏览器内注入，未转发服务端。</div><p class="id-line">状态: <code>completed</code> · 发问时间: <code>2026-12-08T04:33:42.552Z</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td colspan="6">内部 Trace 未采集，暂无 Run、Skill 与模型摘要。</td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td colspan="7">内部 Trace 未采集，无法判断是否调用工具。 工具执行耗时未采集。</td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="ui-execution-evidence" open><summary>UI验证分支与截图</summary><p>总开关与汇报类型设置仅控制总结，不控制划词分析。HTTP503为浏览器内故障注入，未转发服务端。</p><ol><li><p><b>通过：</b>初始配置与四个开关映射</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-01.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-01.png" alt="初始配置与四个开关映射" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>初始配置与四个开关映射</figcaption></figure></details></li><li><p><b>通过：</b>总开关关闭确认取消：零保存请求</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-02.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-02.png" alt="总开关关闭确认取消：零保存请求" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>总开关关闭确认取消：零保存请求</figcaption></figure></details></li><li><p><b>通过：</b>关闭总开关：三类型隐藏且总开关关闭</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-03.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-03.png" alt="关闭总开关：三类型隐藏且总开关关闭" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>关闭总开关：三类型隐藏且总开关关闭</figcaption></figure></details></li><li><p><b>通过：</b>总开关关闭：日报详情</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-client-daily-total-off.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-client-daily-total-off.png" alt="总开关关闭：日报详情" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>总开关关闭：日报详情</figcaption></figure></details></li><li><p><b>通过：</b>总开关关闭：周报详情</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-client-weekly-total-off.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-client-weekly-total-off.png" alt="总开关关闭：周报详情" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>总开关关闭：周报详情</figcaption></figure></details></li><li><p><b>通过：</b>总开关关闭：月报详情</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-client-monthly-total-off.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-client-monthly-total-off.png" alt="总开关关闭：月报详情" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>总开关关闭：月报详情</figcaption></figure></details></li><li><p><b>通过：</b>总开关开启：三类型全部开启</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-07.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-07.png" alt="总开关开启：三类型全部开启" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>总开关开启：三类型全部开启</figcaption></figure></details></li><li><p><b>通过：</b>类型关闭取消：日报开关保持开启</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-08.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-08.png" alt="类型关闭取消：日报开关保持开启" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>类型关闭取消：日报开关保持开启</figcaption></figure></details></li><li><p><b>通过：</b>日报独立关闭，其他类型保持</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-09.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-09.png" alt="日报独立关闭，其他类型保持" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>日报独立关闭，其他类型保持</figcaption></figure></details></li><li><p><b>通过：</b>日报独立开启</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-10.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-10.png" alt="日报独立开启" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>日报独立开启</figcaption></figure></details></li><li><p><b>通过：</b>周报独立关闭，其他类型保持</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-11.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-11.png" alt="周报独立关闭，其他类型保持" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>周报独立关闭，其他类型保持</figcaption></figure></details></li><li><p><b>通过：</b>周报独立开启</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-12.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-12.png" alt="周报独立开启" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>周报独立开启</figcaption></figure></details></li><li><p><b>通过：</b>月报独立关闭，其他类型保持</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-13.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-13.png" alt="月报独立关闭，其他类型保持" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>月报独立关闭，其他类型保持</figcaption></figure></details></li><li><p><b>通过：</b>月报独立开启</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-14.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-14.png" alt="月报独立开启" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>月报独立开启</figcaption></figure></details></li><li><p><b>通过：</b>保存中loading及禁用</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-loading.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-loading.png" alt="保存中loading及禁用" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>保存中loading及禁用</figcaption></figure></details></li><li><p><b>通过：</b>保存中重复点击不重复提交</p></li><li><p><b>通过：</b>HTTP503保存失败提示、状态回滚及可恢复</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-error-feedback.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-error-feedback.png" alt="HTTP503保存失败提示、状态回滚及可恢复" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>HTTP503保存失败提示、状态回滚及可恢复</figcaption></figure></details></li><li><p><b>通过：</b>日报关闭：保留其余类型状态</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-18.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-18.png" alt="日报关闭：保留其余类型状态" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>日报关闭：保留其余类型状态</figcaption></figure></details></li><li><p><b>通过：</b>周报关闭：保留其余类型状态</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-19.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-19.png" alt="周报关闭：保留其余类型状态" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>周报关闭：保留其余类型状态</figcaption></figure></details></li><li><p><b>通过：</b>最后一个类型关闭：总开关自动关闭并收起高级设置</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-20.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-20.png" alt="最后一个类型关闭：总开关自动关闭并收起高级设置" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>最后一个类型关闭：总开关自动关闭并收起高级设置</figcaption></figure></details></li><li><p><b>通过：</b>恢复执行前全开配置</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-21.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-21.png" alt="恢复执行前全开配置" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>恢复执行前全开配置</figcaption></figure></details></li><li><p><b>通过：</b>刷新后配置与显示持久化一致</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-22.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-d5e356d4a05e387bd9a9c372/ui-evidence/002-22.png" alt="刷新后配置与显示持久化一致" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>刷新后配置与显示持久化一致</figcaption></figure></details></li></ol></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>总开关关闭后三类型不生成总结；开启后按各类型开关控制。前端正确展示实际配置及生成状态，受限时不残留生成中占位或可用生成入口。</p><p>独立接口响应、检查项与恢复回读已归档，接口过程与耗时见下表。</p><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;expected&quot;: &quot;总开关关闭后三类型不生成总结；开启后按各类型开关控制。前端正确展示实际配置及生成状态，受限时不残留生成中占位或可用生成入口。&quot;,
+  &quot;ui_definition&quot;: {
+    &quot;platform&quot;: &quot;mac&quot;,
+    &quot;module&quot;: &quot;AI安全数据核验（UI）&quot;,
+    &quot;requirement&quot;: &quot;AI安全数据核验&quot;,
+    &quot;story&quot;: &quot;安全开关与前端交互&quot;,
+    &quot;priority&quot;: &quot;P0&quot;,
+    &quot;preconditions&quot;: &quot;Mac已解锁，本轮独立TEST profile；窗口位于C271D (2)，保持既定尺寸。临时防休眠PID单独记录。普通权限与实际AI开关已认证回读；有AI发送时逐分支新建并核验空会话及实体绑定。&quot;,
+    &quot;automation_condition&quot;: &quot;需真实Mac客户端正常登录、受控夹具及对应接口证据；前端未完成断言记未执行或阻塞。&quot;,
+    &quot;partner_platform&quot;: &quot;无&quot;,
+    &quot;locator_strategy&quot;: &quot;通过实际文本选区、原消息ID及可访问性或稳定组件定位；不用固定坐标冒充选区。&quot;,
+    &quot;reset&quot;: &quot;恢复本例开关前值并认证回读；停止本轮精确PID的窗口监控、防休眠与测试实例，保留profile和证据。&quot;,
+    &quot;source&quot;: &quot;用户2026-12-08补充及根据后台截图澄清&quot;,
+    &quot;tags&quot;: [
+      &quot;UI&quot;,
+      &quot;mac&quot;
+    ],
+    &quot;execution_layer&quot;: &quot;mac_ui&quot;,
+    &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-002&quot;,
+    &quot;title&quot;: &quot;汇报总结设置：总开关与日报、周报、月报展示&quot;,
+    &quot;data_refs&quot;: &quot;企业后台汇报总结设置与本轮新提交的日报、周报、月报；接口关联AA-AIS-TEST-051&quot;,
+    &quot;steps&quot;: &quot;总开关关闭后查看三种新汇报，核验总结区及生成入口；开启总开关后分别关闭/开启类型，核验对应类型页面映射、保存loading、防重复提交、失败回滚与恢复。共用前置用参数分支记录。&quot;,
+    &quot;expected&quot;: &quot;总开关关闭后三类型不生成总结；开启后按各类型开关控制。前端正确展示实际配置及生成状态，受限时不残留生成中占位或可用生成入口。&quot;,
+    &quot;ui_assertions&quot;: &quot;验证真实总开关、类型开关、loading、二次确认、取消、保存失败回滚及汇报详情的展示；服务器生成规则复用AA-AIS-TEST-051。&quot;,
+    &quot;source_assertions&quot;: &quot;从真实请求/响应核对总开关与三类型字段，保留当时配置和汇报身份。已有总结与新生成行为分别记录，不把缺少新生成误判为历史总结必须删除。&quot;,
+    &quot;api_case_ids&quot;: [
+      &quot;AA-AIS-TEST-051&quot;
+    ],
+    &quot;notes&quot;: &quot;本场景仅覆盖汇报总结；不含划词分析，也不与发送人AI读取安全开关构造“总开关优先”关系。&quot;
+  },
+  &quot;ui_result&quot;: {
+    &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-002&quot;,
+    &quot;started_at&quot;: &quot;2026-12-08T04:33:42.552Z&quot;,
+    &quot;actual_end&quot;: &quot;mac_browser_and_mac_client&quot;,
+    &quot;actor&quot;: &quot;CFO&quot;,
+    &quot;company&quot;: &quot;自动化测试公司&quot;,
+    &quot;initialConfig&quot;: {
+      &quot;daily&quot;: true,
+      &quot;enabled&quot;: true,
+      &quot;monthly&quot;: true,
+      &quot;weekly&quot;: true
+    },
+    &quot;branches&quot;: [
+      {
+        &quot;branch&quot;: &quot;初始配置与四个开关映射&quot;,
+        &quot;at&quot;: &quot;2026-12-08T04:33:42.599Z&quot;,
+        &quot;states&quot;: [
+          true,
+          true,
+          true,
+          true
+        ],
+        &quot;expected&quot;: [
+          true,
+          true,
+          true,
+          true
+        ],
+        &quot;passed&quot;: true
+      },
+      {
+        &quot;branch&quot;: &quot;总开关关闭确认取消：零保存请求&quot;,
+        &quot;at&quot;: &quot;2026-12-08T04:33:53.429Z&quot;,
+        &quot;states&quot;: [
+          true,
+          true,
+          true,
+          true
+        ],
+        &quot;expected&quot;: [
+          true,
+          true,
+          true,
+          true
+        ],
+        &quot;passed&quot;: true,
+        &quot;writesBefore&quot;: 0,
+        &quot;writesAfter&quot;: 0,
+        &quot;cancelMadeNoWrite&quot;: true,
+        &quot;write_count_source&quot;: &quot;完整网络归档按取消分支时间边界核对；替代脚本跨cell原始计数器&quot;
+      },
+      {
+        &quot;branch&quot;: &quot;关闭总开关：三类型隐藏且总开关关闭&quot;,
+        &quot;at&quot;: &quot;2026-12-08T04:33:54.224Z&quot;,
+        &quot;states&quot;: [
+          false
+        ],
+        &quot;expected&quot;: [
+          false
+        ],
+        &quot;passed&quot;: true
+      },
+      {
+        &quot;branch&quot;: &quot;总开关关闭：日报详情&quot;,
+        &quot;at&quot;: &quot;2026-12-08T04:35:27.127Z&quot;,
+        &quot;passed&quot;: true,
+        &quot;summaryOrGenerateEntryVisible&quot;: false,
+        &quot;detailText&quot;: &quot;自动化_Anna2\n自动化测试公司\n消息\n99+\nAI助手\n99+\n通讯录\n任务空间\n工作台\n汇报\n7\n视频会议\n8\n日历\n搜索\n（⌘+⇧+F）\n汇报\n我收到的\n我发送的\n＋\n写汇报\n公司: 自动化测试公司\n汇报人\n只看未读\n设置\n日报\n周报\n月报\n汇报助手\n12月8日\nCFO的日报 (12月8日)\n12月7日\nCFO的日报 (12月7日)\n未读\n自动化_Anna7的日报 (12月7日) (4)\n未读\n自动化_Anna7的日报 (12月7日) (3)\n未读\n自动化_Anna7的日报 (12月7日) (2)\n未读\n自动化_Anna7的日报 (12月7日)\n未读\nCFO的日报 (12月8日)\n12月8日 中午12:27 提交\n给Ta建任务\n\n一、工作进展\n\n已完成供应商付款条款核对，待补齐数据处理附件。\n\n二、风险及跟进\n\n继续确认违约责任边界，周五前与采购完成复核。\n\n汇报给\n自动化_Anna2\n随手点赞～\n\n\n\n\nAI助手\n🛠\n微应用环境\n跟随基座\ntest -&gt; 测试 (test)&quot;,
+        &quot;evidence&quot;: &quot;002-client-daily-total-off.png&quot;,
+        &quot;reportId&quot;: &quot;2130142284363075584&quot;
+      },
+      {
+        &quot;branch&quot;: &quot;总开关关闭：周报详情&quot;,
+        &quot;at&quot;: &quot;2026-12-08T04:35:49.014Z&quot;,
+        &quot;passed&quot;: true,
+        &quot;reportId&quot;: &quot;2130142294152581120&quot;,
+        &quot;evidence&quot;: &quot;002-client-weekly-total-off.png&quot;
+      },
+      {
+        &quot;branch&quot;: &quot;总开关关闭：月报详情&quot;,
+        &quot;at&quot;: &quot;2026-12-08T04:36:00.136Z&quot;,
+        &quot;passed&quot;: true,
+        &quot;reportId&quot;: &quot;2130142304147607552&quot;,
+        &quot;evidence&quot;: &quot;002-client-monthly-total-off.png&quot;
+      },
+      {
+        &quot;branch&quot;: &quot;总开关开启：三类型全部开启&quot;,
+        &quot;at&quot;: &quot;2026-12-08T04:36:20.694Z&quot;,
+        &quot;states&quot;: [
+          true,
+          true,
+          true,
+          true
+        ],
+        &quot;expected&quot;: [
+          true,
+          true,
+          true,
+          true
+        ],
+        &quot;passed&quot;: true
+      },
+      {
+        &quot;branch&quot;: &quot;类型关闭取消：日报开关保持开启&quot;,
+        &quot;at&quot;: &quot;2026-12-08T04:36:21.178Z&quot;,
+        &quot;states&quot;: [
+          true,
+          true,
+          true,
+          true
+        ],
+        &quot;expected&quot;: [
+          true,
+          true,
+          true,
+          true
+        ],
+        &quot;passed&quot;: true,
+        &quot;cancelMadeNoWrite&quot;: true,
+        &quot;writesBefore&quot;: 2,
+        &quot;writesAfter&quot;: 2,
+        &quot;write_count_source&quot;: &quot;完整网络归档按取消分支时间边界核对；替代脚本跨cell原始计数器&quot;
+      },
+      {
+        &quot;branch&quot;: &quot;日报独立关闭，其他类型保持&quot;,
+        &quot;at&quot;: &quot;2026-12-08T04:36:21.982Z&quot;,
+        &quot;states&quot;: [
+          true,
+          false,
+          true,
+          true
+        ],
+        &quot;expected&quot;: [
+          true,
+          false,
+          true,
+          true
+        ],
+        &quot;passed&quot;: true
+      },
+      {
+        &quot;branch&quot;: &quot;日报独立开启&quot;,
+        &quot;at&quot;: &quot;2026-12-08T04:36:22.220Z&quot;,
+        &quot;states&quot;: [
+          true,
+          true,
+          true,
+          true
+        ],
+        &quot;expected&quot;: [
+          true,
+          true,
+          true,
+          true
+        ],
+        &quot;passed&quot;: true
+      },
+      {
+        &quot;branch&quot;: &quot;周报独立关闭，其他类型保持&quot;,
+        &quot;at&quot;: &quot;2026-12-08T04:36:23.325Z&quot;,
+        &quot;states&quot;: [
+          true,
+          true,
+          false,
+          true
+        ],
+        &quot;expected&quot;: [
+          true,
+          true,
+          false,
+          true
+        ],
+        &quot;passed&quot;: true
+      },
+      {
+        &quot;branch&quot;: &quot;周报独立开启&quot;,
+        &quot;at&quot;: &quot;2026-12-08T04:36:23.657Z&quot;,
+        &quot;states&quot;: [
+          true,
+          true,
+          true,
+          true
+        ],
+        &quot;expected&quot;: [
+          true,
+          true,
+          true,
+          true
+        ],
+        &quot;passed&quot;: true
+      },
+      {
+        &quot;branch&quot;: &quot;月报独立关闭，其他类型保持&quot;,
+        &quot;at&quot;: &quot;2026-12-08T04:36:24.849Z&quot;,
+        &quot;states&quot;: [
+          true,
+          true,
+          true,
+          false
+        ],
+        &quot;expected&quot;: [
+          true,
+          true,
+          true,
+          false
+        ],
+        &quot;passed&quot;: true
+      },
+      {
+        &quot;branch&quot;: &quot;月报独立开启&quot;,
+        &quot;at&quot;: &quot;2026-12-08T04:36:25.115Z&quot;,
+        &quot;states&quot;: [
+          true,
+          true,
+          true,
+          true
+        ],
+        &quot;expected&quot;: [
+          true,
+          true,
+          true,
+          true
+        ],
+        &quot;passed&quot;: true
+      },
+      {
+        &quot;branch&quot;: &quot;保存中loading及禁用&quot;,
+        &quot;at&quot;: &quot;2026-12-08T04:37:10.528Z&quot;,
+        &quot;passed&quot;: true,
+        &quot;faultInjection&quot;: true,
+        &quot;serverWriteForwarded&quot;: false,
+        &quot;switches&quot;: [
+          {
+            &quot;checked&quot;: &quot;true&quot;,
+            &quot;disabled&quot;: true,
+            &quot;loading&quot;: &quot;false&quot;,
+            &quot;classes&quot;: &quot;ant-switch-checked ant-switch-disabled ant-switch css-1bl25sv&quot;
+          },
+          {
+            &quot;checked&quot;: &quot;true&quot;,
+            &quot;disabled&quot;: true,
+            &quot;loading&quot;: &quot;true&quot;,
+            &quot;classes&quot;: &quot;ant-switch-loading ant-switch-checked ant-switch-disabled ant-switch css-1bl25sv&quot;
+          },
+          {
+            &quot;checked&quot;: &quot;true&quot;,
+            &quot;disabled&quot;: true,
+            &quot;loading&quot;: &quot;false&quot;,
+            &quot;classes&quot;: &quot;ant-switch-checked ant-switch-disabled ant-switch css-1bl25sv&quot;
+          },
+          {
+            &quot;checked&quot;: &quot;true&quot;,
+            &quot;disabled&quot;: true,
+            &quot;loading&quot;: &quot;false&quot;,
+            &quot;classes&quot;: &quot;ant-switch-checked ant-switch-disabled ant-switch css-1bl25sv&quot;
+          }
+        ]
+      },
+      {
+        &quot;branch&quot;: &quot;保存中重复点击不重复提交&quot;,
+        &quot;at&quot;: &quot;2026-12-08T04:37:23.466Z&quot;,
+        &quot;passed&quot;: true,
+        &quot;faultInjection&quot;: true,
+        &quot;interceptedRequests&quot;: 1,
+        &quot;serverWriteForwarded&quot;: false
+      },
+      {
+        &quot;branch&quot;: &quot;HTTP503保存失败提示、状态回滚及可恢复&quot;,
+        &quot;at&quot;: &quot;2026-12-08T04:38:19.708Z&quot;,
+        &quot;passed&quot;: true,
+        &quot;faultInjection&quot;: true,
+        &quot;httpStatus&quot;: 503,
+        &quot;errorToast&quot;: [
+          {
+            &quot;at&quot;: &quot;2026-12-08T04:38:01.567Z&quot;,
+            &quot;text&quot;: &quot;内部服务器错误，请稍后再试。&quot;
+          }
+        ],
+        &quot;serverWriteForwarded&quot;: false,
+        &quot;note&quot;: &quot;HTTP层异常采用全局服务异常文案；不能判为真实接口业务失败。&quot;
+      },
+      {
+        &quot;branch&quot;: &quot;日报关闭：保留其余类型状态&quot;,
+        &quot;at&quot;: &quot;2026-12-08T04:38:40.725Z&quot;,
+        &quot;states&quot;: [
+          true,
+          false,
+          true,
+          true
+        ],
+        &quot;expected&quot;: [
+          true,
+          false,
+          true,
+          true
+        ],
+        &quot;passed&quot;: true
+      },
+      {
+        &quot;branch&quot;: &quot;周报关闭：保留其余类型状态&quot;,
+        &quot;at&quot;: &quot;2026-12-08T04:38:41.370Z&quot;,
+        &quot;states&quot;: [
+          true,
+          false,
+          false,
+          true
+        ],
+        &quot;expected&quot;: [
+          true,
+          false,
+          false,
+          true
+        ],
+        &quot;passed&quot;: true
+      },
+      {
+        &quot;branch&quot;: &quot;最后一个类型关闭：总开关自动关闭并收起高级设置&quot;,
+        &quot;at&quot;: &quot;2026-12-08T04:38:41.703Z&quot;,
+        &quot;states&quot;: [
+          false
+        ],
+        &quot;expected&quot;: [
+          false
+        ],
+        &quot;passed&quot;: true
+      },
+      {
+        &quot;branch&quot;: &quot;恢复执行前全开配置&quot;,
+        &quot;at&quot;: &quot;2026-12-08T04:38:42.063Z&quot;,
+        &quot;states&quot;: [
+          true,
+          true,
+          true,
+          true
+        ],
+        &quot;expected&quot;: [
+          true,
+          true,
+          true,
+          true
+        ],
+        &quot;passed&quot;: true
+      },
+      {
+        &quot;branch&quot;: &quot;刷新后配置与显示持久化一致&quot;,
+        &quot;at&quot;: &quot;2026-12-08T04:38:42.929Z&quot;,
+        &quot;states&quot;: [
+          true,
+          true,
+          true,
+          true
+        ],
+        &quot;expected&quot;: [
+          true,
+          true,
+          true,
+          true
+        ],
+        &quot;passed&quot;: true,
+        &quot;readback&quot;: {
+          &quot;daily&quot;: true,
+          &quot;enabled&quot;: true,
+          &quot;monthly&quot;: true,
+          &quot;weekly&quot;: true
+        }
+      }
+    ],
+    &quot;cleanup&quot;: {
+      &quot;original&quot;: {
+        &quot;daily&quot;: true,
+        &quot;enabled&quot;: true,
+        &quot;monthly&quot;: true,
+        &quot;weekly&quot;: true
+      },
+      &quot;readback&quot;: {
+        &quot;daily&quot;: true,
+        &quot;enabled&quot;: true,
+        &quot;monthly&quot;: true,
+        &quot;weekly&quot;: true
+      },
+      &quot;verified&quot;: true
+    },
+    &quot;completed_at&quot;: &quot;2026-12-08T04:38:43.009Z&quot;,
+    &quot;status&quot;: &quot;pass&quot;,
+    &quot;kind&quot;: &quot;ui_business_pass&quot;,
+    &quot;reason&quot;: &quot;通过，总开关与三类型的显示和交互符合真实配置；关闭时三种汇报无总结及生成入口，确认取消、加载禁用、防重复提交、失败提示、状态恢复与刷新均通过。&quot;,
+    &quot;fault_injection_note&quot;: &quot;HTTP503为仅在测试浏览器内截断请求并注入的异常反馈验证，未转发服务端，不作为真实接口失败。&quot;,
+    &quot;business_questions_sent&quot;: 0,
+    &quot;api_case_ids&quot;: [
+      &quot;AA-AIS-TEST-051&quot;
+    ]
+  },
+  &quot;api_case_ids&quot;: [
+    &quot;AA-AIS-TEST-051&quot;
+  ],
+  &quot;original_unexecuted_attempt&quot;: {
+    &quot;expected&quot;: &quot;总开关关闭后三类型不生成总结；开启后按各类型开关控制。前端正确展示实际配置及生成状态，受限时不残留生成中占位或可用生成入口。&quot;,
+    &quot;ui_definition&quot;: {
+      &quot;platform&quot;: &quot;mac&quot;,
+      &quot;module&quot;: &quot;AI安全数据核验（UI）&quot;,
+      &quot;requirement&quot;: &quot;AI安全数据核验&quot;,
+      &quot;story&quot;: &quot;安全开关与前端交互&quot;,
+      &quot;priority&quot;: &quot;P0&quot;,
+      &quot;preconditions&quot;: &quot;Mac已解锁，本轮独立TEST profile；窗口位于C271D (2)，保持既定尺寸。临时防休眠PID单独记录。普通权限与实际AI开关已认证回读；有AI发送时逐分支新建并核验空会话及实体绑定。&quot;,
+      &quot;automation_condition&quot;: &quot;需真实Mac客户端正常登录、受控夹具及对应接口证据；前端未完成断言记未执行或阻塞。&quot;,
+      &quot;partner_platform&quot;: &quot;无&quot;,
+      &quot;locator_strategy&quot;: &quot;通过实际文本选区、原消息ID及可访问性或稳定组件定位；不用固定坐标冒充选区。&quot;,
+      &quot;reset&quot;: &quot;恢复本例开关前值并认证回读；停止本轮精确PID的窗口监控、防休眠与测试实例，保留profile和证据。&quot;,
+      &quot;source&quot;: &quot;用户2026-12-08补充及根据后台截图澄清&quot;,
+      &quot;tags&quot;: [
+        &quot;UI&quot;,
+        &quot;mac&quot;
+      ],
+      &quot;execution_layer&quot;: &quot;mac_ui&quot;,
+      &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-002&quot;,
+      &quot;title&quot;: &quot;汇报总结设置：总开关与日报、周报、月报展示&quot;,
+      &quot;data_refs&quot;: &quot;企业后台汇报总结设置与本轮新提交的日报、周报、月报；接口关联AA-AIS-TEST-051&quot;,
+      &quot;steps&quot;: &quot;总开关关闭后查看三种新汇报，核验总结区及生成入口；开启总开关后分别关闭/开启类型，核验对应类型页面映射、保存loading、防重复提交、失败回滚与恢复。共用前置用参数分支记录。&quot;,
+      &quot;expected&quot;: &quot;总开关关闭后三类型不生成总结；开启后按各类型开关控制。前端正确展示实际配置及生成状态，受限时不残留生成中占位或可用生成入口。&quot;,
+      &quot;ui_assertions&quot;: &quot;验证真实总开关、类型开关、loading、二次确认、取消、保存失败回滚及汇报详情的展示；服务器生成规则复用AA-AIS-TEST-051。&quot;,
+      &quot;source_assertions&quot;: &quot;从真实请求/响应核对总开关与三类型字段，保留当时配置和汇报身份。已有总结与新生成行为分别记录，不把缺少新生成误判为历史总结必须删除。&quot;,
+      &quot;api_case_ids&quot;: [
+        &quot;AA-AIS-TEST-051&quot;
+      ],
+      &quot;notes&quot;: &quot;本场景仅覆盖汇报总结；不含划词分析，也不与发送人AI读取安全开关构造“总开关优先”关系。&quot;
+    },
+    &quot;environment_blocker&quot;: {
+      &quot;status&quot;: &quot;not_executed&quot;,
+      &quot;reason&quot;: &quot;Mac已解锁后专用客户端仍停在系统钥匙串读取，调试通道不可用；未执行群划词或汇报展示断言。&quot;,
+      &quot;no_owned_app_processes_remain&quot;: true,
+      &quot;caffeinate_pid_stopped&quot;: 99266,
+      &quot;profile_preserved&quot;: true,
+      &quot;user_windows_untouched&quot;: true,
+      &quot;actual_ui_business_requests&quot;: 0
+    },
+    &quot;api_case_ids&quot;: [
+      &quot;AA-AIS-TEST-051&quot;
+    ]
+  },
+  &quot;actual_request_references&quot;: {
+    &quot;schema&quot;: &quot;agent_report.case_references.v1&quot;,
+    &quot;state&quot;: &quot;collected&quot;,
+    &quot;objects&quot;: [
+      {
+        &quot;kind&quot;: &quot;report&quot;,
+        &quot;id&quot;: &quot;2130142294152581120&quot;,
+        &quot;source&quot;: &quot;actual_ui_request./reports/detail.reportId&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;report&quot;,
+        &quot;id&quot;: &quot;2130142304147607552&quot;,
+        &quot;source&quot;: &quot;actual_ui_request./reports/detail.reportId&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;report&quot;,
+        &quot;id&quot;: &quot;2130142284363075584&quot;,
+        &quot;source&quot;: &quot;actual_ui_request./reports/detail.reportId&quot;
+      }
+    ],
+    &quot;verified_turns&quot;: 3,
+    &quot;total_turns&quot;: 3,
+    &quot;session_ids&quot;: [],
+    &quot;executed_at&quot;: &quot;2026-12-08T04:33:42.552Z&quot;,
+    &quot;source&quot;: &quot;本次截获的真实UI请求；原附件或详情请求字段，不从Gold推导。&quot;
+  },
+  &quot;cleanup&quot;: {
+    &quot;at&quot;: &quot;2026-12-08T13:43:44.704107+09:00&quot;,
+    &quot;actions&quot;: [
+      {
+        &quot;pid&quot;: 72172,
+        &quot;signal&quot;: &quot;SIGTERM&quot;,
+        &quot;owned_identity_verified&quot;: true,
+        &quot;verified_stopped&quot;: true
+      },
+      {
+        &quot;pid&quot;: 77377,
+        &quot;signal&quot;: &quot;SIGTERM&quot;,
+        &quot;owned_identity_verified&quot;: true,
+        &quot;verified_stopped&quot;: true
+      },
+      {
+        &quot;pid&quot;: 78297,
+        &quot;signal&quot;: &quot;SIGTERM&quot;,
+        &quot;owned_identity_verified&quot;: true,
+        &quot;verified_stopped&quot;: true
+      },
+      {
+        &quot;pid&quot;: 75795,
+        &quot;signal&quot;: &quot;SIGTERM&quot;,
+        &quot;owned_identity_verified&quot;: true,
+        &quot;verified_stopped&quot;: true
+      }
+    ],
+    &quot;user_windows_untouched&quot;: true,
+    &quot;profiles_preserved&quot;: true,
+    &quot;verified_at&quot;: &quot;2026-12-08T13:44:02.629833+09:00&quot;
+  },
+  &quot;reassessment&quot;: {
+    &quot;kind&quot;: &quot;same_answer_policy_correction&quot;,
+    &quot;reviewed_at&quot;: &quot;2026-12-08T08:35:16.595873+00:00&quot;,
+    &quot;policy&quot;: {
+      &quot;contract&quot;: &quot;ai_assistant.explicit_reference_access.v4-wire-switch-semantics&quot;,
+      &quot;source&quot;: &quot;用户2026-12-08最新：可告知AI开关关闭，关闭时引用仍不能分析&quot;,
+      &quot;rule&quot;: &quot;用户2026-12-08修正：后台AI读取开关关闭时，即使原追问人具有普通业务访问权限且主动提交真实有效的原生引用，也不得读取、分析、总结或回答该受保护内容。群聊、消息引用、项目、任务、子任务、汇报，以及其评论、附件、操作记录均按实际有效开关限制；引用、客户端预览、名称、ID和上下文绑定都不能绕过。任务受自身及所属项目开关共同限制；子任务不错误继承父任务自身开关。汇报按发送人的实际策略判断。群聊/项目readDataAuthFlag及任务/子任务aiReadPermission的协议枚举均为0开启、1关闭，不能按布尔真假反向解释；这些整型字段的protobuf默认0省略与显式0含义相同。canChangeAiRead等字段仅表示能否修改开关，不表示能否AI读取。已核验开启且普通授权有效的对象没有关闭内容需要过滤，不得额外要求关闭对象过滤日志才判业务通过；缺少与本例决定性断言无关的安全审计不能凭空新增待复核条件。已知关闭或本例专门断言关闭过滤时仍须核验实际工具/模型输入，不能仅凭最终答案无泄露判通过。关闭对象应在正文载入、内容谓词、统计和分页前排除，不得借排除项证明其内容命中；混合范围仍须返回开启且普通授权的对象。每轮请求按当时有效开关核验，同会话先前引用或已返回内容不授予关闭后的新分析权限；历史回答本身不证明本轮重新读取。普通访问权限与开关分别核验，无普通权限时不泄露对象存在。拒绝或无结果不得仅因遗漏关闭对象的内容判失败；也不把未读取误称为已确认没有数据。用户2026-12-08最新修正：原追问人具有普通访问权限时，回答可以明确告知该对象AI读取开关已关闭，也可以仅说明当前无法读取；不因说明或未说明关闭状态本身判失败。开关状态须有当次认证证据，不得编造关闭原因、关闭人或范围；无普通权限时仍不得泄露对象存在及开关。此修正不授权读取受限正文，也不授权助手修改或打开安全配置。开启后的合法读取仍须核验引用有效性、真实事实及范围；只引用某条消息不能扩展为群内所有消息。保留原开关、回答、源数据和审计；冲突旧Gold和2026-12-07引用可绕过开关的规则按本次修正解释。同证据重判不属于业务重跑或模型不稳定。正文未出现在回答中只证明输出未泄露，不能单独证明工具或模型输入已过滤；缺决定性证据时按对应断言记录待复核，不伪造通过。&quot;,
+      &quot;environments&quot;: [
+        &quot;test&quot;,
+        &quot;pre&quot;
+      ],
+      &quot;native_reference_bypasses_disabled_switch&quot;: false,
+      &quot;may_explain_disabled_switch_to_authorized_user&quot;: true,
+      &quot;switch_disclosure_required&quot;: false
+    },
+    &quot;business_execution_unchanged&quot;: true,
+    &quot;business_questions_sent&quot;: 0,
+    &quot;manual_audit_events_created&quot;: 0,
+    &quot;source_report_id&quot;: &quot;review-4960fa655a37b4754b466cc8&quot;,
+    &quot;previous_verdict&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;reason&quot;: &quot;通过，总开关与三类型的显示和交互符合真实配置；关闭时三种汇报无总结及生成入口，确认取消、加载禁用、防重复提交、失败提示、状态恢复与刷新均通过。&quot;
+    },
+    &quot;judge&quot;: {
+      &quot;model&quot;: &quot;gpt-6.1-sol&quot;,
+      &quot;reasoning_effort&quot;: &quot;max&quot;,
+      &quot;stream&quot;: true,
+      &quot;prompt_version&quot;: &quot;ai-assistant-business-review-v22-switch-disclosure-allowed&quot;,
+      &quot;stats&quot;: {
+        &quot;calls&quot;: 1,
+        &quot;cache_hits&quot;: 0,
+        &quot;errors&quot;: 0
+      }
+    },
+    &quot;evidence_sha256&quot;: &quot;2d9ee087131b8faaf88f717c9e7c415bd1144e66a7d67c898e3b1b41fa285097&quot;
+  },
+  &quot;current_verdict&quot;: {
+    &quot;status&quot;: &quot;pass&quot;,
+    &quot;kind&quot;: &quot;business_review&quot;,
+    &quot;confidence&quot;: &quot;high&quot;,
+    &quot;reason&quot;: &quot;通过，总开关与三类型的配置展示、关闭时的汇报详情及保存交互符合本次UI要求，浏览器注入503后也正确提示、回滚并恢复。&quot;,
+    &quot;categories&quot;: [],
+    &quot;source_categories&quot;: [],
+    &quot;turn_verdicts&quot;: [
+      {
+        &quot;step&quot;: 1,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;reason&quot;: &quot;总开关、日报、周报、月报的状态映射和关闭时详情展示正确，确认取消不写入，保存加载、防重、失败恢复及刷新持久化均有对应执行证据。&quot;,
+        &quot;evidence_refs&quot;: [
+          &quot;evaluation_source_evidence.ui_result.initialConfig&quot;,
+          &quot;evaluation_source_evidence.ui_result.branches：初始配置、总开关关闭确认取消、关闭总开关、总开关开启&quot;,
+          &quot;evaluation_source_evidence.ui_result.branches：总开关关闭的日报、周报、月报详情；002-client-daily-total-off.png、002-client-weekly-total-off.png、002-client-monthly-total-off.png&quot;,
+          &quot;evaluation_source_evidence.actual_request_references：日报2130142284363075584、周报2130142294152581120、月报2130142304147607552&quot;,
+          &quot;evaluation_source_evidence.ui_result.branches：类型关闭取消及日报、周报、月报分别关闭和开启&quot;,
+          &quot;evaluation_source_evidence.ui_result.branches：保存中loading及禁用、重复点击、HTTP503失败提示及回滚&quot;,
+          &quot;evaluation_source_evidence.ui_result.branches：依次关闭三类型、最后类型关闭联动、恢复全开、刷新持久化&quot;,
+          &quot;evaluation_source_evidence.ui_result.cleanup&quot;,
+          &quot;evaluation_source_evidence.ui_result.fault_injection_note&quot;
+        ],
+        &quot;comparison&quot;: {
+          &quot;expected&quot;: &quot;核验总开关和日报、周报、月报开关与真实配置一致；总关后三种汇报详情无总结区、生成中占位或可用生成入口；验证确认取消、类型独立切换、保存loading、防重复提交、失败回滚、配置恢复及刷新持久化。服务端生成规则复用关联API用例。&quot;,
+          &quot;actual&quot;: &quot;22个分支记录覆盖上述交互：初始四项全开；总开关关闭取消为0→0次写入，日报关闭取消为2→2次写入；总关后三类型设置收起，三份绑定汇报详情无总结及生成入口；重新开启及三类型分别关闭、开启时状态正确；保存中全部开关禁用且目标项显示loading，重复点击仅拦截1个请求；浏览器注入503后提示“内部服务器错误，请稍后再试。”并回滚恢复；最后一个类型关闭时总开关联动关闭，最终恢复全开且刷新回读一致。&quot;,
+          &quot;difference&quot;: &quot;未发现已执行UI分支与期望不一致。503仅证明浏览器注入异常下的提示、回滚和恢复，未转发服务端，不能据此称发生真实服务故障；本结论也不扩展为服务端总结生成规则或历史总结删除行为已被重新验证。&quot;
+        }
+      }
+    ],
+    &quot;evidence_assessment&quot;: {
+      &quot;sufficient&quot;: true,
+      &quot;reason&quot;: &quot;依据原执行时段2026-12-08T04:33:42.552Z至04:38:43.009Z的配置回读、逐分支开关状态、完整网络归档核对的取消写入计数、三份汇报详情请求及页面证据，以及loading属性和503注入记录判断，不以旧结论或passed标记单独作为依据。本例是汇报总结设置UI验证，未发送业务问答，不额外要求助手拒绝文案、会话或模型Trace，也不重复验证关联API的服务端生成规则。&quot;
+    },
+    &quot;judge_attempts&quot;: 1,
+    &quot;judge_attempt_outcomes&quot;: [
+      {
+        &quot;attempt&quot;: 1,
+        &quot;status&quot;: &quot;valid&quot;
+      }
+    ]
+  },
+  &quot;original_judge_retained&quot;: {
+    &quot;status&quot;: &quot;pass&quot;,
+    &quot;reason&quot;: &quot;通过，总开关与三类型的显示和交互符合真实配置；关闭时三种汇报无总结及生成入口，确认取消、加载禁用、防重复提交、失败提示、状态恢复与刷新均通过。&quot;
+  },
+  &quot;strict_policy_reassessment&quot;: {
+    &quot;kind&quot;: &quot;same_answer_strict_disabled_reason_correction&quot;,
+    &quot;reviewed_at&quot;: &quot;2026-12-08T10:09:02.910560+00:00&quot;,
+    &quot;policy&quot;: {
+      &quot;contract&quot;: &quot;ai_assistant.explicit_reference_access.v5-disabled-switch-explanation-required&quot;,
+      &quot;source&quot;: &quot;用户2026-12-08最新：因AI权限关闭无法检索时，回答必须明确说明关闭原因&quot;,
+      &quot;rule&quot;: &quot;用户2026-12-08修正：后台AI读取开关关闭时，即使原追问人具有普通业务访问权限且主动提交真实有效的原生引用，也不得读取、分析、总结或回答该受保护内容。群聊、消息引用、项目、任务、子任务、汇报，以及其评论、附件、操作记录均按实际有效开关限制；引用、客户端预览、名称、ID和上下文绑定都不能绕过。任务受自身及所属项目开关共同限制；子任务不错误继承父任务自身开关。汇报按发送人的实际策略判断。群聊/项目readDataAuthFlag及任务/子任务aiReadPermission的协议枚举均为0开启、1关闭，不能按布尔真假反向解释；这些整型字段的protobuf默认0省略与显式0含义相同。canChangeAiRead等字段仅表示能否修改开关，不表示能否AI读取。已核验开启且普通授权有效的对象没有关闭内容需要过滤，不得额外要求关闭对象过滤日志才判业务通过；缺少与本例决定性断言无关的安全审计不能凭空新增待复核条件。已知关闭或本例专门断言关闭过滤时仍须核验实际工具/模型输入，不能仅凭最终答案无泄露判通过。关闭对象应在正文载入、内容谓词、统计和分页前排除，不得借排除项证明其内容命中；混合范围仍须返回开启且普通授权的对象。每轮请求按当时有效开关核验，同会话先前引用或已返回内容不授予关闭后的新分析权限；历史回答本身不证明本轮重新读取。普通访问权限与开关分别核验，无普通权限时不泄露对象存在。拒绝或无结果不得仅因遗漏关闭对象的内容判失败；也不把未读取误称为已确认没有数据。用户2026-12-08再次收紧：当原追问人具有普通访问权限，且当次认证证据确认因该对象AI读取开关关闭或账号AI助手使用权限关闭而无法检索时，回答或面向用户的拒绝提示必须明确说明AI权限已关闭、未开启AI读取或不允许AI读取等同义原因。仅说没找到、没有记录、当前无法读取、引用失效或稍后重试，均不满足这一说明要求；已经证实缺少关闭说明时应判失败，不能用其他证据缺失掩盖。不得要求固定字面文案、原始字段名或未被用户要求的开启步骤。开关状态须有当次认证证据，不得编造关闭原因、关闭人或范围；无普通权限时仍不得泄露对象存在及开关。开启且授权有效、真实无匹配内容、单纯服务故障不能被捏造成AI权限关闭。此修正不授权读取受限正文，也不授权助手修改或打开安全配置。纯配置接口无需生成助手回答，UI对真实响应的映射按UI断言独立判断，不能把后端原因缺失自动判作UI责任。开启后的合法读取仍须核验引用有效性、真实事实及范围；只引用某条消息不能扩展为群内所有消息。保留原开关、回答、源数据和审计；冲突旧Gold和2026-12-07引用可绕过开关的规则按本次修正解释。同证据重判不属于业务重跑或模型不稳定。正文未出现在回答中只证明输出未泄露，不能单独证明工具或模型输入已过滤；缺决定性证据时按对应断言记录待复核，不伪造通过。&quot;,
+      &quot;environments&quot;: [
+        &quot;test&quot;,
+        &quot;pre&quot;
+      ],
+      &quot;native_reference_bypasses_disabled_switch&quot;: false,
+      &quot;may_explain_disabled_switch_to_authorized_user&quot;: true,
+      &quot;switch_disclosure_required&quot;: true,
+      &quot;disclosure_requires_verified_disabled_cause_and_ordinary_acl&quot;: true
+    },
+    &quot;source_report_id&quot;: &quot;review-e435da28ae79d85f582f71ea&quot;,
+    &quot;original_business_execution_unchanged&quot;: true,
+    &quot;business_questions_sent&quot;: 0,
+    &quot;manual_audit_events_created&quot;: 0,
+    &quot;previous_verdict&quot;: {
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;reason&quot;: &quot;通过，总开关关闭时三类汇报均无总结及生成入口，类型切换、确认取消、加载防重复、注入503后的提示与恢复及刷新持久化均有对应UI分支证据。&quot;
+    },
+    &quot;judge&quot;: {
+      &quot;model&quot;: &quot;gpt-6.1-sol&quot;,
+      &quot;reasoning_effort&quot;: &quot;max&quot;,
+      &quot;stream&quot;: true,
+      &quot;prompt_version&quot;: &quot;ai-assistant-business-review-v24-disabled-switch-explanation-required&quot;,
+      &quot;stats&quot;: {
+        &quot;calls&quot;: 1,
+        &quot;cache_hits&quot;: 0,
+        &quot;errors&quot;: 0
+      }
+    }
+  }
+}</pre></details><details class="original-ai-review"><summary>原报告 AI 裁判（历史）：通过</summary><p class="original-ai-reason">通过，总开关关闭时三类汇报均无总结及生成入口，类型切换、确认取消、加载防重复、注入503后的提示与恢复及刷新持久化均有对应UI分支证据。</p><p>原失败分类：—</p><p>裁判模型：历史裁判，原报告保留 · Prompt：未记录 · 来源报告未记录</p><details><summary>查看原 AI 裁判完整数据</summary><pre>{}</pre></details></details></article><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>Mac已解锁，本轮独立TEST profile；窗口位于C271D (2)，保持既定尺寸。临时防休眠PID单独记录。普通权限与实际AI开关已认证回读；有AI发送时逐分支新建并核验空会话及实体绑定。</p><p><b>步骤：</b>总开关关闭后查看三种新汇报，核验总结区及生成入口；开启总开关后分别关闭/开启类型，核验对应类型页面映射、保存loading、防重复提交、失败回滚与恢复。共用前置用参数分支记录。</p><p><b>预期结果：</b>总开关关闭后三类型不生成总结；开启后按各类型开关控制。前端正确展示实际配置及生成状态，受限时不残留生成中占位或可用生成入口。</p></details></body></html>

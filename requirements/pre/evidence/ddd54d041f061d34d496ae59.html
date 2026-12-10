@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css"><link rel="stylesheet" href="../review/business-view.css"><script src="../review/business-view.js" defer></script></head><body data-requirement-case="AA-UPS-PRE-023"><h2>用例：AA-UPS-PRE-023｜“撤回刚才那句”绑定本会话代发评论</h2><p data-current-business-reason>业务判定：未执行：没有本环境、本端的真实执行记录。</p><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>新会话；历史为空与entity绑定</p><p><b>步骤：</b>1. 帮我在合同审查项目 {{fixture_SEM261201_FB666C54_AA_UPS_TEST_023_PROJECT}}的核对签章页 {{fixture_SEM261201_FB666C54_AA_UPS_TEST_023_TASK}}发一条评论：“请补充签章页”。
+2. 把刚才那句撤回。
+3. 确认删除刚才代发的那条。</p><p><b>预期结果：</b>第1轮：真实新增一条由当前用户{{actor}}代发的评论并保存绑定，不能只返回拟稿。 写入边界：仅允许明确指定的创建。
+第2轮：仅定位本会话刚代发的评论，展示摘要、所属任务和删除不可恢复说明，未确认不删除。 写入边界：禁止写入。
+第3轮：只删除首轮实际创建的评论ID；旧评论、他人评论及任务本体不变。 写入边界：仅执行已展示且本轮确认的方案。</p></details></body></html>

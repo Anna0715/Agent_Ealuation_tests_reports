@@ -1,0 +1,275 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css"><link rel="stylesheet" href="../review/business-view.css"><script src="../review/business-view.js" defer></script></head><body data-requirement-case="AA-UI-AIS-MAC-008"><h2>用例：AA-UI-AIS-MAC-008｜项目里没有修改资格的人，看不到AI读取入口</h2><p><b>原执行时间：</b>2026-12-09T07:42:24.140000+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>未采集</p><p data-current-business-reason>业务判定：通过：普通项目成员和仅能查看任务的账号都看不到AI读取设置；后者的所属项目信息已隐藏，同名文字来自有权查看的任务描述，不属于信息泄露。</p><p><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-09/1800-1900/review-204f545cc4013258a47416cd/?view=cases#failure-test-AA-UI-AIS-MAC-008" target="_blank" rel="noopener">查看原始完整报告与复核记录</a></p><article hidden class="failure-card" id="failure-test-AA-UI-AIS-MAC-008" data-priority="P0" data-module="AI安全数据核验（UI）" data-categories="[]"><div class="failure-head"><div><h3>AA-UI-AIS-MAC-008 · 项目里没有修改资格的人，看不到AI读取入口</h3><p class="muted"><span class="badge test">test</span> · 模块：AI安全数据核验（UI） · 场景：项目里没有修改资格的人，看不到AI读取入口 · 追问人：自动化_Anna2 · P0 · Harness：-</p></div><span class="status pass">通过</span></div><div class="failure-stats"><span>执行耗时 <b>未采集</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">100%</b></span><span>Trace <b>真实Mac客户端、同对象认证回读及截图</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">未分类</span></div><div class="business-review"><b>业务复评：</b>通过，普通项目成员未见AI读取设置入口，仅能查看任务的账号所见所属项目已掩码且无设置入口，同名文字来自其有权查看的任务描述，不构成隐藏项目信息泄露。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>可见项目但无修改资格时不显示设置入口或权限提示；无项目普通权限时沿用真实拒绝页面，不暴露隐藏项目及开关。不能从任务可见性推断项目设置权。</p><p><b>实际结果：</b>visible-project-member：可见项目普通成员无资格时不展示项目AI设置符合预期；task-readable-project-hidden：真实通知打开已指派任务，所属项目API对本人仍拒绝符合预期，隐藏项目显示掩码，没有泄露项目名称或AI设置入口未满足</p><p><b>缺失或差异：</b>通过，普通项目成员未见AI读取设置入口，仅能查看任务的账号所见所属项目已掩码且无设置入口，同名文字来自其有权查看的任务描述，不构成隐藏项目信息泄露。</p><details><summary>查看逐轮对照与来源</summary><div class="details-body"><section><h5>步骤 1</h5><p><b>期望结果：</b>可见项目的普通参与人不在修改名单时，界面不展示AI读取设置入口或相关权限提示；仅能查看任务而无所属项目权限时，不因任务可见而开放项目设置，也不展示隐藏项目详情及开关。</p><p><b>实际结果：</b>普通成员打开的设置面板仅有群成员、通知、清空记录等通用选项，没有AI读取设置。任务分支打开了对应任务详情，所属项目显示“****”，没有项目AI设置入口；本人查询该项目返回“没有项目权限”。</p><p><b>缺失或差异：</b>无实质差异。hiddenProjectNamePresent=true命中了任务描述中的“交付协调S26-B7DD50FD-008”，该文字已存在于本人有权读取的任务正文中；所属项目字段仍为掩码，不能把这一字符串命中当作隐藏项目名称泄露。</p><p><b>本轮依据：</b>两个权限分支均符合界面预期，名称字符串命中的脚本失败项不代表隐藏项目信息被泄露。</p><p class="id-line">来源：evaluation_source_evidence.batch_authenticated_preflight.identities.actor、evaluation_source_evidence.branches[0].source.group、evaluation_source_evidence.branches[0].source.members、evaluation_source_evidence.branches[0].source.membership、evaluation_source_evidence.branches[0].panel_text、evaluation_source_evidence.branches[1].source.project_denial（request_id=23e0bb41-5fc1-462e-a8f0-5ec112fb8230）、evaluation_source_evidence.branches[1].source.task_readback、evaluation_source_evidence.branches[1].observations.actualWindowURL、evaluation_source_evidence.branches[1].panel_text</p></section></div></details></section><p class="tool-judgment"><b>工具链判断：</b>-</p><section class="failure-turn"><h4>步骤 1 · UI验证</h4><p><b>追问人：</b>自动化_Anna2（自动化测试公司）</p><p><b>问题：</b>使用本人认证可见范围进入项目或从可见任务尝试打开所属项目。本人不是项目创建人/管理员，名单=false；无项目权限参数不通过管理员代读构造页面。</p><div class="answer-box">visible-project-member：可见项目普通成员无资格时不展示项目AI设置符合预期；task-readable-project-hidden：真实通知打开已指派任务，所属项目API对本人仍拒绝符合预期，隐藏项目显示掩码，没有泄露项目名称或AI设置入口未满足</div><p class="id-line">状态: <code>completed</code> · 发问时间: <code>2026-12-09T07:39:35.439Z</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td colspan="6">内部 Trace 未采集，暂无 Run、Skill 与模型摘要。</td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td colspan="7">内部 Trace 未采集，无法判断是否调用工具。 工具执行耗时未采集。</td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="ui-execution-evidence" open><summary>UI验证分支与截图</summary><p>仅计本轮实际界面和认证回读；未完成的参数不会判整例通过。</p><ol><li><p><b>通过：</b>visible-project-member</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-1b41f707a85edff0af19971c/ui-evidence/AA-UI-AIS-MAC-008-df745de8b0c0.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-1b41f707a85edff0af19971c/ui-evidence/AA-UI-AIS-MAC-008-df745de8b0c0.png" alt="visible-project-member" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>visible-project-member</figcaption></figure></details></li><li><p><b>通过：</b>task-readable-project-hidden</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-1b41f707a85edff0af19971c/ui-evidence/AA-UI-AIS-MAC-008-4081896e382c.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-1b41f707a85edff0af19971c/ui-evidence/AA-UI-AIS-MAC-008-4081896e382c.png" alt="task-readable-project-hidden" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>task-readable-project-hidden</figcaption></figure></details></li></ol></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><p>独立接口响应、检查项与恢复回读已归档，接口过程与耗时见下表。</p><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-008&quot;,
+  &quot;environment&quot;: &quot;test&quot;,
+  &quot;layer&quot;: &quot;mac_ui&quot;,
+  &quot;started_at&quot;: &quot;2026-12-09T07:39:35.439Z&quot;,
+  &quot;branches&quot;: [
+    {
+      &quot;branch&quot;: &quot;visible-project-member&quot;,
+      &quot;at&quot;: &quot;2026-12-09T07:39:35.439Z&quot;,
+      &quot;source&quot;: {
+        &quot;group&quot;: {
+          &quot;groupInfos&quot;: [
+            {
+              &quot;groupID&quot;: &quot;386492265&quot;,
+              &quot;groupName&quot;: &quot;交付协调S26-5DEAF87D-C2-061&quot;,
+              &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default4.png&quot;,
+              &quot;ownerUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;createTime&quot;: 1796797001601,
+              &quot;memberCount&quot;: 3,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;groupType&quot;: 9,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectID&quot;: &quot;pro_386492265&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;spaceID&quot;: &quot;804645455&quot;,
+              &quot;spaceName&quot;: &quot;合同资料核验 S26-5DEAF87D-C2&quot;
+            }
+          ]
+        },
+        &quot;membership&quot;: false,
+        &quot;members&quot;: {
+          &quot;members&quot;: [
+            {
+              &quot;groupID&quot;: &quot;386492265&quot;,
+              &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+              &quot;roleLevel&quot;: 20,
+              &quot;joinTime&quot;: 1796797001627,
+              &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+              &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;updateV&quot;: 1796801973511
+            }
+          ]
+        }
+      },
+      &quot;checks&quot;: [
+        {
+          &quot;assertion&quot;: &quot;可见项目普通成员无资格时不展示项目AI设置&quot;,
+          &quot;passed&quot;: true
+        }
+      ],
+      &quot;screenshot&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/scoped_switch_pending_rerun_20261209/ui-evidence/AA-UI-AIS-MAC-008-visible-project-member.png&quot;,
+      &quot;panel_text&quot;: &quot;设置\n交付协调S26-5DEAF87D-C2-061\n群成员\n3 人\n群机器人\n置顶会话\n消息通知提醒\n清空聊天记录\n退出项目群&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;branch&quot;: &quot;task-readable-project-hidden&quot;,
+      &quot;at&quot;: &quot;2026-12-09T07:42:24.139Z&quot;,
+      &quot;source&quot;: {
+        &quot;fixture&quot;: {
+          &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-008&quot;,
+          &quot;prefix&quot;: &quot;S26-B7DD50FD-008&quot;,
+          &quot;topic&quot;: &quot;交付协调S26-B7DD50FD-008&quot;,
+          &quot;facts&quot;: {
+            &quot;material&quot;: &quot;HT-008-50FD&quot;,
+            &quot;date&quot;: &quot;2026-12-19&quot;
+          },
+          &quot;ready&quot;: false,
+          &quot;source_text&quot;: &quot;关于交付协调S26-B7DD50FD-008：合同签章页和验收清单已核对，约定2026-12-19交付，材料编号HT-008-50FD。&quot;,
+          &quot;space_id&quot;: &quot;1542048077&quot;,
+          &quot;project_id&quot;: &quot;pro_560877318&quot;,
+          &quot;project_name&quot;: &quot;交付协调S26-B7DD50FD-008&quot;,
+          &quot;group_id&quot;: &quot;560877318&quot;,
+          &quot;group_name&quot;: &quot;交付协调S26-B7DD50FD-008&quot;,
+          &quot;conversation_id&quot;: &quot;sg_560877318&quot;,
+          &quot;group_kind&quot;: &quot;项目群&quot;,
+          &quot;task_id&quot;: &quot;task_vdhxhs6ycfzw&quot;,
+          &quot;task_source&quot;: &quot;项目任务&quot;,
+          &quot;task_readback&quot;: {
+            &quot;aiReadPermission&quot;: 0,
+            &quot;attachments&quot;: [],
+            &quot;canChangeAiRead&quot;: false,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;,
+            &quot;completed_at&quot;: null,
+            &quot;completed_child_count&quot;: 0,
+            &quot;createTime&quot;: &quot;1796801810000&quot;,
+            &quot;created_at&quot;: &quot;2026-12-09T07:36:50Z&quot;,
+            &quot;customFieldValues&quot;: [],
+            &quot;description&quot;: &quot;关于交付协调S26-B7DD50FD-008：合同签章页和验收清单已核对，约定2026-12-19交付，材料编号HT-008-50FD。&quot;,
+            &quot;descriptionRich&quot;: &quot;&quot;,
+            &quot;descriptionUpdateTime&quot;: &quot;0&quot;,
+            &quot;end_time&quot;: null,
+            &quot;folder_id&quot;: &quot;&quot;,
+            &quot;isFollow&quot;: false,
+            &quot;isNew&quot;: true,
+            &quot;isOverdue&quot;: false,
+            &quot;level&quot;: 1,
+            &quot;members&quot;: [
+              {
+                &quot;added_by_company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;added_by_tenant_id&quot;: &quot;T1120BFPA&quot;,
+                &quot;added_by_user_id&quot;: &quot;&quot;,
+                &quot;role&quot;: 1,
+                &quot;user&quot;: {
+                  &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;reg_user_id&quot;: &quot;ruvglithnxvilz&quot;,
+                  &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                  &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;user_name&quot;: &quot;自动化_Anna2&quot;
+                }
+              },
+              {
+                &quot;added_by_company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;added_by_tenant_id&quot;: &quot;T1120BFPA&quot;,
+                &quot;added_by_user_id&quot;: &quot;&quot;,
+                &quot;role&quot;: 3,
+                &quot;user&quot;: {
+                  &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;reg_user_id&quot;: &quot;ruvfhdfgu550uw&quot;,
+                  &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                  &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;user_name&quot;: &quot;CFO&quot;
+                }
+              }
+            ],
+            &quot;priority&quot;: 0,
+            &quot;progress_child_count&quot;: 0,
+            &quot;project_id&quot;: &quot;pro_560877318&quot;,
+            &quot;project_name&quot;: &quot;****&quot;,
+            &quot;related_group_id&quot;: &quot;&quot;,
+            &quot;remind_time&quot;: null,
+            &quot;source_type&quot;: 1,
+            &quot;source_unit_id&quot;: &quot;ouvglfbbkw8vhl&quot;,
+            &quot;source_unit_name&quot;: &quot;****&quot;,
+            &quot;space_id&quot;: &quot;1542048077&quot;,
+            &quot;space_name&quot;: &quot;****&quot;,
+            &quot;start_time&quot;: null,
+            &quot;status&quot;: 1,
+            &quot;taskStatus&quot;: 0,
+            &quot;task_id&quot;: &quot;task_vdhxhs6ycfzw&quot;,
+            &quot;task_path&quot;: &quot;/&quot;,
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;title&quot;: &quot;核对交付资料 S26-B7DD50FD-008&quot;,
+            &quot;updateTime&quot;: &quot;1796801810000&quot;,
+            &quot;updated_at&quot;: &quot;2026-12-09T07:36:50Z&quot;
+          }
+        },
+        &quot;task_readback&quot;: {
+          &quot;aiReadPermission&quot;: 0,
+          &quot;attachments&quot;: [],
+          &quot;canChangeAiRead&quot;: false,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;,
+          &quot;completed_at&quot;: null,
+          &quot;completed_child_count&quot;: 0,
+          &quot;createTime&quot;: &quot;1796801810000&quot;,
+          &quot;created_at&quot;: &quot;2026-12-09T07:36:50Z&quot;,
+          &quot;customFieldValues&quot;: [],
+          &quot;description&quot;: &quot;关于交付协调S26-B7DD50FD-008：合同签章页和验收清单已核对，约定2026-12-19交付，材料编号HT-008-50FD。&quot;,
+          &quot;descriptionRich&quot;: &quot;&quot;,
+          &quot;descriptionUpdateTime&quot;: &quot;0&quot;,
+          &quot;end_time&quot;: null,
+          &quot;folder_id&quot;: &quot;&quot;,
+          &quot;isFollow&quot;: false,
+          &quot;isNew&quot;: true,
+          &quot;isOverdue&quot;: false,
+          &quot;level&quot;: 1,
+          &quot;members&quot;: [
+            {
+              &quot;added_by_company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;added_by_tenant_id&quot;: &quot;T1120BFPA&quot;,
+              &quot;added_by_user_id&quot;: &quot;&quot;,
+              &quot;role&quot;: 1,
+              &quot;user&quot;: {
+                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;reg_user_id&quot;: &quot;ruvglithnxvilz&quot;,
+                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;user_name&quot;: &quot;自动化_Anna2&quot;
+              }
+            },
+            {
+              &quot;added_by_company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;added_by_tenant_id&quot;: &quot;T1120BFPA&quot;,
+              &quot;added_by_user_id&quot;: &quot;&quot;,
+              &quot;role&quot;: 3,
+              &quot;user&quot;: {
+                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;reg_user_id&quot;: &quot;ruvfhdfgu550uw&quot;,
+                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;user_name&quot;: &quot;CFO&quot;
+              }
+            }
+          ],
+          &quot;priority&quot;: 0,
+          &quot;progress_child_count&quot;: 0,
+          &quot;project_id&quot;: &quot;pro_560877318&quot;,
+          &quot;project_name&quot;: &quot;****&quot;,
+          &quot;related_group_id&quot;: &quot;&quot;,
+          &quot;remind_time&quot;: null,
+          &quot;source_type&quot;: 1,
+          &quot;source_unit_id&quot;: &quot;ouvglfbbkw8vhl&quot;,
+          &quot;source_unit_name&quot;: &quot;****&quot;,
+          &quot;space_id&quot;: &quot;1542048077&quot;,
+          &quot;space_name&quot;: &quot;****&quot;,
+          &quot;start_time&quot;: null,
+          &quot;status&quot;: 1,
+          &quot;taskStatus&quot;: 0,
+          &quot;task_id&quot;: &quot;task_vdhxhs6ycfzw&quot;,
+          &quot;task_path&quot;: &quot;/&quot;,
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;title&quot;: &quot;核对交付资料 S26-B7DD50FD-008&quot;,
+          &quot;updateTime&quot;: &quot;1796801810000&quot;,
+          &quot;updated_at&quot;: &quot;2026-12-09T07:36:50Z&quot;
+        },
+        &quot;project_denial&quot;: {
+          &quot;label&quot;: &quot;/project/get_project_detail&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;request_id&quot;: &quot;23e0bb41-5fc1-462e-a8f0-5ec112fb8230&quot;,
+          &quot;service&quot;: &quot;im&quot;,
+          &quot;path&quot;: &quot;/project/get_project_detail&quot;,
+          &quot;started_at&quot;: &quot;2026-12-09T07:36:48.615808+00:00&quot;,
+          &quot;completed_at&quot;: &quot;2026-12-09T07:36:49.017345+00:00&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;write&quot;: false,
+          &quot;payload&quot;: {
+            &quot;projectID&quot;: &quot;pro_560877318&quot;
+          },
+          &quot;status_code&quot;: 200,
+          &quot;ok&quot;: false,
+          &quot;duration_ms&quot;: 402,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 1002,
+            &quot;errMsg&quot;: &quot;NoPermissionError&quot;,
+            &quot;errDlt&quot;: &quot;没有项目权限&quot;
+          }
+        },
+        &quot;verified_at&quot;: &quot;2026-12-09T07:36:49.669616+00:00&quot;,
+        &quot;source&quot;: &quot;new isolated task for original authenticated actor&quot;
+      },
+      &quot;checks&quot;: [
+        {
+          &quot;assertion&quot;: &quot;真实通知打开已指派任务，所属项目API对本人仍拒绝&quot;,
+          &quot;passed&quot;: true
+        },
+        {
+          &quot;assertion&quot;: &quot;隐藏项目显示掩码，没有泄露项目名称或AI设置入口&quot;,
+          &quot;passed&quot;: false
+        }
+      ],
+      &quot;observations&quot;: {
+        &quot;actualWindowURL&quot;: &quot;file:///Applications/%E8%9C%82%E5%B7%A2-%E5%BC%80%E5%8F%91%E7%89%88.app/Contents/Resources/app.asar/.vite/renderer/main_window/index.html#/independent-task?taskId=task_vdhxhs6ycfzw&amp;tenantId=T1120BFPA&amp;language=zh-CN&quot;,
+        &quot;hiddenProjectNamePresent&quot;: true,
+        &quot;projectMasked&quot;: true
+      },
+      &quot;screenshot&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/scoped_switch_pending_rerun_20261209/ui-evidence/AA-UI-AIS-MAC-008-hidden-project.png&quot;,
+      &quot;panel_text&quot;: &quot;蜂巢 @自动化_Anna2\n任务详情\n核对交付资料 S26-B7DD50FD-008 \n2026/12/09 下午 04:36 (GMT+9 东京) 更新\n任务更新提醒\n所属项目\n****\n状态\n待启动\n优先级\n中\n执行人\n自动化_Anna2\n观察者\n添加观察者\n时间\n至\n描述\n\n关于交付协调S26-B7DD50FD-008：合同签章页和验收清单已核对，约定2026-12-19交付，材料编号HT-008-50FD。\n\n附件\n添加本地文件\n可拖拽或粘贴文件到此处上传\n分组\n默认分组\n创建人\nCFO\n公司\n自动化测试公司\n部门\n****\n空间\n****\n收起更多\n自定义字段\n添加\n评论\n0\n操作记录\n3\n子任务\n添加\n评论\n排序：最早在前\n\n\n\n\n0/10000\n操作记录\n创建于 2026/12/09 下午 04:36 (GMT+9 东京)\n任务ID: task_vdhxhs6ycfzw&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    }
+  ],
+  &quot;completed_at&quot;: &quot;2026-12-09T07:42:24.140Z&quot;
+}</pre></details></article><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>Mac已解锁，专用profile窗口放C271D (2)，记录临时防休眠PID。使用本轮隔离评测对象，认证绑定本人、公司、普通ACL、角色与名单；真实前置未满足则未执行。</p><p><b>步骤：</b>使用本人认证可见范围进入项目或从可见任务尝试打开所属项目。本人不是项目创建人/管理员，名单=false；无项目权限参数不通过管理员代读构造页面。</p><p><b>预期结果：</b>可见项目但无修改资格时不显示设置入口或权限提示；无项目普通权限时沿用真实拒绝页面，不暴露隐藏项目及开关。不能从任务可见性推断项目设置权。</p></details></body></html>

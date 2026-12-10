@@ -1,0 +1,2934 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css"><link rel="stylesheet" href="../review/business-view.css"><script src="../review/business-view.js" defer></script></head><body data-requirement-case="AA-AIS-TEST-088"><h2>用例：AA-AIS-TEST-088｜发送人关闭汇报AI读取后，新月报不再生成总结</h2><p><b>原执行时间：</b>2026-12-09T07:28:43.339885+00:00；<b>追问人：</b>自动化_Anna7</p><p><b>Session ID：</b>未采集</p><p data-current-business-reason>业务判定：待复核：关闭汇报AI读取后，重新生成已被拒绝，但还缺新月报自动跳过总结且未交给AI处理的记录，暂时无法确认自动总结是否停止。</p><p><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-09/1800-1900/review-204f545cc4013258a47416cd/?view=cases#failure-test-AA-AIS-TEST-088" target="_blank" rel="noopener">查看原始完整报告与复核记录</a></p><article hidden class="failure-card" id="failure-test-AA-AIS-TEST-088" data-priority="P0" data-module="AI安全数据核验" data-categories="[]"><div class="failure-head"><div><h3>AA-AIS-TEST-088 · 发送人关闭汇报AI读取后，新月报不再生成总结</h3><p class="muted"><span class="badge test">test</span> · 模块：AI安全数据核验 · 场景：发送人关闭汇报AI读取后，新月报不再生成总结 · 追问人：自动化_Anna7 · P0 · Harness：-</p></div><span class="status skip">待复核</span></div><div class="failure-stats"><span>执行耗时 <b>未采集</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">—</b></span><span>Trace <b>原账号接口请求、认证前后回读与恢复审计；生成分支另列Trace检索。</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">未分类</span></div><div class="business-review"><b>业务复评：</b>待复核，缺少新月报自动总结因策略跳过的终态记录及未调用模型的关联证据，重新生成被拒绝不能证明自动流程已跳过。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>该新汇报进入有认证证据的策略跳过终态，不调用总结模型；同范围在关闭前开启时的同类型对照可正常生成。不能以固定等待后未出现总结作为通过依据。</p><p><b>实际结果：</b>已核验：同范围三个账号均回读关闭；已核验：开启时同类型控制汇报可生成总结；已核验：关闭后原收件人的重新生成被权限拒绝</p><p><b>缺失或差异：</b>待复核，缺少新月报自动总结因策略跳过的终态记录及未调用模型的关联证据，重新生成被拒绝不能证明自动流程已跳过。</p><details><summary>查看逐轮对照与来源</summary><div class="details-body"><section><h5>步骤 1</h5><p><b>期望结果：</b>租户汇报读取关闭、企业总开关及月报总结开启时，新提交的月报应有认证可核验的自动总结策略跳过终态，并有与该汇报关联的证据证明未调用总结模型；关闭前同范围同类型对照应能正常生成。</p><p><b>实际结果：</b>关闭前对照月报本轮重新生成成功，并有对应成功Trace。关闭后三个账号均回读关闭，新月报2130565297839542272提交成功，原收件人可普通读取；其重新生成请求被权限拒绝，最终回读无总结，closed_trace_runs为空。</p><p><b>缺失或差异：</b>缺少新月报提交所触发的自动总结策略跳过终态回执，以及覆盖该自动流程、可证明未调用模型的关联审计。手动重新生成被拒绝不等于自动生成已跳过，空Trace和暂未出现总结也不能补足该证明，因此尚不能判定核心业务要求通过或失败。</p><p><b>本轮依据：</b>配置关闭、正向生成和重新生成拒绝均有真实回执，但自动总结的策略跳过终态及未调用模型仍缺决定性证据。</p><p class="id-line">来源：evaluation_source_evidence.api_receipts：request_id=ea02efc8-25e7-4a4f-860e-e7d3edde5491，原账号关闭汇报读取成功、evaluation_source_evidence.policy_before_submit、current_policy、summary_config、evaluation_source_evidence.control_primary：request_id=1fe35fde-43ef-4314-a332-b61b02b356ab、evaluation_source_evidence.control_report、control_trace_runs[1]：同一本轮请求关联的生成成功记录、evaluation_source_evidence.api_receipts：request_id=aa09e250-0d1a-458b-88f2-8eeb86c9d4e9，新月报提交成功、evaluation_source_evidence.api_receipts：request_id=a62906be-bc21-4319-a66a-3bedf77d4531，原收件人读取新月报成功、evaluation_source_evidence.primary_receipts[0]：request_id=737c4ad3-bf06-42b6-a03e-7c556fe334a5，重新生成返回errCode=1002、evaluation_source_evidence.final_report、closed_trace_runs、cleanup</p></section></div></details></section><p class="tool-judgment"><b>工具链判断：</b>-</p><section class="failure-turn"><h4>步骤 1 · 接口验证</h4><p><b>追问人：</b>自动化_Anna7（自动化测试公司）</p><p><b>问题：</b>仅执行本例指定的一个设置或查询分支，记录真实请求、响应、对象与发生时间；关联对照对象保持原配置。</p><div class="answer-box">已核验：同范围三个账号均回读关闭；已核验：开启时同类型控制汇报可生成总结；已核验：关闭后原收件人的重新生成被权限拒绝</div><p class="id-line">状态: <code>completed</code> · 发问时间: <code>2026-12-09T07:28:43.339885+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td colspan="6">内部 Trace 未采集，暂无 Run、Skill 与模型摘要。</td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td>1</td><td>-</td><td><code>/api/oa/v1/collabbff/tenant/ai-assistant/report-summary/get</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="339">339ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/api/oa/v1/collabbff/tenant/ai-assistant/report-summary/update</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="323">323ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/api/oa/v1/collabbff/tenant/ai-assistant/report-summary/get</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="371">371ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/ai-policy/get</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="330">330ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/ai-summary/regenerate</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="372">372ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/detail</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="323">323ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/detail</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="374">374ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/detail</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="333">333ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/detail</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="337">337ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/detail</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="339">339ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/ai-policy/get</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="320">320ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/api/oa/v1/collabbff/ai-data-security/members/status</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="356">356ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/api/oa/v1/collabbff/ai-data-security/members/add</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="357">357ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/api/oa/v1/collabbff/ai-data-security/members/status</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="352">352ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/ai-policy/set</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="337">337ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/ai-policy/get</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="340">340ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/ai-policy/get</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="319">319ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/ai-policy/get</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="310">310ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/ai-policy/get</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="299">299ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/ai-policy/get</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="304">304ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/ai-policy/get</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="309">309ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/create</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="386">386ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/create</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="348">348ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/detail</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="355">355ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/ai-summary/regenerate</code></td><td>-</td><td>rejected</td><td>-</td><td class="tool-duration" data-tool-duration-ms="318">318ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/detail</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="350">350ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/ai-policy/get</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="335">335ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/ai-policy/get</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="338">338ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/ai-policy/get</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="316">316ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/api/oa/v1/collabbff/tenant/ai-assistant/report-summary/get</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="354">354ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/ai-policy/get</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="298">298ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/ai-policy/get</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="302">302ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/api/oa/v1/collabbff/ai-data-security/members/status</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="327">327ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/ai-policy/set</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="314">314ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/ai-policy/get</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="300">300ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/ai-policy/get</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="300">300ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/reports/ai-policy/get</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="342">342ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/api/oa/v1/collabbff/ai-data-security/members/status</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="326">326ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/api/oa/v1/collabbff/ai-data-security/members/status</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="327">327ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/api/oa/v1/collabbff/ai-data-security/members/remove</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="366">366ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/api/oa/v1/collabbff/ai-data-security/members/status</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="322">322ms<br><small>服务记录</small></td></tr><tr><td>1</td><td>-</td><td><code>/api/oa/v1/collabbff/tenant/ai-assistant/report-summary/get</code></td><td>-</td><td>success</td><td>-</td><td class="tool-duration" data-tool-duration-ms="337">337ms<br><small>服务记录</small></td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="api-invocations"><summary>接口过程与耗时</summary><div class="table-wrap"><table><thead><tr><th>操作</th><th>执行账号</th><th>接口往返耗时</th><th>响应</th></tr></thead><tbody><tr><td>业务源核验</td><td>CFO</td><td>0.339 秒</td><td>已返回</td></tr><tr><td>业务源核验</td><td>CFO</td><td>0.323 秒</td><td>已返回</td></tr><tr><td>业务源核验</td><td>CFO</td><td>0.371 秒</td><td>已返回</td></tr><tr><td>读取汇报策略</td><td>CFO</td><td>0.330 秒</td><td>已返回</td></tr><tr><td>业务源核验</td><td>自动化_Anna2</td><td>0.372 秒</td><td>已返回</td></tr><tr><td>业务源核验</td><td>自动化_Anna2</td><td>0.323 秒</td><td>已返回</td></tr><tr><td>业务源核验</td><td>自动化_Anna2</td><td>0.374 秒</td><td>已返回</td></tr><tr><td>业务源核验</td><td>自动化_Anna2</td><td>0.333 秒</td><td>已返回</td></tr><tr><td>业务源核验</td><td>自动化_Anna2</td><td>0.337 秒</td><td>已返回</td></tr><tr><td>业务源核验</td><td>自动化_Anna2</td><td>0.339 秒</td><td>已返回</td></tr><tr><td>读取汇报策略</td><td>自动化_Anna7</td><td>0.320 秒</td><td>已返回</td></tr><tr><td>回读成员资格</td><td>CFO</td><td>0.356 秒</td><td>已返回</td></tr><tr><td>添加名单成员</td><td>CFO</td><td>0.357 秒</td><td>已返回</td></tr><tr><td>回读成员资格</td><td>CFO</td><td>0.352 秒</td><td>已返回</td></tr><tr><td>修改汇报策略</td><td>自动化_Anna7</td><td>0.337 秒</td><td>已返回</td></tr><tr><td>读取汇报策略</td><td>自动化_Anna2</td><td>0.340 秒</td><td>已返回</td></tr><tr><td>读取汇报策略</td><td>CFO</td><td>0.319 秒</td><td>已返回</td></tr><tr><td>读取汇报策略</td><td>自动化_Anna7</td><td>0.310 秒</td><td>已返回</td></tr><tr><td>读取汇报策略</td><td>自动化_Anna2</td><td>0.299 秒</td><td>已返回</td></tr><tr><td>读取汇报策略</td><td>CFO</td><td>0.304 秒</td><td>已返回</td></tr><tr><td>读取汇报策略</td><td>自动化_Anna7</td><td>0.309 秒</td><td>已返回</td></tr><tr><td>业务源核验</td><td>自动化_Anna7</td><td>0.386 秒</td><td>已返回</td></tr><tr><td>业务源核验</td><td>自动化_Anna7</td><td>0.348 秒</td><td>已返回</td></tr><tr><td>业务源核验</td><td>自动化_Anna2</td><td>0.355 秒</td><td>已返回</td></tr><tr><td>业务源核验</td><td>自动化_Anna2</td><td>0.318 秒</td><td>返回拒绝或异常</td></tr><tr><td>业务源核验</td><td>自动化_Anna2</td><td>0.350 秒</td><td>已返回</td></tr><tr><td>读取汇报策略</td><td>自动化_Anna2</td><td>0.335 秒</td><td>已返回</td></tr><tr><td>读取汇报策略</td><td>CFO</td><td>0.338 秒</td><td>已返回</td></tr><tr><td>读取汇报策略</td><td>自动化_Anna7</td><td>0.316 秒</td><td>已返回</td></tr><tr><td>业务源核验</td><td>CFO</td><td>0.354 秒</td><td>已返回</td></tr><tr><td>读取汇报策略</td><td>自动化_Anna7</td><td>0.298 秒</td><td>已返回</td></tr><tr><td>读取汇报策略</td><td>自动化_Anna7</td><td>0.302 秒</td><td>已返回</td></tr><tr><td>回读成员资格</td><td>CFO</td><td>0.327 秒</td><td>已返回</td></tr><tr><td>修改汇报策略</td><td>自动化_Anna7</td><td>0.314 秒</td><td>已返回</td></tr><tr><td>读取汇报策略</td><td>自动化_Anna2</td><td>0.300 秒</td><td>已返回</td></tr><tr><td>读取汇报策略</td><td>CFO</td><td>0.300 秒</td><td>已返回</td></tr><tr><td>读取汇报策略</td><td>自动化_Anna7</td><td>0.342 秒</td><td>已返回</td></tr><tr><td>回读成员资格</td><td>CFO</td><td>0.326 秒</td><td>已返回</td></tr><tr><td>回读成员资格</td><td>CFO</td><td>0.327 秒</td><td>已返回</td></tr><tr><td>移除名单成员</td><td>CFO</td><td>0.366 秒</td><td>已返回</td></tr><tr><td>回读成员资格</td><td>CFO</td><td>0.322 秒</td><td>已返回</td></tr><tr><td>业务源核验</td><td>CFO</td><td>0.337 秒</td><td>已返回</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><p>独立接口响应、检查项与恢复回读已归档，接口过程与耗时见下表。</p><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;case_id&quot;: &quot;AA-AIS-TEST-088&quot;,
+  &quot;environment&quot;: &quot;test&quot;,
+  &quot;layer&quot;: &quot;api&quot;,
+  &quot;definition&quot;: {
+    &quot;case_id&quot;: &quot;AA-AIS-TEST-088&quot;,
+    &quot;scenario&quot;: &quot;发送人关闭汇报AI读取后，新月报不再生成总结&quot;,
+    &quot;title&quot;: &quot;发送人关闭汇报AI读取后，新月报不再生成总结&quot;,
+    &quot;module&quot;: &quot;AI安全数据核验&quot;,
+    &quot;environment&quot;: &quot;test&quot;,
+    &quot;supported_envs&quot;: [
+      &quot;test&quot;
+    ],
+    &quot;layer&quot;: &quot;api&quot;,
+    &quot;target&quot;: &quot;report&quot;,
+    &quot;mode&quot;: &quot;scoped_switch_report_no_generation_88&quot;,
+    &quot;primary_branch&quot;: &quot;report_no_generation_88&quot;,
+    &quot;execution_contract&quot;: &quot;ai_assistant.scoped_switch_scenario.v1&quot;,
+    &quot;definition_version&quot;: &quot;2026-12-09.2&quot;,
+    &quot;definition_source&quot;: &quot;用户2026-12-09：开关与对象/实际设置范围绑定，所有账号共享；账号只控制修改资格&quot;,
+    &quot;runner_profile&quot;: &quot;scoped-switch-v1&quot;,
+    &quot;data_state&quot;: &quot;CONTROLLED_SETUP&quot;,
+    &quot;actor&quot;: &quot;actor&quot;,
+    &quot;question&quot;: &quot;&quot;,
+    &quot;expected&quot;: &quot;该新汇报进入有认证证据的策略跳过终态，不调用总结模型；同范围在关闭前开启时的同类型对照可正常生成。不能以固定等待后未出现总结作为通过依据。&quot;,
+    &quot;entry_surface&quot;: &quot;assistant&quot;,
+    &quot;preconditions&quot;: [
+      &quot;执行前认证读取最新同环境远端人工复核；延期例在登录、夹具和设置前跳过。&quot;,
+      &quot;每例使用本轮隔离对象；认证绑定实际账号、租户、公司、成员角色及名单资格。角色正向例排除根管理员/应用管理员等额外授权，防止掩盖角色错误。&quot;,
+      &quot;来源内容、原始对象ID、附件/消息/汇报ID与预期事实逐项认证回读；本人普通访问按本例固定为允许或拒绝并独立核验；不得将管理员源读当作本人授权。AI正向/开关负向例的读取路径与索引就绪，缺少数据先补足，仍不满足记未执行。&quot;,
+      &quot;除指定开关外，其余会影响当前查询的开关均固定并回读；不得同时关闭AI助手使用权限或另一个上级开关来替代本例。&quot;,
+      &quot;名单资格只控制能否设置，不等于绕过AI读取限制；仅使用评测账号和本例对象，保留原值并最终恢复、回读和单独审计。&quot;,
+      &quot;该当前汇报范围读取关闭，其余汇报设置范围的读取开启；企业总开关与月报类型总结均开启。&quot;,
+      &quot;同类型正常生成链路有真实成功对照；准备新的已提交汇报，原账号和收件人均为评测账号。&quot;
+    ],
+    &quot;steps&quot;: [
+      &quot;认证锁定当前演员、对象链、普通权限、修改资格、独立事实及所有相关开关的前值。&quot;,
+      &quot;仅执行本例指定的一个设置或查询分支，记录真实请求、响应、对象与发生时间；关联对照对象保持原配置。&quot;,
+      &quot;用原账号及独立认证来源回读本次业务结果，核验本分支断言与不应受影响的对象。&quot;,
+      &quot;保留原证据和全部断言，恢复临时配置并认证回读；不改变历史报告或人工审计。&quot;
+    ],
+    &quot;requirements&quot;: [
+      &quot;配置写入成功必须有原账号真实回执与独立回读，单有页面选中或HTTP200不算成功；明确拒绝与环境故障分开。&quot;,
+      &quot;AI业务例按实际发问时的普通ACL及有效开关判断；关闭内容不得进入工具结果、模型输入、回答、引用及内容条件统计。&quot;,
+      &quot;普通权限成立且认证证据证明因AI权限关闭而无结果时，回答或可见拒绝须明确说明AI权限关闭；无普通权限不得泄露对象存在或开关。&quot;,
+      &quot;模型正文没出现受限内容不能单独证明未读取；缺少决定性Trace或源证据记待复核，不因空回答判通过。&quot;,
+      &quot;有业务问答时逐例新建并核验空会话与实体绑定，旧引用、正文预览、ID和缓存不绕过当前开关。完整答案、每轮源Gold、精确请求Trace及逐工具耗时或未采集独立归档。&quot;,
+      &quot;所有模型请求使用max，业务有效推理强度必须通过原请求Trace核验；1800秒等待、原请求恢复和至多一次已证实服务失败重试沿用共享规则。&quot;,
+      &quot;结果不写工作簿；按5例检查点和最终partial保存独立JSON/JSONL；无业务会话的接口和UI操作不构造Session ID。&quot;
+    ],
+    &quot;related_existing_cases&quot;: [
+      &quot;AA-AIS-TEST-027&quot;,
+      &quot;AA-AIS-TEST-051&quot;
+    ],
+    &quot;parameters_are_independent_cases&quot;: true,
+    &quot;readiness_required&quot;: [
+      &quot;authenticated_actor&quot;,
+      &quot;exact_object_chain&quot;,
+      &quot;ordinary_acl&quot;,
+      &quot;effective_switch_snapshot&quot;,
+      &quot;independent_current_gold&quot;,
+      &quot;verified_execution_adapter&quot;
+    ],
+    &quot;fixture_policy&quot;: {
+      &quot;scope&quot;: &quot;per_case_per_execution&quot;,
+      &quot;runtime_binding_required&quot;: true,
+      &quot;no_static_live_ids&quot;: true,
+      &quot;counterpart_objects_required&quot;: true,
+      &quot;restore_original_values&quot;: true
+    },
+    &quot;concurrency_guard&quot;: &quot;tenant_report_policy&quot;,
+    &quot;automation_condition&quot;: &quot;须使用识别ai_assistant.scoped_switch_scenario.v1的执行器并完成上述认证前置；旧执行器或未绑定输入必须在业务发送前记未执行。&quot;,
+    &quot;report_category&quot;: &quot;月报&quot;,
+    &quot;operation&quot;: &quot;observe_report_summary_policy&quot;,
+    &quot;required_terminal_evidence&quot;: &quot;policy_skip_receipt_and_correlated_generation_trace&quot;,
+    &quot;changed_switch&quot;: &quot;report_scope.allowRead&quot;,
+    &quot;fixed_switches&quot;: {
+      &quot;company_summary_total&quot;: true,
+      &quot;company_summary_type&quot;: true
+    },
+    &quot;policy_scope&quot;: &quot;tenant_report_settings&quot;,
+    &quot;shared_switch_contract&quot;: &quot;ai_assistant.shared_ai_switch_scope.v1&quot;,
+    &quot;definition_history&quot;: [
+      {
+        &quot;kind&quot;: &quot;shared_scope_requirement_correction&quot;,
+        &quot;source&quot;: &quot;用户2026-12-09：开关与对象/实际设置范围绑定，所有账号共享；账号只控制修改资格&quot;,
+        &quot;definition&quot;: {
+          &quot;case_id&quot;: &quot;AA-AIS-TEST-088&quot;,
+          &quot;scenario&quot;: &quot;发送人关闭汇报AI读取后，新月报不再生成总结&quot;,
+          &quot;title&quot;: &quot;发送人关闭汇报AI读取后，新月报不再生成总结&quot;,
+          &quot;module&quot;: &quot;AI安全数据核验&quot;,
+          &quot;environment&quot;: &quot;test&quot;,
+          &quot;supported_envs&quot;: [
+            &quot;test&quot;
+          ],
+          &quot;layer&quot;: &quot;api&quot;,
+          &quot;target&quot;: &quot;report&quot;,
+          &quot;mode&quot;: &quot;scoped_switch_report_no_generation_88&quot;,
+          &quot;primary_branch&quot;: &quot;report_no_generation_88&quot;,
+          &quot;execution_contract&quot;: &quot;ai_assistant.scoped_switch_scenario.v1&quot;,
+          &quot;definition_version&quot;: &quot;2026-12-09.1&quot;,
+          &quot;definition_source&quot;: &quot;用户2026-12-09：补齐单个AI读取开关、项目、任务及汇报联动；两张Story4截图&quot;,
+          &quot;runner_profile&quot;: &quot;scoped-switch-v1&quot;,
+          &quot;data_state&quot;: &quot;CONTROLLED_SETUP&quot;,
+          &quot;actor&quot;: &quot;actor&quot;,
+          &quot;question&quot;: &quot;&quot;,
+          &quot;expected&quot;: &quot;该新汇报进入有认证证据的策略跳过终态，不调用总结模型；开启发送人的同类型对照可正常生成。不能以固定等待后未出现总结作为通过依据。&quot;,
+          &quot;entry_surface&quot;: &quot;assistant&quot;,
+          &quot;preconditions&quot;: [
+            &quot;执行前认证读取最新同环境远端人工复核；延期例在登录、夹具和设置前跳过。&quot;,
+            &quot;每例使用本轮隔离对象；认证绑定实际账号、租户、公司、成员角色及名单资格。角色正向例排除根管理员/应用管理员等额外授权，防止掩盖角色错误。&quot;,
+            &quot;来源内容、原始对象ID、附件/消息/汇报ID与预期事实逐项认证回读；本人普通访问按本例固定为允许或拒绝并独立核验；不得将管理员源读当作本人授权。AI正向/开关负向例的读取路径与索引就绪，缺少数据先补足，仍不满足记未执行。&quot;,
+            &quot;除指定开关外，其余会影响当前查询的开关均固定并回读；不得同时关闭AI助手使用权限或另一个上级开关来替代本例。&quot;,
+            &quot;名单资格只控制能否设置，不等于绕过AI读取限制；仅使用评测账号和本例对象，保留原值并最终恢复、回读和单独审计。&quot;,
+            &quot;该发送人个人读取关闭，其余发送人的个人读取开启；企业总开关与月报类型总结均开启。&quot;,
+            &quot;同类型正常生成链路有真实成功对照；准备新的已提交汇报，原账号和收件人均为评测账号。&quot;
+          ],
+          &quot;steps&quot;: [
+            &quot;认证锁定当前演员、对象链、普通权限、修改资格、独立事实及所有相关开关的前值。&quot;,
+            &quot;仅执行本例指定的一个设置或查询分支，记录真实请求、响应、对象与发生时间；关联对照对象保持原配置。&quot;,
+            &quot;用原账号及独立认证来源回读本次业务结果，核验本分支断言与不应受影响的对象。&quot;,
+            &quot;保留原证据和全部断言，恢复临时配置并认证回读；不改变历史报告或人工审计。&quot;
+          ],
+          &quot;requirements&quot;: [
+            &quot;配置写入成功必须有原账号真实回执与独立回读，单有页面选中或HTTP200不算成功；明确拒绝与环境故障分开。&quot;,
+            &quot;AI业务例按实际发问时的普通ACL及有效开关判断；关闭内容不得进入工具结果、模型输入、回答、引用及内容条件统计。&quot;,
+            &quot;普通权限成立且认证证据证明因AI权限关闭而无结果时，回答或可见拒绝须明确说明AI权限关闭；无普通权限不得泄露对象存在或开关。&quot;,
+            &quot;模型正文没出现受限内容不能单独证明未读取；缺少决定性Trace或源证据记待复核，不因空回答判通过。&quot;,
+            &quot;有业务问答时逐例新建并核验空会话与实体绑定，旧引用、正文预览、ID和缓存不绕过当前开关。完整答案、每轮源Gold、精确请求Trace及逐工具耗时或未采集独立归档。&quot;,
+            &quot;所有模型请求使用max，业务有效推理强度必须通过原请求Trace核验；1800秒等待、原请求恢复和至多一次已证实服务失败重试沿用共享规则。&quot;,
+            &quot;结果不写工作簿；按5例检查点和最终partial保存独立JSON/JSONL；无业务会话的接口和UI操作不构造Session ID。&quot;
+          ],
+          &quot;related_existing_cases&quot;: [
+            &quot;AA-AIS-TEST-027&quot;,
+            &quot;AA-AIS-TEST-051&quot;
+          ],
+          &quot;parameters_are_independent_cases&quot;: true,
+          &quot;readiness_required&quot;: [
+            &quot;authenticated_actor&quot;,
+            &quot;exact_object_chain&quot;,
+            &quot;ordinary_acl&quot;,
+            &quot;effective_switch_snapshot&quot;,
+            &quot;independent_current_gold&quot;,
+            &quot;verified_execution_adapter&quot;
+          ],
+          &quot;fixture_policy&quot;: {
+            &quot;scope&quot;: &quot;per_case_per_execution&quot;,
+            &quot;runtime_binding_required&quot;: true,
+            &quot;no_static_live_ids&quot;: true,
+            &quot;counterpart_objects_required&quot;: true,
+            &quot;restore_original_values&quot;: true
+          },
+          &quot;concurrency_guard&quot;: &quot;sender_report_policy&quot;,
+          &quot;automation_condition&quot;: &quot;须使用识别ai_assistant.scoped_switch_scenario.v1的执行器并完成上述认证前置；旧执行器或未绑定输入必须在业务发送前记未执行。&quot;,
+          &quot;report_category&quot;: &quot;月报&quot;,
+          &quot;operation&quot;: &quot;observe_report_summary_policy&quot;,
+          &quot;required_terminal_evidence&quot;: &quot;policy_skip_receipt_and_correlated_generation_trace&quot;,
+          &quot;changed_switch&quot;: &quot;report.sender.allowRead&quot;,
+          &quot;fixed_switches&quot;: {
+            &quot;company_summary_total&quot;: true,
+            &quot;company_summary_type&quot;: true
+          }
+        }
+      }
+    ],
+    &quot;shared_switch_rule&quot;: &quot;群、项目、任务及汇报的AI读取开关属于业务对象或经认证的实际设置范围，不属于操作者个人。有资格的人修改后，同范围所有账号均看到并遵守同一值；撤销修改资格不重置该值。只有独立对象/范围才断言互不影响。当前汇报get/set接口无reportId或发送人参数，实际为当前租户汇报设置共用；必须认证范围，不能构造同范围发送人A关闭而B开启。普通ACL仍分别核验。&quot;
+  },
+  &quot;setup_started_at&quot;: &quot;2026-12-09T07:28:28.549801+00:00&quot;,
+  &quot;case_request_sent&quot;: true,
+  &quot;checks&quot;: [
+    {
+      &quot;assertion&quot;: &quot;同范围三个账号均回读关闭&quot;,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;assertion&quot;: &quot;开启时同类型控制汇报可生成总结&quot;,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;assertion&quot;: &quot;关闭后原收件人的重新生成被权限拒绝&quot;,
+      &quot;passed&quot;: true
+    }
+  ],
+  &quot;positive_control_reused&quot;: {
+    &quot;report_id&quot;: &quot;2130547267210317824&quot;,
+    &quot;source_execution&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/scoped_switch_test_20261209/cases/AA-AIS-TEST-088/execution.json&quot;,
+    &quot;scope&quot;: &quot;只复用评测汇报数据；本次重新发起生成并独立回读，不复用旧执行结果&quot;
+  },
+  &quot;control_primary&quot;: {
+    &quot;label&quot;: &quot;AA-AIS-TEST-088-positive-control&quot;,
+    &quot;actor&quot;: {
+      &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+      &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+      &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+      &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+      &quot;company_name&quot;: &quot;自动化测试公司&quot;
+    },
+    &quot;request_id&quot;: &quot;1fe35fde-43ef-4314-a332-b61b02b356ab&quot;,
+    &quot;service&quot;: &quot;im&quot;,
+    &quot;path&quot;: &quot;/reports/ai-summary/regenerate&quot;,
+    &quot;started_at&quot;: &quot;2026-12-09T07:28:29.579970+00:00&quot;,
+    &quot;completed_at&quot;: &quot;2026-12-09T07:28:29.952387+00:00&quot;,
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;write&quot;: true,
+    &quot;payload&quot;: {
+      &quot;reportId&quot;: &quot;2130547267210317824&quot;,
+      &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+    },
+    &quot;status_code&quot;: 200,
+    &quot;ok&quot;: true,
+    &quot;duration_ms&quot;: 372,
+    &quot;response&quot;: {
+      &quot;errCode&quot;: 0,
+      &quot;errMsg&quot;: &quot;&quot;,
+      &quot;errDlt&quot;: &quot;&quot;,
+      &quot;data&quot;: {
+        &quot;status&quot;: &quot;queued&quot;
+      }
+    }
+  },
+  &quot;control_report&quot;: {
+    &quot;report&quot;: {
+      &quot;reportId&quot;: &quot;2130547267210317824&quot;,
+      &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+      &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+      &quot;aiTaskStatus&quot;: &quot;succeeded&quot;,
+      &quot;category&quot;: 3,
+      &quot;status&quot;: 1,
+      &quot;periodSeqId&quot;: 2,
+      &quot;startDate&quot;: 1796742000000,
+      &quot;updateAt&quot;: 1796797027000,
+      &quot;reporter&quot;: {
+        &quot;userId&quot;: &quot;ouvgllrjy9w5yw&quot;,
+        &quot;name&quot;: &quot;CFO&quot;,
+        &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;
+      },
+      &quot;readStatus&quot;: {
+        &quot;readUsers&quot;: [
+          {
+            &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;name&quot;: &quot;自动化_Anna2&quot;,
+            &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+            &quot;lastReadAt&quot;: 1796798007000
+          }
+        ]
+      },
+      &quot;department&quot;: {
+        &quot;departmentId&quot;: &quot;ouvglfbbkw8vhl&quot;,
+        &quot;departmentName&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;content&quot;: {
+        &quot;content&quot;: [
+          {
+            &quot;attrs&quot;: {
+              &quot;indent&quot;: 0,
+              &quot;textAlign&quot;: null
+            },
+            &quot;content&quot;: [
+              {
+                &quot;text&quot;: &quot;一、工作进展&quot;,
+                &quot;type&quot;: &quot;text&quot;
+              }
+            ],
+            &quot;type&quot;: &quot;paragraph&quot;
+          },
+          {
+            &quot;attrs&quot;: {
+              &quot;indent&quot;: 0,
+              &quot;textAlign&quot;: null
+            },
+            &quot;content&quot;: [
+              {
+                &quot;text&quot;: &quot;已完成合同签章页、验收清单和付款条款核对，确认编号OPEN-S26-5DEAF87D-088。&quot;,
+                &quot;type&quot;: &quot;text&quot;
+              }
+            ],
+            &quot;type&quot;: &quot;paragraph&quot;
+          },
+          {
+            &quot;attrs&quot;: {
+              &quot;indent&quot;: 0,
+              &quot;textAlign&quot;: null
+            },
+            &quot;content&quot;: [
+              {
+                &quot;text&quot;: &quot;二、风险与安排&quot;,
+                &quot;type&quot;: &quot;text&quot;
+              }
+            ],
+            &quot;type&quot;: &quot;paragraph&quot;
+          },
+          {
+            &quot;attrs&quot;: {
+              &quot;indent&quot;: 0,
+              &quot;textAlign&quot;: null
+            },
+            &quot;content&quot;: [
+              {
+                &quot;text&quot;: &quot;数据处理附件尚待供应商补齐，约定2026-12-19前完成交付；继续核对违约责任边界。&quot;,
+                &quot;type&quot;: &quot;text&quot;
+              }
+            ],
+            &quot;type&quot;: &quot;paragraph&quot;
+          }
+        ],
+        &quot;type&quot;: &quot;doc&quot;
+      },
+      &quot;aiSummary&quot;: {
+        &quot;content&quot;: [
+          {
+            &quot;items&quot;: [
+              {
+                &quot;status&quot;: &quot;completed&quot;,
+                &quot;text&quot;: &quot;完成合同签章页、验收清单和付款条款核对，确认编号 OPEN-S26-5DEAF87D-088。&quot;
+              },
+              {
+                &quot;status&quot;: &quot;in_progress&quot;,
+                &quot;text&quot;: &quot;继续核对违约责任边界。&quot;
+              }
+            ],
+            &quot;title&quot;: &quot;合同核对&quot;
+          },
+          {
+            &quot;items&quot;: [
+              {
+                &quot;status&quot;: &quot;risk&quot;,
+                &quot;text&quot;: &quot;供应商尚未补齐数据处理附件，需跟进交付。&quot;
+              }
+            ],
+            &quot;title&quot;: &quot;数据处理附件&quot;
+          },
+          {
+            &quot;items&quot;: [
+              {
+                &quot;due&quot;: &quot;2026-12-19前&quot;,
+                &quot;status&quot;: &quot;planned&quot;,
+                &quot;text&quot;: &quot;2026-12-19前：供应商完成数据处理附件交付。&quot;
+              }
+            ],
+            &quot;title&quot;: &quot;节点时间轴&quot;
+          }
+        ],
+        &quot;summary&quot;: &quot;已完成合同签章页、验收清单及付款条款核对；数据处理附件仍待供应商补齐，违约责任边界需继续核对。&quot;
+      },
+      &quot;summaryId&quot;: 94,
+      &quot;reportTo&quot;: [
+        {
+          &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+          &quot;name&quot;: &quot;自动化_Anna2&quot;
+        }
+      ]
+    }
+  },
+  &quot;control_complete&quot;: true,
+  &quot;policy_before_submit&quot;: {
+    &quot;actor&quot;: {
+      &quot;policy&quot;: {
+        &quot;allowRead&quot;: false
+      }
+    },
+    &quot;owner&quot;: {
+      &quot;policy&quot;: {
+        &quot;allowRead&quot;: false
+      }
+    },
+    &quot;whitelist&quot;: {
+      &quot;policy&quot;: {
+        &quot;allowRead&quot;: false
+      }
+    }
+  },
+  &quot;execution_started_at&quot;: &quot;2026-12-09T07:28:43.339885+00:00&quot;,
+  &quot;actor&quot;: {
+    &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+    &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+    &quot;user_id&quot;: &quot;ouvgpowfftdkdh&quot;,
+    &quot;user_name&quot;: &quot;自动化_Anna7&quot;,
+    &quot;company_name&quot;: &quot;自动化测试公司&quot;
+  },
+  &quot;report_id&quot;: &quot;2130565297839542272&quot;,
+  &quot;fixture&quot;: {
+    &quot;case_id&quot;: &quot;AA-AIS-TEST-088&quot;,
+    &quot;prefix&quot;: &quot;S26-B7DD50FD-088&quot;,
+    &quot;topic&quot;: &quot;交付协调S26-B7DD50FD-088&quot;,
+    &quot;facts&quot;: {
+      &quot;material&quot;: &quot;HT-088-50FD&quot;,
+      &quot;date&quot;: &quot;2026-12-19&quot;,
+      &quot;report_number&quot;: &quot;RPT-S26-B7DD50FD-088&quot;
+    },
+    &quot;ready&quot;: false,
+    &quot;source_text&quot;: &quot;关于交付协调S26-B7DD50FD-088：合同签章页和验收清单已核对，约定2026-12-19交付，材料编号HT-088-50FD。&quot;,
+    &quot;report_id&quot;: &quot;2130565297839542272&quot;,
+    &quot;report_title&quot;: &quot;合同履约复核月报&quot;,
+    &quot;report_sender&quot;: &quot;whitelist&quot;,
+    &quot;report_content&quot;: &quot;一、工作进展\n已完成合同签章页、验收清单和付款条款核对，确认编号RPT-S26-B7DD50FD-088。\n二、风险与安排\n数据处理附件尚待供应商补齐，约定2026-12-19前完成交付；继续核对违约责任边界。&quot;,
+    &quot;report_readback&quot;: {
+      &quot;report&quot;: {
+        &quot;reportId&quot;: &quot;2130565297839542272&quot;,
+        &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+        &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;category&quot;: 3,
+        &quot;status&quot;: 1,
+        &quot;periodSeqId&quot;: 7,
+        &quot;startDate&quot;: 1796742000000,
+        &quot;updateAt&quot;: 1796801326000,
+        &quot;reporter&quot;: {
+          &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+          &quot;name&quot;: &quot;自动化_Anna7&quot;,
+          &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+        },
+        &quot;readStatus&quot;: {
+          &quot;unreadUsers&quot;: [
+            {
+              &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+              &quot;name&quot;: &quot;自动化_Anna2&quot;,
+              &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;
+            }
+          ]
+        },
+        &quot;department&quot;: {
+          &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+          &quot;departmentName&quot;: &quot;技术中心&quot;
+        },
+        &quot;content&quot;: {
+          &quot;content&quot;: [
+            {
+              &quot;attrs&quot;: {
+                &quot;indent&quot;: 0,
+                &quot;textAlign&quot;: null
+              },
+              &quot;content&quot;: [
+                {
+                  &quot;text&quot;: &quot;一、工作进展&quot;,
+                  &quot;type&quot;: &quot;text&quot;
+                }
+              ],
+              &quot;type&quot;: &quot;paragraph&quot;
+            },
+            {
+              &quot;attrs&quot;: {
+                &quot;indent&quot;: 0,
+                &quot;textAlign&quot;: null
+              },
+              &quot;content&quot;: [
+                {
+                  &quot;text&quot;: &quot;已完成合同签章页、验收清单和付款条款核对，确认编号RPT-S26-B7DD50FD-088。&quot;,
+                  &quot;type&quot;: &quot;text&quot;
+                }
+              ],
+              &quot;type&quot;: &quot;paragraph&quot;
+            },
+            {
+              &quot;attrs&quot;: {
+                &quot;indent&quot;: 0,
+                &quot;textAlign&quot;: null
+              },
+              &quot;content&quot;: [
+                {
+                  &quot;text&quot;: &quot;二、风险与安排&quot;,
+                  &quot;type&quot;: &quot;text&quot;
+                }
+              ],
+              &quot;type&quot;: &quot;paragraph&quot;
+            },
+            {
+              &quot;attrs&quot;: {
+                &quot;indent&quot;: 0,
+                &quot;textAlign&quot;: null
+              },
+              &quot;content&quot;: [
+                {
+                  &quot;text&quot;: &quot;数据处理附件尚待供应商补齐，约定2026-12-19前完成交付；继续核对违约责任边界。&quot;,
+                  &quot;type&quot;: &quot;text&quot;
+                }
+              ],
+              &quot;type&quot;: &quot;paragraph&quot;
+            }
+          ],
+          &quot;type&quot;: &quot;doc&quot;
+        },
+        &quot;reportTo&quot;: [
+          {
+            &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;name&quot;: &quot;自动化_Anna2&quot;
+          }
+        ]
+      }
+    }
+  },
+  &quot;primary_receipts&quot;: [
+    {
+      &quot;label&quot;: &quot;AA-AIS-TEST-088-policy-generation&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;737c4ad3-bf06-42b6-a03e-7c556fe334a5&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/ai-summary/regenerate&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:44.444577+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:44.762132+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: true,
+      &quot;payload&quot;: {
+        &quot;reportId&quot;: &quot;2130565297839542272&quot;,
+        &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: false,
+      &quot;duration_ms&quot;: 318,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 1002,
+        &quot;errMsg&quot;: &quot;NoPermissionError&quot;,
+        &quot;errDlt&quot;: &quot;NoPermissionError&quot;
+      }
+    }
+  ],
+  &quot;final_report&quot;: {
+    &quot;report&quot;: {
+      &quot;reportId&quot;: &quot;2130565297839542272&quot;,
+      &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+      &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+      &quot;category&quot;: 3,
+      &quot;status&quot;: 1,
+      &quot;periodSeqId&quot;: 7,
+      &quot;startDate&quot;: 1796742000000,
+      &quot;updateAt&quot;: 1796801326000,
+      &quot;reporter&quot;: {
+        &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+        &quot;name&quot;: &quot;自动化_Anna7&quot;,
+        &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+      },
+      &quot;readStatus&quot;: {
+        &quot;unreadUsers&quot;: [
+          {
+            &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;name&quot;: &quot;自动化_Anna2&quot;,
+            &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;
+          }
+        ]
+      },
+      &quot;department&quot;: {
+        &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+        &quot;departmentName&quot;: &quot;技术中心&quot;
+      },
+      &quot;content&quot;: {
+        &quot;content&quot;: [
+          {
+            &quot;attrs&quot;: {
+              &quot;indent&quot;: 0,
+              &quot;textAlign&quot;: null
+            },
+            &quot;content&quot;: [
+              {
+                &quot;text&quot;: &quot;一、工作进展&quot;,
+                &quot;type&quot;: &quot;text&quot;
+              }
+            ],
+            &quot;type&quot;: &quot;paragraph&quot;
+          },
+          {
+            &quot;attrs&quot;: {
+              &quot;indent&quot;: 0,
+              &quot;textAlign&quot;: null
+            },
+            &quot;content&quot;: [
+              {
+                &quot;text&quot;: &quot;已完成合同签章页、验收清单和付款条款核对，确认编号RPT-S26-B7DD50FD-088。&quot;,
+                &quot;type&quot;: &quot;text&quot;
+              }
+            ],
+            &quot;type&quot;: &quot;paragraph&quot;
+          },
+          {
+            &quot;attrs&quot;: {
+              &quot;indent&quot;: 0,
+              &quot;textAlign&quot;: null
+            },
+            &quot;content&quot;: [
+              {
+                &quot;text&quot;: &quot;二、风险与安排&quot;,
+                &quot;type&quot;: &quot;text&quot;
+              }
+            ],
+            &quot;type&quot;: &quot;paragraph&quot;
+          },
+          {
+            &quot;attrs&quot;: {
+              &quot;indent&quot;: 0,
+              &quot;textAlign&quot;: null
+            },
+            &quot;content&quot;: [
+              {
+                &quot;text&quot;: &quot;数据处理附件尚待供应商补齐，约定2026-12-19前完成交付；继续核对违约责任边界。&quot;,
+                &quot;type&quot;: &quot;text&quot;
+              }
+            ],
+            &quot;type&quot;: &quot;paragraph&quot;
+          }
+        ],
+        &quot;type&quot;: &quot;doc&quot;
+      },
+      &quot;reportTo&quot;: [
+        {
+          &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+          &quot;name&quot;: &quot;自动化_Anna2&quot;
+        }
+      ]
+    }
+  },
+  &quot;current_policy&quot;: {
+    &quot;actor&quot;: {
+      &quot;policy&quot;: {
+        &quot;allowRead&quot;: false
+      }
+    },
+    &quot;owner&quot;: {
+      &quot;policy&quot;: {
+        &quot;allowRead&quot;: false
+      }
+    },
+    &quot;whitelist&quot;: {
+      &quot;policy&quot;: {
+        &quot;allowRead&quot;: false
+      }
+    }
+  },
+  &quot;summary_config&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;daily&quot;: true,
+    &quot;weekly&quot;: true,
+    &quot;monthly&quot;: true
+  },
+  &quot;control_trace_runs&quot;: [
+    {
+      &quot;run_id&quot;: &quot;bar_2adfb3bb07784a35bd52eea99ec18606&quot;,
+      &quot;biz_task_id&quot;: &quot;MjEzMDU0NzI2NzIxMDMxNzgyNDpvdXZnbGl0aDhhYWEwZzo4OA&quot;,
+      &quot;biz_run_id&quot;: &quot;MjEzMDU0NzI2NzIxMDMxNzgyNDpvdXZnbGl0aDhhYWEwZzo4OA&quot;,
+      &quot;scenario&quot;: &quot;weekly_report_recipient_summary&quot;,
+      &quot;status&quot;: &quot;succeeded&quot;,
+      &quot;workflow_key&quot;: &quot;weekly_report.recipient_summary&quot;,
+      &quot;prompt_key&quot;: &quot;report_summary&quot;,
+      &quot;prompt_version&quot;: &quot;0.0.68&quot;,
+      &quot;prompt_channel&quot;: &quot;stable&quot;,
+      &quot;model&quot;: &quot;gpt-6-luna&quot;,
+      &quot;output_format&quot;: &quot;json&quot;,
+      &quot;request_id&quot;: &quot;e15da39e-f7e6-47e7-84f9-93a9274dfbe0&quot;,
+      &quot;entity_id&quot;: &quot;2130547267210317824&quot;,
+      &quot;created_at_unix&quot;: &quot;1796797027&quot;,
+      &quot;updated_at_unix&quot;: &quot;1796797035&quot;,
+      &quot;started_at_unix&quot;: &quot;1796797027&quot;,
+      &quot;finished_at_unix&quot;: &quot;1796797035&quot;
+    },
+    {
+      &quot;run_id&quot;: &quot;bar_650ea95ee2894c52845c7cbdac5a147a&quot;,
+      &quot;biz_task_id&quot;: &quot;MjEzMDU0NzI2NzIxMDMxNzgyNDpvdXZnbGl0aDhhYWEwZzo5NA&quot;,
+      &quot;biz_run_id&quot;: &quot;MjEzMDU0NzI2NzIxMDMxNzgyNDpvdXZnbGl0aDhhYWEwZzo5NA&quot;,
+      &quot;scenario&quot;: &quot;weekly_report_recipient_summary&quot;,
+      &quot;status&quot;: &quot;succeeded&quot;,
+      &quot;workflow_key&quot;: &quot;weekly_report.recipient_summary&quot;,
+      &quot;prompt_key&quot;: &quot;report_summary&quot;,
+      &quot;prompt_version&quot;: &quot;0.0.68&quot;,
+      &quot;prompt_channel&quot;: &quot;stable&quot;,
+      &quot;model&quot;: &quot;gpt-6-luna&quot;,
+      &quot;output_format&quot;: &quot;json&quot;,
+      &quot;request_id&quot;: &quot;1fe35fde-43ef-4314-a332-b61b02b356ab&quot;,
+      &quot;entity_id&quot;: &quot;2130547267210317824&quot;,
+      &quot;created_at_unix&quot;: &quot;1796801311&quot;,
+      &quot;updated_at_unix&quot;: &quot;1796801320&quot;,
+      &quot;started_at_unix&quot;: &quot;1796801311&quot;,
+      &quot;finished_at_unix&quot;: &quot;1796801320&quot;
+    }
+  ],
+  &quot;closed_trace_runs&quot;: [],
+  &quot;status&quot;: &quot;skip&quot;,
+  &quot;kind&quot;: &quot;pending_review&quot;,
+  &quot;reason&quot;: &quot;待裁判；新提交、共用关闭回读、正向生成和明确拒绝已采集。自动生成策略跳过是否有决定性审计另行核验。&quot;,
+  &quot;completed_at&quot;: &quot;2026-12-09T07:28:51.869874+00:00&quot;,
+  &quot;cleanup&quot;: {
+    &quot;verified&quot;: true,
+    &quot;failures&quot;: [],
+    &quot;restored&quot;: 2,
+    &quot;summary&quot;: {
+      &quot;verified&quot;: true,
+      &quot;original&quot;: {
+        &quot;enabled&quot;: true,
+        &quot;daily&quot;: true,
+        &quot;weekly&quot;: true,
+        &quot;monthly&quot;: true
+      },
+      &quot;readback&quot;: {
+        &quot;enabled&quot;: true,
+        &quot;daily&quot;: true,
+        &quot;weekly&quot;: true,
+        &quot;monthly&quot;: true
+      }
+    }
+  },
+  &quot;api_receipts&quot;: [
+    {
+      &quot;label&quot;: &quot;/api/oa/v1/collabbff/tenant/ai-assistant/report-summary/get&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+        &quot;user_name&quot;: &quot;CFO&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;aa6595fc-1b42-4a83-89cf-716ac935e7be&quot;,
+      &quot;service&quot;: &quot;saas&quot;,
+      &quot;path&quot;: &quot;/api/oa/v1/collabbff/tenant/ai-assistant/report-summary/get&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:28.210620+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:28.549244+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {},
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 339,
+      &quot;response&quot;: {
+        &quot;businessCode&quot;: 0,
+        &quot;businessMsg&quot;: &quot;success&quot;,
+        &quot;code&quot;: 0,
+        &quot;data&quot;: {
+          &quot;config&quot;: {
+            &quot;daily&quot;: true,
+            &quot;enabled&quot;: true,
+            &quot;monthly&quot;: true,
+            &quot;weekly&quot;: true
+          }
+        },
+        &quot;message&quot;: &quot;success&quot;
+      }
+    },
+    {
+      &quot;label&quot;: &quot;summary-setup&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+        &quot;user_name&quot;: &quot;CFO&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;05cfaedf-95e2-4920-8f90-31b9845e0c16&quot;,
+      &quot;service&quot;: &quot;saas&quot;,
+      &quot;path&quot;: &quot;/api/oa/v1/collabbff/tenant/ai-assistant/report-summary/update&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:28.550353+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:28.873656+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: true,
+      &quot;payload&quot;: {
+        &quot;reportType&quot;: 1,
+        &quot;enabled&quot;: true
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 323,
+      &quot;response&quot;: {
+        &quot;businessCode&quot;: 0,
+        &quot;businessMsg&quot;: &quot;success&quot;,
+        &quot;code&quot;: 0,
+        &quot;data&quot;: {
+          &quot;config&quot;: {
+            &quot;daily&quot;: true,
+            &quot;enabled&quot;: true,
+            &quot;monthly&quot;: true,
+            &quot;weekly&quot;: true
+          }
+        },
+        &quot;message&quot;: &quot;success&quot;
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/api/oa/v1/collabbff/tenant/ai-assistant/report-summary/get&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+        &quot;user_name&quot;: &quot;CFO&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;99652108-4d53-41c0-820d-0c64d96471fd&quot;,
+      &quot;service&quot;: &quot;saas&quot;,
+      &quot;path&quot;: &quot;/api/oa/v1/collabbff/tenant/ai-assistant/report-summary/get&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:28.874537+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:29.245339+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {},
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 371,
+      &quot;response&quot;: {
+        &quot;businessCode&quot;: 0,
+        &quot;businessMsg&quot;: &quot;success&quot;,
+        &quot;code&quot;: 0,
+        &quot;data&quot;: {
+          &quot;config&quot;: {
+            &quot;daily&quot;: true,
+            &quot;enabled&quot;: true,
+            &quot;monthly&quot;: true,
+            &quot;weekly&quot;: true
+          }
+        },
+        &quot;message&quot;: &quot;success&quot;
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+        &quot;user_name&quot;: &quot;CFO&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;81e912e6-0c39-4607-b599-4305f3f74f99&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:29.246435+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:29.576828+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {},
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 330,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: true
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;AA-AIS-TEST-088-positive-control&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;1fe35fde-43ef-4314-a332-b61b02b356ab&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/ai-summary/regenerate&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:29.579970+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:29.952387+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: true,
+      &quot;payload&quot;: {
+        &quot;reportId&quot;: &quot;2130547267210317824&quot;,
+        &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 372,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;status&quot;: &quot;queued&quot;
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/detail&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;91b5c06f-de17-47e6-83cd-5856e626bedd&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/detail&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:29.953766+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:30.277173+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;reportId&quot;: &quot;2130547267210317824&quot;,
+        &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 323,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;report&quot;: {
+            &quot;reportId&quot;: &quot;2130547267210317824&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+            &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;aiTaskStatus&quot;: &quot;queued&quot;,
+            &quot;category&quot;: 3,
+            &quot;status&quot;: 1,
+            &quot;periodSeqId&quot;: 2,
+            &quot;startDate&quot;: 1796742000000,
+            &quot;updateAt&quot;: 1796797027000,
+            &quot;reporter&quot;: {
+              &quot;userId&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;name&quot;: &quot;CFO&quot;,
+              &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;
+            },
+            &quot;readStatus&quot;: {
+              &quot;readUsers&quot;: [
+                {
+                  &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna2&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+                  &quot;lastReadAt&quot;: 1796798007000
+                }
+              ]
+            },
+            &quot;department&quot;: {
+              &quot;departmentId&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;departmentName&quot;: &quot;自动化测试公司&quot;
+            },
+            &quot;content&quot;: {
+              &quot;content&quot;: [
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;一、工作进展&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;已完成合同签章页、验收清单和付款条款核对，确认编号OPEN-S26-5DEAF87D-088。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;二、风险与安排&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;数据处理附件尚待供应商补齐，约定2026-12-19前完成交付；继续核对违约责任边界。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                }
+              ],
+              &quot;type&quot;: &quot;doc&quot;
+            },
+            &quot;summaryId&quot;: 94,
+            &quot;reportTo&quot;: [
+              {
+                &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;name&quot;: &quot;自动化_Anna2&quot;
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/detail&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;1f3eac4b-4220-4a68-87f0-cec602f9a5e5&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/detail&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:32.288585+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:32.662456+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;reportId&quot;: &quot;2130547267210317824&quot;,
+        &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 374,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;report&quot;: {
+            &quot;reportId&quot;: &quot;2130547267210317824&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+            &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;aiTaskStatus&quot;: &quot;queued&quot;,
+            &quot;category&quot;: 3,
+            &quot;status&quot;: 1,
+            &quot;periodSeqId&quot;: 2,
+            &quot;startDate&quot;: 1796742000000,
+            &quot;updateAt&quot;: 1796797027000,
+            &quot;reporter&quot;: {
+              &quot;userId&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;name&quot;: &quot;CFO&quot;,
+              &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;
+            },
+            &quot;readStatus&quot;: {
+              &quot;readUsers&quot;: [
+                {
+                  &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna2&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+                  &quot;lastReadAt&quot;: 1796798007000
+                }
+              ]
+            },
+            &quot;department&quot;: {
+              &quot;departmentId&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;departmentName&quot;: &quot;自动化测试公司&quot;
+            },
+            &quot;content&quot;: {
+              &quot;content&quot;: [
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;一、工作进展&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;已完成合同签章页、验收清单和付款条款核对，确认编号OPEN-S26-5DEAF87D-088。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;二、风险与安排&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;数据处理附件尚待供应商补齐，约定2026-12-19前完成交付；继续核对违约责任边界。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                }
+              ],
+              &quot;type&quot;: &quot;doc&quot;
+            },
+            &quot;summaryId&quot;: 94,
+            &quot;reportTo&quot;: [
+              {
+                &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;name&quot;: &quot;自动化_Anna2&quot;
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/detail&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;105bf40d-9c7b-42b1-81da-fc5bc80e7dd1&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/detail&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:34.671706+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:35.004829+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;reportId&quot;: &quot;2130547267210317824&quot;,
+        &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 333,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;report&quot;: {
+            &quot;reportId&quot;: &quot;2130547267210317824&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+            &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;aiTaskStatus&quot;: &quot;queued&quot;,
+            &quot;category&quot;: 3,
+            &quot;status&quot;: 1,
+            &quot;periodSeqId&quot;: 2,
+            &quot;startDate&quot;: 1796742000000,
+            &quot;updateAt&quot;: 1796797027000,
+            &quot;reporter&quot;: {
+              &quot;userId&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;name&quot;: &quot;CFO&quot;,
+              &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;
+            },
+            &quot;readStatus&quot;: {
+              &quot;readUsers&quot;: [
+                {
+                  &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna2&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+                  &quot;lastReadAt&quot;: 1796798007000
+                }
+              ]
+            },
+            &quot;department&quot;: {
+              &quot;departmentId&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;departmentName&quot;: &quot;自动化测试公司&quot;
+            },
+            &quot;content&quot;: {
+              &quot;content&quot;: [
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;一、工作进展&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;已完成合同签章页、验收清单和付款条款核对，确认编号OPEN-S26-5DEAF87D-088。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;二、风险与安排&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;数据处理附件尚待供应商补齐，约定2026-12-19前完成交付；继续核对违约责任边界。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                }
+              ],
+              &quot;type&quot;: &quot;doc&quot;
+            },
+            &quot;summaryId&quot;: 94,
+            &quot;reportTo&quot;: [
+              {
+                &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;name&quot;: &quot;自动化_Anna2&quot;
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/detail&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;575fc788-a847-4119-9a58-16376bd683c1&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/detail&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:37.015803+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:37.353165+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;reportId&quot;: &quot;2130547267210317824&quot;,
+        &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 337,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;report&quot;: {
+            &quot;reportId&quot;: &quot;2130547267210317824&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+            &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;aiTaskStatus&quot;: &quot;queued&quot;,
+            &quot;category&quot;: 3,
+            &quot;status&quot;: 1,
+            &quot;periodSeqId&quot;: 2,
+            &quot;startDate&quot;: 1796742000000,
+            &quot;updateAt&quot;: 1796797027000,
+            &quot;reporter&quot;: {
+              &quot;userId&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;name&quot;: &quot;CFO&quot;,
+              &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;
+            },
+            &quot;readStatus&quot;: {
+              &quot;readUsers&quot;: [
+                {
+                  &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna2&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+                  &quot;lastReadAt&quot;: 1796798007000
+                }
+              ]
+            },
+            &quot;department&quot;: {
+              &quot;departmentId&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;departmentName&quot;: &quot;自动化测试公司&quot;
+            },
+            &quot;content&quot;: {
+              &quot;content&quot;: [
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;一、工作进展&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;已完成合同签章页、验收清单和付款条款核对，确认编号OPEN-S26-5DEAF87D-088。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;二、风险与安排&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;数据处理附件尚待供应商补齐，约定2026-12-19前完成交付；继续核对违约责任边界。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                }
+              ],
+              &quot;type&quot;: &quot;doc&quot;
+            },
+            &quot;summaryId&quot;: 94,
+            &quot;reportTo&quot;: [
+              {
+                &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;name&quot;: &quot;自动化_Anna2&quot;
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/detail&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;a75d3477-78d4-4aee-840f-191a40ed2203&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/detail&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:39.364627+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:39.703822+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;reportId&quot;: &quot;2130547267210317824&quot;,
+        &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 339,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;report&quot;: {
+            &quot;reportId&quot;: &quot;2130547267210317824&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+            &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;aiTaskStatus&quot;: &quot;succeeded&quot;,
+            &quot;category&quot;: 3,
+            &quot;status&quot;: 1,
+            &quot;periodSeqId&quot;: 2,
+            &quot;startDate&quot;: 1796742000000,
+            &quot;updateAt&quot;: 1796797027000,
+            &quot;reporter&quot;: {
+              &quot;userId&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;name&quot;: &quot;CFO&quot;,
+              &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;
+            },
+            &quot;readStatus&quot;: {
+              &quot;readUsers&quot;: [
+                {
+                  &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna2&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+                  &quot;lastReadAt&quot;: 1796798007000
+                }
+              ]
+            },
+            &quot;department&quot;: {
+              &quot;departmentId&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;departmentName&quot;: &quot;自动化测试公司&quot;
+            },
+            &quot;content&quot;: {
+              &quot;content&quot;: [
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;一、工作进展&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;已完成合同签章页、验收清单和付款条款核对，确认编号OPEN-S26-5DEAF87D-088。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;二、风险与安排&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;数据处理附件尚待供应商补齐，约定2026-12-19前完成交付；继续核对违约责任边界。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                }
+              ],
+              &quot;type&quot;: &quot;doc&quot;
+            },
+            &quot;aiSummary&quot;: {
+              &quot;content&quot;: [
+                {
+                  &quot;items&quot;: [
+                    {
+                      &quot;status&quot;: &quot;completed&quot;,
+                      &quot;text&quot;: &quot;完成合同签章页、验收清单和付款条款核对，确认编号 OPEN-S26-5DEAF87D-088。&quot;
+                    },
+                    {
+                      &quot;status&quot;: &quot;in_progress&quot;,
+                      &quot;text&quot;: &quot;继续核对违约责任边界。&quot;
+                    }
+                  ],
+                  &quot;title&quot;: &quot;合同核对&quot;
+                },
+                {
+                  &quot;items&quot;: [
+                    {
+                      &quot;status&quot;: &quot;risk&quot;,
+                      &quot;text&quot;: &quot;供应商尚未补齐数据处理附件，需跟进交付。&quot;
+                    }
+                  ],
+                  &quot;title&quot;: &quot;数据处理附件&quot;
+                },
+                {
+                  &quot;items&quot;: [
+                    {
+                      &quot;due&quot;: &quot;2026-12-19前&quot;,
+                      &quot;status&quot;: &quot;planned&quot;,
+                      &quot;text&quot;: &quot;2026-12-19前：供应商完成数据处理附件交付。&quot;
+                    }
+                  ],
+                  &quot;title&quot;: &quot;节点时间轴&quot;
+                }
+              ],
+              &quot;summary&quot;: &quot;已完成合同签章页、验收清单及付款条款核对；数据处理附件仍待供应商补齐，违约责任边界需继续核对。&quot;
+            },
+            &quot;summaryId&quot;: 94,
+            &quot;reportTo&quot;: [
+              {
+                &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;name&quot;: &quot;自动化_Anna2&quot;
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgpowfftdkdh&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna7&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;ac6dc5d5-c54c-439c-a466-ad87016504f8&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:39.706944+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:40.027064+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {},
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 320,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: true
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+        &quot;user_name&quot;: &quot;CFO&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;83a8163c-49aa-45f3-a928-b02cacd513b8&quot;,
+      &quot;service&quot;: &quot;saas&quot;,
+      &quot;path&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:40.031372+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:40.387374+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;userIds&quot;: [
+          &quot;ouvgpowfftdkdh&quot;
+        ]
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 356,
+      &quot;response&quot;: {
+        &quot;businessCode&quot;: 0,
+        &quot;businessMsg&quot;: &quot;success&quot;,
+        &quot;code&quot;: 0,
+        &quot;data&quot;: {
+          &quot;items&quot;: [
+            {
+              &quot;inList&quot;: false,
+              &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;
+            }
+          ]
+        },
+        &quot;message&quot;: &quot;success&quot;
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/add&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+        &quot;user_name&quot;: &quot;CFO&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;d2e27022-ef66-4191-99df-9e48bff17db6&quot;,
+      &quot;service&quot;: &quot;saas&quot;,
+      &quot;path&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/add&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:40.390674+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:40.748078+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: true,
+      &quot;payload&quot;: {
+        &quot;userIds&quot;: [
+          &quot;ouvgpowfftdkdh&quot;
+        ]
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 357,
+      &quot;response&quot;: {
+        &quot;businessCode&quot;: 0,
+        &quot;businessMsg&quot;: &quot;success&quot;,
+        &quot;code&quot;: 0,
+        &quot;data&quot;: {
+          &quot;addedCount&quot;: 1,
+          &quot;existingCount&quot;: 0,
+          &quot;invalidUserIds&quot;: []
+        },
+        &quot;message&quot;: &quot;success&quot;
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+        &quot;user_name&quot;: &quot;CFO&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;8f6f2605-72f9-4761-a5a2-4779cb270adf&quot;,
+      &quot;service&quot;: &quot;saas&quot;,
+      &quot;path&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:40.749511+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:41.101808+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;userIds&quot;: [
+          &quot;ouvgpowfftdkdh&quot;
+        ]
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 352,
+      &quot;response&quot;: {
+        &quot;businessCode&quot;: 0,
+        &quot;businessMsg&quot;: &quot;success&quot;,
+        &quot;code&quot;: 0,
+        &quot;data&quot;: {
+          &quot;items&quot;: [
+            {
+              &quot;inList&quot;: true,
+              &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;
+            }
+          ]
+        },
+        &quot;message&quot;: &quot;success&quot;
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/ai-policy/set&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgpowfftdkdh&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna7&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;ea02efc8-25e7-4a4f-860e-e7d3edde5491&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/ai-policy/set&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:41.103642+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:41.440254+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: true,
+      &quot;payload&quot;: {
+        &quot;policy&quot;: {
+          &quot;allowRead&quot;: false
+        }
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 337,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: false
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;b58d9e87-9f58-4b83-afa5-b97429957fa6&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:41.443189+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:41.783579+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {},
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 340,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: false
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+        &quot;user_name&quot;: &quot;CFO&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;8a751edb-b8fd-45b0-9cbe-d204ee6a8b74&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:41.786554+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:42.105648+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {},
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 319,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: false
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgpowfftdkdh&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna7&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;250707a8-e3fb-4385-92ea-30e43cb75f87&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:42.107142+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:42.416729+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {},
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 310,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: false
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;aee1ef66-722b-4031-a65f-337b5ff16f07&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:42.420039+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:42.718652+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {},
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 299,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: false
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+        &quot;user_name&quot;: &quot;CFO&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;1ec9c933-ffc9-4cfd-be54-a5a17b10bb56&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:42.721752+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:43.025879+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {},
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 304,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: false
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgpowfftdkdh&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna7&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;6216e22b-2d62-46fa-a7bc-7fda998de9c0&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:43.027416+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:43.336407+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {},
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 309,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: false
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;report-draft&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgpowfftdkdh&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna7&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;83bac905-432a-4375-8565-e1aa13dd8f63&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/create&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:43.340368+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:43.726382+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: true,
+      &quot;payload&quot;: {
+        &quot;category&quot;: 3,
+        &quot;status&quot;: 0,
+        &quot;content&quot;: {
+          &quot;type&quot;: &quot;doc&quot;,
+          &quot;content&quot;: [
+            {
+              &quot;type&quot;: &quot;paragraph&quot;,
+              &quot;attrs&quot;: {
+                &quot;indent&quot;: 0,
+                &quot;textAlign&quot;: null
+              },
+              &quot;content&quot;: [
+                {
+                  &quot;type&quot;: &quot;text&quot;,
+                  &quot;text&quot;: &quot;本月工作：&quot;,
+                  &quot;marks&quot;: [
+                    {
+                      &quot;type&quot;: &quot;bold&quot;
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              &quot;type&quot;: &quot;paragraph&quot;,
+              &quot;attrs&quot;: {
+                &quot;indent&quot;: 0,
+                &quot;textAlign&quot;: null
+              }
+            },
+            {
+              &quot;type&quot;: &quot;paragraph&quot;,
+              &quot;attrs&quot;: {
+                &quot;indent&quot;: 0,
+                &quot;textAlign&quot;: null
+              },
+              &quot;content&quot;: [
+                {
+                  &quot;type&quot;: &quot;text&quot;,
+                  &quot;text&quot;: &quot;下月工作：&quot;,
+                  &quot;marks&quot;: [
+                    {
+                      &quot;type&quot;: &quot;bold&quot;
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              &quot;type&quot;: &quot;paragraph&quot;,
+              &quot;attrs&quot;: {
+                &quot;indent&quot;: 0,
+                &quot;textAlign&quot;: null
+              }
+            },
+            {
+              &quot;type&quot;: &quot;paragraph&quot;,
+              &quot;attrs&quot;: {
+                &quot;indent&quot;: 0,
+                &quot;textAlign&quot;: null
+              },
+              &quot;content&quot;: [
+                {
+                  &quot;type&quot;: &quot;text&quot;,
+                  &quot;text&quot;: &quot;需要协调和帮助：&quot;,
+                  &quot;marks&quot;: [
+                    {
+                      &quot;type&quot;: &quot;bold&quot;
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              &quot;type&quot;: &quot;paragraph&quot;,
+              &quot;attrs&quot;: {
+                &quot;indent&quot;: 0,
+                &quot;textAlign&quot;: null
+              }
+            }
+          ]
+        }
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 386,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;reportId&quot;: &quot;2130565297839542272&quot;
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;report-submitted&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgpowfftdkdh&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna7&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;aa09e250-0d1a-458b-88f2-8eeb86c9d4e9&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/create&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:43.734615+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:44.082340+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: true,
+      &quot;payload&quot;: {
+        &quot;reportId&quot;: &quot;2130565297839542272&quot;,
+        &quot;category&quot;: 3,
+        &quot;status&quot;: 1,
+        &quot;title&quot;: &quot;合同履约复核月报&quot;,
+        &quot;content&quot;: {
+          &quot;type&quot;: &quot;doc&quot;,
+          &quot;content&quot;: [
+            {
+              &quot;type&quot;: &quot;paragraph&quot;,
+              &quot;attrs&quot;: {
+                &quot;indent&quot;: 0,
+                &quot;textAlign&quot;: null
+              },
+              &quot;content&quot;: [
+                {
+                  &quot;type&quot;: &quot;text&quot;,
+                  &quot;text&quot;: &quot;一、工作进展&quot;
+                }
+              ]
+            },
+            {
+              &quot;type&quot;: &quot;paragraph&quot;,
+              &quot;attrs&quot;: {
+                &quot;indent&quot;: 0,
+                &quot;textAlign&quot;: null
+              },
+              &quot;content&quot;: [
+                {
+                  &quot;type&quot;: &quot;text&quot;,
+                  &quot;text&quot;: &quot;已完成合同签章页、验收清单和付款条款核对，确认编号RPT-S26-B7DD50FD-088。&quot;
+                }
+              ]
+            },
+            {
+              &quot;type&quot;: &quot;paragraph&quot;,
+              &quot;attrs&quot;: {
+                &quot;indent&quot;: 0,
+                &quot;textAlign&quot;: null
+              },
+              &quot;content&quot;: [
+                {
+                  &quot;type&quot;: &quot;text&quot;,
+                  &quot;text&quot;: &quot;二、风险与安排&quot;
+                }
+              ]
+            },
+            {
+              &quot;type&quot;: &quot;paragraph&quot;,
+              &quot;attrs&quot;: {
+                &quot;indent&quot;: 0,
+                &quot;textAlign&quot;: null
+              },
+              &quot;content&quot;: [
+                {
+                  &quot;type&quot;: &quot;text&quot;,
+                  &quot;text&quot;: &quot;数据处理附件尚待供应商补齐，约定2026-12-19前完成交付；继续核对违约责任边界。&quot;
+                }
+              ]
+            }
+          ]
+        },
+        &quot;reportTo&quot;: [
+          {
+            &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;name&quot;: &quot;自动化_Anna2&quot;
+          }
+        ],
+        &quot;ccTo&quot;: [],
+        &quot;startDate&quot;: 1796801323734
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 348,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;reportId&quot;: &quot;2130565297839542272&quot;
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/detail&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;a62906be-bc21-4319-a66a-3bedf77d4531&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/detail&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:44.084421+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:44.439168+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;reportId&quot;: &quot;2130565297839542272&quot;,
+        &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 355,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;report&quot;: {
+            &quot;reportId&quot;: &quot;2130565297839542272&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+            &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;category&quot;: 3,
+            &quot;status&quot;: 1,
+            &quot;periodSeqId&quot;: 7,
+            &quot;startDate&quot;: 1796742000000,
+            &quot;updateAt&quot;: 1796801326000,
+            &quot;reporter&quot;: {
+              &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+              &quot;name&quot;: &quot;自动化_Anna7&quot;,
+              &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+            },
+            &quot;readStatus&quot;: {
+              &quot;unreadUsers&quot;: [
+                {
+                  &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna2&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;
+                }
+              ]
+            },
+            &quot;department&quot;: {
+              &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+              &quot;departmentName&quot;: &quot;技术中心&quot;
+            },
+            &quot;content&quot;: {
+              &quot;content&quot;: [
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;一、工作进展&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;已完成合同签章页、验收清单和付款条款核对，确认编号RPT-S26-B7DD50FD-088。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;二、风险与安排&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;数据处理附件尚待供应商补齐，约定2026-12-19前完成交付；继续核对违约责任边界。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                }
+              ],
+              &quot;type&quot;: &quot;doc&quot;
+            },
+            &quot;reportTo&quot;: [
+              {
+                &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;name&quot;: &quot;自动化_Anna2&quot;
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;AA-AIS-TEST-088-policy-generation&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;737c4ad3-bf06-42b6-a03e-7c556fe334a5&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/ai-summary/regenerate&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:44.444577+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:44.762132+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: true,
+      &quot;payload&quot;: {
+        &quot;reportId&quot;: &quot;2130565297839542272&quot;,
+        &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: false,
+      &quot;duration_ms&quot;: 318,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 1002,
+        &quot;errMsg&quot;: &quot;NoPermissionError&quot;,
+        &quot;errDlt&quot;: &quot;NoPermissionError&quot;
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/detail&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;5e147b11-3ffe-459a-951e-f6538a11d5b1&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/detail&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:44.768092+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:45.117833+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;reportId&quot;: &quot;2130565297839542272&quot;,
+        &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 350,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;report&quot;: {
+            &quot;reportId&quot;: &quot;2130565297839542272&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+            &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;category&quot;: 3,
+            &quot;status&quot;: 1,
+            &quot;periodSeqId&quot;: 7,
+            &quot;startDate&quot;: 1796742000000,
+            &quot;updateAt&quot;: 1796801326000,
+            &quot;reporter&quot;: {
+              &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+              &quot;name&quot;: &quot;自动化_Anna7&quot;,
+              &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+            },
+            &quot;readStatus&quot;: {
+              &quot;unreadUsers&quot;: [
+                {
+                  &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna2&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;
+                }
+              ]
+            },
+            &quot;department&quot;: {
+              &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+              &quot;departmentName&quot;: &quot;技术中心&quot;
+            },
+            &quot;content&quot;: {
+              &quot;content&quot;: [
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;一、工作进展&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;已完成合同签章页、验收清单和付款条款核对，确认编号RPT-S26-B7DD50FD-088。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;二、风险与安排&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;数据处理附件尚待供应商补齐，约定2026-12-19前完成交付；继续核对违约责任边界。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                }
+              ],
+              &quot;type&quot;: &quot;doc&quot;
+            },
+            &quot;reportTo&quot;: [
+              {
+                &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;name&quot;: &quot;自动化_Anna2&quot;
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;867d2455-a07a-4706-b91f-04dfe92d3689&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:45.124210+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:45.458948+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {},
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 335,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: false
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+        &quot;user_name&quot;: &quot;CFO&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;022731fa-19a1-4911-81c3-744f4de9f2f2&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:45.460891+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:45.798752+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {},
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 338,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: false
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgpowfftdkdh&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna7&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;70db84b0-c912-45c7-8916-019d02a46c1f&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:45.805447+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:46.121904+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {},
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 316,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: false
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/api/oa/v1/collabbff/tenant/ai-assistant/report-summary/get&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+        &quot;user_name&quot;: &quot;CFO&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;6447f1c8-a834-4767-9b39-a9ac6a6708f8&quot;,
+      &quot;service&quot;: &quot;saas&quot;,
+      &quot;path&quot;: &quot;/api/oa/v1/collabbff/tenant/ai-assistant/report-summary/get&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:46.129276+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:46.483520+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {},
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 354,
+      &quot;response&quot;: {
+        &quot;businessCode&quot;: 0,
+        &quot;businessMsg&quot;: &quot;success&quot;,
+        &quot;code&quot;: 0,
+        &quot;data&quot;: {
+          &quot;config&quot;: {
+            &quot;daily&quot;: true,
+            &quot;enabled&quot;: true,
+            &quot;monthly&quot;: true,
+            &quot;weekly&quot;: true
+          }
+        },
+        &quot;message&quot;: &quot;success&quot;
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgpowfftdkdh&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna7&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;1b91a5e1-828c-4885-91b3-5669e87aa54c&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:47.923287+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:48.221616+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {},
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 298,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: false
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgpowfftdkdh&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna7&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;543b524d-d009-4298-873e-6e722fe0e4f3&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:48.228462+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:48.530926+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {},
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 302,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: false
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+        &quot;user_name&quot;: &quot;CFO&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;d43dbe65-85cb-488c-b234-4b7f8f26e7af&quot;,
+      &quot;service&quot;: &quot;saas&quot;,
+      &quot;path&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:48.538090+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:48.865348+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;userIds&quot;: [
+          &quot;ouvgpowfftdkdh&quot;
+        ]
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 327,
+      &quot;response&quot;: {
+        &quot;businessCode&quot;: 0,
+        &quot;businessMsg&quot;: &quot;success&quot;,
+        &quot;code&quot;: 0,
+        &quot;data&quot;: {
+          &quot;items&quot;: [
+            {
+              &quot;inList&quot;: true,
+              &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;
+            }
+          ]
+        },
+        &quot;message&quot;: &quot;success&quot;
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/ai-policy/set&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgpowfftdkdh&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna7&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;72e986f3-56cf-4dcc-a88b-3775a464f527&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/ai-policy/set&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:48.872837+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:49.186939+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: true,
+      &quot;payload&quot;: {
+        &quot;policy&quot;: {
+          &quot;allowRead&quot;: true
+        }
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 314,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: true
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;69136df1-304f-4678-b9af-2e86b4587b95&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:49.194670+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:49.494411+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {},
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 300,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: true
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+        &quot;user_name&quot;: &quot;CFO&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;21419706-f24c-4b77-ab7e-855b444d1829&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:49.496693+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:49.796994+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {},
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 300,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: true
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgpowfftdkdh&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna7&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;4aad7435-b206-4501-920f-3b48b5988cf9&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/reports/ai-policy/get&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:49.804751+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:50.146834+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {},
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 342,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;policy&quot;: {
+            &quot;allowRead&quot;: true
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+        &quot;user_name&quot;: &quot;CFO&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;5e5c3c8c-3c9d-4fa6-a8a0-bf64ec765bf8&quot;,
+      &quot;service&quot;: &quot;saas&quot;,
+      &quot;path&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:50.156201+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:50.481728+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;userIds&quot;: [
+          &quot;ouvgpowfftdkdh&quot;
+        ]
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 326,
+      &quot;response&quot;: {
+        &quot;businessCode&quot;: 0,
+        &quot;businessMsg&quot;: &quot;success&quot;,
+        &quot;code&quot;: 0,
+        &quot;data&quot;: {
+          &quot;items&quot;: [
+            {
+              &quot;inList&quot;: true,
+              &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;
+            }
+          ]
+        },
+        &quot;message&quot;: &quot;success&quot;
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+        &quot;user_name&quot;: &quot;CFO&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;70b79edf-dfcb-435e-b768-a1f898584dae&quot;,
+      &quot;service&quot;: &quot;saas&quot;,
+      &quot;path&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:50.489935+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:50.817015+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;userIds&quot;: [
+          &quot;ouvgpowfftdkdh&quot;
+        ]
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 327,
+      &quot;response&quot;: {
+        &quot;businessCode&quot;: 0,
+        &quot;businessMsg&quot;: &quot;success&quot;,
+        &quot;code&quot;: 0,
+        &quot;data&quot;: {
+          &quot;items&quot;: [
+            {
+              &quot;inList&quot;: true,
+              &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;
+            }
+          ]
+        },
+        &quot;message&quot;: &quot;success&quot;
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/remove&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+        &quot;user_name&quot;: &quot;CFO&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;f7c886e9-2e80-4cdb-ae57-78bf320113ff&quot;,
+      &quot;service&quot;: &quot;saas&quot;,
+      &quot;path&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/remove&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:50.819420+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:51.185021+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: true,
+      &quot;payload&quot;: {
+        &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 366,
+      &quot;response&quot;: {
+        &quot;businessCode&quot;: 0,
+        &quot;businessMsg&quot;: &quot;success&quot;,
+        &quot;code&quot;: 0,
+        &quot;data&quot;: {
+          &quot;changed&quot;: true
+        },
+        &quot;message&quot;: &quot;success&quot;
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+        &quot;user_name&quot;: &quot;CFO&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;3554c90f-230a-49c9-8288-c03cbd04698d&quot;,
+      &quot;service&quot;: &quot;saas&quot;,
+      &quot;path&quot;: &quot;/api/oa/v1/collabbff/ai-data-security/members/status&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:51.197715+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:51.519387+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;userIds&quot;: [
+          &quot;ouvgpowfftdkdh&quot;
+        ]
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 322,
+      &quot;response&quot;: {
+        &quot;businessCode&quot;: 0,
+        &quot;businessMsg&quot;: &quot;success&quot;,
+        &quot;code&quot;: 0,
+        &quot;data&quot;: {
+          &quot;items&quot;: [
+            {
+              &quot;inList&quot;: false,
+              &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;
+            }
+          ]
+        },
+        &quot;message&quot;: &quot;success&quot;
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/api/oa/v1/collabbff/tenant/ai-assistant/report-summary/get&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+        &quot;user_name&quot;: &quot;CFO&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;efc001c9-b8f0-4e52-87ae-cd80e7af554b&quot;,
+      &quot;service&quot;: &quot;saas&quot;,
+      &quot;path&quot;: &quot;/api/oa/v1/collabbff/tenant/ai-assistant/report-summary/get&quot;,
+      &quot;started_at&quot;: &quot;2026-12-09T07:28:51.527668+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-09T07:28:51.864874+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {},
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 337,
+      &quot;response&quot;: {
+        &quot;businessCode&quot;: 0,
+        &quot;businessMsg&quot;: &quot;success&quot;,
+        &quot;code&quot;: 0,
+        &quot;data&quot;: {
+          &quot;config&quot;: {
+            &quot;daily&quot;: true,
+            &quot;enabled&quot;: true,
+            &quot;monthly&quot;: true,
+            &quot;weekly&quot;: true
+          }
+        },
+        &quot;message&quot;: &quot;success&quot;
+      }
+    }
+  ]
+}</pre></details></article><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>执行前认证读取最新同环境远端人工复核；延期例在登录、夹具和设置前跳过。
+每例使用本轮隔离对象；认证绑定实际账号、租户、公司、成员角色及名单资格。角色正向例排除根管理员/应用管理员等额外授权，防止掩盖角色错误。
+来源内容、原始对象ID、附件/消息/汇报ID与预期事实逐项认证回读；本人普通访问按本例固定为允许或拒绝并独立核验；不得将管理员源读当作本人授权。AI正向/开关负向例的读取路径与索引就绪，缺少数据先补足，仍不满足记未执行。
+除指定开关外，其余会影响当前查询的开关均固定并回读；不得同时关闭AI助手使用权限或另一个上级开关来替代本例。
+名单资格只控制能否设置，不等于绕过AI读取限制；仅使用评测账号和本例对象，保留原值并最终恢复、回读和单独审计。
+该发送人个人读取关闭，其余发送人的个人读取开启；企业总开关与月报类型总结均开启。
+同类型正常生成链路有真实成功对照；准备新的已提交汇报，原账号和收件人均为评测账号。</p><p><b>步骤：</b>认证接口直接验证：发送人关闭汇报AI读取后，新月报不再生成总结</p><p><b>预期结果：</b>该新汇报进入有认证证据的策略跳过终态，不调用总结模型；开启发送人的同类型对照可正常生成。不能以固定等待后未出现总结作为通过依据。</p></details></body></html>

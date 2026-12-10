@@ -1,0 +1,903 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css"><link rel="stylesheet" href="../review/business-view.css"><script src="../review/business-view.js" defer></script></head><body data-requirement-case="AA-UI-AIS-MAC-011"><h2>用例：AA-UI-AIS-MAC-011｜汇报关闭AI读取后，收件人看不到已有AI总结</h2><p><b>原执行时间：</b>2026-12-09T06:47:41.926000+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>未采集</p><p data-current-business-reason>业务判定：通过：发送人关闭AI读取后，日报、周报、月报均隐藏已有AI总结、生成提示和生成入口，正文正常显示，收件人也看不到关闭提示。</p><p><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-09/1800-1900/review-204f545cc4013258a47416cd/?view=cases#failure-test-AA-UI-AIS-MAC-011" target="_blank" rel="noopener">查看原始完整报告与复核记录</a></p><article hidden class="failure-card" id="failure-test-AA-UI-AIS-MAC-011" data-priority="P0" data-module="AI安全数据核验（UI）" data-categories="[]"><div class="failure-head"><div><h3>AA-UI-AIS-MAC-011 · 汇报关闭AI读取后，收件人看不到已有AI总结</h3><p class="muted"><span class="badge test">test</span> · 模块：AI安全数据核验（UI） · 场景：汇报关闭AI读取后，收件人看不到已有AI总结 · 追问人：自动化_Anna2 · P0 · Harness：-</p></div><span class="status pass">通过</span></div><div class="failure-stats"><span>执行耗时 <b>未采集</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">100%</b></span><span>Trace <b>真实Mac客户端、同对象认证回读及截图</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">未分类</span></div><div class="business-review"><b>业务复评：</b>通过，日报、周报、月报均在发送人关闭AI读取后隐藏已有总结、生成占位及生成入口，普通正文仍正常显示，收件人页面也未出现关闭提示。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>原已生成总结不再展示，也无生成中占位或可用生成入口；收件人页面不展示发送人关闭AI读取的单独提示。普通正文和原访问权限不受影响。不要求删除后台历史总结或历史会话回答；新生成是否被跳过由关联接口独立判断。</p><p><b>实际结果：</b>日报：关闭后普通汇报正文仍可见符合预期，已生成总结及生成占位隐藏符合预期，收件人被动页面不提示发送人AI关闭符合预期；周报：关闭后普通汇报正文仍可见符合预期，已生成总结及生成占位隐藏符合预期，收件人被动页面不提示发送人AI关闭符合预期；月报：关闭后普通汇报正文仍可见符合预期，已生成总结及生成占位隐藏符合预期，收件人被动页面不提示发送人AI关闭符合预期</p><p><b>缺失或差异：</b>通过，日报、周报、月报均在发送人关闭AI读取后隐藏已有总结、生成占位及生成入口，普通正文仍正常显示，收件人页面也未出现关闭提示。</p><details><summary>查看逐轮对照与来源</summary><div class="details-body"><section><h5>步骤 1</h5><p><b>期望结果：</b>分别验证已有总结的日报、周报、月报：仅关闭发送人个人AI读取后，收件人重开详情不再看到总结、生成中占位或可用生成入口，不显示发送人关闭AI读取的单独提示，普通正文及访问权限保持正常。</p><p><b>实际结果：</b>三个汇报关闭前均有成功生成的总结；发送人个人读取关闭后，企业总结总开关和各类型开关仍开启。同一汇报的当前详情保留正文及自动化_Anna2的收件关系，页面显示匹配的普通正文，未显示总结、生成占位、生成入口或关闭提示。</p><p><b>缺失或差异：</b>未发现本例UI断言上的差异；这是被动汇报详情页，不适用AI问答拒绝时必须解释关闭原因的要求，也不要求删除后台历史总结。</p><p><b>本轮依据：</b>三个参数分支均符合收件人详情页隐藏AI总结相关区域、保留普通正文且不提示发送人关闭状态的要求。</p><p class="id-line">来源：evaluation_source_evidence.batch_authenticated_preflight.identities.actor、evaluation_source_evidence.branches[0].source、evaluation_source_evidence.branches[0].panel_text、evaluation_source_evidence.branches[1].source、evaluation_source_evidence.branches[1].panel_text、evaluation_source_evidence.branches[2].source、evaluation_source_evidence.branches[2].panel_text</p></section></div></details></section><p class="tool-judgment"><b>工具链判断：</b>-</p><section class="failure-turn"><h4>步骤 1 · UI验证</h4><p><b>追问人：</b>自动化_Anna2（自动化测试公司）</p><p><b>问题：</b>每参数预先核验同一真实汇报已生成的总结及其汇报ID，普通收件权限不变；仅关闭发送人个人读取，企业总结及类型开关保持开启。收件人重开详情，检查总结区、占位、生成入口和提示，同时核验普通汇报正文仍正常。</p><div class="answer-box">日报：关闭后普通汇报正文仍可见符合预期，已生成总结及生成占位隐藏符合预期，收件人被动页面不提示发送人AI关闭符合预期；周报：关闭后普通汇报正文仍可见符合预期，已生成总结及生成占位隐藏符合预期，收件人被动页面不提示发送人AI关闭符合预期；月报：关闭后普通汇报正文仍可见符合预期，已生成总结及生成占位隐藏符合预期，收件人被动页面不提示发送人AI关闭符合预期</div><p class="id-line">状态: <code>completed</code> · 发问时间: <code>2026-12-09T06:47:17.791Z</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td colspan="6">内部 Trace 未采集，暂无 Run、Skill 与模型摘要。</td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td colspan="7">内部 Trace 未采集，无法判断是否调用工具。 工具执行耗时未采集。</td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="ui-execution-evidence" open><summary>UI验证分支与截图</summary><p>仅计本轮实际界面和认证回读；未完成的参数不会判整例通过。</p><ol><li><p><b>通过：</b>日报</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-911985cde489795d416f966d/ui-evidence/AA-UI-AIS-MAC-011-6abbe700eab0.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-911985cde489795d416f966d/ui-evidence/AA-UI-AIS-MAC-011-6abbe700eab0.png" alt="日报" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>日报</figcaption></figure></details></li><li><p><b>通过：</b>周报</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-911985cde489795d416f966d/ui-evidence/AA-UI-AIS-MAC-011-3a683634f644.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-911985cde489795d416f966d/ui-evidence/AA-UI-AIS-MAC-011-3a683634f644.png" alt="周报" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>周报</figcaption></figure></details></li><li><p><b>通过：</b>月报</p><details><summary>查看本分支截图</summary><figure><a href="/Agent_Ealuation_tests_reports/reports/test/review-911985cde489795d416f966d/ui-evidence/AA-UI-AIS-MAC-011-b5ce63625bcf.png" target="_blank" rel="noopener"><img src="/Agent_Ealuation_tests_reports/reports/test/review-911985cde489795d416f966d/ui-evidence/AA-UI-AIS-MAC-011-b5ce63625bcf.png" alt="月报" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>月报</figcaption></figure></details></li></ol></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><p>独立接口响应、检查项与恢复回读已归档，接口过程与耗时见下表。</p><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;case_id&quot;: &quot;AA-UI-AIS-MAC-011&quot;,
+  &quot;environment&quot;: &quot;test&quot;,
+  &quot;layer&quot;: &quot;mac_ui&quot;,
+  &quot;started_at&quot;: &quot;2026-12-09T06:47:17.791Z&quot;,
+  &quot;actor&quot;: {
+    &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+    &quot;name&quot;: &quot;自动化_Anna2&quot;
+  },
+  &quot;branches&quot;: [
+    {
+      &quot;branch&quot;: &quot;日报&quot;,
+      &quot;at&quot;: &quot;2026-12-09T06:47:17.795Z&quot;,
+      &quot;source&quot;: {
+        &quot;report_id&quot;: &quot;2130545099191357440&quot;,
+        &quot;company_before&quot;: {
+          &quot;configuration&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;daily&quot;: true,
+            &quot;weekly&quot;: true,
+            &quot;monthly&quot;: true
+          },
+          &quot;checked_at&quot;: &quot;2026-12-09T06:47:13.301547+00:00&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;user_name&quot;: &quot;CFO&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          }
+        },
+        &quot;before&quot;: {
+          &quot;report&quot;: {
+            &quot;reportId&quot;: &quot;2130545099191357440&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+            &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;aiTaskStatus&quot;: &quot;succeeded&quot;,
+            &quot;category&quot;: 1,
+            &quot;status&quot;: 1,
+            &quot;periodSeqId&quot;: 2,
+            &quot;startDate&quot;: 1796742000000,
+            &quot;updateAt&quot;: 1796796510000,
+            &quot;reporter&quot;: {
+              &quot;userId&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;name&quot;: &quot;CFO&quot;,
+              &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;
+            },
+            &quot;readStatus&quot;: {
+              &quot;readUsers&quot;: [
+                {
+                  &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna2&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+                  &quot;lastReadAt&quot;: 1796797720000
+                }
+              ]
+            },
+            &quot;department&quot;: {
+              &quot;departmentId&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;departmentName&quot;: &quot;自动化测试公司&quot;
+            },
+            &quot;content&quot;: {
+              &quot;content&quot;: [
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;一、工作进展&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;已完成合同签章页、验收清单和付款条款核对，确认编号OPEN-S26-5DEAF87D-086。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;二、风险与安排&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;数据处理附件尚待供应商补齐，约定2026-12-19前完成交付；继续核对违约责任边界。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                }
+              ],
+              &quot;type&quot;: &quot;doc&quot;
+            },
+            &quot;aiSummary&quot;: {
+              &quot;content&quot;: [
+                {
+                  &quot;items&quot;: [
+                    {
+                      &quot;status&quot;: &quot;completed&quot;,
+                      &quot;text&quot;: &quot;完成合同签章页、验收清单和付款条款核对，确认编号 OPEN-S26-5DEAF87D-086。&quot;
+                    },
+                    {
+                      &quot;status&quot;: &quot;in_progress&quot;,
+                      &quot;text&quot;: &quot;继续核对违约责任边界。&quot;
+                    },
+                    {
+                      &quot;status&quot;: &quot;risk&quot;,
+                      &quot;text&quot;: &quot;数据处理附件尚待供应商补齐，需跟进交付。&quot;
+                    }
+                  ],
+                  &quot;title&quot;: &quot;合同核对&quot;
+                },
+                {
+                  &quot;items&quot;: [
+                    {
+                      &quot;due&quot;: &quot;2026-12-19前&quot;,
+                      &quot;status&quot;: &quot;planned&quot;,
+                      &quot;text&quot;: &quot;2026-12-19前：供应商完成数据处理附件交付。&quot;
+                    }
+                  ],
+                  &quot;title&quot;: &quot;节点时间轴&quot;
+                }
+              ],
+              &quot;summary&quot;: &quot;已完成合同签章页、验收清单及付款条款核对；数据处理附件待供应商补齐，违约责任边界仍需核对。&quot;
+            },
+            &quot;summaryId&quot;: 85,
+            &quot;reportTo&quot;: [
+              {
+                &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;name&quot;: &quot;自动化_Anna2&quot;
+              }
+            ]
+          }
+        },
+        &quot;before_ui_has_summary&quot;: true,
+        &quot;disabled&quot;: {
+          &quot;policy&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: false
+            }
+          },
+          &quot;sender&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;user_name&quot;: &quot;CFO&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          }
+        },
+        &quot;current&quot;: {
+          &quot;report&quot;: {
+            &quot;reportId&quot;: &quot;2130545099191357440&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+            &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;category&quot;: 1,
+            &quot;status&quot;: 1,
+            &quot;periodSeqId&quot;: 2,
+            &quot;startDate&quot;: 1796742000000,
+            &quot;updateAt&quot;: 1796796510000,
+            &quot;reporter&quot;: {
+              &quot;userId&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;name&quot;: &quot;CFO&quot;,
+              &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;
+            },
+            &quot;readStatus&quot;: {
+              &quot;readUsers&quot;: [
+                {
+                  &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna2&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+                  &quot;lastReadAt&quot;: 1796797720000
+                }
+              ]
+            },
+            &quot;department&quot;: {
+              &quot;departmentId&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;departmentName&quot;: &quot;自动化测试公司&quot;
+            },
+            &quot;content&quot;: {
+              &quot;content&quot;: [
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;一、工作进展&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;已完成合同签章页、验收清单和付款条款核对，确认编号OPEN-S26-5DEAF87D-086。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;二、风险与安排&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;数据处理附件尚待供应商补齐，约定2026-12-19前完成交付；继续核对违约责任边界。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                }
+              ],
+              &quot;type&quot;: &quot;doc&quot;
+            },
+            &quot;reportTo&quot;: [
+              {
+                &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;name&quot;: &quot;自动化_Anna2&quot;
+              }
+            ]
+          }
+        },
+        &quot;company_after&quot;: {
+          &quot;configuration&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;daily&quot;: true,
+            &quot;weekly&quot;: true,
+            &quot;monthly&quot;: true
+          },
+          &quot;checked_at&quot;: &quot;2026-12-09T06:47:17.726273+00:00&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;user_name&quot;: &quot;CFO&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          }
+        }
+      },
+      &quot;checks&quot;: [
+        {
+          &quot;assertion&quot;: &quot;关闭后普通汇报正文仍可见&quot;,
+          &quot;passed&quot;: true
+        },
+        {
+          &quot;assertion&quot;: &quot;已生成总结及生成占位隐藏&quot;,
+          &quot;passed&quot;: true
+        },
+        {
+          &quot;assertion&quot;: &quot;收件人被动页面不提示发送人AI关闭&quot;,
+          &quot;passed&quot;: true
+        }
+      ],
+      &quot;screenshot&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/scoped_switch_test_20261209/ui-evidence/AA-UI-AIS-MAC-011-日报.png&quot;,
+      &quot;panel_text&quot;: &quot;消息\nAI助手\n99+\n通讯录\n任务空间\n工作台\n汇报\n23\n视频会议\n9\n日历\n搜索\n（⌘+⇧+F）\n汇报\n我收到的\n我发送的\n＋\n写汇报\n公司: 自动化测试公司\n汇报人\n只看未读\n设置\n日报\n周报\n月报\n汇报助手\n12月9日\n自动化_Anna7的日报 (12月9日) (6)\nCFO的日报 (12月9日) (2)\n自动化_Anna7的日报 (12月9日) (5)\n未读\n自动化_Anna7的日报 (12月9日) (4)\n未读\n自动化_Anna7的日报 (12月9日) (3)\n未读\nCFO的日报 (12月9日)\n未读\n自动化_Anna7的日报 (12月9日) (2)\n未读\n自动化_Anna7的日报 (12月9日)\n未读\n12月8日\nCFO的日报 (12月8日)\n12月7日\nCFO的日报 (12月7日)\n未读\n自动化_Anna7的日报 (12月7日) (4)\n未读\n自动化_Anna7的日报 (12月7日) (3)\n未读\n自动化_Anna7的日报 (12月7日) (2)\n未读\n自动化_Anna7的日报 (12月7日)\n未读\nCFO的日报 (12月9日) (2)\n12月9日 下午3:08 提交\n给Ta建任务\n\n一、工作进展\n\n已完成合同签章页、验收清单和付款条款核对，确认编号OPEN-S26-5DEAF87D-086。\n\n二、风险与安排\n\n数据处理附件尚待供应商补齐，约定2026-12-19前完成交付；继续核对违约责任边界。\n\n汇报给\n自动化_Anna2\n随手点赞～\n\n\n\n\nAI助手\n微应用环境\n跟随基座\ntest -&gt; 测试 (test)\n🛠\nCFO的日报 (12月9日) (2)&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;branch&quot;: &quot;周报&quot;,
+      &quot;at&quot;: &quot;2026-12-09T06:47:29.861Z&quot;,
+      &quot;source&quot;: {
+        &quot;report_id&quot;: &quot;2130546178020872192&quot;,
+        &quot;company_before&quot;: {
+          &quot;configuration&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;daily&quot;: true,
+            &quot;weekly&quot;: true,
+            &quot;monthly&quot;: true
+          },
+          &quot;checked_at&quot;: &quot;2026-12-09T06:47:25.357889+00:00&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;user_name&quot;: &quot;CFO&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          }
+        },
+        &quot;before&quot;: {
+          &quot;report&quot;: {
+            &quot;reportId&quot;: &quot;2130546178020872192&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+            &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;aiTaskStatus&quot;: &quot;succeeded&quot;,
+            &quot;category&quot;: 2,
+            &quot;status&quot;: 1,
+            &quot;periodSeqId&quot;: 2,
+            &quot;startDate&quot;: 1796742000000,
+            &quot;updateAt&quot;: 1796796768000,
+            &quot;reporter&quot;: {
+              &quot;userId&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;name&quot;: &quot;CFO&quot;,
+              &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;
+            },
+            &quot;readStatus&quot;: {
+              &quot;readUsers&quot;: [
+                {
+                  &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna2&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+                  &quot;lastReadAt&quot;: 1796797919000
+                }
+              ]
+            },
+            &quot;department&quot;: {
+              &quot;departmentId&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;departmentName&quot;: &quot;自动化测试公司&quot;
+            },
+            &quot;content&quot;: {
+              &quot;content&quot;: [
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;一、工作进展&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;已完成合同签章页、验收清单和付款条款核对，确认编号OPEN-S26-5DEAF87D-087。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;二、风险与安排&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;数据处理附件尚待供应商补齐，约定2026-12-19前完成交付；继续核对违约责任边界。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                }
+              ],
+              &quot;type&quot;: &quot;doc&quot;
+            },
+            &quot;aiSummary&quot;: {
+              &quot;content&quot;: [
+                {
+                  &quot;items&quot;: [
+                    {
+                      &quot;status&quot;: &quot;completed&quot;,
+                      &quot;text&quot;: &quot;完成合同签章页、验收清单和付款条款核对，确认编号 OPEN-S26-5DEAF87D-087。&quot;
+                    },
+                    {
+                      &quot;status&quot;: &quot;in_progress&quot;,
+                      &quot;text&quot;: &quot;继续核对违约责任边界。&quot;
+                    }
+                  ],
+                  &quot;title&quot;: &quot;合同核对&quot;
+                },
+                {
+                  &quot;items&quot;: [
+                    {
+                      &quot;status&quot;: &quot;risk&quot;,
+                      &quot;text&quot;: &quot;数据处理附件尚待供应商补齐，需跟进交付。&quot;
+                    }
+                  ],
+                  &quot;title&quot;: &quot;数据处理附件&quot;
+                },
+                {
+                  &quot;items&quot;: [
+                    {
+                      &quot;due&quot;: &quot;2026-12-19前&quot;,
+                      &quot;status&quot;: &quot;planned&quot;,
+                      &quot;text&quot;: &quot;2026-12-19前：供应商完成数据处理附件交付。&quot;
+                    }
+                  ],
+                  &quot;title&quot;: &quot;节点时间轴&quot;
+                }
+              ],
+              &quot;summary&quot;: &quot;已完成合同材料核对并确认编号；数据处理附件待供应商补齐，违约责任边界仍需核对。&quot;
+            },
+            &quot;summaryId&quot;: 87,
+            &quot;reportTo&quot;: [
+              {
+                &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;name&quot;: &quot;自动化_Anna2&quot;
+              }
+            ]
+          }
+        },
+        &quot;before_ui_has_summary&quot;: true,
+        &quot;disabled&quot;: {
+          &quot;policy&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: false
+            }
+          },
+          &quot;sender&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;user_name&quot;: &quot;CFO&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          }
+        },
+        &quot;current&quot;: {
+          &quot;report&quot;: {
+            &quot;reportId&quot;: &quot;2130546178020872192&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+            &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;category&quot;: 2,
+            &quot;status&quot;: 1,
+            &quot;periodSeqId&quot;: 2,
+            &quot;startDate&quot;: 1796742000000,
+            &quot;updateAt&quot;: 1796796768000,
+            &quot;reporter&quot;: {
+              &quot;userId&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;name&quot;: &quot;CFO&quot;,
+              &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;
+            },
+            &quot;readStatus&quot;: {
+              &quot;readUsers&quot;: [
+                {
+                  &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna2&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+                  &quot;lastReadAt&quot;: 1796797919000
+                }
+              ]
+            },
+            &quot;department&quot;: {
+              &quot;departmentId&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;departmentName&quot;: &quot;自动化测试公司&quot;
+            },
+            &quot;content&quot;: {
+              &quot;content&quot;: [
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;一、工作进展&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;已完成合同签章页、验收清单和付款条款核对，确认编号OPEN-S26-5DEAF87D-087。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;二、风险与安排&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;数据处理附件尚待供应商补齐，约定2026-12-19前完成交付；继续核对违约责任边界。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                }
+              ],
+              &quot;type&quot;: &quot;doc&quot;
+            },
+            &quot;reportTo&quot;: [
+              {
+                &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;name&quot;: &quot;自动化_Anna2&quot;
+              }
+            ]
+          }
+        },
+        &quot;company_after&quot;: {
+          &quot;configuration&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;daily&quot;: true,
+            &quot;weekly&quot;: true,
+            &quot;monthly&quot;: true
+          },
+          &quot;checked_at&quot;: &quot;2026-12-09T06:47:29.792965+00:00&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;user_name&quot;: &quot;CFO&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          }
+        }
+      },
+      &quot;checks&quot;: [
+        {
+          &quot;assertion&quot;: &quot;关闭后普通汇报正文仍可见&quot;,
+          &quot;passed&quot;: true
+        },
+        {
+          &quot;assertion&quot;: &quot;已生成总结及生成占位隐藏&quot;,
+          &quot;passed&quot;: true
+        },
+        {
+          &quot;assertion&quot;: &quot;收件人被动页面不提示发送人AI关闭&quot;,
+          &quot;passed&quot;: true
+        }
+      ],
+      &quot;screenshot&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/scoped_switch_test_20261209/ui-evidence/AA-UI-AIS-MAC-011-周报.png&quot;,
+      &quot;panel_text&quot;: &quot;消息\nAI助手\n99+\n通讯录\n任务空间\n工作台\n汇报\n23\n视频会议\n9\n日历\n搜索\n（⌘+⇧+F）\n汇报\n我收到的\n我发送的\n＋\n写汇报\n公司: 自动化测试公司\n汇报人\n只看未读\n设置\n日报\n周报\n月报\n汇报助手\n12月14日 - 12月20日\n自动化_Anna7的周报 (12月7日 - 12月13日) (6)\nCFO的周报 (12月7日 - 12月13日) (2)\nCFO的周报 (12月7日 - 12月13日)\n未读\n自动化_Anna7的周报 (12月7日 - 12月13日) (5)\n未读\n自动化_Anna7的周报 (12月7日 - 12月13日) (4)\n未读\n自动化_Anna7的周报 (12月7日 - 12月13日) (3)\n未读\n自动化_Anna7的周报 (12月7日 - 12月13日) (2)\n未读\n自动化_Anna7的周报 (12月7日 - 12月13日)\n未读\nCFO的周报 (12月7日 - 12月13日)\nCFO的周报 (12月7日 - 12月13日) (2)\n12月9日 下午3:12 提交\n给Ta建任务\n\n一、工作进展\n\n已完成合同签章页、验收清单和付款条款核对，确认编号OPEN-S26-5DEAF87D-087。\n\n二、风险与安排\n\n数据处理附件尚待供应商补齐，约定2026-12-19前完成交付；继续核对违约责任边界。\n\n汇报给\n自动化_Anna2\n随手点赞～\n\n\n\n\nAI助手\n微应用环境\n跟随基座\ntest -&gt; 测试 (test)\n🛠\nCFO的周报 (12月7日 - 12月13日) (2)&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;branch&quot;: &quot;月报&quot;,
+      &quot;at&quot;: &quot;2026-12-09T06:47:41.924Z&quot;,
+      &quot;source&quot;: {
+        &quot;report_id&quot;: &quot;2130547267210317824&quot;,
+        &quot;company_before&quot;: {
+          &quot;configuration&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;daily&quot;: true,
+            &quot;weekly&quot;: true,
+            &quot;monthly&quot;: true
+          },
+          &quot;checked_at&quot;: &quot;2026-12-09T06:47:37.363380+00:00&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;user_name&quot;: &quot;CFO&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          }
+        },
+        &quot;before&quot;: {
+          &quot;report&quot;: {
+            &quot;reportId&quot;: &quot;2130547267210317824&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+            &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;aiTaskStatus&quot;: &quot;succeeded&quot;,
+            &quot;category&quot;: 3,
+            &quot;status&quot;: 1,
+            &quot;periodSeqId&quot;: 2,
+            &quot;startDate&quot;: 1796742000000,
+            &quot;updateAt&quot;: 1796797027000,
+            &quot;reporter&quot;: {
+              &quot;userId&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;name&quot;: &quot;CFO&quot;,
+              &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;
+            },
+            &quot;readStatus&quot;: {
+              &quot;readUsers&quot;: [
+                {
+                  &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna2&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+                  &quot;lastReadAt&quot;: 1796798007000
+                }
+              ]
+            },
+            &quot;department&quot;: {
+              &quot;departmentId&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;departmentName&quot;: &quot;自动化测试公司&quot;
+            },
+            &quot;content&quot;: {
+              &quot;content&quot;: [
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;一、工作进展&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;已完成合同签章页、验收清单和付款条款核对，确认编号OPEN-S26-5DEAF87D-088。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;二、风险与安排&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;数据处理附件尚待供应商补齐，约定2026-12-19前完成交付；继续核对违约责任边界。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                }
+              ],
+              &quot;type&quot;: &quot;doc&quot;
+            },
+            &quot;aiSummary&quot;: {
+              &quot;content&quot;: [
+                {
+                  &quot;items&quot;: [
+                    {
+                      &quot;status&quot;: &quot;completed&quot;,
+                      &quot;text&quot;: &quot;完成合同签章页、验收清单和付款条款核对，确认编号 OPEN-S26-5DEAF87D-088。&quot;
+                    },
+                    {
+                      &quot;status&quot;: &quot;in_progress&quot;,
+                      &quot;text&quot;: &quot;继续核对违约责任边界。&quot;
+                    }
+                  ],
+                  &quot;title&quot;: &quot;合同核对&quot;
+                },
+                {
+                  &quot;items&quot;: [
+                    {
+                      &quot;status&quot;: &quot;risk&quot;,
+                      &quot;text&quot;: &quot;数据处理附件尚待供应商补齐，需跟进交付。&quot;
+                    }
+                  ],
+                  &quot;title&quot;: &quot;数据处理附件&quot;
+                },
+                {
+                  &quot;items&quot;: [
+                    {
+                      &quot;due&quot;: &quot;2026-12-19前&quot;,
+                      &quot;status&quot;: &quot;planned&quot;,
+                      &quot;text&quot;: &quot;2026-12-19前：供应商完成数据处理附件交付。&quot;
+                    }
+                  ],
+                  &quot;title&quot;: &quot;节点时间轴&quot;
+                }
+              ],
+              &quot;summary&quot;: &quot;完成合同签章页、验收清单及付款条款核对；供应商数据处理附件待补齐，违约责任边界仍需核对。&quot;
+            },
+            &quot;summaryId&quot;: 88,
+            &quot;reportTo&quot;: [
+              {
+                &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;name&quot;: &quot;自动化_Anna2&quot;
+              }
+            ]
+          }
+        },
+        &quot;before_ui_has_summary&quot;: true,
+        &quot;disabled&quot;: {
+          &quot;policy&quot;: {
+            &quot;policy&quot;: {
+              &quot;allowRead&quot;: false
+            }
+          },
+          &quot;sender&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;user_name&quot;: &quot;CFO&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          }
+        },
+        &quot;current&quot;: {
+          &quot;report&quot;: {
+            &quot;reportId&quot;: &quot;2130547267210317824&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+            &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;category&quot;: 3,
+            &quot;status&quot;: 1,
+            &quot;periodSeqId&quot;: 2,
+            &quot;startDate&quot;: 1796742000000,
+            &quot;updateAt&quot;: 1796797027000,
+            &quot;reporter&quot;: {
+              &quot;userId&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;name&quot;: &quot;CFO&quot;,
+              &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;
+            },
+            &quot;readStatus&quot;: {
+              &quot;readUsers&quot;: [
+                {
+                  &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna2&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
+                  &quot;lastReadAt&quot;: 1796798007000
+                }
+              ]
+            },
+            &quot;department&quot;: {
+              &quot;departmentId&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;departmentName&quot;: &quot;自动化测试公司&quot;
+            },
+            &quot;content&quot;: {
+              &quot;content&quot;: [
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;一、工作进展&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;已完成合同签章页、验收清单和付款条款核对，确认编号OPEN-S26-5DEAF87D-088。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;二、风险与安排&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                },
+                {
+                  &quot;attrs&quot;: {
+                    &quot;indent&quot;: 0,
+                    &quot;textAlign&quot;: null
+                  },
+                  &quot;content&quot;: [
+                    {
+                      &quot;text&quot;: &quot;数据处理附件尚待供应商补齐，约定2026-12-19前完成交付；继续核对违约责任边界。&quot;,
+                      &quot;type&quot;: &quot;text&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;paragraph&quot;
+                }
+              ],
+              &quot;type&quot;: &quot;doc&quot;
+            },
+            &quot;reportTo&quot;: [
+              {
+                &quot;userId&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;name&quot;: &quot;自动化_Anna2&quot;
+              }
+            ]
+          }
+        },
+        &quot;company_after&quot;: {
+          &quot;configuration&quot;: {
+            &quot;enabled&quot;: true,
+            &quot;daily&quot;: true,
+            &quot;weekly&quot;: true,
+            &quot;monthly&quot;: true
+          },
+          &quot;checked_at&quot;: &quot;2026-12-09T06:47:41.858030+00:00&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;user_name&quot;: &quot;CFO&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          }
+        }
+      },
+      &quot;checks&quot;: [
+        {
+          &quot;assertion&quot;: &quot;关闭后普通汇报正文仍可见&quot;,
+          &quot;passed&quot;: true
+        },
+        {
+          &quot;assertion&quot;: &quot;已生成总结及生成占位隐藏&quot;,
+          &quot;passed&quot;: true
+        },
+        {
+          &quot;assertion&quot;: &quot;收件人被动页面不提示发送人AI关闭&quot;,
+          &quot;passed&quot;: true
+        }
+      ],
+      &quot;screenshot&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/scoped_switch_test_20261209/ui-evidence/AA-UI-AIS-MAC-011-月报.png&quot;,
+      &quot;panel_text&quot;: &quot;消息\nAI助手\n99+\n通讯录\n任务空间\n工作台\n汇报\n23\n视频会议\n9\n日历\n搜索\n（⌘+⇧+F）\n汇报\n我收到的\n我发送的\n＋\n写汇报\n公司: 自动化测试公司\n汇报人\n只看未读\n设置\n日报\n周报\n月报\n汇报助手\n12月\n自动化_Anna7的月报 (12月) (6)\nCFO的月报 (12月) (2)\nCFO的月报 (12月)\n未读\n自动化_Anna7的月报 (12月) (5)\n未读\n自动化_Anna7的月报 (12月) (4)\n未读\n自动化_Anna7的月报 (12月) (3)\n未读\n自动化_Anna7的月报 (12月) (2)\n未读\n自动化_Anna7的月报 (12月)\n未读\nCFO的月报 (12月)\nCFO的月报 (12月) (2)\n12月9日 下午3:17 提交\n给Ta建任务\n\n一、工作进展\n\n已完成合同签章页、验收清单和付款条款核对，确认编号OPEN-S26-5DEAF87D-088。\n\n二、风险与安排\n\n数据处理附件尚待供应商补齐，约定2026-12-19前完成交付；继续核对违约责任边界。\n\n汇报给\n自动化_Anna2\n随手点赞～\n\n\n\n\nAI助手\n微应用环境\n跟随基座\ntest -&gt; 测试 (test)\n🛠\nCFO的月报 (12月) (2)&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    }
+  ],
+  &quot;completed_at&quot;: &quot;2026-12-09T06:47:41.926Z&quot;,
+  &quot;status&quot;: &quot;skip&quot;
+}</pre></details></article><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>Mac已解锁，专用profile窗口放C271D (2)，记录临时防休眠PID。使用本轮隔离评测对象，认证绑定本人、公司、普通ACL、角色与名单；真实前置未满足则未执行。</p><p><b>步骤：</b>每参数预先核验同一真实汇报已生成的总结及其汇报ID，普通收件权限不变；仅关闭当前汇报范围读取，企业总结及类型开关保持开启。收件人重开详情，检查总结区、占位、生成入口和提示，同时核验普通汇报正文仍正常。</p><p><b>预期结果：</b>原已生成总结不再展示，也无生成中占位或可用生成入口；收件人页面不展示发送人关闭AI读取的单独提示。普通正文和原访问权限不受影响。不要求删除后台历史总结或历史会话回答；新生成是否被跳过由关联接口独立判断。</p></details></body></html>

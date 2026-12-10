@@ -1,0 +1,126 @@
+const asset=name=>new URL(name,import.meta.url);
+const {validateSnapshot,automaticReason}=await import(asset('./review-core.mjs'));
+const {installProjection}=await import(asset('./review-projection.mjs'));
+const {installStatusControls}=await import(asset('./status-controls.mjs'));
+const env=document.body.dataset.reportEnvironment||'test',panel=document.body.dataset.requirementPanel||'';
+const data=await Promise.all((panel?[panel]:['agent','mac','ios']).map(name=>fetch(asset('./'+name+'.json'),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('需求报告暂时不可用');return r.json()})));
+const base=data[0],allRows=data.flatMap(d=>d.rows),sources=[...new Map(data.flatMap(d=>d.sources).map(r=>[r.id,r])).values()];
+const sourceMap=new Map(sources.map(s=>[s.id,s])),snapshots=new Map();let stale='',syncing=false,ready=false;
+const tools=document.createElement('nav');tools.className='requirement-tools';tools.setAttribute('aria-label','需求报告导航');
+tools.innerHTML='<a href="/Agent_Ealuation_tests_reports/requirements/'+env+'/">需求首页</a><a href="/Agent_Ealuation_tests_reports/regression/index.html" data-requirement-regression>回归测试</a><a href="/Agent_Ealuation_tests_reports/requirements/test/"'+(env==='test'?' aria-current="page"':'')+'>TEST</a><a href="/Agent_Ealuation_tests_reports/requirements/pre/"'+(env==='pre'?' aria-current="page"':'')+'>PRE</a><small role="status">原始执行快照</small><button type="button">登录复核</button>';
+const stateLabel=tools.querySelector('small'),login=tools.querySelector('button');
+const auth=new window.AIReviewSession(base.config,{onInvalidated(){snapshots.clear();stale='登录已结束；显示原始执行快照';update();}});
+const host=new window.AgentReviewControls.DialogHost({onSaved:()=>sync(),onAuth:()=>sync()});
+function latestManual(){
+ const latest=new Map();
+ for(const [id,s]of snapshots)for(const row of s.cases){
+  if(!row.version)continue;
+  const source=sourceMap.get(id),actual=source.case_panels?.[row.case_id]||(/^AA-(UI|FMU)-/.test(row.case_id)?(/-IOS-/.test(row.case_id)?'ios':'mac'):'agent');
+  const key=actual+'|'+row.case_id,prior=latest.get(key);if(!prior||Date.parse(row.updated_at)>Date.parse(prior.row.updated_at))latest.set(key,{row,source,snapshot:s});
+ }
+ return latest;
+}
+function currentRows(){
+ const manual=latestManual();
+ return allRows.map(row=>{
+  const saved=manual.get(row.panel+'|'+row.case_id),override=saved?.row.override;
+  const reset=saved?.row.version>0&&override===null;
+  const raw=reset?(row.original_ai_review||row):row;
+  return {...row,current_reset:reset,raw_status:row.status==='skip'&&row.executed_at&&!row.raw_status?'skip':row.raw_status,current_status:override?.business_status||raw.status,current_reason:override?.business_reason||(reset?raw.reason:automaticReason(row)),
+          reviewed:!!override,saved:saved?.row,review_source:saved?.source,
+          failure_categories:override?.failure_categories||row.failure_categories||[]};
+ });
+}
+let projection=null,statusControls=null,caseFilter=null,caseFilterRoot=null;
+function combinedFilter(){
+ const status=statusControls?.selection,ids=caseFilter?.selected;
+ return status||ids?.size?{key:JSON.stringify([status?.key,[...(ids||[])].sort()]),predicate:row=>(!status||status.predicate(row))&&(!ids?.size||ids.has(row.case_id))}:null;
+}
+if(panel){
+ caseFilterRoot=document.createElement('details');caseFilterRoot.id='requirement-case-filter';
+ caseFilter=new window.AgentTestBrowser.CaseIdFilter(caseFilterRoot,ids=>{const url=new URL(location.href);if(ids.length)url.searchParams.set('cases',ids.join(','));else url.searchParams.delete('cases');history.replaceState(history.state,'',url);projection?.update(currentRows());});
+ caseFilter.setSelected((new URL(location.href).searchParams.get('cases')||'').split(',').filter(Boolean));caseFilter.setRows(currentRows());
+ statusControls=installStatusControls(currentRows,()=>{caseFilter.setRows(currentRows().filter(r=>!statusControls.selection||statusControls.selection.predicate(r)));projection?.update(currentRows());});
+ projection=installProjection({panel,rows:base.rows},currentRows,e=>{stale=e.message;update();},()=>!host.dialog.open,combinedFilter);
+ window.addEventListener('popstate',()=>{caseFilter.setSelected((new URL(location.href).searchParams.get('cases')||'').split(',').filter(Boolean));projection?.update(currentRows());});
+}
+function currentCase(){const id=location.hash.slice(1).split('/')[0];return currentRows().find(r=>r.result_id===id);}
+function openReview(row,status=''){
+ const source=row?.review_source?.assets_url?row.review_source:row?.source||sources.find(s=>s.assets_url);
+ if(!source?.assets_url){stateLabel.textContent='尚未执行，没有可复核的原始执行';return;}
+ host.open({url:source.assets_url,reportId:source.id,digest:source.identity.source_digest,caseId:row?.case_id||'',status,mode:row?'edit':'login'});
+}
+login.onclick=()=>openReview(null);
+const inline=document.createElement('span');inline.className='requirement-current-select';
+inline.addEventListener('change',event=>{const row=currentCase();if(!row)return;const value=event.target.value;event.target.value=row.current_status;openReview(row,value);});
+function mount(){
+ const nativeTools=document.querySelector('[data-testid="toggle-layout-button"]')?.parentElement;
+ const header=nativeTools||document.querySelector('header');if(header&&tools.parentElement!==header){header.dataset.requirementTools='';header.append(tools);}
+ statusControls?.mount();
+ const shortcut=document.querySelector('.report-status-filters');if(shortcut&&caseFilterRoot&&caseFilterRoot.previousElementSibling!==shortcut)shortcut.after(caseFilterRoot);
+ const row=currentCase(),title=document.querySelector('[data-testid="test-result-info-title"]');
+ if(row&&title?.textContent.startsWith(row.case_id+'｜')){
+  const native=title.parentElement.querySelector('[data-testid^="test-result-status-"]');
+  if(native){native.dataset.requirementOriginalStatus='';if(inline.nextElementSibling!==native)native.before(inline);
+   const text=window.AgentReviewControls.select({...row,status:row.current_status},{disabled:!row.source,title:row.source?'修改结果并提交原报告复核':'尚未执行，不能修改成业务通过'});
+   if(inline.dataset.markup!==text){inline.innerHTML=text;inline.dataset.markup=text;}
+  }
+ }else inline.remove();
+ const description=document.querySelector('[data-testid="test-result-description"]');
+ if(row&&description){
+  let frame=description.querySelector('iframe.requirement-evidence-frame');
+  if(frame?.dataset.caseId!==row.case_id){frame?.remove();frame=document.createElement('iframe');frame.className='requirement-evidence-frame';frame.dataset.caseId=row.case_id;frame.title=row.case_id+' 执行证据';frame.src=row.evidence_url;description.append(frame);
+   frame.onload=()=>{syncEvidence(frame);};
+  }
+  syncEvidence(frame);
+ }
+ if(!panel)updateHome();
+}
+function syncEvidence(frame){
+ try{const doc=frame.contentDocument,row=currentCase();if(!doc?.body||!row||doc.body.dataset.requirementCase!==row.case_id)return;
+  const p=doc.querySelector('[data-current-business-reason]');if(p&&p.textContent!=='业务判定：'+row.current_reason)p.textContent='业务判定：'+row.current_reason;
+  const height=Math.min(12000,Math.max(450,doc.documentElement.scrollHeight+16));if(frame.style.height!==height+'px')frame.style.height=height+'px';
+ }catch{}
+}
+const statusColors={pass:'#28c65d',fail:'#ff424c',pending_fix:'#e49a38',not_executed:'#a1b4cf',skip:'#8b7ab7',pending_qa:'#8b7ab7',deferred:'#8f99a8'};
+function updateHome(){
+ const api=window.AgentTestBrowser,rows=currentRows();
+ for(const card of document.querySelectorAll('[data-testid="summary-report-card"]')){
+  const name=['agent','mac','ios'].find(k=>new URL(card.href,location.href).pathname.includes('/'+k+'/'));if(!name)continue;
+  card.dataset.requirementPanel=name;card.removeAttribute('target');
+  const entries=rows.filter(r=>r.panel===name),counts=api.statusCounts(entries),signature=JSON.stringify(counts);
+  if(card.dataset.counts===signature)continue;card.dataset.counts=signature;
+  const statistics=card.querySelector('[class*="styles_statistics__"]');
+  if(statistics){statistics.replaceChildren();for(const [key,label,count]of [['','Total',entries.length],...api.statusEntries(entries)]){
+    const item=document.createElement('div');item.className='requirement-home-count';item.dataset.requirementStatus=key;const label=document.createElement('span');label.textContent=key?api.statusLabel(key):'Total';const value=document.createElement('b');value.textContent=count;value.style.color=statusColors[key]||'inherit';item.append(label,value);statistics.append(item);
+   }}
+  const total=entries.length,done=(counts.pass||0)+(counts.fail||0)+(counts.pending_fix||0),rate=done?((counts.pass||0)/done*100).toFixed(1)+'%':'—';
+  const pie=card.querySelector('[class*="styles_pie__"]');if(pie){
+   pie.replaceChildren();const ring=document.createElement('div');ring.className='requirement-home-ring';ring.setAttribute('role','img');ring.setAttribute('aria-label','通过率 '+rate+'；'+api.statusEntries(entries).map(([k,label,v])=>label+' '+v).join('；'));
+   let at=0;const slices=api.statusEntries(entries).map(([k,label,v])=>{const start=at;at+=total?v/total*360:0;return(statusColors[k]||'#a1b4cf')+' '+start+'deg '+at+'deg';});ring.style.background='conic-gradient('+slices.join(',')+')';const center=document.createElement('b');center.textContent=rate;ring.append(center);pie.append(ring);
+  }
+  const badge=card.querySelector('[class*="styles_reportStatus__"]');if(badge){badge.replaceChildren();badge.textContent=env.toUpperCase()+' · 已执行 '+entries.filter(r=>r.executed_at).length+' / '+total;}
+ }
+}
+function update(){
+ login.textContent=auth.authenticated?'复核账号':'登录复核';stateLabel.textContent=stale|| (snapshots.size?'已同步人工复核':'原始执行快照');
+ const rows=currentRows();statusControls?.update(rows);caseFilter?.setRows(rows.filter(r=>!statusControls.selection||statusControls.selection.predicate(r)));projection?.update(rows);mount();
+}
+async function sync(){
+ if(syncing||document.hidden)return;syncing=true;
+ try{
+  if(!auth.authenticated&&!await auth.restore()){ready=true;update();return;}
+  stale='';
+  for(let i=0;i<sources.length;i+=4)await Promise.all(sources.slice(i,i+4).map(async source=>{
+   try{const value=await auth.request('/rest/v1/rpc/ai_review_snapshot',{p_report_id:source.id,p_source_digest:source.identity.source_digest});
+    const checked=validateSnapshot(value,{identity:source.identity,rows:source.case_ids.map(case_id=>({case_id}))},auth.userId);
+    if(snapshots.get(source.id)?.revision>checked.revision)throw Error('复核返回旧版本，已拒绝回退');snapshots.set(source.id,checked);
+   }catch(error){stale=error.status===403?'部分来源未授权，保留最后确认的结果':error.message;}
+  }));ready=true;update();
+ }catch(error){stale=error.message;update();}finally{syncing=false;}
+}
+let frame=0;const schedule=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;observer.disconnect();mount();observer.observe(document.body,{childList:true,subtree:true});});};
+const observer=new MutationObserver(schedule);observer.observe(document.body,{childList:true,subtree:true});
+window.addEventListener('hashchange',schedule);window.addEventListener('focus',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(sync,5000);
+window.AgentRequirementReport={currentRows,base,sources,sync,get ready(){return ready}};
+update();sync();
