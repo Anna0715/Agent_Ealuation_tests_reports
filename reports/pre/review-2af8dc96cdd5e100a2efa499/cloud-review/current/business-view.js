@@ -39,6 +39,16 @@
         const code=document.createElement('code');if(formatted!==null)code.className='language-json';
         code.textContent=formatted??original;pre.replaceChildren(code);pre.dataset.jsonReady='true';
       }
+      for(const detail of evidence.querySelectorAll('.ui-api-response-json,.ui-api-curl')){
+        const summary=detail.querySelector(':scope > summary');if(!summary)continue;
+        if(!summary.querySelector('.ui-api-response-copy')){
+          const button=document.createElement('button');button.type='button';button.className='ui-api-response-copy';
+          button.setAttribute('aria-label',detail.matches('.ui-api-curl')?'复制完整 curl 命令':'复制完整接口响应');button.textContent='复制';summary.appendChild(button);
+        }
+        if(!summary.querySelector('.ui-api-copy-status')){
+          const status=document.createElement('span');status.className='ui-api-copy-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');summary.appendChild(status);
+        }
+      }
     }
     for(const detail of document.querySelectorAll('.ui-execution-evidence details')){
       const links=[...detail.querySelectorAll(':scope > figure > a[href]')];
@@ -52,6 +62,28 @@
       detail.replaceWith(group);
     }
   }
+  async function copyResponse(button){
+    if(button.disabled)return;
+    const detail=button.closest('.ui-api-response-json,.ui-api-curl'),pre=detail?.querySelector(':scope > pre');if(!pre)return;
+    const value=pre.textContent,feedback=detail.querySelector('.ui-api-copy-status');
+    const label=detail.matches('.ui-api-curl')?'curl 命令':'接口响应';button.copyFeedbackToken={};
+    const show=(label,state,message)=>{button.textContent=label;button.dataset.copyState=state;if(feedback)feedback.textContent=message;};
+    button.disabled=true;
+    let copied=false;
+    try{await navigator.clipboard.writeText(value);copied=true;}catch{
+      const focused=document.activeElement,selection=window.getSelection(),ranges=selection?[...Array(selection.rangeCount)].map((_,i)=>selection.getRangeAt(i).cloneRange()):[];
+      const input=document.createElement('textarea');input.value=value;input.setAttribute('readonly','');input.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(input);
+      try{input.select();copied=document.execCommand('copy');}catch{/* Show a visible failure when browser copying is unavailable. */}
+      finally{input.remove();if(focused instanceof HTMLElement)focused.focus({preventScroll:true});if(selection){selection.removeAllRanges();for(const range of ranges)selection.addRange(range);}}
+    }
+    button.disabled=false;
+    show(copied?'已复制':'复制失败',copied?'success':'error',copied?'完整'+label+'已复制':'复制失败，请手动选中内容复制。');
+    if(copied){const token={};button.copyFeedbackToken=token;setTimeout(()=>{if(button.copyFeedbackToken===token)show('复制','','');},2000);}
+  }
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('.ui-api-response-copy');if(!button)return;
+    event.preventDefault();event.stopPropagation();copyResponse(button);
+  });
   let screenshotDialog=null;
   function previewScreenshot(value,label='UI执行截图'){
     let url;try{url=new URL(value,location.href);}catch{return false;}
