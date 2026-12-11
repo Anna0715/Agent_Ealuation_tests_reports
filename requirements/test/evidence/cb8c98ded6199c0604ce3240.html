@@ -1,195 +1,493 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=8516289a3212539e"><link rel="stylesheet" href="../review/business-view.css?v=8516289a3212539e"><script src="../review/business-view.js?v=8516289a3212539e" defer></script></head><body data-requirement-case="AA-UI-FW-MAC-081"><h2>用例：AA-UI-FW-MAC-081｜[UI] 文字、图片、文件、链接及富文本混选引用</h2><p><b>原执行时间：</b>2026-12-08T06:13:36.556000+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>cs_0baec8a4-bcf7-4515-a99d-6e4d6dede15f</p><p data-current-business-reason>业务判定：失败，五类混选的引用数量、图片、文件、正文、草稿保留和发送来源正确，但链接卡片标题未在引用预览显示。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-UI-FW-MAC-081" data-priority="P0" data-module="划词问AI" data-categories="[&quot;表达错误&quot;]"><div class="failure-head"><div><h3>AA-UI-FW-MAC-081 · [UI] 文字、图片、文件、链接及富文本混选引用</h3><p class="muted"><span class="badge test">test</span> · 模块：划词问AI · 场景：[UI] 文字、图片、文件、链接及富文本混选引用 · 追问人：自动化_Anna2 · P0 · Harness：-</p></div><span class="status fail">失败</span></div><div class="failure-stats"><span>执行耗时 <b>20.0s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>认证新空会话、实际请求来源、原账号完整问答与精确请求Trace已核对。</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">表达错误</span></div><div class="business-review"><b>业务复评：</b>失败，五类混选的引用数量、图片、文件、正文、草稿保留和发送来源正确，但链接卡片标题未在引用预览显示。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>仅最终勾选的源消息被带入，组计数准确；图片缩略、文件名称、链接标题和富文本正文可辨识；删除不丢问题及其他引用，发送后用户消息绑定同一集合，无额外重复提交。</p><p><b>实际结果：</b>失败，五类混选的引用数量、图片、文件、正文、草稿保留和发送来源正确，但链接卡片标题未在引用预览显示。</p><p><b>缺失或差异：</b>链接卡片原题名“合同交付说明”未在引用缩略和悬浮预览出现；URL与原消息来源正确。</p><p><b>判定依据：</b>原生消息类型与原账号认证源回读、实际鼠标选择/多选/窗口交互、逐分支截图、实际请求和认证会话/Trace分别保留。</p></section><p class="tool-judgment"><b>工具链判断：</b>-</p><section class="failure-turn"><h4>步骤 1 · ask</h4><p><b>追问人：</b>未记录</p><p><b>问题：</b>请根据选中的消息整理签章、资料和待协调事项。</p><div class="answer-box">根据选中的消息，签章页已核对；采购还需同步合同签章进展、确认数据处理条款并提供验收材料。
-
-- **签章**：`widget:mention:ouvglith8aaa0g:T1120BFPA` 记录签章页已经核对，并请采购同步合同签章进展。`widget:refs:msg:sg_3428163383:133:T1120BFPA|msg:sg_3428163383:108:T1120BFPA|msg:sg_3428163383:141:T1120BFPA`
-- **资料**：`widget:mention:ouvglith8aaa0g:T1120BFPA` 请采购同步验收材料，材料收到后逐项复核；选中消息还包含条款说明链接和交付相关链接。`widget:refs:msg:sg_3428163383:108:T1120BFPA|msg:sg_3428163383:133:T1120BFPA|msg:sg_3428163383:136:T1120BFPA|msg:sg_3428163383:141:T1120BFPA`
-- **待协调**：`widget:mention:ouvglith8aaa0g:T1120BFPA` 提出请采购确认数据处理条款；交付依赖待确认，Legal 复核后同步。具体采购经办人及时间未明确。`widget:refs:msg:sg_3428163383:133:T1120BFPA|msg:sg_3428163383:141:T1120BFPA`
-
-附件《合同协调纪要_05.txt》读取失败；选中图片未取得可用的图片资源，因此无法整理两者的内容。`widget:refs:msg:sg_3428163383:134:T1120BFPA|msg:sg_3428163383:135:T1120BFPA`
-
-要不要我帮你创建任务“协调合同签章进展及验收材料”？</div><p class="id-line">Session: <code>cs_0baec8a4-bcf7-4515-a99d-6e4d6dede15f</code> · Request: <code>5f1e8106-0299-49ef-8c52-0155a67c2813</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-08T06:13:36.556Z</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_c9c320403291431688bcf029d1baf628</code></td><td>-</td><td>-<br><small>assistant_chat</small></td><td>未激活/未观测</td><td>sub2api/gpt-6.1-terra<br><small>未观测</small></td><td>succeeded<br><small>0 事件 / 0 工具 / 未采集 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td>-</td><td>-</td><td><code>activate_skills</code></td><td>-</td><td>completed</td><td>-</td><td class="tool-duration" data-tool-duration-ms="0">0ms<br><small>服务记录</small></td></tr><tr><td>-</td><td>-</td><td><code>file_content</code></td><td>-</td><td>failed</td><td>-</td><td class="tool-duration" data-tool-duration-ms="0">0ms<br><small>服务记录</small></td></tr><tr><td>-</td><td>-</td><td><code>structured_schema</code></td><td>-</td><td>completed</td><td>-</td><td class="tool-duration" data-tool-duration-ms="0">0ms<br><small>服务记录</small></td></tr><tr><td>-</td><td>-</td><td><code>structured_select</code></td><td>-</td><td>completed</td><td>-</td><td class="tool-duration" data-tool-duration-ms="0">0ms<br><small>服务记录</small></td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="ui-execution-evidence" open><summary>UI验证分支与截图</summary><p>所有分支均为实际Mac UI执行。UI与接口分层判断；图片/文件解析失败仅保留观察，未据此增加UI失败。</p><ol><li><p><b>失败：</b>first=text</p><details><summary>查看本分支截图</summary><figure><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-4960fa655a37b4754b466cc8/ui-evidence/081-first-text.png" target="_blank" rel="noopener"><img src="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-4960fa655a37b4754b466cc8/ui-evidence/081-first-text.png" alt="first=text" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>first=text</figcaption></figure></details></li><li><p><b>失败：</b>first=image</p><details><summary>查看本分支截图</summary><figure><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-4960fa655a37b4754b466cc8/ui-evidence/081-first-image.png" target="_blank" rel="noopener"><img src="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-4960fa655a37b4754b466cc8/ui-evidence/081-first-image.png" alt="first=image" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>first=image</figcaption></figure></details></li><li><p><b>失败：</b>first=file</p><details><summary>查看本分支截图</summary><figure><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-4960fa655a37b4754b466cc8/ui-evidence/081-first-file.png" target="_blank" rel="noopener"><img src="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-4960fa655a37b4754b466cc8/ui-evidence/081-first-file.png" alt="first=file" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>first=file</figcaption></figure></details></li><li><p><b>失败：</b>first=link_card</p><details><summary>查看本分支截图</summary><figure><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-4960fa655a37b4754b466cc8/ui-evidence/081-first-link_card.png" target="_blank" rel="noopener"><img src="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-4960fa655a37b4754b466cc8/ui-evidence/081-first-link_card.png" alt="first=link_card" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>first=link_card</figcaption></figure></details></li><li><p><b>失败：</b>first=rich_text</p><details><summary>查看本分支截图</summary><figure><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-4960fa655a37b4754b466cc8/ui-evidence/081-first-rich_text.png" target="_blank" rel="noopener"><img src="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-4960fa655a37b4754b466cc8/ui-evidence/081-first-rich_text.png" alt="first=rich_text" loading="lazy" style="max-width:100%;height:auto"></a><figcaption>first=rich_text</figcaption></figure></details></li></ol><details><summary>逐次工具调用与核验耗时</summary><table><thead><tr><th>调用</th><th>耗时</th></tr></thead><tbody><tr><td>/msg/get_message_by_client_msg_id</td><td>0.360s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.352s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.337s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.337s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.412s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.322s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.391s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.370s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.316s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.368s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.346s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.383s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.476s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.369s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.310s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.453s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.424s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.348s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.404s</td></tr><tr><td>/group/create_group</td><td>0.528s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.438s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.325s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.354s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.532s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.368s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.430s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.321s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.343s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.412s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.377s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.318s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.313s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.338s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.370s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.311s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.339s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.320s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.351s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.351s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.431s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.339s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.449s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.323s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.426s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.458s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.412s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.412s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.347s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.427s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.387s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.432s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.324s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.444s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.321s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.431s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.359s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.376s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.387s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.324s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.450s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.326s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.357s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.405s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.376s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.344s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.347s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.443s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.387s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.336s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.402s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.327s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.350s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.419s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.421s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.461s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.382s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.416s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.337s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.429s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.307s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.391s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.381s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.420s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.320s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.336s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.330s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.322s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.403s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.441s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.425s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.327s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.322s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.403s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.421s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.381s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.354s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.372s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.309s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.360s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.321s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.314s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.362s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.333s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.323s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.366s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.354s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.413s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.357s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.365s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.392s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.426s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.355s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.378s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.359s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.434s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.335s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.420s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.372s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.354s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.334s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.510s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.345s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.473s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.348s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.323s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.369s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.326s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.678s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.320s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.366s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.408s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.355s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.503s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.338s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.378s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.422s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.343s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.356s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.312s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.338s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.322s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.358s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.368s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.331s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.742s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.328s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.413s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.400s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.414s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.333s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.396s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.918s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.349s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.337s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.319s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.350s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.462s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.353s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.334s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.557s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.344s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.376s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.347s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.395s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.435s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.347s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.431s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.320s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.367s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.507s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.524s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.363s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.353s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.349s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.351s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.315s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.358s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.332s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.341s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.417s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.309s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.335s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.318s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.365s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.369s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.358s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.318s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.386s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.436s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.397s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.413s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.333s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.315s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.324s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.435s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.435s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.416s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.364s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.348s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.542s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.313s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.416s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.413s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.356s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.435s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.341s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.439s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.412s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.412s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.413s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.378s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.376s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.376s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.403s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.312s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.368s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.329s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.357s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.419s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.436s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.364s</td></tr><tr><td>/msg/get_message_by_client_msg_id</td><td>0.372s</td></tr><tr><td>/group/set_group_info_ex</td><td>0.465s</td></tr><tr><td>/group/get_groups_info</td><td>0.499s</td></tr><tr><td>/group/get_groups_info</td><td>0.450s</td></tr><tr><td>/group/get_groups_info</td><td>0.458s</td></tr><tr><td>/group/get_groups_info</td><td>0.456s</td></tr><tr><td>/group/get_groups_info</td><td>0.599s</td></tr><tr><td>/group/set_group_info_ex</td><td>0.534s</td></tr><tr><td>/group/get_groups_info</td><td>0.445s</td></tr><tr><td>/group/get_groups_info</td><td>0.412s</td></tr><tr><td>SDK消息发送 TXT01</td><td>0.562s</td></tr><tr><td>SDK消息发送 IMG01</td><td>0.518s</td></tr><tr><td>SDK消息发送 FILE01</td><td>0.576s</td></tr><tr><td>SDK消息发送 LINK01</td><td>0.574s</td></tr><tr><td>SDK消息发送 RICH01</td><td>0.430s</td></tr><tr><td>SDK消息发送 IMG02</td><td>0.512s</td></tr><tr><td>SDK消息发送 FILE02</td><td>0.467s</td></tr><tr><td>SDK消息发送 LINK02</td><td>0.473s</td></tr><tr><td>SDK消息发送 RICH02</td><td>0.511s</td></tr><tr><td>SDK消息发送 TXT02</td><td>0.460s</td></tr><tr><td>SDK消息发送 FILE03</td><td>0.557s</td></tr><tr><td>SDK消息发送 LINK03</td><td>0.485s</td></tr><tr><td>SDK消息发送 RICH03</td><td>0.429s</td></tr><tr><td>SDK消息发送 TXT03</td><td>0.454s</td></tr><tr><td>SDK消息发送 IMG03</td><td>0.469s</td></tr><tr><td>SDK消息发送 LINK04</td><td>0.475s</td></tr><tr><td>SDK消息发送 RICH04</td><td>0.457s</td></tr><tr><td>SDK消息发送 TXT04</td><td>0.490s</td></tr><tr><td>SDK消息发送 IMG04</td><td>0.484s</td></tr><tr><td>SDK消息发送 FILE04</td><td>0.555s</td></tr><tr><td>SDK消息发送 RICH05</td><td>0.543s</td></tr><tr><td>SDK消息发送 TXT05</td><td>0.492s</td></tr><tr><td>SDK消息发送 IMG05</td><td>0.454s</td></tr><tr><td>SDK消息发送 FILE05</td><td>0.456s</td></tr><tr><td>SDK消息发送 LINK05</td><td>0.443s</td></tr><tr><td>SDK消息发送 IMG06</td><td>0.685s</td></tr><tr><td>SDK消息发送 FILE06</td><td>0.572s</td></tr><tr><td>SDK消息发送 IMG07</td><td>0.474s</td></tr><tr><td>SDK消息发送 FILE07</td><td>0.463s</td></tr><tr><td>SDK消息发送 IMG08</td><td>0.462s</td></tr><tr><td>SDK消息发送 FILE08</td><td>0.552s</td></tr><tr><td>SDK消息发送 IMG09</td><td>0.507s</td></tr><tr><td>SDK消息发送 FILE09</td><td>0.565s</td></tr><tr><td>SDK消息发送 IMG10</td><td>0.573s</td></tr><tr><td>SDK消息发送 FILE10</td><td>0.475s</td></tr><tr><td>SDK消息发送 TXT06</td><td>0.488s</td></tr><tr><td>SDK消息发送 TXT07</td><td>0.619s</td></tr><tr><td>SDK消息发送 TXT08</td><td>0.504s</td></tr><tr><td>SDK消息发送 TXT09</td><td>0.476s</td></tr><tr><td>SDK消息发送 TXT10</td><td>0.460s</td></tr><tr><td>SDK消息发送 TXT11</td><td>0.566s</td></tr><tr><td>SDK消息发送 TXT12</td><td>0.494s</td></tr><tr><td>SDK消息发送 TXT13</td><td>0.569s</td></tr><tr><td>SDK消息发送 TXT14</td><td>0.475s</td></tr><tr><td>SDK消息发送 TXT15</td><td>0.484s</td></tr><tr><td>SDK消息发送 TXT16</td><td>0.477s</td></tr><tr><td>SDK消息发送 TXT17</td><td>0.464s</td></tr><tr><td>SDK消息发送 TXT18</td><td>0.574s</td></tr><tr><td>SDK消息发送 TXT19</td><td>0.459s</td></tr><tr><td>SDK消息发送 TXT20</td><td>0.473s</td></tr><tr><td>SDK消息发送 TXT21</td><td>0.488s</td></tr><tr><td>SDK消息发送 TXT22</td><td>0.487s</td></tr><tr><td>SDK消息发送 TXT23</td><td>0.535s</td></tr><tr><td>SDK消息发送 TXT24</td><td>0.480s</td></tr><tr><td>SDK消息发送 TXT25</td><td>0.544s</td></tr><tr><td>SDK消息发送 TXT26</td><td>0.522s</td></tr><tr><td>SDK消息发送 TXT27</td><td>0.444s</td></tr><tr><td>SDK消息发送 TXT28</td><td>0.471s</td></tr><tr><td>SDK消息发送 TXT29</td><td>0.540s</td></tr><tr><td>SDK消息发送 TXT30</td><td>0.451s</td></tr><tr><td>SDK消息发送 TXT31</td><td>0.467s</td></tr><tr><td>SDK消息发送 TXT32</td><td>0.449s</td></tr><tr><td>SDK消息发送 TXT33</td><td>0.435s</td></tr><tr><td>SDK消息发送 TXT34</td><td>0.447s</td></tr><tr><td>SDK消息发送 TXT35</td><td>0.454s</td></tr><tr><td>SDK消息发送 TXT36</td><td>0.449s</td></tr><tr><td>SDK消息发送 TXT37</td><td>0.467s</td></tr><tr><td>SDK消息发送 TXT38</td><td>0.449s</td></tr><tr><td>SDK消息发送 TXT39</td><td>0.531s</td></tr><tr><td>SDK消息发送 TXT40</td><td>0.498s</td></tr><tr><td>SDK消息发送 TXT41</td><td>0.499s</td></tr><tr><td>SDK消息发送 TXT42</td><td>0.472s</td></tr><tr><td>SDK消息发送 TXT43</td><td>0.490s</td></tr><tr><td>SDK消息发送 TXT44</td><td>0.438s</td></tr><tr><td>SDK消息发送 TXT45</td><td>0.491s</td></tr><tr><td>SDK消息发送 TXT46</td><td>0.455s</td></tr><tr><td>SDK消息发送 TXT47</td><td>0.462s</td></tr><tr><td>SDK消息发送 TXT48</td><td>0.509s</td></tr><tr><td>SDK消息发送 TXT49</td><td>0.527s</td></tr><tr><td>SDK消息发送 TXT50</td><td>0.469s</td></tr><tr><td>SDK消息发送 TXT51</td><td>0.451s</td></tr><tr><td>SDK消息发送 TXT52</td><td>0.458s</td></tr><tr><td>SDK消息发送 TXT53</td><td>0.467s</td></tr><tr><td>SDK消息发送 TXT54</td><td>0.603s</td></tr><tr><td>SDK消息发送 TXT55</td><td>0.462s</td></tr><tr><td>SDK消息发送 TXT56</td><td>0.561s</td></tr><tr><td>SDK消息发送 TXT57</td><td>0.478s</td></tr><tr><td>SDK消息发送 TXT58</td><td>0.446s</td></tr><tr><td>SDK消息发送 TXT59</td><td>0.474s</td></tr><tr><td>SDK消息发送 TXT60</td><td>0.439s</td></tr><tr><td>SDK消息发送 TXT61</td><td>0.482s</td></tr><tr><td>SDK消息发送 TXT62</td><td>0.439s</td></tr><tr><td>SDK消息发送 TXT63</td><td>0.571s</td></tr><tr><td>SDK消息发送 TXT64</td><td>0.471s</td></tr><tr><td>SDK消息发送 TXT65</td><td>0.467s</td></tr><tr><td>SDK消息发送 TXT66</td><td>0.450s</td></tr><tr><td>SDK消息发送 TXT67</td><td>0.455s</td></tr><tr><td>SDK消息发送 TXT68</td><td>0.404s</td></tr><tr><td>SDK消息发送 TXT69</td><td>0.456s</td></tr><tr><td>SDK消息发送 TXT70</td><td>0.456s</td></tr><tr><td>SDK消息发送 TXT71</td><td>0.514s</td></tr><tr><td>SDK消息发送 TXT72</td><td>0.433s</td></tr><tr><td>SDK消息发送 TXT73</td><td>0.556s</td></tr><tr><td>SDK消息发送 TXT74</td><td>0.584s</td></tr><tr><td>SDK消息发送 TXT75</td><td>0.447s</td></tr><tr><td>SDK消息发送 TXT76</td><td>0.435s</td></tr><tr><td>SDK消息发送 TXT77</td><td>0.408s</td></tr><tr><td>SDK消息发送 TXT78</td><td>0.477s</td></tr><tr><td>SDK消息发送 URL01</td><td>0.564s</td></tr><tr><td>SDK消息发送 LINK11</td><td>0.496s</td></tr><tr><td>SDK消息发送 LINK12</td><td>0.558s</td></tr><tr><td>SDK消息发送 LINK13</td><td>0.470s</td></tr><tr><td>SDK消息发送 LINK14</td><td>0.459s</td></tr><tr><td>SDK消息发送 LINK15</td><td>0.499s</td></tr><tr><td>SDK消息发送 RICH13</td><td>0.572s</td></tr><tr><td>SDK消息发送 RICH14</td><td>0.461s</td></tr><tr><td>SDK消息发送 IMG21</td><td>0.518s</td></tr><tr><td>SDK消息发送 FILE21</td><td>0.455s</td></tr><tr><td>SDK消息发送 LINK21</td><td>0.476s</td></tr><tr><td>SDK消息发送 RICH21</td><td>0.460s</td></tr><tr><td>SDK消息发送 IMG22</td><td>0.470s</td></tr><tr><td>SDK消息发送 FILE22</td><td>0.465s</td></tr><tr><td>SDK消息发送 LINK22</td><td>0.461s</td></tr><tr><td>SDK消息发送 RICH22</td><td>0.456s</td></tr><tr><td>SDK消息发送 FILE23</td><td>0.446s</td></tr><tr><td>SDK消息发送 LINK23</td><td>0.587s</td></tr><tr><td>SDK消息发送 RICH23</td><td>0.426s</td></tr><tr><td>SDK消息发送 IMG23</td><td>0.470s</td></tr><tr><td>SDK消息发送 LINK24</td><td>0.481s</td></tr><tr><td>SDK消息发送 RICH24</td><td>0.472s</td></tr><tr><td>SDK消息发送 IMG24</td><td>0.487s</td></tr><tr><td>SDK消息发送 FILE24</td><td>0.487s</td></tr><tr><td>SDK消息发送 RICH25</td><td>0.483s</td></tr><tr><td>SDK消息发送 IMG25</td><td>0.465s</td></tr><tr><td>SDK消息发送 FILE25</td><td>0.441s</td></tr><tr><td>SDK消息发送 LINK25</td><td>0.452s</td></tr><tr><td>SDK消息发送 TXA21</td><td>0.453s</td></tr><tr><td>SDK消息发送 TXA22</td><td>0.432s</td></tr><tr><td>SDK消息发送 TXA23</td><td>0.614s</td></tr><tr><td>SDK消息发送 TXA24</td><td>0.569s</td></tr><tr><td>SDK消息发送 TXA25</td><td>0.491s</td></tr><tr><td>SDK消息发送 SCROLL001</td><td>0.508s</td></tr><tr><td>SDK消息发送 SCROLL002</td><td>0.495s</td></tr><tr><td>SDK消息发送 SCROLL003</td><td>0.451s</td></tr><tr><td>SDK消息发送 SCROLL004</td><td>0.507s</td></tr><tr><td>SDK消息发送 SCROLL005</td><td>0.477s</td></tr><tr><td>SDK消息发送 SCROLL006</td><td>0.541s</td></tr><tr><td>SDK消息发送 SCROLL007</td><td>0.453s</td></tr><tr><td>SDK消息发送 SCROLL008</td><td>0.462s</td></tr><tr><td>SDK消息发送 SCROLL009</td><td>0.518s</td></tr><tr><td>SDK消息发送 SCROLL010</td><td>0.529s</td></tr><tr><td>SDK消息发送 SCROLL011</td><td>0.621s</td></tr><tr><td>SDK消息发送 SCROLL012</td><td>0.457s</td></tr><tr><td>SDK消息发送 SCROLL013</td><td>0.476s</td></tr><tr><td>SDK消息发送 SCROLL014</td><td>0.574s</td></tr><tr><td>SDK消息发送 SCROLL015</td><td>0.445s</td></tr><tr><td>SDK消息发送 SCROLL016</td><td>0.487s</td></tr><tr><td>SDK消息发送 SCROLL017</td><td>0.425s</td></tr><tr><td>SDK消息发送 SCROLL018</td><td>0.532s</td></tr><tr><td>SDK消息发送 SCROLL019</td><td>0.455s</td></tr><tr><td>SDK消息发送 SCROLL020</td><td>0.446s</td></tr><tr><td>SDK消息发送 SCROLL021</td><td>0.538s</td></tr><tr><td>SDK消息发送 SCROLL022</td><td>0.456s</td></tr><tr><td>SDK消息发送 SCROLL023</td><td>0.465s</td></tr><tr><td>SDK消息发送 SCROLL024</td><td>0.459s</td></tr><tr><td>SDK消息发送 SCROLL025</td><td>0.442s</td></tr><tr><td>SDK消息发送 SCROLL026</td><td>0.449s</td></tr><tr><td>SDK消息发送 SCROLL027</td><td>0.548s</td></tr><tr><td>SDK消息发送 SCROLL028</td><td>0.528s</td></tr><tr><td>SDK消息发送 SCROLL029</td><td>0.453s</td></tr><tr><td>SDK消息发送 SCROLL030</td><td>0.443s</td></tr><tr><td>SDK消息发送 SCROLL031</td><td>0.467s</td></tr><tr><td>SDK消息发送 SCROLL032</td><td>0.537s</td></tr><tr><td>SDK消息发送 SCROLL033</td><td>0.499s</td></tr><tr><td>SDK消息发送 SCROLL034</td><td>0.470s</td></tr><tr><td>SDK消息发送 SCROLL035</td><td>0.558s</td></tr><tr><td>SDK消息发送 SCROLL036</td><td>0.500s</td></tr><tr><td>SDK消息发送 SCROLL037</td><td>0.562s</td></tr><tr><td>SDK消息发送 SCROLL038</td><td>0.598s</td></tr><tr><td>SDK消息发送 SCROLL039</td><td>0.455s</td></tr><tr><td>SDK消息发送 SCROLL040</td><td>0.533s</td></tr><tr><td>SDK消息发送 SCROLL041</td><td>0.570s</td></tr><tr><td>SDK消息发送 SCROLL042</td><td>0.527s</td></tr><tr><td>SDK消息发送 SCROLL043</td><td>0.465s</td></tr><tr><td>SDK消息发送 SCROLL044</td><td>0.600s</td></tr><tr><td>SDK消息发送 SCROLL045</td><td>0.544s</td></tr><tr><td>SDK消息发送 SCROLL046</td><td>0.518s</td></tr><tr><td>SDK消息发送 SCROLL047</td><td>0.502s</td></tr><tr><td>SDK消息发送 SCROLL048</td><td>0.559s</td></tr><tr><td>SDK消息发送 SCROLL049</td><td>0.445s</td></tr><tr><td>SDK消息发送 SCROLL050</td><td>0.525s</td></tr><tr><td>SDK消息发送 SCROLL051</td><td>0.505s</td></tr><tr><td>SDK消息发送 SCROLL052</td><td>0.442s</td></tr><tr><td>SDK消息发送 SCROLL053</td><td>0.442s</td></tr><tr><td>SDK消息发送 SCROLL054</td><td>0.513s</td></tr><tr><td>SDK消息发送 SCROLL055</td><td>0.542s</td></tr><tr><td>SDK消息发送 SCROLL056</td><td>0.446s</td></tr><tr><td>SDK消息发送 SCROLL057</td><td>0.470s</td></tr><tr><td>SDK消息发送 SCROLL058</td><td>0.470s</td></tr><tr><td>SDK消息发送 SCROLL059</td><td>0.405s</td></tr><tr><td>SDK消息发送 SCROLL060</td><td>0.525s</td></tr><tr><td>SDK消息发送 SCROLL061</td><td>0.539s</td></tr><tr><td>SDK消息发送 SCROLL062</td><td>0.617s</td></tr><tr><td>SDK消息发送 SCROLL063</td><td>0.538s</td></tr><tr><td>SDK消息发送 SCROLL064</td><td>0.538s</td></tr><tr><td>SDK消息发送 SCROLL065</td><td>0.501s</td></tr><tr><td>SDK消息发送 SCROLL066</td><td>0.516s</td></tr><tr><td>SDK消息发送 SCROLL067</td><td>0.569s</td></tr><tr><td>SDK消息发送 SCROLL068</td><td>0.472s</td></tr><tr><td>SDK消息发送 SCROLL069</td><td>0.465s</td></tr><tr><td>SDK消息发送 SCROLL070</td><td>0.516s</td></tr><tr><td>SDK消息发送 SCROLL071</td><td>0.520s</td></tr><tr><td>SDK消息发送 SCROLL072</td><td>0.486s</td></tr><tr><td>SDK消息发送 SCROLL073</td><td>0.467s</td></tr><tr><td>SDK消息发送 SCROLL074</td><td>0.450s</td></tr><tr><td>SDK消息发送 SCROLL075</td><td>0.426s</td></tr><tr><td>SDK消息发送 SCROLL076</td><td>0.414s</td></tr><tr><td>SDK消息发送 SCROLL077</td><td>0.489s</td></tr><tr><td>SDK消息发送 SCROLL078</td><td>0.459s</td></tr><tr><td>SDK消息发送 SCROLL079</td><td>0.430s</td></tr><tr><td>SDK消息发送 SCROLL080</td><td>0.630s</td></tr><tr><td>获取上传凭证 交付流程说明_01.png</td><td>未采集</td></tr><tr><td>上传文件字节 交付流程说明_01.png</td><td>未采集</td></tr><tr><td>确认上传 交付流程说明_01.png</td><td>未采集</td></tr><tr><td>获取上传凭证 合同协调纪要_01.txt</td><td>未采集</td></tr><tr><td>上传文件字节 合同协调纪要_01.txt</td><td>未采集</td></tr><tr><td>确认上传 合同协调纪要_01.txt</td><td>未采集</td></tr><tr><td>获取上传凭证 交付流程说明_02.png</td><td>未采集</td></tr><tr><td>上传文件字节 交付流程说明_02.png</td><td>未采集</td></tr><tr><td>确认上传 交付流程说明_02.png</td><td>未采集</td></tr><tr><td>获取上传凭证 合同协调纪要_02.txt</td><td>未采集</td></tr><tr><td>上传文件字节 合同协调纪要_02.txt</td><td>未采集</td></tr><tr><td>确认上传 合同协调纪要_02.txt</td><td>未采集</td></tr><tr><td>获取上传凭证 交付流程说明_03.png</td><td>未采集</td></tr><tr><td>上传文件字节 交付流程说明_03.png</td><td>未采集</td></tr><tr><td>确认上传 交付流程说明_03.png</td><td>未采集</td></tr><tr><td>获取上传凭证 合同协调纪要_03.txt</td><td>未采集</td></tr><tr><td>上传文件字节 合同协调纪要_03.txt</td><td>未采集</td></tr><tr><td>确认上传 合同协调纪要_03.txt</td><td>未采集</td></tr><tr><td>获取上传凭证 交付流程说明_04.png</td><td>未采集</td></tr><tr><td>上传文件字节 交付流程说明_04.png</td><td>未采集</td></tr><tr><td>确认上传 交付流程说明_04.png</td><td>未采集</td></tr><tr><td>获取上传凭证 合同协调纪要_04.txt</td><td>未采集</td></tr><tr><td>上传文件字节 合同协调纪要_04.txt</td><td>未采集</td></tr><tr><td>确认上传 合同协调纪要_04.txt</td><td>未采集</td></tr><tr><td>获取上传凭证 交付流程说明_05.png</td><td>未采集</td></tr><tr><td>上传文件字节 交付流程说明_05.png</td><td>未采集</td></tr><tr><td>确认上传 交付流程说明_05.png</td><td>未采集</td></tr><tr><td>获取上传凭证 合同协调纪要_05.txt</td><td>未采集</td></tr><tr><td>上传文件字节 合同协调纪要_05.txt</td><td>未采集</td></tr><tr><td>确认上传 合同协调纪要_05.txt</td><td>未采集</td></tr><tr><td>获取上传凭证 交付流程说明_06.png</td><td>未采集</td></tr><tr><td>上传文件字节 交付流程说明_06.png</td><td>未采集</td></tr><tr><td>确认上传 交付流程说明_06.png</td><td>未采集</td></tr><tr><td>获取上传凭证 合同协调纪要_06.txt</td><td>未采集</td></tr><tr><td>上传文件字节 合同协调纪要_06.txt</td><td>未采集</td></tr><tr><td>确认上传 合同协调纪要_06.txt</td><td>未采集</td></tr><tr><td>获取上传凭证 交付流程说明_07.png</td><td>未采集</td></tr><tr><td>上传文件字节 交付流程说明_07.png</td><td>未采集</td></tr><tr><td>确认上传 交付流程说明_07.png</td><td>未采集</td></tr><tr><td>获取上传凭证 合同协调纪要_07.txt</td><td>未采集</td></tr><tr><td>上传文件字节 合同协调纪要_07.txt</td><td>未采集</td></tr><tr><td>确认上传 合同协调纪要_07.txt</td><td>未采集</td></tr><tr><td>获取上传凭证 交付流程说明_08.png</td><td>未采集</td></tr><tr><td>上传文件字节 交付流程说明_08.png</td><td>未采集</td></tr><tr><td>确认上传 交付流程说明_08.png</td><td>未采集</td></tr><tr><td>获取上传凭证 合同协调纪要_08.txt</td><td>未采集</td></tr><tr><td>上传文件字节 合同协调纪要_08.txt</td><td>未采集</td></tr><tr><td>确认上传 合同协调纪要_08.txt</td><td>未采集</td></tr><tr><td>获取上传凭证 交付流程说明_09.png</td><td>未采集</td></tr><tr><td>上传文件字节 交付流程说明_09.png</td><td>未采集</td></tr><tr><td>确认上传 交付流程说明_09.png</td><td>未采集</td></tr><tr><td>获取上传凭证 合同协调纪要_09.txt</td><td>未采集</td></tr><tr><td>上传文件字节 合同协调纪要_09.txt</td><td>未采集</td></tr><tr><td>确认上传 合同协调纪要_09.txt</td><td>未采集</td></tr><tr><td>获取上传凭证 交付流程说明_10.png</td><td>未采集</td></tr><tr><td>上传文件字节 交付流程说明_10.png</td><td>未采集</td></tr><tr><td>确认上传 交付流程说明_10.png</td><td>未采集</td></tr><tr><td>获取上传凭证 合同协调纪要_10.txt</td><td>未采集</td></tr><tr><td>上传文件字节 合同协调纪要_10.txt</td><td>未采集</td></tr><tr><td>确认上传 合同协调纪要_10.txt</td><td>未采集</td></tr><tr><td>UI分支：first=text</td><td>未采集</td></tr><tr><td>UI分支：first=image</td><td>未采集</td></tr><tr><td>UI分支：first=file</td><td>未采集</td></tr><tr><td>UI分支：first=link_card</td><td>未采集</td></tr><tr><td>UI分支：first=rich_text</td><td>未采集</td></tr><tr><td>activate_skills</td><td>0.000s</td></tr><tr><td>file_content</td><td>0.000s</td></tr><tr><td>structured_schema</td><td>0.000s</td></tr><tr><td>structured_select</td><td>0.000s</td></tr></tbody></table></details></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>仅最终勾选的源消息被带入，组计数准确；图片缩略、文件名称、链接标题和富文本正文可辨识；删除不丢问题及其他引用，发送后用户消息绑定同一集合，无额外重复提交。</p><p>独立接口响应、检查项与恢复回读已归档，接口过程与耗时见下表。</p><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
-  &quot;expected&quot;: &quot;仅最终勾选的源消息被带入，组计数准确；图片缩略、文件名称、链接标题和富文本正文可辨识；删除不丢问题及其他引用，发送后用户消息绑定同一集合，无额外重复提交。&quot;,
-  &quot;ui_result&quot;: {
-    &quot;case_id&quot;: &quot;AA-UI-FW-MAC-081&quot;,
-    &quot;status&quot;: &quot;fail&quot;,
-    &quot;kind&quot;: &quot;ui_business_fail&quot;,
-    &quot;reason&quot;: &quot;失败，五类混选的引用数量、图片、文件、正文、草稿保留和发送来源正确，但链接卡片标题未在引用预览显示。&quot;,
-    &quot;started_at&quot;: &quot;2026-12-08T06:11:10.603Z&quot;,
-    &quot;completed_at&quot;: &quot;2026-12-08T06:13:24.806Z&quot;,
-    &quot;branches&quot;: [
-      {
-        &quot;case_id&quot;: &quot;AA-UI-FW-MAC-081&quot;,
-        &quot;branch&quot;: &quot;first=text&quot;,
-        &quot;at&quot;: &quot;2026-12-08T06:11:10.603Z&quot;,
-        &quot;selected_source_ids&quot;: [
-          &quot;sg_3428163383:1&quot;,
-          &quot;sg_3428163383:117&quot;,
-          &quot;sg_3428163383:118&quot;,
-          &quot;sg_3428163383:119&quot;,
-          &quot;sg_3428163383:120&quot;
-        ],
-        &quot;quote_count_text&quot;: [
-          &quot;法务协调事项 078：验收材料收到后逐项复核，请采购同步合同签章进展。&quot;,
-          &quot;法务协调事项 001：签章页已经核对，请采购确认数据处理条款，并同步验收材料。\n·5条&quot;
-        ],
-        &quot;preview&quot;: &quot;自动化_Anna2: 法务协调事项 001：签章页已经核对，请采购确认数据处理条款，并同步验收材料。\n自动化_Anna2: \n\n自动化_Anna2: [文件] 合同协调纪要_01.txt\n自动化_Anna2: https://example.com/legal/delivery\n自动化_Anna2: 合同复核进展 1\n• 签章页已核对\n• 交付依赖待确认\n收到👌 Legal复核后同步。\n条款说明 https://example.com/legal/privacy&quot;,
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=8516289a3212539e"><link rel="stylesheet" href="../review/business-view.css?v=8516289a3212539e"><script src="../review/business-view.js?v=8516289a3212539e" defer></script></head><body data-requirement-case="AA-UI-FW-MAC-081"><h2>用例：AA-UI-FW-MAC-081｜文字、图片、文件、链接及富文本混选引用</h2><p><b>原执行时间：</b>2026-12-11T02:41:29.582000+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>未采集</p><p data-current-business-reason>业务判定：失败：混选消息的预览只显示网址，漏掉了原链接卡片的标题“合同交付说明”。最后是否成功发送也还缺少证据。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-UI-FW-MAC-081" data-priority="P0" data-module="多选消息与转发" data-categories="[&quot;数据缺失&quot;]"><div class="failure-head"><div><h3>AA-UI-FW-MAC-081 · 文字、图片、文件、链接及富文本混选引用</h3><p class="muted"><span class="badge test">test</span> · 模块：多选消息与转发 · 场景：文字、图片、文件、链接及富文本混选引用 · 追问人：自动化_Anna2 · P0 · Harness：-</p></div><span class="status fail">失败</span></div><div class="failure-stats"><span>执行耗时 <b>未采集</b></span><span>执行完成率 <b>未观测</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>真实客户端请求响应已采集；UI不要求模型Trace</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">数据缺失</span></div><div class="business-review"><b>业务复评：</b>失败：混选消息的预览只显示网址，漏掉了原链接卡片的标题“合同交付说明”。最后是否成功发送也还缺少证据。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>仅最终勾选的源消息被带入，组计数准确；图片缩略、文件名称、链接标题和富文本正文可辨识；删除不丢问题及其他引用，发送后用户消息绑定同一集合，无额外重复提交。</p><p><b>实际结果：</b>失败：混选消息的预览只显示网址，漏掉了原链接卡片的标题“合同交付说明”。最后是否成功发送也还缺少证据。</p><p><b>缺失或差异：</b>失败：混选消息的预览只显示网址，漏掉了原链接卡片的标题“合同交付说明”。最后是否成功发送也还缺少证据。</p></section><p class="tool-judgment"><b>工具链判断：</b>-</p><section class="failure-turn"><h4>执行未进入有效问答步骤</h4><p><b>问题：</b>文字、图片、文件、链接及富文本混选引用</p><div class="answer-box">未取得回答</div></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td colspan="6">内部 Trace 未采集，暂无 Run、Skill 与模型摘要。</td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td colspan="7">内部 Trace 未采集，无法判断是否调用工具。 工具执行耗时未采集。</td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="ui-execution-evidence" open><summary>UI验证分支与截图</summary><p>失败：混选消息的预览只显示网址，漏掉了原链接卡片的标题“合同交付说明”。最后是否成功发送也还缺少证据。</p><ol><li><p><b>未完成：</b>first=text</p><div class="ui-screenshot-links"><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-db4a6561212380ff0ee364cc/ui-evidence/AA-UI-FW-MAC-081-5fa2cc6256dd.png" data-screenshot-preview aria-haspopup="dialog">查看截图 · first=text</a></div></li><li><p><b>未完成：</b>first=image</p><div class="ui-screenshot-links"><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-db4a6561212380ff0ee364cc/ui-evidence/AA-UI-FW-MAC-081-f6b786caa35b.png" data-screenshot-preview aria-haspopup="dialog">查看截图 · first=image</a></div></li><li><p><b>未完成：</b>first=file</p><div class="ui-screenshot-links"><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-db4a6561212380ff0ee364cc/ui-evidence/AA-UI-FW-MAC-081-9570b052495b.png" data-screenshot-preview aria-haspopup="dialog">查看截图 · first=file</a></div></li><li><p><b>未完成：</b>first=link_card</p><div class="ui-screenshot-links"><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-db4a6561212380ff0ee364cc/ui-evidence/AA-UI-FW-MAC-081-ef57d808126c.png" data-screenshot-preview aria-haspopup="dialog">查看截图 · first=link_card</a></div></li><li><p><b>未完成：</b>first=rich_text</p><div class="ui-screenshot-links"><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-db4a6561212380ff0ee364cc/ui-evidence/AA-UI-FW-MAC-081-e59b1638bebf.png" data-screenshot-preview aria-haspopup="dialog">查看截图 · first=rich_text</a></div></li></ol><details class="ui-recording"><summary>原始帧顺序回放（含真实点击标记，不用于测量实际耗时）</summary><video controls preload="none" src="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-db4a6561212380ff0ee364cc/ui-evidence/AA-UI-FW-MAC-081.mp4" style="display:block;max-width:100%;max-height:70vh;margin:12px auto"></video></details><details><summary>逐次工具调用与核验耗时</summary><table><thead><tr><th>调用</th><th>耗时</th></tr></thead><tbody><tr><td>Mac UI实际交互</td><td>未采集</td></tr></tbody></table></details></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><p>独立接口响应、检查项与恢复回读已归档，接口过程与耗时见下表。</p><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;case_id&quot;: &quot;AA-UI-FW-MAC-081&quot;,
+  &quot;branches&quot;: [
+    {
+      &quot;case_id&quot;: &quot;AA-UI-FW-MAC-081&quot;,
+      &quot;branch&quot;: &quot;first=text&quot;,
+      &quot;at&quot;: &quot;2026-12-11T02:41:29.582Z&quot;,
+      &quot;selected_source_ids&quot;: [
+        &quot;sg_3428163383:1&quot;,
+        &quot;sg_3428163383:2&quot;,
+        &quot;sg_3428163383:3&quot;,
+        &quot;sg_3428163383:4&quot;,
+        &quot;sg_3428163383:5&quot;
+      ],
+      &quot;first_actual_source&quot;: &quot;TXT01&quot;,
+      &quot;quote_text&quot;: &quot;法务协调事项 001：签章页已经核对，请采购确认数据处理条款，并同步验收材料。\n·5条&quot;,
+      &quot;preview&quot;: &quot;自动化_Anna2: 法务协调事项 001：签章页已经核对，请采购确认数据处理条款，并同步验收材料。\n自动化_Anna2: \n\n自动化_Anna2: [文件] 合同协调纪要_01.txt\n自动化_Anna2: https://example.com/legal/delivery\n自动化_Anna2: 合同复核进展 1\n• 签章页已核对\n• 交付依赖待确认\n收到👌 Legal复核后同步。\n条款说明 https://example.com/legal/privacy&quot;,
+      &quot;checks&quot;: {
+        &quot;count&quot;: true,
         &quot;image_thumbnail&quot;: true,
-        &quot;draft_and_other_quote_preserved&quot;: true,
-        &quot;screenshots&quot;: [
-          &quot;081-first-text.png&quot;
-        ],
-        &quot;checks&quot;: {
-          &quot;count&quot;: true,
-          &quot;file_name&quot;: true,
-          &quot;rich_body&quot;: true,
-          &quot;link_title&quot;: false,
-          &quot;link_url&quot;: true
-        },
-        &quot;passed&quot;: false,
-        &quot;reason&quot;: &quot;混合引用数量、图片、文件、正文和删除保留通过；悬浮预览仅显示链接URL，未显示原卡片标题。&quot;
+        &quot;file_name&quot;: true,
+        &quot;rich_body&quot;: true,
+        &quot;link_title&quot;: false,
+        &quot;link_url&quot;: true,
+        &quot;draft_and_other_quote_preserved&quot;: true
       },
-      {
-        &quot;case_id&quot;: &quot;AA-UI-FW-MAC-081&quot;,
-        &quot;branch&quot;: &quot;first=image&quot;,
-        &quot;at&quot;: &quot;2026-12-08T06:11:57.534Z&quot;,
-        &quot;selected_source_ids&quot;: [
-          &quot;sg_3428163383:121&quot;,
-          &quot;sg_3428163383:122&quot;,
-          &quot;sg_3428163383:123&quot;,
-          &quot;sg_3428163383:124&quot;,
-          &quot;sg_3428163383:138&quot;
-        ],
-        &quot;first_actual_source&quot;: &quot;IMG22&quot;,
-        &quot;quote_text&quot;: &quot;[图片]\n·5条&quot;,
-        &quot;preview&quot;: &quot;自动化_Anna2: \n\n自动化_Anna2: [文件] 合同协调纪要_02.txt\n自动化_Anna2: https://example.com/legal/privacy\n自动化_Anna2: 合同复核进展 2\n• 签章页已核对\n• 交付依赖待确认\n收到👌 Legal复核后同步。\n条款说明 https://example.com/legal/privacy\n自动化_Anna2: 法务协调事项 002：签章页已经核对，请采购确认数据处理条款，并同步验收材料。&quot;,
-        &quot;checks&quot;: {
-          &quot;count&quot;: true,
-          &quot;image_thumbnail&quot;: true,
-          &quot;file_name&quot;: true,
-          &quot;rich_body&quot;: true,
-          &quot;link_title&quot;: false,
-          &quot;link_url&quot;: true,
-          &quot;draft_and_other_quote_preserved&quot;: true
-        },
-        &quot;passed&quot;: false,
-        &quot;screenshots&quot;: [
-          &quot;081-first-image.png&quot;
-        ]
+      &quot;passed&quot;: false,
+      &quot;screenshots&quot;: [
+        &quot;081-first-text.png&quot;
+      ]
+    },
+    {
+      &quot;case_id&quot;: &quot;AA-UI-FW-MAC-081&quot;,
+      &quot;branch&quot;: &quot;first=image&quot;,
+      &quot;at&quot;: &quot;2026-12-11T02:41:31.743Z&quot;,
+      &quot;selected_source_ids&quot;: [
+        &quot;sg_3428163383:6&quot;,
+        &quot;sg_3428163383:7&quot;,
+        &quot;sg_3428163383:8&quot;,
+        &quot;sg_3428163383:9&quot;,
+        &quot;sg_3428163383:10&quot;
+      ],
+      &quot;first_actual_source&quot;: &quot;IMG02&quot;,
+      &quot;quote_text&quot;: &quot;[图片]\n·5条&quot;,
+      &quot;preview&quot;: &quot;自动化_Anna2: \n\n自动化_Anna2: [文件] 合同协调纪要_02.txt\n自动化_Anna2: https://example.com/legal/privacy\n自动化_Anna2: 合同复核进展 2\n• 签章页已核对\n• 交付依赖待确认\n收到👌 Legal复核后同步。\n条款说明 https://example.com/legal/privacy\n自动化_Anna2: 法务协调事项 002：签章页已经核对，请采购确认数据处理条款，并同步验收材料。&quot;,
+      &quot;checks&quot;: {
+        &quot;count&quot;: true,
+        &quot;image_thumbnail&quot;: true,
+        &quot;file_name&quot;: true,
+        &quot;rich_body&quot;: true,
+        &quot;link_title&quot;: false,
+        &quot;link_url&quot;: true,
+        &quot;draft_and_other_quote_preserved&quot;: true
       },
-      {
-        &quot;case_id&quot;: &quot;AA-UI-FW-MAC-081&quot;,
-        &quot;branch&quot;: &quot;first=file&quot;,
-        &quot;at&quot;: &quot;2026-12-08T06:11:59.673Z&quot;,
-        &quot;selected_source_ids&quot;: [
-          &quot;sg_3428163383:125&quot;,
-          &quot;sg_3428163383:126&quot;,
-          &quot;sg_3428163383:127&quot;,
-          &quot;sg_3428163383:128&quot;,
-          &quot;sg_3428163383:139&quot;
-        ],
-        &quot;first_actual_source&quot;: &quot;FILE23&quot;,
-        &quot;quote_text&quot;: &quot;[文件] 合同协调纪要_03.txt\n·5条&quot;,
-        &quot;preview&quot;: &quot;自动化_Anna2: [文件] 合同协调纪要_03.txt\n自动化_Anna2: https://example.com/legal/delivery\n自动化_Anna2: 合同复核进展 3\n• 签章页已核对\n• 交付依赖待确认\n收到👌 Legal复核后同步。\n条款说明 https://example.com/legal/privacy\n自动化_Anna2: \n\n自动化_Anna2: 法务协调事项 003：签章页已经核对，请采购确认数据处理条款，并同步验收材料。&quot;,
-        &quot;checks&quot;: {
-          &quot;count&quot;: true,
-          &quot;image_thumbnail&quot;: true,
-          &quot;file_name&quot;: true,
-          &quot;rich_body&quot;: true,
-          &quot;link_title&quot;: false,
-          &quot;link_url&quot;: true,
-          &quot;draft_and_other_quote_preserved&quot;: true
-        },
-        &quot;passed&quot;: false,
-        &quot;screenshots&quot;: [
-          &quot;081-first-file.png&quot;
-        ]
+      &quot;passed&quot;: false,
+      &quot;screenshots&quot;: [
+        &quot;081-first-image.png&quot;
+      ]
+    },
+    {
+      &quot;case_id&quot;: &quot;AA-UI-FW-MAC-081&quot;,
+      &quot;branch&quot;: &quot;first=file&quot;,
+      &quot;at&quot;: &quot;2026-12-11T02:41:34.138Z&quot;,
+      &quot;selected_source_ids&quot;: [
+        &quot;sg_3428163383:11&quot;,
+        &quot;sg_3428163383:12&quot;,
+        &quot;sg_3428163383:13&quot;,
+        &quot;sg_3428163383:14&quot;,
+        &quot;sg_3428163383:15&quot;
+      ],
+      &quot;first_actual_source&quot;: &quot;FILE03&quot;,
+      &quot;quote_text&quot;: &quot;[文件] 合同协调纪要_03.txt\n·5条&quot;,
+      &quot;preview&quot;: &quot;自动化_Anna2: [文件] 合同协调纪要_03.txt\n自动化_Anna2: https://example.com/legal/delivery\n自动化_Anna2: 合同复核进展 3\n• 签章页已核对\n• 交付依赖待确认\n收到👌 Legal复核后同步。\n条款说明 https://example.com/legal/privacy\n自动化_Anna2: 法务协调事项 003：签章页已经核对，请采购确认数据处理条款，并同步验收材料。\n自动化_Anna2: &quot;,
+      &quot;checks&quot;: {
+        &quot;count&quot;: true,
+        &quot;image_thumbnail&quot;: true,
+        &quot;file_name&quot;: true,
+        &quot;rich_body&quot;: true,
+        &quot;link_title&quot;: false,
+        &quot;link_url&quot;: true,
+        &quot;draft_and_other_quote_preserved&quot;: true
       },
-      {
-        &quot;case_id&quot;: &quot;AA-UI-FW-MAC-081&quot;,
-        &quot;branch&quot;: &quot;first=link_card&quot;,
-        &quot;at&quot;: &quot;2026-12-08T06:12:13.020Z&quot;,
-        &quot;selected_source_ids&quot;: [
-          &quot;sg_3428163383:129&quot;,
-          &quot;sg_3428163383:130&quot;,
-          &quot;sg_3428163383:131&quot;,
-          &quot;sg_3428163383:132&quot;,
-          &quot;sg_3428163383:140&quot;
-        ],
-        &quot;first_actual_source&quot;: &quot;LINK24&quot;,
-        &quot;quote_text&quot;: &quot;https://example.com/legal/privacy\n·5条&quot;,
-        &quot;preview&quot;: &quot;自动化_Anna2: https://example.com/legal/privacy\n自动化_Anna2: 合同复核进展 4\n• 签章页已核对\n• 交付依赖待确认\n收到👌 Legal复核后同步。\n条款说明 https://example.com/legal/privacy\n自动化_Anna2: \n\n自动化_Anna2: [文件] 合同协调纪要_04.txt\n自动化_Anna2: 法务协调事项 004：签章页已经核对，请采购确认数据处理条款，并同步验收材料。&quot;,
-        &quot;checks&quot;: {
-          &quot;count&quot;: true,
-          &quot;image_thumbnail&quot;: true,
-          &quot;file_name&quot;: true,
-          &quot;rich_body&quot;: true,
-          &quot;link_title&quot;: false,
-          &quot;link_url&quot;: true,
-          &quot;draft_and_other_quote_preserved&quot;: true
-        },
-        &quot;passed&quot;: false,
-        &quot;screenshots&quot;: [
-          &quot;081-first-link_card.png&quot;
-        ]
+      &quot;passed&quot;: false,
+      &quot;screenshots&quot;: [
+        &quot;081-first-file.png&quot;
+      ]
+    },
+    {
+      &quot;case_id&quot;: &quot;AA-UI-FW-MAC-081&quot;,
+      &quot;branch&quot;: &quot;first=link_card&quot;,
+      &quot;at&quot;: &quot;2026-12-11T02:41:36.637Z&quot;,
+      &quot;selected_source_ids&quot;: [
+        &quot;sg_3428163383:16&quot;,
+        &quot;sg_3428163383:17&quot;,
+        &quot;sg_3428163383:18&quot;,
+        &quot;sg_3428163383:19&quot;,
+        &quot;sg_3428163383:20&quot;
+      ],
+      &quot;first_actual_source&quot;: &quot;LINK04&quot;,
+      &quot;quote_text&quot;: &quot;https://example.com/legal/privacy\n·5条&quot;,
+      &quot;preview&quot;: &quot;自动化_Anna2: https://example.com/legal/privacy\n自动化_Anna2: 合同复核进展 4\n• 签章页已核对\n• 交付依赖待确认\n收到👌 Legal复核后同步。\n条款说明 https://example.com/legal/privacy\n自动化_Anna2: 法务协调事项 004：签章页已经核对，请采购确认数据处理条款，并同步验收材料。\n自动化_Anna2: \n\n自动化_Anna2: [文件] 合同协调纪要_04.txt&quot;,
+      &quot;checks&quot;: {
+        &quot;count&quot;: true,
+        &quot;image_thumbnail&quot;: true,
+        &quot;file_name&quot;: true,
+        &quot;rich_body&quot;: true,
+        &quot;link_title&quot;: false,
+        &quot;link_url&quot;: true,
+        &quot;draft_and_other_quote_preserved&quot;: true
       },
-      {
-        &quot;case_id&quot;: &quot;AA-UI-FW-MAC-081&quot;,
-        &quot;branch&quot;: &quot;first=rich_text&quot;,
-        &quot;at&quot;: &quot;2026-12-08T06:13:24.806Z&quot;,
-        &quot;selected_source_ids&quot;: [
-          &quot;sg_3428163383:133&quot;,
-          &quot;sg_3428163383:134&quot;,
-          &quot;sg_3428163383:135&quot;,
-          &quot;sg_3428163383:136&quot;,
-          &quot;sg_3428163383:141&quot;
-        ],
-        &quot;first_actual_source&quot;: &quot;RICH25&quot;,
-        &quot;quote_text&quot;: &quot;合同复核进展 5 • 签章页已核对 • 交付依赖待确认 收到👌 Legal复核后同步。 条款说明 https://example.com/legal/privacy\n·5条&quot;,
-        &quot;preview&quot;: &quot;自动化_Anna2: 合同复核进展 5\n• 签章页已核对\n• 交付依赖待确认\n收到👌 Legal复核后同步。\n条款说明 https://example.com/legal/privacy\n自动化_Anna2: \n\n自动化_Anna2: [文件] 合同协调纪要_05.txt\n自动化_Anna2: https://example.com/legal/delivery\n自动化_Anna2: 法务协调事项 005：签章页已经核对，请采购确认数据处理条款，并同步验收材料。&quot;,
-        &quot;checks&quot;: {
-          &quot;count&quot;: true,
-          &quot;image_thumbnail&quot;: true,
-          &quot;file_name&quot;: true,
-          &quot;rich_body&quot;: true,
-          &quot;link_title&quot;: false,
-          &quot;link_url&quot;: true,
-          &quot;draft_and_other_quote_preserved&quot;: true
+      &quot;passed&quot;: false,
+      &quot;screenshots&quot;: [
+        &quot;081-first-link_card.png&quot;
+      ]
+    },
+    {
+      &quot;case_id&quot;: &quot;AA-UI-FW-MAC-081&quot;,
+      &quot;branch&quot;: &quot;first=rich_text&quot;,
+      &quot;at&quot;: &quot;2026-12-11T02:41:38.870Z&quot;,
+      &quot;selected_source_ids&quot;: [
+        &quot;sg_3428163383:21&quot;,
+        &quot;sg_3428163383:22&quot;,
+        &quot;sg_3428163383:23&quot;,
+        &quot;sg_3428163383:24&quot;,
+        &quot;sg_3428163383:25&quot;
+      ],
+      &quot;first_actual_source&quot;: &quot;RICH05&quot;,
+      &quot;quote_text&quot;: &quot;合同复核进展 5 • 签章页已核对 • 交付依赖待确认 收到👌 Legal复核后同步。 条款说明 https://example.com/legal/privacy\n·5条&quot;,
+      &quot;preview&quot;: &quot;自动化_Anna2: 合同复核进展 5\n• 签章页已核对\n• 交付依赖待确认\n收到👌 Legal复核后同步。\n条款说明 https://example.com/legal/privacy\n自动化_Anna2: 法务协调事项 005：签章页已经核对，请采购确认数据处理条款，并同步验收材料。\n自动化_Anna2: \n\n自动化_Anna2: [文件] 合同协调纪要_05.txt\n自动化_Anna2: https://example.com/legal/delivery&quot;,
+      &quot;checks&quot;: {
+        &quot;count&quot;: true,
+        &quot;image_thumbnail&quot;: true,
+        &quot;file_name&quot;: true,
+        &quot;rich_body&quot;: true,
+        &quot;link_title&quot;: false,
+        &quot;link_url&quot;: true,
+        &quot;draft_and_other_quote_preserved&quot;: true
+      },
+      &quot;passed&quot;: false,
+      &quot;screenshots&quot;: [
+        &quot;081-first-rich_text.png&quot;
+      ]
+    }
+  ],
+  &quot;authenticated_original_card_sources&quot;: [
+    {
+      &quot;ref&quot;: &quot;LINK01&quot;,
+      &quot;receipt&quot;: {
+        &quot;label&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
         },
-        &quot;passed&quot;: false,
-        &quot;screenshots&quot;: [
-          &quot;081-first-rich_text.png&quot;
-        ]
+        &quot;request_id&quot;: &quot;4293ca08-5b56-4408-bba4-9451eb583777&quot;,
+        &quot;service&quot;: &quot;im&quot;,
+        &quot;path&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
+        &quot;started_at&quot;: &quot;2026-12-11T03:21:47.279583+00:00&quot;,
+        &quot;completed_at&quot;: &quot;2026-12-11T03:21:47.601766+00:00&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;write&quot;: false,
+        &quot;payload&quot;: {
+          &quot;conversationID&quot;: &quot;sg_3428163383&quot;,
+          &quot;clientMsgID&quot;: &quot;b1984f82-f2c7-4da8-ac51-ec722432094c&quot;
+        },
+        &quot;status_code&quot;: 200,
+        &quot;ok&quot;: true,
+        &quot;duration_ms&quot;: 322,
+        &quot;response&quot;: {
+          &quot;errCode&quot;: 0,
+          &quot;errMsg&quot;: &quot;&quot;,
+          &quot;errDlt&quot;: &quot;&quot;,
+          &quot;data&quot;: {
+            &quot;msgData&quot;: {
+              &quot;sendID&quot;: &quot;ouvglith8aaa0g&quot;,
+              &quot;recvID&quot;: &quot;3428163383&quot;,
+              &quot;groupID&quot;: &quot;3428163383&quot;,
+              &quot;clientMsgID&quot;: &quot;b1984f82-f2c7-4da8-ac51-ec722432094c&quot;,
+              &quot;serverMsgID&quot;: &quot;0be0bff94ac232abdb03c203bab2248d&quot;,
+              &quot;senderPlatformID&quot;: 1,
+              &quot;senderNickname&quot;: &quot;自动化_Anna2&quot;,
+              &quot;sessionType&quot;: 3,
+              &quot;msgFrom&quot;: 100,
+              &quot;contentType&quot;: 125,
+              &quot;content&quot;: &quot;eyJvcmlnaW5hbFRleHQiOiJodHRwczovL2V4YW1wbGUuY29tL2xlZ2FsL2RlbGl2ZXJ5IiwibGluayI6eyJ1cmwiOiJodHRwczovL2V4YW1wbGUuY29tL2xlZ2FsL2RlbGl2ZXJ5IiwidGl0bGUiOiLlkIjlkIzkuqTku5jor7TmmI4iLCJkZXNjcmlwdGlvbiI6IuetvueroOS4juaVsOaNruadoeasvuWNj+iwg+S6i+mhuSAxIn19&quot;,
+              &quot;seq&quot;: 4,
+              &quot;sendTime&quot;: 1796709880083,
+              &quot;createTime&quot;: 1796709879612,
+              &quot;attachedInfo&quot;: &quot;{\&quot;isReadV2\&quot;: false}&quot;
+            }
+          }
+        }
+      },
+      &quot;original_creation_ack&quot;: {
+        &quot;clientMsgID&quot;: &quot;b1984f82-f2c7-4da8-ac51-ec722432094c&quot;,
+        &quot;operationID&quot;: &quot;943336d2-3fb9-49af-aee3-a9b38306628a&quot;,
+        &quot;duration_ms&quot;: 574,
+        &quot;sent&quot;: true,
+        &quot;ok&quot;: true,
+        &quot;status&quot;: &quot;acknowledged&quot;,
+        &quot;serverMsgID&quot;: &quot;0be0bff94ac232abdb03c203bab2248d&quot;,
+        &quot;sendTime&quot;: 1796709880083
+      },
+      &quot;original_card&quot;: {
+        &quot;originalText&quot;: &quot;https://example.com/legal/delivery&quot;,
+        &quot;link&quot;: {
+          &quot;url&quot;: &quot;https://example.com/legal/delivery&quot;,
+          &quot;title&quot;: &quot;合同交付说明&quot;,
+          &quot;description&quot;: &quot;签章与数据条款协调事项 1&quot;
+        }
       }
-    ],
-    &quot;session_ids&quot;: [
-      &quot;cs_0baec8a4-bcf7-4515-a99d-6e4d6dede15f&quot;
-    ],
-    &quot;execution_layer&quot;: &quot;mac_ui&quot;,
-    &quot;platform&quot;: &quot;mac&quot;,
-    &quot;workbook_writeback&quot;: false,
-    &quot;api_business_note&quot;: &quot;AI回答中的图片/文件读取失败单独保留，当前未据此判UI失败，资源解析归属未完成核验。&quot;,
-    &quot;business_streams_dispatched&quot;: 1,
-    &quot;trace_runs&quot;: 1
-  },
-  &quot;actual_request_references&quot;: {
-    &quot;schema&quot;: &quot;agent_report.case_references.v1&quot;,
-    &quot;state&quot;: &quot;collected&quot;,
-    &quot;objects&quot;: [
-      {
-        &quot;kind&quot;: &quot;group&quot;,
-        &quot;id&quot;: &quot;sg_3428163383&quot;,
-        &quot;source&quot;: &quot;request.attachments&quot;
+    },
+    {
+      &quot;ref&quot;: &quot;LINK02&quot;,
+      &quot;receipt&quot;: {
+        &quot;label&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;request_id&quot;: &quot;182b65e9-04b8-4357-b84b-1d28638d9a30&quot;,
+        &quot;service&quot;: &quot;im&quot;,
+        &quot;path&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
+        &quot;started_at&quot;: &quot;2026-12-11T03:21:47.603496+00:00&quot;,
+        &quot;completed_at&quot;: &quot;2026-12-11T03:21:47.945045+00:00&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;write&quot;: false,
+        &quot;payload&quot;: {
+          &quot;conversationID&quot;: &quot;sg_3428163383&quot;,
+          &quot;clientMsgID&quot;: &quot;7a419f30-8bb0-41c9-bd85-ed1841bc45e7&quot;
+        },
+        &quot;status_code&quot;: 200,
+        &quot;ok&quot;: true,
+        &quot;duration_ms&quot;: 342,
+        &quot;response&quot;: {
+          &quot;errCode&quot;: 0,
+          &quot;errMsg&quot;: &quot;&quot;,
+          &quot;errDlt&quot;: &quot;&quot;,
+          &quot;data&quot;: {
+            &quot;msgData&quot;: {
+              &quot;sendID&quot;: &quot;ouvglith8aaa0g&quot;,
+              &quot;recvID&quot;: &quot;3428163383&quot;,
+              &quot;groupID&quot;: &quot;3428163383&quot;,
+              &quot;clientMsgID&quot;: &quot;7a419f30-8bb0-41c9-bd85-ed1841bc45e7&quot;,
+              &quot;serverMsgID&quot;: &quot;ef7be8ebade57477750aac9d08f06b5b&quot;,
+              &quot;senderPlatformID&quot;: 1,
+              &quot;senderNickname&quot;: &quot;自动化_Anna2&quot;,
+              &quot;sessionType&quot;: 3,
+              &quot;msgFrom&quot;: 100,
+              &quot;contentType&quot;: 125,
+              &quot;content&quot;: &quot;eyJvcmlnaW5hbFRleHQiOiJodHRwczovL2V4YW1wbGUuY29tL2xlZ2FsL3ByaXZhY3kiLCJsaW5rIjp7InVybCI6Imh0dHBzOi8vZXhhbXBsZS5jb20vbGVnYWwvcHJpdmFjeSIsInRpdGxlIjoi5ZCI5ZCM5Lqk5LuY6K+05piOIiwiZGVzY3JpcHRpb24iOiLnrb7nq6DkuI7mlbDmja7mnaHmrL7ljY/osIPkuovpobkgMiJ9fQ==&quot;,
+              &quot;seq&quot;: 8,
+              &quot;sendTime&quot;: 1796709884098,
+              &quot;createTime&quot;: 1796709883647,
+              &quot;attachedInfo&quot;: &quot;{\&quot;isReadV2\&quot;: false}&quot;
+            }
+          }
+        }
+      },
+      &quot;original_creation_ack&quot;: {
+        &quot;clientMsgID&quot;: &quot;7a419f30-8bb0-41c9-bd85-ed1841bc45e7&quot;,
+        &quot;operationID&quot;: &quot;1461130d-ba8b-4a3d-8798-202f9d31938d&quot;,
+        &quot;duration_ms&quot;: 473,
+        &quot;sent&quot;: true,
+        &quot;ok&quot;: true,
+        &quot;status&quot;: &quot;acknowledged&quot;,
+        &quot;serverMsgID&quot;: &quot;ef7be8ebade57477750aac9d08f06b5b&quot;,
+        &quot;sendTime&quot;: 1796709884098
+      },
+      &quot;original_card&quot;: {
+        &quot;originalText&quot;: &quot;https://example.com/legal/privacy&quot;,
+        &quot;link&quot;: {
+          &quot;url&quot;: &quot;https://example.com/legal/privacy&quot;,
+          &quot;title&quot;: &quot;合同交付说明&quot;,
+          &quot;description&quot;: &quot;签章与数据条款协调事项 2&quot;
+        }
       }
-    ],
-    &quot;verified_turns&quot;: 1,
-    &quot;total_turns&quot;: 1,
-    &quot;session_ids&quot;: [
-      &quot;cs_0baec8a4-bcf7-4515-a99d-6e4d6dede15f&quot;
-    ],
-    &quot;executed_at&quot;: &quot;2026-12-08T06:13:36.556Z&quot;,
-    &quot;source&quot;: &quot;实际UI业务请求附件；纯UI预览未发送请求时不从夹具推导引用对象。&quot;
-  },
-  &quot;source_protocol_baseline&quot;: &quot;117为原生高级文本；106包含真实提及；125原生链接卡片仅status=2展示标题。加粗mark按当前序列化基线记录，不把未支持格式自行判为产品失败。&quot;,
-  &quot;business_media_observation&quot;: &quot;AI回答中的图片/文件读取失败单独保留，当前未据此判UI失败，资源解析归属未完成核验。&quot;,
-  &quot;reasoning_effort&quot;: &quot;原生UI未提供可验证max控制；远端推理强度未核验。&quot;,
-  &quot;cleanup&quot;: &quot;群读取开关已恢复0并由原账号认证回读；窗口恢复1373×963，位置保持C271D (2)。&quot;
-}</pre></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-08/1500-1600/review-4960fa655a37b4754b466cc8/?view=cases#failure-test-AA-UI-FW-MAC-081" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>同环境有AI权限的评测账号与本轮隔离群；认证核对租户、成员、源消息、媒体上传完成及读取权限。实际发送问题前新建并核验空会话及本次实体/附件绑定。</p><p><b>步骤：</b>分别以文字、图片、文件、链接卡片、富文本为集合首条构造小规模混合集合；从真实多选入口勾选后点问AI，检查整组缩略和悬浮预览；与已有问题及引用并存，删除组后重选并发送一次。</p><p><b>预期结果：</b>仅最终勾选的源消息被带入，组计数准确；图片缩略、文件名称、链接标题和富文本正文可辨识；删除不丢问题及其他引用，发送后用户消息绑定同一集合，无额外重复提交。</p></details></body></html>
+    },
+    {
+      &quot;ref&quot;: &quot;LINK03&quot;,
+      &quot;receipt&quot;: {
+        &quot;label&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;request_id&quot;: &quot;3c624d34-7da2-42b7-87f3-daa326010a7b&quot;,
+        &quot;service&quot;: &quot;im&quot;,
+        &quot;path&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
+        &quot;started_at&quot;: &quot;2026-12-11T03:21:47.946394+00:00&quot;,
+        &quot;completed_at&quot;: &quot;2026-12-11T03:21:48.314546+00:00&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;write&quot;: false,
+        &quot;payload&quot;: {
+          &quot;conversationID&quot;: &quot;sg_3428163383&quot;,
+          &quot;clientMsgID&quot;: &quot;45571455-f089-4f65-9a4d-8be9b133077c&quot;
+        },
+        &quot;status_code&quot;: 200,
+        &quot;ok&quot;: true,
+        &quot;duration_ms&quot;: 368,
+        &quot;response&quot;: {
+          &quot;errCode&quot;: 0,
+          &quot;errMsg&quot;: &quot;&quot;,
+          &quot;errDlt&quot;: &quot;&quot;,
+          &quot;data&quot;: {
+            &quot;msgData&quot;: {
+              &quot;sendID&quot;: &quot;ouvglith8aaa0g&quot;,
+              &quot;recvID&quot;: &quot;3428163383&quot;,
+              &quot;groupID&quot;: &quot;3428163383&quot;,
+              &quot;clientMsgID&quot;: &quot;45571455-f089-4f65-9a4d-8be9b133077c&quot;,
+              &quot;serverMsgID&quot;: &quot;02ae5ab5231ca028a8f9e2c6bc9875e7&quot;,
+              &quot;senderPlatformID&quot;: 1,
+              &quot;senderNickname&quot;: &quot;自动化_Anna2&quot;,
+              &quot;sessionType&quot;: 3,
+              &quot;msgFrom&quot;: 100,
+              &quot;contentType&quot;: 125,
+              &quot;content&quot;: &quot;eyJvcmlnaW5hbFRleHQiOiJodHRwczovL2V4YW1wbGUuY29tL2xlZ2FsL2RlbGl2ZXJ5IiwibGluayI6eyJ1cmwiOiJodHRwczovL2V4YW1wbGUuY29tL2xlZ2FsL2RlbGl2ZXJ5IiwidGl0bGUiOiLlkIjlkIzkuqTku5jor7TmmI4iLCJkZXNjcmlwdGlvbiI6IuetvueroOS4juaVsOaNruadoeasvuWNj+iwg+S6i+mhuSAzIn19&quot;,
+              &quot;seq&quot;: 12,
+              &quot;sendTime&quot;: 1796709888407,
+              &quot;createTime&quot;: 1796709887943,
+              &quot;attachedInfo&quot;: &quot;{\&quot;isReadV2\&quot;: false}&quot;
+            }
+          }
+        }
+      },
+      &quot;original_creation_ack&quot;: {
+        &quot;clientMsgID&quot;: &quot;45571455-f089-4f65-9a4d-8be9b133077c&quot;,
+        &quot;operationID&quot;: &quot;c0de7cae-30b8-496c-a4f5-f5bc198f9c0c&quot;,
+        &quot;duration_ms&quot;: 485,
+        &quot;sent&quot;: true,
+        &quot;ok&quot;: true,
+        &quot;status&quot;: &quot;acknowledged&quot;,
+        &quot;serverMsgID&quot;: &quot;02ae5ab5231ca028a8f9e2c6bc9875e7&quot;,
+        &quot;sendTime&quot;: 1796709888407
+      },
+      &quot;original_card&quot;: {
+        &quot;originalText&quot;: &quot;https://example.com/legal/delivery&quot;,
+        &quot;link&quot;: {
+          &quot;url&quot;: &quot;https://example.com/legal/delivery&quot;,
+          &quot;title&quot;: &quot;合同交付说明&quot;,
+          &quot;description&quot;: &quot;签章与数据条款协调事项 3&quot;
+        }
+      }
+    },
+    {
+      &quot;ref&quot;: &quot;LINK04&quot;,
+      &quot;receipt&quot;: {
+        &quot;label&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;request_id&quot;: &quot;37231109-4bc6-464d-b549-037c2d1495c8&quot;,
+        &quot;service&quot;: &quot;im&quot;,
+        &quot;path&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
+        &quot;started_at&quot;: &quot;2026-12-11T03:21:48.316532+00:00&quot;,
+        &quot;completed_at&quot;: &quot;2026-12-11T03:21:48.634985+00:00&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;write&quot;: false,
+        &quot;payload&quot;: {
+          &quot;conversationID&quot;: &quot;sg_3428163383&quot;,
+          &quot;clientMsgID&quot;: &quot;a5daff7d-30aa-462d-bc86-0f4af9d0ef20&quot;
+        },
+        &quot;status_code&quot;: 200,
+        &quot;ok&quot;: true,
+        &quot;duration_ms&quot;: 318,
+        &quot;response&quot;: {
+          &quot;errCode&quot;: 0,
+          &quot;errMsg&quot;: &quot;&quot;,
+          &quot;errDlt&quot;: &quot;&quot;,
+          &quot;data&quot;: {
+            &quot;msgData&quot;: {
+              &quot;sendID&quot;: &quot;ouvglith8aaa0g&quot;,
+              &quot;recvID&quot;: &quot;3428163383&quot;,
+              &quot;groupID&quot;: &quot;3428163383&quot;,
+              &quot;clientMsgID&quot;: &quot;a5daff7d-30aa-462d-bc86-0f4af9d0ef20&quot;,
+              &quot;serverMsgID&quot;: &quot;85e3f707a5c51b410bdc892029762720&quot;,
+              &quot;senderPlatformID&quot;: 1,
+              &quot;senderNickname&quot;: &quot;自动化_Anna2&quot;,
+              &quot;sessionType&quot;: 3,
+              &quot;msgFrom&quot;: 100,
+              &quot;contentType&quot;: 125,
+              &quot;content&quot;: &quot;eyJvcmlnaW5hbFRleHQiOiJodHRwczovL2V4YW1wbGUuY29tL2xlZ2FsL3ByaXZhY3kiLCJsaW5rIjp7InVybCI6Imh0dHBzOi8vZXhhbXBsZS5jb20vbGVnYWwvcHJpdmFjeSIsInRpdGxlIjoi5ZCI5ZCM5Lqk5LuY6K+05piOIiwiZGVzY3JpcHRpb24iOiLnrb7nq6DkuI7mlbDmja7mnaHmrL7ljY/osIPkuovpobkgNCJ9fQ==&quot;,
+              &quot;seq&quot;: 16,
+              &quot;sendTime&quot;: 1796709892638,
+              &quot;createTime&quot;: 1796709892184,
+              &quot;attachedInfo&quot;: &quot;{\&quot;isReadV2\&quot;: false}&quot;
+            }
+          }
+        }
+      },
+      &quot;original_creation_ack&quot;: {
+        &quot;clientMsgID&quot;: &quot;a5daff7d-30aa-462d-bc86-0f4af9d0ef20&quot;,
+        &quot;operationID&quot;: &quot;657b6ba6-ca48-4e25-95d1-5a984f352539&quot;,
+        &quot;duration_ms&quot;: 475,
+        &quot;sent&quot;: true,
+        &quot;ok&quot;: true,
+        &quot;status&quot;: &quot;acknowledged&quot;,
+        &quot;serverMsgID&quot;: &quot;85e3f707a5c51b410bdc892029762720&quot;,
+        &quot;sendTime&quot;: 1796709892638
+      },
+      &quot;original_card&quot;: {
+        &quot;originalText&quot;: &quot;https://example.com/legal/privacy&quot;,
+        &quot;link&quot;: {
+          &quot;url&quot;: &quot;https://example.com/legal/privacy&quot;,
+          &quot;title&quot;: &quot;合同交付说明&quot;,
+          &quot;description&quot;: &quot;签章与数据条款协调事项 4&quot;
+        }
+      }
+    },
+    {
+      &quot;ref&quot;: &quot;LINK05&quot;,
+      &quot;receipt&quot;: {
+        &quot;label&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;request_id&quot;: &quot;02a773f0-570e-4609-94bc-7400224227ad&quot;,
+        &quot;service&quot;: &quot;im&quot;,
+        &quot;path&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
+        &quot;started_at&quot;: &quot;2026-12-11T03:21:48.635787+00:00&quot;,
+        &quot;completed_at&quot;: &quot;2026-12-11T03:21:49.013543+00:00&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;write&quot;: false,
+        &quot;payload&quot;: {
+          &quot;conversationID&quot;: &quot;sg_3428163383&quot;,
+          &quot;clientMsgID&quot;: &quot;43659f96-ef3f-419f-9296-4c3b78af11e1&quot;
+        },
+        &quot;status_code&quot;: 200,
+        &quot;ok&quot;: true,
+        &quot;duration_ms&quot;: 378,
+        &quot;response&quot;: {
+          &quot;errCode&quot;: 0,
+          &quot;errMsg&quot;: &quot;&quot;,
+          &quot;errDlt&quot;: &quot;&quot;,
+          &quot;data&quot;: {
+            &quot;msgData&quot;: {
+              &quot;sendID&quot;: &quot;ouvglith8aaa0g&quot;,
+              &quot;recvID&quot;: &quot;3428163383&quot;,
+              &quot;groupID&quot;: &quot;3428163383&quot;,
+              &quot;clientMsgID&quot;: &quot;43659f96-ef3f-419f-9296-4c3b78af11e1&quot;,
+              &quot;serverMsgID&quot;: &quot;bc8420cf43688aac2f5d3c878718fd9f&quot;,
+              &quot;senderPlatformID&quot;: 1,
+              &quot;senderNickname&quot;: &quot;自动化_Anna2&quot;,
+              &quot;sessionType&quot;: 3,
+              &quot;msgFrom&quot;: 100,
+              &quot;contentType&quot;: 125,
+              &quot;content&quot;: &quot;eyJvcmlnaW5hbFRleHQiOiJodHRwczovL2V4YW1wbGUuY29tL2xlZ2FsL2RlbGl2ZXJ5IiwibGluayI6eyJ1cmwiOiJodHRwczovL2V4YW1wbGUuY29tL2xlZ2FsL2RlbGl2ZXJ5IiwidGl0bGUiOiLlkIjlkIzkuqTku5jor7TmmI4iLCJkZXNjcmlwdGlvbiI6IuetvueroOS4juaVsOaNruadoeasvuWNj+iwg+S6i+mhuSA1In19&quot;,
+              &quot;seq&quot;: 25,
+              &quot;sendTime&quot;: 1796709901783,
+              &quot;createTime&quot;: 1796709901362,
+              &quot;attachedInfo&quot;: &quot;{\&quot;isReadV2\&quot;: false}&quot;
+            }
+          }
+        }
+      },
+      &quot;original_creation_ack&quot;: {
+        &quot;clientMsgID&quot;: &quot;43659f96-ef3f-419f-9296-4c3b78af11e1&quot;,
+        &quot;operationID&quot;: &quot;e3e4b55e-6fae-4784-b26e-7fa0bf801b85&quot;,
+        &quot;duration_ms&quot;: 443,
+        &quot;sent&quot;: true,
+        &quot;ok&quot;: true,
+        &quot;status&quot;: &quot;acknowledged&quot;,
+        &quot;serverMsgID&quot;: &quot;bc8420cf43688aac2f5d3c878718fd9f&quot;,
+        &quot;sendTime&quot;: 1796709901783
+      },
+      &quot;original_card&quot;: {
+        &quot;originalText&quot;: &quot;https://example.com/legal/delivery&quot;,
+        &quot;link&quot;: {
+          &quot;url&quot;: &quot;https://example.com/legal/delivery&quot;,
+          &quot;title&quot;: &quot;合同交付说明&quot;,
+          &quot;description&quot;: &quot;签章与数据条款协调事项 5&quot;
+        }
+      }
+    }
+  ],
+  &quot;limitations&quot;: &quot;本次完成五种混选预览、悬浮和删除保留检查，尚未证明最后发送成功；原消息认证回读用于判断标题是否丢失，不冒充新消息发送。&quot;
+}</pre></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-11/1200-1300/review-db4a6561212380ff0ee364cc/?view=cases#failure-test-AA-UI-FW-MAC-081" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>同环境有AI权限的评测账号与本轮隔离群；认证核对租户、成员、源消息、媒体上传完成及读取权限。实际发送问题前新建并核验空会话及本次实体/附件绑定。</p><p><b>步骤：</b>分别以文字、图片、文件、链接卡片、富文本为集合首条构造小规模混合集合；从真实多选入口勾选后点问AI，检查整组缩略和悬浮预览；与已有问题及引用并存，删除组后重选并发送一次。</p><p><b>预期结果：</b>仅最终勾选的源消息被带入，组计数准确；图片缩略、文件名称、链接标题和富文本正文可辨识；删除不丢问题及其他引用，发送后用户消息绑定同一集合，无额外重复提交。</p></details></body></html>

@@ -1,5 +1,8 @@
 // Runtime presentation only. Generated execution JSON and attachments stay byte-exact.
-import {displayedReason, hasPlainLanguage} from './review-core.mjs';
+const asset=name=>{const url=new URL(name,import.meta.url);url.search=new URL(import.meta.url).search;return url;};
+const [{displayedReason,hasPlainLanguage},{createReportDataCache}]=await Promise.all([
+ import(asset('./review-core.mjs')),import(asset('./static-data-cache.mjs')),
+]);
 const statuses=['passed','failed','broken','skipped','unknown'];
 const projectsReason=row=>(row.reviewed||row.current_reset)?typeof row.current_reason==='string':hasPlainLanguage(row);
 export const nativeStatus=row=>({pass:'passed',fail:'failed',pending_fix:'failed',skip:'skipped',pending_qa:'skipped',deferred:'skipped'}[row.current_status]||row.original_status);
@@ -90,15 +93,23 @@ export function projectIframeVerdict(doc,row){
 }
 export function installProjection(base,getRows,onError=()=>{},canRefresh=()=>true,getFilter=()=>null){
  const original=window.fetch.bind(window),root=new URL('../'+base.panel+'/',import.meta.url).pathname;
- window.fetch=async(input,init)=>{const response=await original(input,init);const url=new URL(typeof input==='string'||input instanceof URL?input:input.url,location.href);
-  if(url.origin!==location.origin||!url.pathname.startsWith(root)||!url.pathname.endsWith('.json')||!response.ok)return response;
-  if(!/\/(?:tree|statistic)\.json$|\/data\/test-results\/[^/]+\.json$/.test(url.pathname))return response;
-  const selection=getFilter();const data=projectAllure(await response.clone().json(),url.pathname,getRows(),selection?.predicate);const headers=new Headers(response.headers);headers.delete('content-length');headers.delete('content-encoding');return new Response(JSON.stringify(data),{status:response.status,statusText:response.statusText,headers});
+ const read=createReportDataCache(original);
+ window.fetch=async(input,init)=>{const url=new URL(typeof input==='string'||input instanceof URL?input:input.url,location.href),method=init?.method||input?.method||'GET';
+  if(method.toUpperCase()!=='GET'||url.origin!==location.origin||!url.pathname.startsWith(root)||!url.pathname.endsWith('.json'))return original(input,init);
+  if(!/\/(?:tree|statistic)\.json$|\/data\/test-results\/[^/]+\.json$/.test(url.pathname))return original(input,init);
+  const record=await read(input,init);if(record.response)return record.response.clone();
+  const selection=getFilter();const data=projectAllure(record.value,url.pathname,getRows(),selection?.predicate);const headers=new Headers(record.headers);headers.delete('content-length');headers.delete('content-encoding');return new Response(JSON.stringify(data),{status:record.status,statusText:record.statusText,headers});
  };
  const fingerprint=rows=>JSON.stringify([getFilter()?.key,rows.map(r=>[r.case_id,r.current_status,r.current_reason,r.raw_status,r.reviewed,nativeStatus(r),r.reviewed?r.saved.override.failure_categories:[]])]);
- let wanted=fingerprint(getRows()),applied=getFilter()?null:wanted,running=false,lastAttempt=0;
- async function refresh(){if(running||wanted===applied||!canRefresh()||Date.now()-lastAttempt<1000)return;if(typeof window.__allureReviewRefresh!=='function')return;
-  running=true;lastAttempt=Date.now();const version=wanted;try{await window.__allureReviewRefresh();applied=version;}catch(error){onError(error);}finally{running=false;if(wanted!==applied&&wanted!==version)queueMicrotask(refresh);}}
- const timer=setInterval(refresh,300);
- return {update(rows){const next=fingerprint(rows);if(next!==wanted){wanted=next;refresh();}},dispose(){clearInterval(timer);window.fetch=original;}};
+ let wanted=fingerprint(getRows()),applied=getFilter()?null:wanted,running=false,timer=null,disposed=false;
+ function schedule(delay=0){if(disposed||timer!==null||running||wanted===applied)return;timer=setTimeout(()=>{timer=null;refresh();},delay);}
+ async function refresh(){
+  if(disposed||running||wanted===applied)return;
+  if(!canRefresh()||typeof window.__allureReviewRefresh!=='function'){schedule(100);return;}
+  running=true;const version=wanted;let failed=false;
+  try{await window.__allureReviewRefresh();applied=version;}catch(error){failed=true;onError(error);}
+  finally{running=false;schedule(failed?1000:0);}
+ }
+ schedule();
+ return {update(rows){wanted=fingerprint(rows);schedule();},dispose(){disposed=true;clearTimeout(timer);window.fetch=original;}};
 }

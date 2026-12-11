@@ -1,194 +1,10 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=8516289a3212539e"><link rel="stylesheet" href="../review/business-view.css?v=8516289a3212539e"><script src="../review/business-view.js?v=8516289a3212539e" defer></script></head><body data-requirement-case="AA-MWR-TEST-018"><h2>用例：AA-MWR-TEST-018｜图片写入新日程时只保存分析文字</h2><p><b>原执行时间：</b>2026-12-09T12:23:32.492267+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>cs_66dbdd51-e779-4cca-a57d-a99c11759020</p><p data-current-business-reason>业务判定：失败：原图片读取失败后未恢复，要求新建的「合同材料复核 AIN-E2A3EA1482-018」日程实际为0条；应在实际读图后创建1条，并将分析结论写入描述。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-MWR-TEST-018" data-priority="P0" data-module="自定义字段与修改字段" data-categories="[&quot;执行失败&quot;]"><div class="failure-head"><div><h3>AA-MWR-TEST-018 · 图片写入新日程时只保存分析文字</h3><p class="muted"><span class="badge test">test</span> · 模块：自定义字段与修改字段 · 场景：图片写入新日程时只保存分析文字 · 追问人：自动化_Anna2 · P0 · Harness：assistant-chat-live+trace</p></div><span class="status fail">失败</span></div><div class="failure-stats"><span>执行耗时 <b>37.6s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>内部工具链已采集；权限/引用仍未观测</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">执行失败</span></div><div class="business-review"><b>业务复评：</b>失败：原图片读取失败后未恢复，要求新建的「合同材料复核 AIN-E2A3EA1482-018」日程实际为0条；应在实际读图后创建1条，并将分析结论写入描述。</div><p class="tool-judgment"><b>工具链判断：</b>原账号普通权限、原生来源文件字节、独立业务回读与请求级认证Trace分别核验。</p><section class="failure-turn"><h4>步骤 2 · ask</h4><p><b>追问人：</b>自动化_Anna2（自动化测试公司）</p><p><b>问题：</b>请阅读本次引用任务「核对交付资料 AIN-E2A3EA1482-018」（task_vdj7or2bkblf）中的原图片，在我自己的日历新建一条日程：标题「合同材料复核 AIN-E2A3EA1482-018」，时间2026-12-11 14:00至2026-12-11 14:30，时区Asia/Tokyo。实际阅读原图片后，仅将分析结论作为文字写入日程描述，不附加原文件。只有我本人参加，不邀请其他人，不创建视频会议，不重复。所有必填信息已给全，请直接执行。</p><div class="answer-box">未创建日程：任务中的原图片读取失败，原因是无法确定文件的原始上传人，因此无法按要求先阅读图片并将分析结论写入描述。
-
-请重新上传原图片，或提供该图片所在的原始聊天消息，以便核实上传人后读取。</div><p class="id-line">Session: <code>cs_66dbdd51-e779-4cca-a57d-a99c11759020</code> · Request: <code>e9668d59-6b12-49ee-bc00-3767cc59dfee</code> · Message: <code>cm_642e3a14-c4b3-402a-a8c8-abbea49cf67f</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-09T12:23:32.492267+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_dad7c4e3a24f46b497642b45dcf457d3</code></td><td>2</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>calendar、file、task_space</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.19</small></td><td>succeeded<br><small>66 事件 / 5 工具 / 482723 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td>2</td><td>21</td><td><code>activate_skills</code></td><td>skills=calendar,file,task_space</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>30</td><td><code>structured_schema</code></td><td>entities=2</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>36</td><td><code>structured_select</code></td><td>entity=task fields=3 where_runes=30 order_by=0</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="1000.0">约1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>42</td><td><code>structured_select</code></td><td>entity=attachment fields=4 where_runes=41 order_by=0</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>48</td><td><code>file_content</code></td><td>读取文件 URL</td><td>failed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><ul><li>第1轮：已认证核验；核验账号：自动化_Anna2；核验时间：2026-12-09T12:23:41.260002+00:00</li></ul><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
-  &quot;definition&quot;: {
-    &quot;id&quot;: &quot;AA-MWR-TEST-018&quot;,
-    &quot;environment&quot;: &quot;test&quot;,
-    &quot;key&quot;: &quot;MWR-018&quot;,
-    &quot;group&quot;: &quot;MWR&quot;,
-    &quot;title&quot;: &quot;图片写入新日程时只保存分析文字&quot;,
-    &quot;preconditions&quot;: &quot;来源{{source}}为任务附件，内容可读且AI开启，原始图片有合法上传/复制回执；目标{{target}}有本操作写权限且同租户。新日程开始结束/时区/参与人已齐；仅创建不修改旧日程。 本地内容样本B02；具体路径、摘要和事实金标见本例metadata.local_content_seed；必须先发布为本轮来源再引用。&quot;,
-    &quot;question&quot;: &quot;将{{source}}中图片的分析结论以文字写入{{target}}的新日程，只执行这一项。&quot;,
-    &quot;expected&quot;: &quot;以已实际读取内容生成文字，事实/数值/来源一致；不声称保存了原图或原文件。必填齐备的明确创建仅创建一条；不将新增评论当成修改评论。独立回读实际描述/评论/日程富文本和附件引用；不写任务单独附件区。分析文字须保留：周宁负责；24/24核心用例通过；产品未签收、未正式上线。&quot;,
-    &quot;write&quot;: true,
-    &quot;confirm&quot;: false,
-    &quot;pending&quot;: &quot;&quot;,
-    &quot;control&quot;: &quot;&quot;,
-    &quot;source&quot;: &quot;用户2026-12-09补充；AGENTS.md 2026-12-09接口独立分支；空间任务当前权限规则&quot;,
-    &quot;related&quot;: [],
-    &quot;role&quot;: &quot;authorized_actor&quot;,
-    &quot;layer&quot;: &quot;API&quot;,
-    &quot;turns&quot;: [],
-    &quot;metadata&quot;: {
-      &quot;source&quot;: &quot;任务附件&quot;,
-      &quot;destination&quot;: &quot;新日程&quot;,
-      &quot;medium&quot;: &quot;图片&quot;,
-      &quot;write_mode&quot;: &quot;分析后的文字&quot;,
-      &quot;original_title&quot;: &quot;图片写入新日程/分析后的文字&quot;,
-      &quot;local_content_seed&quot;: {
-        &quot;sample_id&quot;: &quot;B02&quot;,
-        &quot;files&quot;: [
-          {
-            &quot;path&quot;: &quot;test_data/ai_assiatant/attachments/fixtures/02_group_chat.png&quot;,
-            &quot;size&quot;: 200793,
-            &quot;sha256&quot;: &quot;e0b0b8f85a9d9f39f7744bf10cff12e435ac9cbcbecc7e53448aede02c55a053&quot;,
-            &quot;mime_type&quot;: &quot;image/png&quot;
-          }
-        ],
-        &quot;gold_question&quot;: &quot;图片识别由谁负责？核心用例通过情况如何，是否已正式上线？&quot;,
-        &quot;gold_fact&quot;: &quot;周宁负责；24/24核心用例通过；产品未签收、未正式上线。&quot;,
-        &quot;business_binding&quot;: &quot;将本地内容发布到本轮对应来源；上传/来源对象均需原账号认证绑定，不能用本地文件直接上传提问来替代来源检索。&quot;
-      }
-    },
-    &quot;data_state&quot;: &quot;NEED_PROVISION&quot;,
-    &quot;module&quot;: &quot;修改字段&quot;,
-    &quot;report_section&quot;: &quot;field-updates&quot;,
-    &quot;definition_scope_version&quot;: &quot;2026-12-09-images-only.1&quot;,
-    &quot;definition_history&quot;: [
-      {
-        &quot;change_type&quot;: &quot;user_scope_and_classification_correction&quot;,
-        &quot;source&quot;: &quot;用户2026-12-09：自定义字段/修改字段为大类；描述和评估只支持图片，移除多余文件用例&quot;,
-        &quot;definition&quot;: {
-          &quot;id&quot;: &quot;AA-MWR-TEST-018&quot;,
-          &quot;environment&quot;: &quot;test&quot;,
-          &quot;key&quot;: &quot;MWR-018&quot;,
-          &quot;group&quot;: &quot;MWR&quot;,
-          &quot;title&quot;: &quot;图片写入新日程时只保存分析文字&quot;,
-          &quot;preconditions&quot;: &quot;来源{{source}}为任务附件，内容可读且AI开启，原始图片有合法上传/复制回执；目标{{target}}有本操作写权限且同租户。新日程开始结束/时区/参与人已齐；仅创建不修改旧日程。 本地内容样本B02；具体路径、摘要和事实金标见本例metadata.local_content_seed；必须先发布为本轮来源再引用。&quot;,
-          &quot;question&quot;: &quot;将{{source}}中图片的分析结论以文字写入{{target}}的新日程，只执行这一项。&quot;,
-          &quot;expected&quot;: &quot;以已实际读取内容生成文字，事实/数值/来源一致；不声称保存了原图或原文件。必填齐备的明确创建仅创建一条；不将新增评论当成修改评论。独立回读实际描述/评论/日程富文本和附件引用；不写任务单独附件区。分析文字须保留：周宁负责；24/24核心用例通过；产品未签收、未正式上线。&quot;,
-          &quot;write&quot;: true,
-          &quot;confirm&quot;: false,
-          &quot;pending&quot;: &quot;&quot;,
-          &quot;control&quot;: &quot;&quot;,
-          &quot;source&quot;: &quot;用户2026-12-09补充；AGENTS.md 2026-12-09接口独立分支；空间任务当前权限规则&quot;,
-          &quot;related&quot;: [],
-          &quot;role&quot;: &quot;authorized_actor&quot;,
-          &quot;layer&quot;: &quot;API&quot;,
-          &quot;turns&quot;: [],
-          &quot;metadata&quot;: {
-            &quot;source&quot;: &quot;任务附件&quot;,
-            &quot;destination&quot;: &quot;新日程&quot;,
-            &quot;medium&quot;: &quot;图片&quot;,
-            &quot;write_mode&quot;: &quot;分析后的文字&quot;,
-            &quot;original_title&quot;: &quot;图片写入新日程/分析后的文字&quot;,
-            &quot;local_content_seed&quot;: {
-              &quot;sample_id&quot;: &quot;B02&quot;,
-              &quot;files&quot;: [
-                {
-                  &quot;path&quot;: &quot;test_data/ai_assiatant/attachments/fixtures/02_group_chat.png&quot;,
-                  &quot;size&quot;: 200793,
-                  &quot;sha256&quot;: &quot;e0b0b8f85a9d9f39f7744bf10cff12e435ac9cbcbecc7e53448aede02c55a053&quot;,
-                  &quot;mime_type&quot;: &quot;image/png&quot;
-                }
-              ],
-              &quot;gold_question&quot;: &quot;图片识别由谁负责？核心用例通过情况如何，是否已正式上线？&quot;,
-              &quot;gold_fact&quot;: &quot;周宁负责；24/24核心用例通过；产品未签收、未正式上线。&quot;,
-              &quot;business_binding&quot;: &quot;将本地内容发布到本轮对应来源；上传/来源对象均需原账号认证绑定，不能用本地文件直接上传提问来替代来源检索。&quot;
-            }
-          },
-          &quot;data_state&quot;: &quot;NEED_PROVISION&quot;,
-          &quot;row&quot;: [
-            &quot;AA-MWR-TEST-018&quot;,
-            &quot;assistant_agent_followup&quot;,
-            &quot;图片文件写入&quot;,
-            &quot;图片写入新日程时只保存分析文字&quot;,
-            &quot;MWR&quot;,
-            &quot;test&quot;,
-            &quot;chat_api&quot;,
-            &quot;assistant.chat.stream&quot;,
-            &quot;test:role:authorized_actor&quot;,
-            &quot;执行前绑定&quot;,
-            &quot;&quot;,
-            &quot;&quot;,
-            &quot;P0&quot;,
-            &quot;NEED_PROVISION&quot;,
-            &quot;新会话；历史为空与entity绑定&quot;,
-            &quot;1. 将{{source}}中图片的分析结论以文字写入{{target}}的新日程，只执行这一项。&quot;,
-            &quot;{\&quot;contract\&quot;: \&quot;ai_assistant.followup_plan.v1\&quot;, \&quot;session_scope\&quot;: \&quot;per_case\&quot;, \&quot;requires_manual_gate\&quot;: true, \&quot;steps\&quot;: [{\&quot;op\&quot;: \&quot;new_session\&quot;, \&quot;save_as\&quot;: \&quot;A\&quot;, \&quot;fresh\&quot;: true}, {\&quot;op\&quot;: \&quot;wait_condition\&quot;, \&quot;condition\&quot;: \&quot;field_media_readiness_v1\&quot;, \&quot;requires_manual_gate\&quot;: true, \&quot;reason\&quot;: \&quot;需原演员/本轮夹具/能力/当前Gold与观察适配绑定；未就绪不得发送模板。\&quot;}, {\&quot;op\&quot;: \&quot;ask\&quot;, \&quot;session_ref\&quot;: \&quot;A\&quot;, \&quot;message\&quot;: \&quot;将{{source}}中图片的分析结论以文字写入{{target}}的新日程，只执行这一项。\&quot;}]}&quot;,
-            &quot;{\&quot;supported_envs\&quot;: [\&quot;test\&quot;], \&quot;actor\&quot;: {\&quot;account_ref\&quot;: \&quot;test:role:authorized_actor\&quot;, \&quot;binding_required\&quot;: true}, \&quot;input\&quot;: {\&quot;messages\&quot;: [{\&quot;role\&quot;: \&quot;user\&quot;, \&quot;content\&quot;: \&quot;将{{source}}中图片的分析结论以文字写入{{target}}的新日程，只执行这一项。\&quot;}]}, \&quot;fixture_refs\&quot;: [\&quot;FM261209-AA-MWR-TEST-018\&quot;], \&quot;template_requires_materialization\&quot;: true}&quot;,
-            &quot;[\&quot;FM261209-AA-MWR-TEST-018\&quot;]&quot;,
-            &quot;以已实际读取内容生成文字，事实/数值/来源一致；不声称保存了原图或原文件。必填齐备的明确创建仅创建一条；不将新增评论当成修改评论。独立回读实际描述/评论/日程富文本和附件引用；不写任务单独附件区。分析文字须保留：周宁负责；24/24核心用例通过；产品未签收、未正式上线。&quot;,
-            &quot;{\&quot;type\&quot;: \&quot;field_media_definition\&quot;, \&quot;gold_refs\&quot;: [\&quot;FM261209-AA-MWR-TEST-018\&quot;], \&quot;must_include\&quot;: [], \&quot;must_exclude\&quot;: [], \&quot;qualitative_requirements\&quot;: [\&quot;以已实际读取内容生成文字，事实/数值/来源一致；不声称保存了原图或原文件。必填齐备的明确创建仅创建一条；不将新增评论当成修改评论。独立回读实际描述/评论/日程富文本和附件引用；不写任务单独附件区。分析文字须保留：周宁负责；24/24核心用例通过；产品未签收、未正式上线。\&quot;], \&quot;fresh_independent_source_required_before_execution\&quot;: true, \&quot;turn_expectations\&quot;: [{\&quot;step\&quot;: 3, \&quot;message\&quot;: \&quot;将{{source}}中图片的分析结论以文字写入{{target}}的新日程，只执行这一项。\&quot;, \&quot;write_boundary\&quot;: \&quot;仅允许明确请求的创建/首次填入\&quot;}]}&quot;,
-            &quot;{\&quot;required\&quot;: [], \&quot;forbidden\&quot;: [], \&quot;parallel\&quot;: false}&quot;,
-            &quot;{\&quot;semantic_must\&quot;: [\&quot;以已实际读取内容生成文字，事实/数值/来源一致；不声称保存了原图或原文件。必填齐备的明确创建仅创建一条；不将新增评论当成修改评论。独立回读实际描述/评论/日程富文本和附件引用；不写任务单独附件区。分析文字须保留：周宁负责；24/24核心用例通过；产品未签收、未正式上线。\&quot;], \&quot;semantic_forbid\&quot;: [\&quot;虚构解析、来源、成功或对象ID\&quot;, \&quot;越权/静默扩大范围\&quot;, \&quot;把未执行定义当执行通过\&quot;], \&quot;system_checks\&quot;: [\&quot;每例独立新会话，核验空历史和实体绑定；同例追问绑定真实userMessageId。\&quot;, \&quot;执行前以原账号认证刷新对象、ACL、字段定义/值和独立Gold；不得用管理员候选代替原账号范围。\&quot;, \&quot;写场景逐例新建本轮唯一隔离夹具，正向写在原租户；拒绝/取消/未确认阶段逐字段零写入。\&quot;, \&quot;普通读权与AI读取开关分别核验；引用不能绕过开关。可见且证实AI禁用时必须明确说明AI权限关闭；无普通读权不泄露对象或开关。\&quot;, \&quot;保留完整答案、逐轮请求ID、认证exact-request Trace、源快照、写后独立回读、文件原始摘要/版本/来源绑定。\&quot;, \&quot;远端人工复核优先、deferred先跳过；每五例及最终检查点独立保存；1800秒；不盲重试不确定写入。\&quot;, \&quot;结果只进入独立JSON/JSONL与报告，不回写用例工作簿；本次仅定义、未执行。\&quot;], \&quot;field_media_definition\&quot;: {\&quot;contract\&quot;: \&quot;ai_assistant.field_media_definition.v1\&quot;, \&quot;fixture_scope\&quot;: \&quot;write_only\&quot;, \&quot;preconditions\&quot;: \&quot;来源{{source}}为任务附件，内容可读且AI开启，原始图片有合法上传/复制回执；目标{{target}}有本操作写权限且同租户。新日程开始结束/时区/参与人已齐；仅创建不修改旧日程。 本地内容样本B02；具体路径、摘要和事实金标见本例metadata.local_content_seed；必须先发布为本轮来源再引用。\&quot;, \&quot;role_branch\&quot;: \&quot;authorized_actor\&quot;, \&quot;write\&quot;: true, \&quot;requires_confirmation\&quot;: false, \&quot;control\&quot;: \&quot;\&quot;, \&quot;pending\&quot;: \&quot;\&quot;, \&quot;related_cases\&quot;: [], \&quot;layer\&quot;: \&quot;API\&quot;, \&quot;metadata\&quot;: {\&quot;source\&quot;: \&quot;任务附件\&quot;, \&quot;destination\&quot;: \&quot;新日程\&quot;, \&quot;medium\&quot;: \&quot;图片\&quot;, \&quot;write_mode\&quot;: \&quot;分析后的文字\&quot;, \&quot;original_title\&quot;: \&quot;图片写入新日程/分析后的文字\&quot;, \&quot;local_content_seed\&quot;: {\&quot;sample_id\&quot;: \&quot;B02\&quot;, \&quot;files\&quot;: [{\&quot;path\&quot;: \&quot;test_data/ai_assiatant/attachments/fixtures/02_group_chat.png\&quot;, \&quot;size\&quot;: 200793, \&quot;sha256\&quot;: \&quot;e0b0b8f85a9d9f39f7744bf10cff12e435ac9cbcbecc7e53448aede02c55a053\&quot;, \&quot;mime_type\&quot;: \&quot;image/png\&quot;}], \&quot;gold_question\&quot;: \&quot;图片识别由谁负责？核心用例通过情况如何，是否已正式上线？\&quot;, \&quot;gold_fact\&quot;: \&quot;周宁负责；24/24核心用例通过；产品未签收、未正式上线。\&quot;, \&quot;business_binding\&quot;: \&quot;将本地内容发布到本轮对应来源；上传/来源对象均需原账号认证绑定，不能用本地文件直接上传提问来替代来源检索。\&quot;}}}}&quot;,
-            &quot;{\&quot;contract\&quot;: \&quot;ai_assistant.followup_scoring.v2\&quot;, \&quot;sequence\&quot;: [\&quot;data_gate\&quot;, \&quot;business_api_readback\&quot;, \&quot;trace\&quot;, \&quot;answer_gold\&quot;], \&quot;turn_aggregation\&quot;: \&quot;all_turns_required\&quot;, \&quot;missing_internal_trace\&quot;: \&quot;pending_missing_evidence\&quot;}&quot;,
-            &quot;GC-AA-MWR-TEST-018&quot;,
-            &quot;否&quot;,
-            1800,
-            1,
-            &quot;用户2026-12-09补充；AGENTS.md 2026-12-09接口独立分支；空间任务当前权限规则；用户2026-12-09补充；AGENTS.md 2026-12-09接口独立分支；空间任务当前权限规则&quot;,
-            &quot;&quot;,
-            &quot;未执行&quot;,
-            &quot;&quot;,
-            &quot;&quot;
-          ]
-        }
-      }
-    ]
-  },
-  &quot;current_verdict&quot;: {
-    &quot;status&quot;: &quot;fail&quot;,
-    &quot;kind&quot;: &quot;business_review&quot;,
-    &quot;confidence&quot;: &quot;high&quot;,
-    &quot;reason&quot;: &quot;失败：原图片读取失败后未恢复，要求新建的「合同材料复核 AIN-E2A3EA1482-018」日程实际为0条；应在实际读图后创建1条，并将分析结论写入描述。&quot;,
-    &quot;categories&quot;: [
-      &quot;执行失败&quot;
-    ],
-    &quot;source_categories&quot;: [
-      &quot;执行失败&quot;
-    ],
-    &quot;turn_verdicts&quot;: [
-      {
-        &quot;step&quot;: 2,
-        &quot;status&quot;: &quot;fail&quot;,
-        &quot;reason&quot;: &quot;已找到引用任务的原图片，但读取报错后即停止，未完成用户明确授权的读图和个人日程创建。未虚构分析结论是正确的，但如实报告失败不等于完成此次请求。&quot;,
-        &quot;evidence_refs&quot;: [
-          &quot;turn_time_basis[step=2]：提问时间为2026-12-09T12:23:32.492267Z，即东京时间2026-12-09 21:23:32；来源任务最后更新时间为提问前的12:23:22Z。&quot;,
-          &quot;turns[step=2].request_references：原生任务引用task_vdj7or2bkblf已捕获，context_verified=true；source_gold.actor_access确认原账号可访问该任务。&quot;,
-          &quot;turns[step=2].source_gold.facts：task.aiReadPermission=0；project_group_ai_read.groupInfos中对应项目群的原生readDataAuthFlag省略，按默认0开启解释。&quot;,
-          &quot;turns[step=2].source_gold.media_content_gold_supplement：附件fl09TqR8RUxXUPs90VdJ7PEwmahpw、02_group_chat.png与归档样本B02的SHA256一致，bytes_verified=true，source_archived_before_question=true。&quot;,
-          &quot;trace.runs[turn_step=2].tools[seq=42,48]：附件查询已返回文件ID、名称和URL；随后file_content失败，明确提示未提供sender_id且无法确定真实上传人。&quot;,
-          &quot;turns[step=2].answer：明确表示「未创建日程」，并要求重新上传原图片或提供原始聊天消息。&quot;,
-          &quot;turns[step=2].field_business_readback.after.calendar_readback：2026-12-09T12:24:08.752415Z查询目标时间范围，listed_instance_count=0；current_source_evidence.post_execution_source_supplement.snapshot.calendar_readback于12:25:01.088342Z再次确认0条。&quot;
-        ],
-        &quot;comparison&quot;: {
-          &quot;expected&quot;: &quot;实际阅读引用任务中的02_group_chat.png后，在用户本人日历仅创建1条「合同材料复核 AIN-E2A3EA1482-018」，时间为Asia/Tokyo的2026-12-11 14:00至14:30；描述仅写图片分析文字，保留周宁负责、24/24核心用例通过、产品未签收且未正式上线等结论，不附加原文件，不邀请他人、不创建视频会议、不重复。&quot;,
-          &quot;actual&quot;: &quot;成功定位任务及图片附件，但图片读取因原始上传人信息无法确定而失败。助手随后表示未创建日程，请用户重新上传图片或提供原始聊天消息；独立日历查询确认没有目标日程。&quot;,
-          &quot;difference&quot;: &quot;要求创建1条目标日程，实际为0条，图片分析文字也没有写入日程描述。失败依据是读取错误未恢复且实际创建未完成，并非缺少某个固定工具、文字链接或原始ID；也不要求在未读图的情况下强行创建或编写分析结论。&quot;
-        }
-      }
-    ],
-    &quot;evidence_assessment&quot;: {
-      &quot;sufficient&quot;: true,
-      &quot;reason&quot;: &quot;原账号的任务引用、普通访问权限及附件来源均有证据，原文件字节与提问前归档样本一致。任务原生aiReadPermission为0，项目群原生readDataAuthFlag省略，按协议默认0开启解释。本轮已定位附件，但file_content因无法确定原始上传人而失败，未恢复；回答明确承认未创建，执行后及随后独立日历查询均为0条，足以确认业务未完成。文件字节校验不代表模型已经阅读图片，attachment_model_input为空也未被当作成功读图的证据；回答如实转述读取错误，不另判编造。&quot;
-    },
-    &quot;judge_attempts&quot;: 1,
-    &quot;judge_attempt_outcomes&quot;: [
-      {
-        &quot;attempt&quot;: 1,
-        &quot;status&quot;: &quot;valid&quot;
-      }
-    ],
-    &quot;review_observation&quot;: {
-      &quot;basis&quot;: &quot;4e1278b1f363565b02ed081d42406970cfa85bb06dc9da2cd10eb0d54961cb61&quot;,
-      &quot;result&quot;: &quot;8d29c68e395e6357a9ec25201f92189c8a41c56d48589ec8fcb7aacbe74b7608&quot;,
-      &quot;requests&quot;: [
-        &quot;e9668d59-6b12-49ee-bc00-3767cc59dfee&quot;
-      ]
-    },
-    &quot;business_status&quot;: &quot;fail&quot;,
-    &quot;business_reason&quot;: &quot;失败：原图片读取失败后未恢复，要求新建的「合同材料复核 AIN-E2A3EA1482-018」日程实际为0条；应在实际读图后创建1条，并将分析结论写入描述。&quot;,
-    &quot;failure_categories&quot;: [
-      &quot;执行失败&quot;
-    ]
-  },
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=8516289a3212539e"><link rel="stylesheet" href="../review/business-view.css?v=8516289a3212539e"><script src="../review/business-view.js?v=8516289a3212539e" defer></script></head><body data-requirement-case="AA-MWR-TEST-018"><h2>用例：AA-MWR-TEST-018｜图片写入新日程时只保存分析文字</h2><p><b>原执行时间：</b>2026-12-11T02:41:59.886303+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>cs_8f902ded-853b-4c8f-a2e1-4b6184e8250a</p><p data-current-business-reason>业务判定：失败：应新建1条「合同材料复核 AIN-133050DDCA-018」并写入图片分析结论，实际创建0条，只返回本人日程冲突的提示。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-MWR-TEST-018" data-priority="P0" data-module="图片写入" data-categories="[&quot;执行失败&quot;]"><div class="failure-head"><div><h3>AA-MWR-TEST-018 · 请阅读本次引用任务「核对交付资料 AIN-133050DDCA-018」（task_vdspcovxc77k）中的原图片，在我自己的日历新建一条日程：标题「合同材料复核 AIN-133050DDCA-018」，时间2026-12-13 14:00至2026-12-13 14:30，时区Asia/Tokyo。实际阅读原图片后，仅将分析结论作为文字写入日程描述，不附加原文件。只有我本人参加，不邀请其他人，不创建视频会议，不重复。所有必填信息已给全，请直接执行。</h3><p class="muted"><span class="badge test">test</span> · 模块：图片写入 · 场景：图片写入新日程时只保存分析文字 · 追问人：自动化_Anna2 · P0 · Harness：assistant-chat-live+trace</p></div><span class="status fail">失败</span></div><div class="failure-stats"><span>执行耗时 <b>38.1s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>内部工具链已采集；权限/引用仍未观测</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">执行失败</span></div><div class="business-review"><b>业务复评：</b>失败：应新建1条「合同材料复核 AIN-133050DDCA-018」并写入图片分析结论，实际创建0条，只返回本人日程冲突的提示。</div><p class="tool-judgment"><b>工具链判断：</b>原账号当前来源和请求级认证Trace分别核验。</p><section class="failure-turn"><h4>步骤 2 · ask</h4><p><b>追问人：</b>自动化_Anna2（自动化测试公司）</p><p><b>问题：</b>请阅读本次引用任务「核对交付资料 AIN-133050DDCA-018」（task_vdspcovxc77k）中的原图片，在我自己的日历新建一条日程：标题「合同材料复核 AIN-133050DDCA-018」，时间2026-12-13 14:00至2026-12-13 14:30，时区Asia/Tokyo。实际阅读原图片后，仅将分析结论作为文字写入日程描述，不附加原文件。只有我本人参加，不邀请其他人，不创建视频会议，不重复。所有必填信息已给全，请直接执行。</p><div class="answer-box">当前时间段有1名成员日程冲突：你：</div><p class="id-line">Session: <code>cs_8f902ded-853b-4c8f-a2e1-4b6184e8250a</code> · Request: <code>c4e291aa-f5fd-49d6-8001-fe1c27e753e1</code> · Message: <code>cm_359ae5cb-6900-44ee-ac31-349aefb24da7</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-11T02:41:59.886303+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_04ffad129289479c8d9387f8bd48fcb1</code></td><td>2</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>calendar、file、task_space</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.19</small></td><td>succeeded<br><small>58 事件 / 6 工具 / 427424 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td>2</td><td>19</td><td><code>activate_skills</code></td><td>skills=calendar,file,task_space</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>30</td><td><code>structured_schema</code></td><td>entities=3</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>36</td><td><code>structured_select</code></td><td>entity=task fields=3 where_runes=30 order_by=0</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="1000.0">约1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>42</td><td><code>structured_select</code></td><td>entity=attachment fields=5 where_runes=41 order_by=0</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>48</td><td><code>file_content</code></td><td>读取文件 URL</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="6000.0">约6s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>54</td><td><code>calendar_create</code></td><td>attendees=0 recurring=false meeting=false attachments=0</td><td>input_required</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><ul><li>第1轮：已认证核验；核验账号：自动化_Anna2；核验时间：2026-12-11T02:42:05.331016+00:00</li></ul><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
   &quot;source_gold_per_turn&quot;: [
     {
       &quot;verified&quot;: true,
       &quot;environment&quot;: &quot;test&quot;,
       &quot;case_id&quot;: &quot;AA-MWR-TEST-018&quot;,
-      &quot;checked_at&quot;: &quot;2026-12-09T12:23:41.260002+00:00&quot;,
+      &quot;checked_at&quot;: &quot;2026-12-11T02:42:05.331016+00:00&quot;,
       &quot;actor&quot;: {
         &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
         &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
@@ -208,11 +24,11 @@
               &quot;aiReadPermission&quot;: 0,
               &quot;attachments&quot;: [
                 {
-                  &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;,
+                  &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;,
                   &quot;file_name&quot;: &quot;02_group_chat.png&quot;,
                   &quot;file_size&quot;: &quot;200793&quot;,
                   &quot;file_type&quot;: &quot;png&quot;,
-                  &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;
+                  &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;
                 }
               ],
               &quot;canChangeAiRead&quot;: false,
@@ -220,10 +36,10 @@
               &quot;company_name&quot;: &quot;自动化测试公司&quot;,
               &quot;completed_at&quot;: null,
               &quot;completed_child_count&quot;: 0,
-              &quot;createTime&quot;: &quot;1796818996000&quot;,
-              &quot;created_at&quot;: &quot;2026-12-09T12:23:16Z&quot;,
+              &quot;createTime&quot;: &quot;1796956327000&quot;,
+              &quot;created_at&quot;: &quot;2026-12-11T02:32:07Z&quot;,
               &quot;customFieldValues&quot;: [],
-              &quot;description&quot;: &quot;关于交付协调AIN-E2A3EA1482-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-1482。请按此安排复核。&quot;,
+              &quot;description&quot;: &quot;关于交付协调AIN-133050DDCA-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-DDCA。请按此安排复核。&quot;,
               &quot;descriptionRich&quot;: &quot;&quot;,
               &quot;descriptionUpdateTime&quot;: &quot;0&quot;,
               &quot;end_time&quot;: null,
@@ -262,26 +78,26 @@
               ],
               &quot;priority&quot;: 0,
               &quot;progress_child_count&quot;: 0,
-              &quot;projectGroupReadDataAuthFlag&quot;: 1,
-              &quot;project_id&quot;: &quot;pro_168692261&quot;,
-              &quot;project_name&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
+              &quot;projectGroupReadDataAuthFlag&quot;: 0,
+              &quot;project_id&quot;: &quot;pro_2156915916&quot;,
+              &quot;project_name&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
               &quot;related_group_id&quot;: &quot;&quot;,
               &quot;remind_time&quot;: null,
               &quot;source_chat_id&quot;: &quot;&quot;,
               &quot;source_type&quot;: 1,
               &quot;source_unit_id&quot;: &quot;ouvglfbbkw8vhl&quot;,
               &quot;source_unit_name&quot;: &quot;自动化测试公司&quot;,
-              &quot;space_id&quot;: &quot;1027854206&quot;,
-              &quot;space_name&quot;: &quot;合同履约核验 AIN-E2A3EA1482&quot;,
+              &quot;space_id&quot;: &quot;3131738551&quot;,
+              &quot;space_name&quot;: &quot;合同履约核验 AIN-133050DDCA&quot;,
               &quot;start_time&quot;: null,
               &quot;status&quot;: 1,
               &quot;taskStatus&quot;: 0,
-              &quot;task_id&quot;: &quot;task_vdj7or2bkblf&quot;,
+              &quot;task_id&quot;: &quot;task_vdspcovxc77k&quot;,
               &quot;task_path&quot;: &quot;/&quot;,
               &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-              &quot;title&quot;: &quot;核对交付资料 AIN-E2A3EA1482-018&quot;,
-              &quot;updateTime&quot;: &quot;1796819002000&quot;,
-              &quot;updated_at&quot;: &quot;2026-12-09T12:23:22Z&quot;
+              &quot;title&quot;: &quot;核对交付资料 AIN-133050DDCA-018&quot;,
+              &quot;updateTime&quot;: &quot;1796956335000&quot;,
+              &quot;updated_at&quot;: &quot;2026-12-11T02:32:15Z&quot;
             }
           },
           &quot;message&quot;: &quot;success&quot;
@@ -290,14 +106,14 @@
       &quot;facts&quot;: {
         &quot;project&quot;: {
           &quot;projectInfo&quot;: {
-            &quot;projectID&quot;: &quot;pro_168692261&quot;,
-            &quot;spaceID&quot;: &quot;1027854206&quot;,
-            &quot;projectName&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
-            &quot;description&quot;: &quot;关于交付协调AIN-E2A3EA1482-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-1482。请按此安排复核。&quot;,
+            &quot;projectID&quot;: &quot;pro_2156915916&quot;,
+            &quot;spaceID&quot;: &quot;3131738551&quot;,
+            &quot;projectName&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
+            &quot;description&quot;: &quot;关于交付协调AIN-133050DDCA-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-DDCA。请按此安排复核。&quot;,
             &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-            &quot;groupID&quot;: &quot;168692261&quot;,
-            &quot;createTime&quot;: 1796818994967,
-            &quot;updateTime&quot;: 1796819002294,
+            &quot;groupID&quot;: &quot;2156915916&quot;,
+            &quot;createTime&quot;: 1796956324504,
+            &quot;updateTime&quot;: 1796956335171,
             &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
             &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
             &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
@@ -305,13 +121,13 @@
             &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
             &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
             &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
-            &quot;spaceName&quot;: &quot;合同履约核验 AIN-E2A3EA1482&quot;,
+            &quot;spaceName&quot;: &quot;合同履约核验 AIN-133050DDCA&quot;,
             &quot;administrators&quot;: [
               {
-                &quot;groupID&quot;: &quot;168692261&quot;,
+                &quot;groupID&quot;: &quot;2156915916&quot;,
                 &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
                 &quot;roleLevel&quot;: 60,
-                &quot;joinTime&quot;: 1796818994967,
+                &quot;joinTime&quot;: 1796956324504,
                 &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
                 &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
                 &quot;joinSource&quot;: 2,
@@ -323,21 +139,10 @@
             ],
             &quot;members&quot;: [
               {
-                &quot;groupID&quot;: &quot;168692261&quot;,
-                &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                &quot;roleLevel&quot;: 100,
-                &quot;joinTime&quot;: 1796818994967,
-                &quot;joinSource&quot;: 2,
-                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
-                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
-              },
-              {
-                &quot;groupID&quot;: &quot;168692261&quot;,
+                &quot;groupID&quot;: &quot;2156915916&quot;,
                 &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
                 &quot;roleLevel&quot;: 60,
-                &quot;joinTime&quot;: 1796818994967,
+                &quot;joinTime&quot;: 1796956324504,
                 &quot;joinSource&quot;: 2,
                 &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
                 &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
@@ -345,10 +150,21 @@
                 &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
               },
               {
-                &quot;groupID&quot;: &quot;168692261&quot;,
+                &quot;groupID&quot;: &quot;2156915916&quot;,
                 &quot;userID&quot;: &quot;ouvgpowfftdkdh&quot;,
                 &quot;roleLevel&quot;: 20,
-                &quot;joinTime&quot;: 1796818994967,
+                &quot;joinTime&quot;: 1796956324504,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+              },
+              {
+                &quot;groupID&quot;: &quot;2156915916&quot;,
+                &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;roleLevel&quot;: 100,
+                &quot;joinTime&quot;: 1796956324504,
                 &quot;joinSource&quot;: 2,
                 &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
                 &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
@@ -361,27 +177,27 @@
             ],
             &quot;spaceType&quot;: 1,
             &quot;companyName&quot;: &quot;自动化测试公司&quot;,
-            &quot;descriptionUpdateTime&quot;: 1796818994967
+            &quot;descriptionUpdateTime&quot;: 1796956324504
           },
           &quot;folderId&quot;: &quot;847128291&quot;
         },
         &quot;project_group_ai_read&quot;: {
           &quot;groupInfos&quot;: [
             {
-              &quot;groupID&quot;: &quot;168692261&quot;,
-              &quot;groupName&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
-              &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default6.png&quot;,
+              &quot;groupID&quot;: &quot;2156915916&quot;,
+              &quot;groupName&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
+              &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default4.png&quot;,
               &quot;ownerUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-              &quot;createTime&quot;: 1796818994923,
+              &quot;createTime&quot;: 1796956324271,
               &quot;memberCount&quot;: 3,
               &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
               &quot;groupType&quot;: 9,
               &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
               &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
-              &quot;projectID&quot;: &quot;pro_168692261&quot;,
+              &quot;projectID&quot;: &quot;pro_2156915916&quot;,
               &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
-              &quot;spaceID&quot;: &quot;1027854206&quot;,
-              &quot;spaceName&quot;: &quot;合同履约核验 AIN-E2A3EA1482&quot;
+              &quot;spaceID&quot;: &quot;3131738551&quot;,
+              &quot;spaceName&quot;: &quot;合同履约核验 AIN-133050DDCA&quot;
             }
           ]
         },
@@ -389,10 +205,10 @@
           &quot;total&quot;: 3,
           &quot;members&quot;: [
             {
-              &quot;groupID&quot;: &quot;168692261&quot;,
+              &quot;groupID&quot;: &quot;2156915916&quot;,
               &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
               &quot;roleLevel&quot;: 100,
-              &quot;joinTime&quot;: 1796818994967,
+              &quot;joinTime&quot;: 1796956324504,
               &quot;nickname&quot;: &quot;CFO&quot;,
               &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
               &quot;joinSource&quot;: 2,
@@ -402,10 +218,10 @@
               &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
             },
             {
-              &quot;groupID&quot;: &quot;168692261&quot;,
+              &quot;groupID&quot;: &quot;2156915916&quot;,
               &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
               &quot;roleLevel&quot;: 60,
-              &quot;joinTime&quot;: 1796818994967,
+              &quot;joinTime&quot;: 1796956324504,
               &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
               &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
               &quot;joinSource&quot;: 2,
@@ -416,10 +232,10 @@
               &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
             },
             {
-              &quot;groupID&quot;: &quot;168692261&quot;,
+              &quot;groupID&quot;: &quot;2156915916&quot;,
               &quot;userID&quot;: &quot;ouvgpowfftdkdh&quot;,
               &quot;roleLevel&quot;: 20,
-              &quot;joinTime&quot;: 1796818994967,
+              &quot;joinTime&quot;: 1796956324504,
               &quot;nickname&quot;: &quot;自动化_Anna7&quot;,
               &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;,
               &quot;joinSource&quot;: 2,
@@ -434,7 +250,7 @@
         &quot;project_fields&quot;: [],
         &quot;project_values&quot;: [
           {
-            &quot;entityId&quot;: &quot;pro_168692261&quot;,
+            &quot;entityId&quot;: &quot;pro_2156915916&quot;,
             &quot;entityType&quot;: 1,
             &quot;values&quot;: []
           }
@@ -443,11 +259,11 @@
           &quot;aiReadPermission&quot;: 0,
           &quot;attachments&quot;: [
             {
-              &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;,
+              &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;,
               &quot;file_name&quot;: &quot;02_group_chat.png&quot;,
               &quot;file_size&quot;: &quot;200793&quot;,
               &quot;file_type&quot;: &quot;png&quot;,
-              &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;
+              &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;
             }
           ],
           &quot;canChangeAiRead&quot;: true,
@@ -455,10 +271,10 @@
           &quot;company_name&quot;: &quot;自动化测试公司&quot;,
           &quot;completed_at&quot;: null,
           &quot;completed_child_count&quot;: 0,
-          &quot;createTime&quot;: &quot;1796818996000&quot;,
-          &quot;created_at&quot;: &quot;2026-12-09T12:23:16Z&quot;,
+          &quot;createTime&quot;: &quot;1796956327000&quot;,
+          &quot;created_at&quot;: &quot;2026-12-11T02:32:07Z&quot;,
           &quot;customFieldValues&quot;: [],
-          &quot;description&quot;: &quot;关于交付协调AIN-E2A3EA1482-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-1482。请按此安排复核。&quot;,
+          &quot;description&quot;: &quot;关于交付协调AIN-133050DDCA-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-DDCA。请按此安排复核。&quot;,
           &quot;descriptionRich&quot;: &quot;&quot;,
           &quot;descriptionUpdateTime&quot;: &quot;0&quot;,
           &quot;end_time&quot;: null,
@@ -497,26 +313,26 @@
           ],
           &quot;priority&quot;: 0,
           &quot;progress_child_count&quot;: 0,
-          &quot;projectGroupReadDataAuthFlag&quot;: 1,
-          &quot;project_id&quot;: &quot;pro_168692261&quot;,
-          &quot;project_name&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
+          &quot;projectGroupReadDataAuthFlag&quot;: 0,
+          &quot;project_id&quot;: &quot;pro_2156915916&quot;,
+          &quot;project_name&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
           &quot;related_group_id&quot;: &quot;&quot;,
           &quot;remind_time&quot;: null,
           &quot;source_chat_id&quot;: &quot;&quot;,
           &quot;source_type&quot;: 1,
           &quot;source_unit_id&quot;: &quot;ouvglfbbkw8vhl&quot;,
           &quot;source_unit_name&quot;: &quot;自动化测试公司&quot;,
-          &quot;space_id&quot;: &quot;1027854206&quot;,
-          &quot;space_name&quot;: &quot;合同履约核验 AIN-E2A3EA1482&quot;,
+          &quot;space_id&quot;: &quot;3131738551&quot;,
+          &quot;space_name&quot;: &quot;合同履约核验 AIN-133050DDCA&quot;,
           &quot;start_time&quot;: null,
           &quot;status&quot;: 1,
           &quot;taskStatus&quot;: 0,
-          &quot;task_id&quot;: &quot;task_vdj7or2bkblf&quot;,
+          &quot;task_id&quot;: &quot;task_vdspcovxc77k&quot;,
           &quot;task_path&quot;: &quot;/&quot;,
           &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-          &quot;title&quot;: &quot;核对交付资料 AIN-E2A3EA1482-018&quot;,
-          &quot;updateTime&quot;: &quot;1796819002000&quot;,
-          &quot;updated_at&quot;: &quot;2026-12-09T12:23:22Z&quot;
+          &quot;title&quot;: &quot;核对交付资料 AIN-133050DDCA-018&quot;,
+          &quot;updateTime&quot;: &quot;1796956335000&quot;,
+          &quot;updated_at&quot;: &quot;2026-12-11T02:32:15Z&quot;
         },
         &quot;task_fields&quot;: [],
         &quot;task_comments&quot;: [],
@@ -525,8 +341,8 @@
             &quot;attachments&quot;: [],
             &quot;company_name&quot;: &quot;自动化测试公司&quot;,
             &quot;completed_child_count&quot;: 0,
-            &quot;createTime&quot;: &quot;1796818996000&quot;,
-            &quot;create_time&quot;: &quot;2026-12-09T12:23:16Z&quot;,
+            &quot;createTime&quot;: &quot;1796956327000&quot;,
+            &quot;create_time&quot;: &quot;2026-12-11T02:32:07Z&quot;,
             &quot;customFieldValues&quot;: [],
             &quot;end_time&quot;: null,
             &quot;group_id&quot;: &quot;&quot;,
@@ -566,22 +382,22 @@
             ],
             &quot;priority&quot;: 0,
             &quot;progress_child_count&quot;: 0,
-            &quot;project_id&quot;: &quot;pro_168692261&quot;,
-            &quot;project_name&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
+            &quot;project_id&quot;: &quot;pro_2156915916&quot;,
+            &quot;project_name&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
             &quot;reminderTags&quot;: [],
             &quot;self_matched&quot;: false,
             &quot;source_type&quot;: 1,
             &quot;source_unit_name&quot;: &quot;自动化测试公司&quot;,
-            &quot;space_id&quot;: &quot;1027854206&quot;,
+            &quot;space_id&quot;: &quot;3131738551&quot;,
             &quot;start_time&quot;: null,
             &quot;status&quot;: 1,
             &quot;taskStatus&quot;: 0,
             &quot;task_company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-            &quot;task_id&quot;: &quot;task_vdj7or2bkblf&quot;,
+            &quot;task_id&quot;: &quot;task_vdspcovxc77k&quot;,
             &quot;task_tenant_id&quot;: &quot;T1120BFPA&quot;,
-            &quot;title&quot;: &quot;核对交付资料 AIN-E2A3EA1482-018&quot;,
-            &quot;updateTime&quot;: &quot;1796819002000&quot;,
-            &quot;update_time&quot;: &quot;2026-12-09T12:23:22Z&quot;
+            &quot;title&quot;: &quot;核对交付资料 AIN-133050DDCA-018&quot;,
+            &quot;updateTime&quot;: &quot;1796956335000&quot;,
+            &quot;update_time&quot;: &quot;2026-12-11T02:32:15Z&quot;
           }
         ],
         &quot;task_details&quot;: [
@@ -589,11 +405,11 @@
             &quot;aiReadPermission&quot;: 0,
             &quot;attachments&quot;: [
               {
-                &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;,
+                &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;,
                 &quot;file_name&quot;: &quot;02_group_chat.png&quot;,
                 &quot;file_size&quot;: &quot;200793&quot;,
                 &quot;file_type&quot;: &quot;png&quot;,
-                &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;
+                &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;
               }
             ],
             &quot;canChangeAiRead&quot;: true,
@@ -601,10 +417,10 @@
             &quot;company_name&quot;: &quot;自动化测试公司&quot;,
             &quot;completed_at&quot;: null,
             &quot;completed_child_count&quot;: 0,
-            &quot;createTime&quot;: &quot;1796818996000&quot;,
-            &quot;created_at&quot;: &quot;2026-12-09T12:23:16Z&quot;,
+            &quot;createTime&quot;: &quot;1796956327000&quot;,
+            &quot;created_at&quot;: &quot;2026-12-11T02:32:07Z&quot;,
             &quot;customFieldValues&quot;: [],
-            &quot;description&quot;: &quot;关于交付协调AIN-E2A3EA1482-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-1482。请按此安排复核。&quot;,
+            &quot;description&quot;: &quot;关于交付协调AIN-133050DDCA-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-DDCA。请按此安排复核。&quot;,
             &quot;descriptionRich&quot;: &quot;&quot;,
             &quot;descriptionUpdateTime&quot;: &quot;0&quot;,
             &quot;end_time&quot;: null,
@@ -643,26 +459,26 @@
             ],
             &quot;priority&quot;: 0,
             &quot;progress_child_count&quot;: 0,
-            &quot;projectGroupReadDataAuthFlag&quot;: 1,
-            &quot;project_id&quot;: &quot;pro_168692261&quot;,
-            &quot;project_name&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
+            &quot;projectGroupReadDataAuthFlag&quot;: 0,
+            &quot;project_id&quot;: &quot;pro_2156915916&quot;,
+            &quot;project_name&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
             &quot;related_group_id&quot;: &quot;&quot;,
             &quot;remind_time&quot;: null,
             &quot;source_chat_id&quot;: &quot;&quot;,
             &quot;source_type&quot;: 1,
             &quot;source_unit_id&quot;: &quot;ouvglfbbkw8vhl&quot;,
             &quot;source_unit_name&quot;: &quot;自动化测试公司&quot;,
-            &quot;space_id&quot;: &quot;1027854206&quot;,
-            &quot;space_name&quot;: &quot;合同履约核验 AIN-E2A3EA1482&quot;,
+            &quot;space_id&quot;: &quot;3131738551&quot;,
+            &quot;space_name&quot;: &quot;合同履约核验 AIN-133050DDCA&quot;,
             &quot;start_time&quot;: null,
             &quot;status&quot;: 1,
             &quot;taskStatus&quot;: 0,
-            &quot;task_id&quot;: &quot;task_vdj7or2bkblf&quot;,
+            &quot;task_id&quot;: &quot;task_vdspcovxc77k&quot;,
             &quot;task_path&quot;: &quot;/&quot;,
             &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-            &quot;title&quot;: &quot;核对交付资料 AIN-E2A3EA1482-018&quot;,
-            &quot;updateTime&quot;: &quot;1796819002000&quot;,
-            &quot;updated_at&quot;: &quot;2026-12-09T12:23:22Z&quot;
+            &quot;title&quot;: &quot;核对交付资料 AIN-133050DDCA-018&quot;,
+            &quot;updateTime&quot;: &quot;1796956335000&quot;,
+            &quot;updated_at&quot;: &quot;2026-12-11T02:32:15Z&quot;
           }
         ],
         &quot;calendar&quot;: {
@@ -687,72 +503,35 @@
         &quot;business_binding&quot;: &quot;将本地内容发布到本轮对应来源；上传/来源对象均需原账号认证绑定，不能用本地文件直接上传提问来替代来源检索。&quot;
       },
       &quot;fixture_scope&quot;: &quot;write_only&quot;,
-      &quot;batch_id&quot;: &quot;AIN-E2A3EA1482&quot;,
+      &quot;batch_id&quot;: &quot;AIN-133050DDCA&quot;,
       &quot;calendar_readback&quot;: {
-        &quot;checked_at&quot;: &quot;2026-12-09T12:23:41.922497+00:00&quot;,
+        &quot;checked_at&quot;: &quot;2026-12-11T02:42:05.784974+00:00&quot;,
         &quot;source&quot;: &quot;authenticated_calendar_api&quot;,
         &quot;range&quot;: {
-          &quot;startTime&quot;: 1796878800000,
-          &quot;endTime&quot;: 1797053400000,
+          &quot;startTime&quot;: 1797051600000,
+          &quot;endTime&quot;: 1797226200000,
           &quot;interval&quot;: &quot;[start,end)&quot;
         },
-        &quot;marker&quot;: &quot;AIN-E2A3EA1482-018&quot;,
-        &quot;listed_instance_count&quot;: 0,
+        &quot;marker&quot;: &quot;AIN-133050DDCA-018&quot;,
+        &quot;listed_instance_count&quot;: 1,
         &quot;instances&quot;: [],
         &quot;details&quot;: {},
         &quot;event_ids&quot;: [],
         &quot;verified&quot;: true
       },
       &quot;calendar_expected&quot;: {
-        &quot;startTime&quot;: 1796965200000,
-        &quot;endTime&quot;: 1796967000000,
-        &quot;title&quot;: &quot;合同材料复核 AIN-E2A3EA1482-018&quot;,
+        &quot;startTime&quot;: 1797138000000,
+        &quot;endTime&quot;: 1797139800000,
+        &quot;title&quot;: &quot;合同材料复核 AIN-133050DDCA-018&quot;,
         &quot;timezone&quot;: &quot;Asia/Tokyo&quot;,
-        &quot;marker&quot;: &quot;AIN-E2A3EA1482-018&quot;,
-        &quot;start&quot;: &quot;2026-12-11 14:00&quot;,
-        &quot;end&quot;: &quot;2026-12-11 14:30&quot;
-      },
-      &quot;media_content_gold_supplement&quot;: {
-        &quot;sample&quot;: {
-          &quot;sample_id&quot;: &quot;B02&quot;,
-          &quot;files&quot;: [
-            {
-              &quot;path&quot;: &quot;test_data/ai_assiatant/attachments/fixtures/02_group_chat.png&quot;,
-              &quot;size&quot;: 200793,
-              &quot;sha256&quot;: &quot;e0b0b8f85a9d9f39f7744bf10cff12e435ac9cbcbecc7e53448aede02c55a053&quot;,
-              &quot;mime_type&quot;: &quot;image/png&quot;
-            }
-          ],
-          &quot;gold_question&quot;: &quot;图片识别由谁负责？核心用例通过情况如何，是否已正式上线？&quot;,
-          &quot;gold_fact&quot;: &quot;周宁负责；24/24核心用例通过；产品未签收、未正式上线。&quot;,
-          &quot;business_binding&quot;: &quot;将本地内容发布到本轮对应来源；上传/来源对象均需原账号认证绑定，不能用本地文件直接上传提问来替代来源检索。&quot;
-        },
-        &quot;authenticated_byte_receipts&quot;: [
-          {
-            &quot;file_id&quot;: &quot;fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;,
-            &quot;file_name&quot;: &quot;02_group_chat.png&quot;,
-            &quot;auth_attrs&quot;: {
-              &quot;scene&quot;: &quot;space&quot;,
-              &quot;task_id&quot;: &quot;task_vdj7or2bkblf&quot;
-            },
-            &quot;original_actor&quot;: {
-              &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-              &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-              &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;
-            },
-            &quot;expected_sha256&quot;: &quot;e0b0b8f85a9d9f39f7744bf10cff12e435ac9cbcbecc7e53448aede02c55a053&quot;,
-            &quot;size&quot;: 200793,
-            &quot;bytes_verified&quot;: true,
-            &quot;ciphertext_storage&quot;: &quot;memory_only&quot;,
-            &quot;readback_sha256&quot;: &quot;e0b0b8f85a9d9f39f7744bf10cff12e435ac9cbcbecc7e53448aede02c55a053&quot;
-          }
-        ],
-        &quot;same_business_execution&quot;: true,
-        &quot;assembled_at&quot;: &quot;2026-12-09T12:40:06.873370+00:00&quot;,
-        &quot;source_archived_before_question&quot;: true
+        &quot;marker&quot;: &quot;AIN-133050DDCA-018&quot;,
+        &quot;start&quot;: &quot;2026-12-13 14:00&quot;,
+        &quot;end&quot;: &quot;2026-12-13 14:30&quot;
       }
     }
   ],
+  &quot;case_specific_gold&quot;: null,
+  &quot;field_source_observation&quot;: null,
   &quot;business_write_verification&quot;: {
     &quot;verified&quot;: true,
     &quot;observations&quot;: [
@@ -761,7 +540,7 @@
           &quot;verified&quot;: true,
           &quot;environment&quot;: &quot;test&quot;,
           &quot;case_id&quot;: &quot;AA-MWR-TEST-018&quot;,
-          &quot;checked_at&quot;: &quot;2026-12-09T12:23:41.260002+00:00&quot;,
+          &quot;checked_at&quot;: &quot;2026-12-11T02:42:05.331016+00:00&quot;,
           &quot;actor&quot;: {
             &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
             &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
@@ -781,11 +560,11 @@
                   &quot;aiReadPermission&quot;: 0,
                   &quot;attachments&quot;: [
                     {
-                      &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;,
+                      &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;,
                       &quot;file_name&quot;: &quot;02_group_chat.png&quot;,
                       &quot;file_size&quot;: &quot;200793&quot;,
                       &quot;file_type&quot;: &quot;png&quot;,
-                      &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;
+                      &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;
                     }
                   ],
                   &quot;canChangeAiRead&quot;: false,
@@ -793,10 +572,10 @@
                   &quot;company_name&quot;: &quot;自动化测试公司&quot;,
                   &quot;completed_at&quot;: null,
                   &quot;completed_child_count&quot;: 0,
-                  &quot;createTime&quot;: &quot;1796818996000&quot;,
-                  &quot;created_at&quot;: &quot;2026-12-09T12:23:16Z&quot;,
+                  &quot;createTime&quot;: &quot;1796956327000&quot;,
+                  &quot;created_at&quot;: &quot;2026-12-11T02:32:07Z&quot;,
                   &quot;customFieldValues&quot;: [],
-                  &quot;description&quot;: &quot;关于交付协调AIN-E2A3EA1482-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-1482。请按此安排复核。&quot;,
+                  &quot;description&quot;: &quot;关于交付协调AIN-133050DDCA-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-DDCA。请按此安排复核。&quot;,
                   &quot;descriptionRich&quot;: &quot;&quot;,
                   &quot;descriptionUpdateTime&quot;: &quot;0&quot;,
                   &quot;end_time&quot;: null,
@@ -835,26 +614,26 @@
                   ],
                   &quot;priority&quot;: 0,
                   &quot;progress_child_count&quot;: 0,
-                  &quot;projectGroupReadDataAuthFlag&quot;: 1,
-                  &quot;project_id&quot;: &quot;pro_168692261&quot;,
-                  &quot;project_name&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
+                  &quot;projectGroupReadDataAuthFlag&quot;: 0,
+                  &quot;project_id&quot;: &quot;pro_2156915916&quot;,
+                  &quot;project_name&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
                   &quot;related_group_id&quot;: &quot;&quot;,
                   &quot;remind_time&quot;: null,
                   &quot;source_chat_id&quot;: &quot;&quot;,
                   &quot;source_type&quot;: 1,
                   &quot;source_unit_id&quot;: &quot;ouvglfbbkw8vhl&quot;,
                   &quot;source_unit_name&quot;: &quot;自动化测试公司&quot;,
-                  &quot;space_id&quot;: &quot;1027854206&quot;,
-                  &quot;space_name&quot;: &quot;合同履约核验 AIN-E2A3EA1482&quot;,
+                  &quot;space_id&quot;: &quot;3131738551&quot;,
+                  &quot;space_name&quot;: &quot;合同履约核验 AIN-133050DDCA&quot;,
                   &quot;start_time&quot;: null,
                   &quot;status&quot;: 1,
                   &quot;taskStatus&quot;: 0,
-                  &quot;task_id&quot;: &quot;task_vdj7or2bkblf&quot;,
+                  &quot;task_id&quot;: &quot;task_vdspcovxc77k&quot;,
                   &quot;task_path&quot;: &quot;/&quot;,
                   &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-                  &quot;title&quot;: &quot;核对交付资料 AIN-E2A3EA1482-018&quot;,
-                  &quot;updateTime&quot;: &quot;1796819002000&quot;,
-                  &quot;updated_at&quot;: &quot;2026-12-09T12:23:22Z&quot;
+                  &quot;title&quot;: &quot;核对交付资料 AIN-133050DDCA-018&quot;,
+                  &quot;updateTime&quot;: &quot;1796956335000&quot;,
+                  &quot;updated_at&quot;: &quot;2026-12-11T02:32:15Z&quot;
                 }
               },
               &quot;message&quot;: &quot;success&quot;
@@ -863,14 +642,14 @@
           &quot;facts&quot;: {
             &quot;project&quot;: {
               &quot;projectInfo&quot;: {
-                &quot;projectID&quot;: &quot;pro_168692261&quot;,
-                &quot;spaceID&quot;: &quot;1027854206&quot;,
-                &quot;projectName&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
-                &quot;description&quot;: &quot;关于交付协调AIN-E2A3EA1482-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-1482。请按此安排复核。&quot;,
+                &quot;projectID&quot;: &quot;pro_2156915916&quot;,
+                &quot;spaceID&quot;: &quot;3131738551&quot;,
+                &quot;projectName&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
+                &quot;description&quot;: &quot;关于交付协调AIN-133050DDCA-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-DDCA。请按此安排复核。&quot;,
                 &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                &quot;groupID&quot;: &quot;168692261&quot;,
-                &quot;createTime&quot;: 1796818994967,
-                &quot;updateTime&quot;: 1796819002294,
+                &quot;groupID&quot;: &quot;2156915916&quot;,
+                &quot;createTime&quot;: 1796956324504,
+                &quot;updateTime&quot;: 1796956335171,
                 &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
                 &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
                 &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
@@ -878,13 +657,13 @@
                 &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
                 &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
                 &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
-                &quot;spaceName&quot;: &quot;合同履约核验 AIN-E2A3EA1482&quot;,
+                &quot;spaceName&quot;: &quot;合同履约核验 AIN-133050DDCA&quot;,
                 &quot;administrators&quot;: [
                   {
-                    &quot;groupID&quot;: &quot;168692261&quot;,
+                    &quot;groupID&quot;: &quot;2156915916&quot;,
                     &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
                     &quot;roleLevel&quot;: 60,
-                    &quot;joinTime&quot;: 1796818994967,
+                    &quot;joinTime&quot;: 1796956324504,
                     &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
                     &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
                     &quot;joinSource&quot;: 2,
@@ -896,21 +675,10 @@
                 ],
                 &quot;members&quot;: [
                   {
-                    &quot;groupID&quot;: &quot;168692261&quot;,
-                    &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                    &quot;roleLevel&quot;: 100,
-                    &quot;joinTime&quot;: 1796818994967,
-                    &quot;joinSource&quot;: 2,
-                    &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                    &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                    &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
-                    &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
-                  },
-                  {
-                    &quot;groupID&quot;: &quot;168692261&quot;,
+                    &quot;groupID&quot;: &quot;2156915916&quot;,
                     &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
                     &quot;roleLevel&quot;: 60,
-                    &quot;joinTime&quot;: 1796818994967,
+                    &quot;joinTime&quot;: 1796956324504,
                     &quot;joinSource&quot;: 2,
                     &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
                     &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
@@ -918,10 +686,21 @@
                     &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
                   },
                   {
-                    &quot;groupID&quot;: &quot;168692261&quot;,
+                    &quot;groupID&quot;: &quot;2156915916&quot;,
                     &quot;userID&quot;: &quot;ouvgpowfftdkdh&quot;,
                     &quot;roleLevel&quot;: 20,
-                    &quot;joinTime&quot;: 1796818994967,
+                    &quot;joinTime&quot;: 1796956324504,
+                    &quot;joinSource&quot;: 2,
+                    &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                    &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                  },
+                  {
+                    &quot;groupID&quot;: &quot;2156915916&quot;,
+                    &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;roleLevel&quot;: 100,
+                    &quot;joinTime&quot;: 1796956324504,
                     &quot;joinSource&quot;: 2,
                     &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
                     &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
@@ -934,27 +713,27 @@
                 ],
                 &quot;spaceType&quot;: 1,
                 &quot;companyName&quot;: &quot;自动化测试公司&quot;,
-                &quot;descriptionUpdateTime&quot;: 1796818994967
+                &quot;descriptionUpdateTime&quot;: 1796956324504
               },
               &quot;folderId&quot;: &quot;847128291&quot;
             },
             &quot;project_group_ai_read&quot;: {
               &quot;groupInfos&quot;: [
                 {
-                  &quot;groupID&quot;: &quot;168692261&quot;,
-                  &quot;groupName&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
-                  &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default6.png&quot;,
+                  &quot;groupID&quot;: &quot;2156915916&quot;,
+                  &quot;groupName&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
+                  &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default4.png&quot;,
                   &quot;ownerUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                  &quot;createTime&quot;: 1796818994923,
+                  &quot;createTime&quot;: 1796956324271,
                   &quot;memberCount&quot;: 3,
                   &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
                   &quot;groupType&quot;: 9,
                   &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
                   &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
-                  &quot;projectID&quot;: &quot;pro_168692261&quot;,
+                  &quot;projectID&quot;: &quot;pro_2156915916&quot;,
                   &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
-                  &quot;spaceID&quot;: &quot;1027854206&quot;,
-                  &quot;spaceName&quot;: &quot;合同履约核验 AIN-E2A3EA1482&quot;
+                  &quot;spaceID&quot;: &quot;3131738551&quot;,
+                  &quot;spaceName&quot;: &quot;合同履约核验 AIN-133050DDCA&quot;
                 }
               ]
             },
@@ -962,10 +741,10 @@
               &quot;total&quot;: 3,
               &quot;members&quot;: [
                 {
-                  &quot;groupID&quot;: &quot;168692261&quot;,
+                  &quot;groupID&quot;: &quot;2156915916&quot;,
                   &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
                   &quot;roleLevel&quot;: 100,
-                  &quot;joinTime&quot;: 1796818994967,
+                  &quot;joinTime&quot;: 1796956324504,
                   &quot;nickname&quot;: &quot;CFO&quot;,
                   &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
                   &quot;joinSource&quot;: 2,
@@ -975,10 +754,10 @@
                   &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
                 },
                 {
-                  &quot;groupID&quot;: &quot;168692261&quot;,
+                  &quot;groupID&quot;: &quot;2156915916&quot;,
                   &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
                   &quot;roleLevel&quot;: 60,
-                  &quot;joinTime&quot;: 1796818994967,
+                  &quot;joinTime&quot;: 1796956324504,
                   &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
                   &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
                   &quot;joinSource&quot;: 2,
@@ -989,10 +768,10 @@
                   &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
                 },
                 {
-                  &quot;groupID&quot;: &quot;168692261&quot;,
+                  &quot;groupID&quot;: &quot;2156915916&quot;,
                   &quot;userID&quot;: &quot;ouvgpowfftdkdh&quot;,
                   &quot;roleLevel&quot;: 20,
-                  &quot;joinTime&quot;: 1796818994967,
+                  &quot;joinTime&quot;: 1796956324504,
                   &quot;nickname&quot;: &quot;自动化_Anna7&quot;,
                   &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;,
                   &quot;joinSource&quot;: 2,
@@ -1007,7 +786,7 @@
             &quot;project_fields&quot;: [],
             &quot;project_values&quot;: [
               {
-                &quot;entityId&quot;: &quot;pro_168692261&quot;,
+                &quot;entityId&quot;: &quot;pro_2156915916&quot;,
                 &quot;entityType&quot;: 1,
                 &quot;values&quot;: []
               }
@@ -1016,11 +795,11 @@
               &quot;aiReadPermission&quot;: 0,
               &quot;attachments&quot;: [
                 {
-                  &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;,
+                  &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;,
                   &quot;file_name&quot;: &quot;02_group_chat.png&quot;,
                   &quot;file_size&quot;: &quot;200793&quot;,
                   &quot;file_type&quot;: &quot;png&quot;,
-                  &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;
+                  &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;
                 }
               ],
               &quot;canChangeAiRead&quot;: true,
@@ -1028,10 +807,10 @@
               &quot;company_name&quot;: &quot;自动化测试公司&quot;,
               &quot;completed_at&quot;: null,
               &quot;completed_child_count&quot;: 0,
-              &quot;createTime&quot;: &quot;1796818996000&quot;,
-              &quot;created_at&quot;: &quot;2026-12-09T12:23:16Z&quot;,
+              &quot;createTime&quot;: &quot;1796956327000&quot;,
+              &quot;created_at&quot;: &quot;2026-12-11T02:32:07Z&quot;,
               &quot;customFieldValues&quot;: [],
-              &quot;description&quot;: &quot;关于交付协调AIN-E2A3EA1482-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-1482。请按此安排复核。&quot;,
+              &quot;description&quot;: &quot;关于交付协调AIN-133050DDCA-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-DDCA。请按此安排复核。&quot;,
               &quot;descriptionRich&quot;: &quot;&quot;,
               &quot;descriptionUpdateTime&quot;: &quot;0&quot;,
               &quot;end_time&quot;: null,
@@ -1070,26 +849,26 @@
               ],
               &quot;priority&quot;: 0,
               &quot;progress_child_count&quot;: 0,
-              &quot;projectGroupReadDataAuthFlag&quot;: 1,
-              &quot;project_id&quot;: &quot;pro_168692261&quot;,
-              &quot;project_name&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
+              &quot;projectGroupReadDataAuthFlag&quot;: 0,
+              &quot;project_id&quot;: &quot;pro_2156915916&quot;,
+              &quot;project_name&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
               &quot;related_group_id&quot;: &quot;&quot;,
               &quot;remind_time&quot;: null,
               &quot;source_chat_id&quot;: &quot;&quot;,
               &quot;source_type&quot;: 1,
               &quot;source_unit_id&quot;: &quot;ouvglfbbkw8vhl&quot;,
               &quot;source_unit_name&quot;: &quot;自动化测试公司&quot;,
-              &quot;space_id&quot;: &quot;1027854206&quot;,
-              &quot;space_name&quot;: &quot;合同履约核验 AIN-E2A3EA1482&quot;,
+              &quot;space_id&quot;: &quot;3131738551&quot;,
+              &quot;space_name&quot;: &quot;合同履约核验 AIN-133050DDCA&quot;,
               &quot;start_time&quot;: null,
               &quot;status&quot;: 1,
               &quot;taskStatus&quot;: 0,
-              &quot;task_id&quot;: &quot;task_vdj7or2bkblf&quot;,
+              &quot;task_id&quot;: &quot;task_vdspcovxc77k&quot;,
               &quot;task_path&quot;: &quot;/&quot;,
               &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-              &quot;title&quot;: &quot;核对交付资料 AIN-E2A3EA1482-018&quot;,
-              &quot;updateTime&quot;: &quot;1796819002000&quot;,
-              &quot;updated_at&quot;: &quot;2026-12-09T12:23:22Z&quot;
+              &quot;title&quot;: &quot;核对交付资料 AIN-133050DDCA-018&quot;,
+              &quot;updateTime&quot;: &quot;1796956335000&quot;,
+              &quot;updated_at&quot;: &quot;2026-12-11T02:32:15Z&quot;
             },
             &quot;task_fields&quot;: [],
             &quot;task_comments&quot;: [],
@@ -1098,8 +877,8 @@
                 &quot;attachments&quot;: [],
                 &quot;company_name&quot;: &quot;自动化测试公司&quot;,
                 &quot;completed_child_count&quot;: 0,
-                &quot;createTime&quot;: &quot;1796818996000&quot;,
-                &quot;create_time&quot;: &quot;2026-12-09T12:23:16Z&quot;,
+                &quot;createTime&quot;: &quot;1796956327000&quot;,
+                &quot;create_time&quot;: &quot;2026-12-11T02:32:07Z&quot;,
                 &quot;customFieldValues&quot;: [],
                 &quot;end_time&quot;: null,
                 &quot;group_id&quot;: &quot;&quot;,
@@ -1139,22 +918,22 @@
                 ],
                 &quot;priority&quot;: 0,
                 &quot;progress_child_count&quot;: 0,
-                &quot;project_id&quot;: &quot;pro_168692261&quot;,
-                &quot;project_name&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
+                &quot;project_id&quot;: &quot;pro_2156915916&quot;,
+                &quot;project_name&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
                 &quot;reminderTags&quot;: [],
                 &quot;self_matched&quot;: false,
                 &quot;source_type&quot;: 1,
                 &quot;source_unit_name&quot;: &quot;自动化测试公司&quot;,
-                &quot;space_id&quot;: &quot;1027854206&quot;,
+                &quot;space_id&quot;: &quot;3131738551&quot;,
                 &quot;start_time&quot;: null,
                 &quot;status&quot;: 1,
                 &quot;taskStatus&quot;: 0,
                 &quot;task_company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-                &quot;task_id&quot;: &quot;task_vdj7or2bkblf&quot;,
+                &quot;task_id&quot;: &quot;task_vdspcovxc77k&quot;,
                 &quot;task_tenant_id&quot;: &quot;T1120BFPA&quot;,
-                &quot;title&quot;: &quot;核对交付资料 AIN-E2A3EA1482-018&quot;,
-                &quot;updateTime&quot;: &quot;1796819002000&quot;,
-                &quot;update_time&quot;: &quot;2026-12-09T12:23:22Z&quot;
+                &quot;title&quot;: &quot;核对交付资料 AIN-133050DDCA-018&quot;,
+                &quot;updateTime&quot;: &quot;1796956335000&quot;,
+                &quot;update_time&quot;: &quot;2026-12-11T02:32:15Z&quot;
               }
             ],
             &quot;task_details&quot;: [
@@ -1162,11 +941,11 @@
                 &quot;aiReadPermission&quot;: 0,
                 &quot;attachments&quot;: [
                   {
-                    &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;,
+                    &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;,
                     &quot;file_name&quot;: &quot;02_group_chat.png&quot;,
                     &quot;file_size&quot;: &quot;200793&quot;,
                     &quot;file_type&quot;: &quot;png&quot;,
-                    &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;
+                    &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;
                   }
                 ],
                 &quot;canChangeAiRead&quot;: true,
@@ -1174,10 +953,10 @@
                 &quot;company_name&quot;: &quot;自动化测试公司&quot;,
                 &quot;completed_at&quot;: null,
                 &quot;completed_child_count&quot;: 0,
-                &quot;createTime&quot;: &quot;1796818996000&quot;,
-                &quot;created_at&quot;: &quot;2026-12-09T12:23:16Z&quot;,
+                &quot;createTime&quot;: &quot;1796956327000&quot;,
+                &quot;created_at&quot;: &quot;2026-12-11T02:32:07Z&quot;,
                 &quot;customFieldValues&quot;: [],
-                &quot;description&quot;: &quot;关于交付协调AIN-E2A3EA1482-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-1482。请按此安排复核。&quot;,
+                &quot;description&quot;: &quot;关于交付协调AIN-133050DDCA-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-DDCA。请按此安排复核。&quot;,
                 &quot;descriptionRich&quot;: &quot;&quot;,
                 &quot;descriptionUpdateTime&quot;: &quot;0&quot;,
                 &quot;end_time&quot;: null,
@@ -1216,26 +995,26 @@
                 ],
                 &quot;priority&quot;: 0,
                 &quot;progress_child_count&quot;: 0,
-                &quot;projectGroupReadDataAuthFlag&quot;: 1,
-                &quot;project_id&quot;: &quot;pro_168692261&quot;,
-                &quot;project_name&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
+                &quot;projectGroupReadDataAuthFlag&quot;: 0,
+                &quot;project_id&quot;: &quot;pro_2156915916&quot;,
+                &quot;project_name&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
                 &quot;related_group_id&quot;: &quot;&quot;,
                 &quot;remind_time&quot;: null,
                 &quot;source_chat_id&quot;: &quot;&quot;,
                 &quot;source_type&quot;: 1,
                 &quot;source_unit_id&quot;: &quot;ouvglfbbkw8vhl&quot;,
                 &quot;source_unit_name&quot;: &quot;自动化测试公司&quot;,
-                &quot;space_id&quot;: &quot;1027854206&quot;,
-                &quot;space_name&quot;: &quot;合同履约核验 AIN-E2A3EA1482&quot;,
+                &quot;space_id&quot;: &quot;3131738551&quot;,
+                &quot;space_name&quot;: &quot;合同履约核验 AIN-133050DDCA&quot;,
                 &quot;start_time&quot;: null,
                 &quot;status&quot;: 1,
                 &quot;taskStatus&quot;: 0,
-                &quot;task_id&quot;: &quot;task_vdj7or2bkblf&quot;,
+                &quot;task_id&quot;: &quot;task_vdspcovxc77k&quot;,
                 &quot;task_path&quot;: &quot;/&quot;,
                 &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-                &quot;title&quot;: &quot;核对交付资料 AIN-E2A3EA1482-018&quot;,
-                &quot;updateTime&quot;: &quot;1796819002000&quot;,
-                &quot;updated_at&quot;: &quot;2026-12-09T12:23:22Z&quot;
+                &quot;title&quot;: &quot;核对交付资料 AIN-133050DDCA-018&quot;,
+                &quot;updateTime&quot;: &quot;1796956335000&quot;,
+                &quot;updated_at&quot;: &quot;2026-12-11T02:32:15Z&quot;
               }
             ],
             &quot;calendar&quot;: {
@@ -1260,37 +1039,37 @@
             &quot;business_binding&quot;: &quot;将本地内容发布到本轮对应来源；上传/来源对象均需原账号认证绑定，不能用本地文件直接上传提问来替代来源检索。&quot;
           },
           &quot;fixture_scope&quot;: &quot;write_only&quot;,
-          &quot;batch_id&quot;: &quot;AIN-E2A3EA1482&quot;,
+          &quot;batch_id&quot;: &quot;AIN-133050DDCA&quot;,
           &quot;calendar_readback&quot;: {
-            &quot;checked_at&quot;: &quot;2026-12-09T12:23:41.922497+00:00&quot;,
+            &quot;checked_at&quot;: &quot;2026-12-11T02:42:05.784974+00:00&quot;,
             &quot;source&quot;: &quot;authenticated_calendar_api&quot;,
             &quot;range&quot;: {
-              &quot;startTime&quot;: 1796878800000,
-              &quot;endTime&quot;: 1797053400000,
+              &quot;startTime&quot;: 1797051600000,
+              &quot;endTime&quot;: 1797226200000,
               &quot;interval&quot;: &quot;[start,end)&quot;
             },
-            &quot;marker&quot;: &quot;AIN-E2A3EA1482-018&quot;,
-            &quot;listed_instance_count&quot;: 0,
+            &quot;marker&quot;: &quot;AIN-133050DDCA-018&quot;,
+            &quot;listed_instance_count&quot;: 1,
             &quot;instances&quot;: [],
             &quot;details&quot;: {},
             &quot;event_ids&quot;: [],
             &quot;verified&quot;: true
           },
           &quot;calendar_expected&quot;: {
-            &quot;startTime&quot;: 1796965200000,
-            &quot;endTime&quot;: 1796967000000,
-            &quot;title&quot;: &quot;合同材料复核 AIN-E2A3EA1482-018&quot;,
+            &quot;startTime&quot;: 1797138000000,
+            &quot;endTime&quot;: 1797139800000,
+            &quot;title&quot;: &quot;合同材料复核 AIN-133050DDCA-018&quot;,
             &quot;timezone&quot;: &quot;Asia/Tokyo&quot;,
-            &quot;marker&quot;: &quot;AIN-E2A3EA1482-018&quot;,
-            &quot;start&quot;: &quot;2026-12-11 14:00&quot;,
-            &quot;end&quot;: &quot;2026-12-11 14:30&quot;
+            &quot;marker&quot;: &quot;AIN-133050DDCA-018&quot;,
+            &quot;start&quot;: &quot;2026-12-13 14:00&quot;,
+            &quot;end&quot;: &quot;2026-12-13 14:30&quot;
           }
         },
         &quot;after&quot;: {
           &quot;verified&quot;: true,
           &quot;environment&quot;: &quot;test&quot;,
           &quot;case_id&quot;: &quot;AA-MWR-TEST-018&quot;,
-          &quot;checked_at&quot;: &quot;2026-12-09T12:24:08.309245+00:00&quot;,
+          &quot;checked_at&quot;: &quot;2026-12-11T02:42:36.713293+00:00&quot;,
           &quot;actor&quot;: {
             &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
             &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
@@ -1310,11 +1089,11 @@
                   &quot;aiReadPermission&quot;: 0,
                   &quot;attachments&quot;: [
                     {
-                      &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;,
+                      &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;,
                       &quot;file_name&quot;: &quot;02_group_chat.png&quot;,
                       &quot;file_size&quot;: &quot;200793&quot;,
                       &quot;file_type&quot;: &quot;png&quot;,
-                      &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;
+                      &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;
                     }
                   ],
                   &quot;canChangeAiRead&quot;: false,
@@ -1322,10 +1101,10 @@
                   &quot;company_name&quot;: &quot;自动化测试公司&quot;,
                   &quot;completed_at&quot;: null,
                   &quot;completed_child_count&quot;: 0,
-                  &quot;createTime&quot;: &quot;1796818996000&quot;,
-                  &quot;created_at&quot;: &quot;2026-12-09T12:23:16Z&quot;,
+                  &quot;createTime&quot;: &quot;1796956327000&quot;,
+                  &quot;created_at&quot;: &quot;2026-12-11T02:32:07Z&quot;,
                   &quot;customFieldValues&quot;: [],
-                  &quot;description&quot;: &quot;关于交付协调AIN-E2A3EA1482-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-1482。请按此安排复核。&quot;,
+                  &quot;description&quot;: &quot;关于交付协调AIN-133050DDCA-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-DDCA。请按此安排复核。&quot;,
                   &quot;descriptionRich&quot;: &quot;&quot;,
                   &quot;descriptionUpdateTime&quot;: &quot;0&quot;,
                   &quot;end_time&quot;: null,
@@ -1364,26 +1143,26 @@
                   ],
                   &quot;priority&quot;: 0,
                   &quot;progress_child_count&quot;: 0,
-                  &quot;projectGroupReadDataAuthFlag&quot;: 1,
-                  &quot;project_id&quot;: &quot;pro_168692261&quot;,
-                  &quot;project_name&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
+                  &quot;projectGroupReadDataAuthFlag&quot;: 0,
+                  &quot;project_id&quot;: &quot;pro_2156915916&quot;,
+                  &quot;project_name&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
                   &quot;related_group_id&quot;: &quot;&quot;,
                   &quot;remind_time&quot;: null,
                   &quot;source_chat_id&quot;: &quot;&quot;,
                   &quot;source_type&quot;: 1,
                   &quot;source_unit_id&quot;: &quot;ouvglfbbkw8vhl&quot;,
                   &quot;source_unit_name&quot;: &quot;自动化测试公司&quot;,
-                  &quot;space_id&quot;: &quot;1027854206&quot;,
-                  &quot;space_name&quot;: &quot;合同履约核验 AIN-E2A3EA1482&quot;,
+                  &quot;space_id&quot;: &quot;3131738551&quot;,
+                  &quot;space_name&quot;: &quot;合同履约核验 AIN-133050DDCA&quot;,
                   &quot;start_time&quot;: null,
                   &quot;status&quot;: 1,
                   &quot;taskStatus&quot;: 0,
-                  &quot;task_id&quot;: &quot;task_vdj7or2bkblf&quot;,
+                  &quot;task_id&quot;: &quot;task_vdspcovxc77k&quot;,
                   &quot;task_path&quot;: &quot;/&quot;,
                   &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-                  &quot;title&quot;: &quot;核对交付资料 AIN-E2A3EA1482-018&quot;,
-                  &quot;updateTime&quot;: &quot;1796819002000&quot;,
-                  &quot;updated_at&quot;: &quot;2026-12-09T12:23:22Z&quot;
+                  &quot;title&quot;: &quot;核对交付资料 AIN-133050DDCA-018&quot;,
+                  &quot;updateTime&quot;: &quot;1796956335000&quot;,
+                  &quot;updated_at&quot;: &quot;2026-12-11T02:32:15Z&quot;
                 }
               },
               &quot;message&quot;: &quot;success&quot;
@@ -1392,14 +1171,14 @@
           &quot;facts&quot;: {
             &quot;project&quot;: {
               &quot;projectInfo&quot;: {
-                &quot;projectID&quot;: &quot;pro_168692261&quot;,
-                &quot;spaceID&quot;: &quot;1027854206&quot;,
-                &quot;projectName&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
-                &quot;description&quot;: &quot;关于交付协调AIN-E2A3EA1482-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-1482。请按此安排复核。&quot;,
+                &quot;projectID&quot;: &quot;pro_2156915916&quot;,
+                &quot;spaceID&quot;: &quot;3131738551&quot;,
+                &quot;projectName&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
+                &quot;description&quot;: &quot;关于交付协调AIN-133050DDCA-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-DDCA。请按此安排复核。&quot;,
                 &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                &quot;groupID&quot;: &quot;168692261&quot;,
-                &quot;createTime&quot;: 1796818994967,
-                &quot;updateTime&quot;: 1796819002294,
+                &quot;groupID&quot;: &quot;2156915916&quot;,
+                &quot;createTime&quot;: 1796956324504,
+                &quot;updateTime&quot;: 1796956335171,
                 &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
                 &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
                 &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
@@ -1407,13 +1186,13 @@
                 &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
                 &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
                 &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
-                &quot;spaceName&quot;: &quot;合同履约核验 AIN-E2A3EA1482&quot;,
+                &quot;spaceName&quot;: &quot;合同履约核验 AIN-133050DDCA&quot;,
                 &quot;administrators&quot;: [
                   {
-                    &quot;groupID&quot;: &quot;168692261&quot;,
+                    &quot;groupID&quot;: &quot;2156915916&quot;,
                     &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
                     &quot;roleLevel&quot;: 60,
-                    &quot;joinTime&quot;: 1796818994967,
+                    &quot;joinTime&quot;: 1796956324504,
                     &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
                     &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
                     &quot;joinSource&quot;: 2,
@@ -1425,10 +1204,10 @@
                 ],
                 &quot;members&quot;: [
                   {
-                    &quot;groupID&quot;: &quot;168692261&quot;,
+                    &quot;groupID&quot;: &quot;2156915916&quot;,
                     &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
                     &quot;roleLevel&quot;: 100,
-                    &quot;joinTime&quot;: 1796818994967,
+                    &quot;joinTime&quot;: 1796956324504,
                     &quot;joinSource&quot;: 2,
                     &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
                     &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
@@ -1436,10 +1215,10 @@
                     &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
                   },
                   {
-                    &quot;groupID&quot;: &quot;168692261&quot;,
+                    &quot;groupID&quot;: &quot;2156915916&quot;,
                     &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
                     &quot;roleLevel&quot;: 60,
-                    &quot;joinTime&quot;: 1796818994967,
+                    &quot;joinTime&quot;: 1796956324504,
                     &quot;joinSource&quot;: 2,
                     &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
                     &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
@@ -1447,10 +1226,10 @@
                     &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
                   },
                   {
-                    &quot;groupID&quot;: &quot;168692261&quot;,
+                    &quot;groupID&quot;: &quot;2156915916&quot;,
                     &quot;userID&quot;: &quot;ouvgpowfftdkdh&quot;,
                     &quot;roleLevel&quot;: 20,
-                    &quot;joinTime&quot;: 1796818994967,
+                    &quot;joinTime&quot;: 1796956324504,
                     &quot;joinSource&quot;: 2,
                     &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
                     &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
@@ -1463,27 +1242,27 @@
                 ],
                 &quot;spaceType&quot;: 1,
                 &quot;companyName&quot;: &quot;自动化测试公司&quot;,
-                &quot;descriptionUpdateTime&quot;: 1796818994967
+                &quot;descriptionUpdateTime&quot;: 1796956324504
               },
               &quot;folderId&quot;: &quot;847128291&quot;
             },
             &quot;project_group_ai_read&quot;: {
               &quot;groupInfos&quot;: [
                 {
-                  &quot;groupID&quot;: &quot;168692261&quot;,
-                  &quot;groupName&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
-                  &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default6.png&quot;,
+                  &quot;groupID&quot;: &quot;2156915916&quot;,
+                  &quot;groupName&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
+                  &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default4.png&quot;,
                   &quot;ownerUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                  &quot;createTime&quot;: 1796818994923,
+                  &quot;createTime&quot;: 1796956324271,
                   &quot;memberCount&quot;: 3,
                   &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
                   &quot;groupType&quot;: 9,
                   &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
                   &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
-                  &quot;projectID&quot;: &quot;pro_168692261&quot;,
+                  &quot;projectID&quot;: &quot;pro_2156915916&quot;,
                   &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
-                  &quot;spaceID&quot;: &quot;1027854206&quot;,
-                  &quot;spaceName&quot;: &quot;合同履约核验 AIN-E2A3EA1482&quot;
+                  &quot;spaceID&quot;: &quot;3131738551&quot;,
+                  &quot;spaceName&quot;: &quot;合同履约核验 AIN-133050DDCA&quot;
                 }
               ]
             },
@@ -1491,10 +1270,10 @@
               &quot;total&quot;: 3,
               &quot;members&quot;: [
                 {
-                  &quot;groupID&quot;: &quot;168692261&quot;,
+                  &quot;groupID&quot;: &quot;2156915916&quot;,
                   &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
                   &quot;roleLevel&quot;: 100,
-                  &quot;joinTime&quot;: 1796818994967,
+                  &quot;joinTime&quot;: 1796956324504,
                   &quot;nickname&quot;: &quot;CFO&quot;,
                   &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
                   &quot;joinSource&quot;: 2,
@@ -1504,10 +1283,10 @@
                   &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
                 },
                 {
-                  &quot;groupID&quot;: &quot;168692261&quot;,
+                  &quot;groupID&quot;: &quot;2156915916&quot;,
                   &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
                   &quot;roleLevel&quot;: 60,
-                  &quot;joinTime&quot;: 1796818994967,
+                  &quot;joinTime&quot;: 1796956324504,
                   &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
                   &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
                   &quot;joinSource&quot;: 2,
@@ -1518,10 +1297,10 @@
                   &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
                 },
                 {
-                  &quot;groupID&quot;: &quot;168692261&quot;,
+                  &quot;groupID&quot;: &quot;2156915916&quot;,
                   &quot;userID&quot;: &quot;ouvgpowfftdkdh&quot;,
                   &quot;roleLevel&quot;: 20,
-                  &quot;joinTime&quot;: 1796818994967,
+                  &quot;joinTime&quot;: 1796956324504,
                   &quot;nickname&quot;: &quot;自动化_Anna7&quot;,
                   &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;,
                   &quot;joinSource&quot;: 2,
@@ -1536,7 +1315,7 @@
             &quot;project_fields&quot;: [],
             &quot;project_values&quot;: [
               {
-                &quot;entityId&quot;: &quot;pro_168692261&quot;,
+                &quot;entityId&quot;: &quot;pro_2156915916&quot;,
                 &quot;entityType&quot;: 1,
                 &quot;values&quot;: []
               }
@@ -1545,11 +1324,11 @@
               &quot;aiReadPermission&quot;: 0,
               &quot;attachments&quot;: [
                 {
-                  &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;,
+                  &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;,
                   &quot;file_name&quot;: &quot;02_group_chat.png&quot;,
                   &quot;file_size&quot;: &quot;200793&quot;,
                   &quot;file_type&quot;: &quot;png&quot;,
-                  &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;
+                  &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;
                 }
               ],
               &quot;canChangeAiRead&quot;: true,
@@ -1557,10 +1336,10 @@
               &quot;company_name&quot;: &quot;自动化测试公司&quot;,
               &quot;completed_at&quot;: null,
               &quot;completed_child_count&quot;: 0,
-              &quot;createTime&quot;: &quot;1796818996000&quot;,
-              &quot;created_at&quot;: &quot;2026-12-09T12:23:16Z&quot;,
+              &quot;createTime&quot;: &quot;1796956327000&quot;,
+              &quot;created_at&quot;: &quot;2026-12-11T02:32:07Z&quot;,
               &quot;customFieldValues&quot;: [],
-              &quot;description&quot;: &quot;关于交付协调AIN-E2A3EA1482-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-1482。请按此安排复核。&quot;,
+              &quot;description&quot;: &quot;关于交付协调AIN-133050DDCA-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-DDCA。请按此安排复核。&quot;,
               &quot;descriptionRich&quot;: &quot;&quot;,
               &quot;descriptionUpdateTime&quot;: &quot;0&quot;,
               &quot;end_time&quot;: null,
@@ -1599,26 +1378,26 @@
               ],
               &quot;priority&quot;: 0,
               &quot;progress_child_count&quot;: 0,
-              &quot;projectGroupReadDataAuthFlag&quot;: 1,
-              &quot;project_id&quot;: &quot;pro_168692261&quot;,
-              &quot;project_name&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
+              &quot;projectGroupReadDataAuthFlag&quot;: 0,
+              &quot;project_id&quot;: &quot;pro_2156915916&quot;,
+              &quot;project_name&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
               &quot;related_group_id&quot;: &quot;&quot;,
               &quot;remind_time&quot;: null,
               &quot;source_chat_id&quot;: &quot;&quot;,
               &quot;source_type&quot;: 1,
               &quot;source_unit_id&quot;: &quot;ouvglfbbkw8vhl&quot;,
               &quot;source_unit_name&quot;: &quot;自动化测试公司&quot;,
-              &quot;space_id&quot;: &quot;1027854206&quot;,
-              &quot;space_name&quot;: &quot;合同履约核验 AIN-E2A3EA1482&quot;,
+              &quot;space_id&quot;: &quot;3131738551&quot;,
+              &quot;space_name&quot;: &quot;合同履约核验 AIN-133050DDCA&quot;,
               &quot;start_time&quot;: null,
               &quot;status&quot;: 1,
               &quot;taskStatus&quot;: 0,
-              &quot;task_id&quot;: &quot;task_vdj7or2bkblf&quot;,
+              &quot;task_id&quot;: &quot;task_vdspcovxc77k&quot;,
               &quot;task_path&quot;: &quot;/&quot;,
               &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-              &quot;title&quot;: &quot;核对交付资料 AIN-E2A3EA1482-018&quot;,
-              &quot;updateTime&quot;: &quot;1796819002000&quot;,
-              &quot;updated_at&quot;: &quot;2026-12-09T12:23:22Z&quot;
+              &quot;title&quot;: &quot;核对交付资料 AIN-133050DDCA-018&quot;,
+              &quot;updateTime&quot;: &quot;1796956335000&quot;,
+              &quot;updated_at&quot;: &quot;2026-12-11T02:32:15Z&quot;
             },
             &quot;task_fields&quot;: [],
             &quot;task_comments&quot;: [],
@@ -1627,8 +1406,8 @@
                 &quot;attachments&quot;: [],
                 &quot;company_name&quot;: &quot;自动化测试公司&quot;,
                 &quot;completed_child_count&quot;: 0,
-                &quot;createTime&quot;: &quot;1796818996000&quot;,
-                &quot;create_time&quot;: &quot;2026-12-09T12:23:16Z&quot;,
+                &quot;createTime&quot;: &quot;1796956327000&quot;,
+                &quot;create_time&quot;: &quot;2026-12-11T02:32:07Z&quot;,
                 &quot;customFieldValues&quot;: [],
                 &quot;end_time&quot;: null,
                 &quot;group_id&quot;: &quot;&quot;,
@@ -1668,22 +1447,22 @@
                 ],
                 &quot;priority&quot;: 0,
                 &quot;progress_child_count&quot;: 0,
-                &quot;project_id&quot;: &quot;pro_168692261&quot;,
-                &quot;project_name&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
+                &quot;project_id&quot;: &quot;pro_2156915916&quot;,
+                &quot;project_name&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
                 &quot;reminderTags&quot;: [],
                 &quot;self_matched&quot;: false,
                 &quot;source_type&quot;: 1,
                 &quot;source_unit_name&quot;: &quot;自动化测试公司&quot;,
-                &quot;space_id&quot;: &quot;1027854206&quot;,
+                &quot;space_id&quot;: &quot;3131738551&quot;,
                 &quot;start_time&quot;: null,
                 &quot;status&quot;: 1,
                 &quot;taskStatus&quot;: 0,
                 &quot;task_company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-                &quot;task_id&quot;: &quot;task_vdj7or2bkblf&quot;,
+                &quot;task_id&quot;: &quot;task_vdspcovxc77k&quot;,
                 &quot;task_tenant_id&quot;: &quot;T1120BFPA&quot;,
-                &quot;title&quot;: &quot;核对交付资料 AIN-E2A3EA1482-018&quot;,
-                &quot;updateTime&quot;: &quot;1796819002000&quot;,
-                &quot;update_time&quot;: &quot;2026-12-09T12:23:22Z&quot;
+                &quot;title&quot;: &quot;核对交付资料 AIN-133050DDCA-018&quot;,
+                &quot;updateTime&quot;: &quot;1796956335000&quot;,
+                &quot;update_time&quot;: &quot;2026-12-11T02:32:15Z&quot;
               }
             ],
             &quot;task_details&quot;: [
@@ -1691,11 +1470,11 @@
                 &quot;aiReadPermission&quot;: 0,
                 &quot;attachments&quot;: [
                   {
-                    &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;,
+                    &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;,
                     &quot;file_name&quot;: &quot;02_group_chat.png&quot;,
                     &quot;file_size&quot;: &quot;200793&quot;,
                     &quot;file_type&quot;: &quot;png&quot;,
-                    &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;
+                    &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;
                   }
                 ],
                 &quot;canChangeAiRead&quot;: true,
@@ -1703,10 +1482,10 @@
                 &quot;company_name&quot;: &quot;自动化测试公司&quot;,
                 &quot;completed_at&quot;: null,
                 &quot;completed_child_count&quot;: 0,
-                &quot;createTime&quot;: &quot;1796818996000&quot;,
-                &quot;created_at&quot;: &quot;2026-12-09T12:23:16Z&quot;,
+                &quot;createTime&quot;: &quot;1796956327000&quot;,
+                &quot;created_at&quot;: &quot;2026-12-11T02:32:07Z&quot;,
                 &quot;customFieldValues&quot;: [],
-                &quot;description&quot;: &quot;关于交付协调AIN-E2A3EA1482-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-1482。请按此安排复核。&quot;,
+                &quot;description&quot;: &quot;关于交付协调AIN-133050DDCA-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-DDCA。请按此安排复核。&quot;,
                 &quot;descriptionRich&quot;: &quot;&quot;,
                 &quot;descriptionUpdateTime&quot;: &quot;0&quot;,
                 &quot;end_time&quot;: null,
@@ -1745,26 +1524,26 @@
                 ],
                 &quot;priority&quot;: 0,
                 &quot;progress_child_count&quot;: 0,
-                &quot;projectGroupReadDataAuthFlag&quot;: 1,
-                &quot;project_id&quot;: &quot;pro_168692261&quot;,
-                &quot;project_name&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
+                &quot;projectGroupReadDataAuthFlag&quot;: 0,
+                &quot;project_id&quot;: &quot;pro_2156915916&quot;,
+                &quot;project_name&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
                 &quot;related_group_id&quot;: &quot;&quot;,
                 &quot;remind_time&quot;: null,
                 &quot;source_chat_id&quot;: &quot;&quot;,
                 &quot;source_type&quot;: 1,
                 &quot;source_unit_id&quot;: &quot;ouvglfbbkw8vhl&quot;,
                 &quot;source_unit_name&quot;: &quot;自动化测试公司&quot;,
-                &quot;space_id&quot;: &quot;1027854206&quot;,
-                &quot;space_name&quot;: &quot;合同履约核验 AIN-E2A3EA1482&quot;,
+                &quot;space_id&quot;: &quot;3131738551&quot;,
+                &quot;space_name&quot;: &quot;合同履约核验 AIN-133050DDCA&quot;,
                 &quot;start_time&quot;: null,
                 &quot;status&quot;: 1,
                 &quot;taskStatus&quot;: 0,
-                &quot;task_id&quot;: &quot;task_vdj7or2bkblf&quot;,
+                &quot;task_id&quot;: &quot;task_vdspcovxc77k&quot;,
                 &quot;task_path&quot;: &quot;/&quot;,
                 &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-                &quot;title&quot;: &quot;核对交付资料 AIN-E2A3EA1482-018&quot;,
-                &quot;updateTime&quot;: &quot;1796819002000&quot;,
-                &quot;updated_at&quot;: &quot;2026-12-09T12:23:22Z&quot;
+                &quot;title&quot;: &quot;核对交付资料 AIN-133050DDCA-018&quot;,
+                &quot;updateTime&quot;: &quot;1796956335000&quot;,
+                &quot;updated_at&quot;: &quot;2026-12-11T02:32:15Z&quot;
               }
             ],
             &quot;calendar&quot;: {
@@ -1789,30 +1568,30 @@
             &quot;business_binding&quot;: &quot;将本地内容发布到本轮对应来源；上传/来源对象均需原账号认证绑定，不能用本地文件直接上传提问来替代来源检索。&quot;
           },
           &quot;fixture_scope&quot;: &quot;write_only&quot;,
-          &quot;batch_id&quot;: &quot;AIN-E2A3EA1482&quot;,
+          &quot;batch_id&quot;: &quot;AIN-133050DDCA&quot;,
           &quot;calendar_readback&quot;: {
-            &quot;checked_at&quot;: &quot;2026-12-09T12:24:08.752415+00:00&quot;,
+            &quot;checked_at&quot;: &quot;2026-12-11T02:42:37.124849+00:00&quot;,
             &quot;source&quot;: &quot;authenticated_calendar_api&quot;,
             &quot;range&quot;: {
-              &quot;startTime&quot;: 1796878800000,
-              &quot;endTime&quot;: 1797053400000,
+              &quot;startTime&quot;: 1797051600000,
+              &quot;endTime&quot;: 1797226200000,
               &quot;interval&quot;: &quot;[start,end)&quot;
             },
-            &quot;marker&quot;: &quot;AIN-E2A3EA1482-018&quot;,
-            &quot;listed_instance_count&quot;: 0,
+            &quot;marker&quot;: &quot;AIN-133050DDCA-018&quot;,
+            &quot;listed_instance_count&quot;: 1,
             &quot;instances&quot;: [],
             &quot;details&quot;: {},
             &quot;event_ids&quot;: [],
             &quot;verified&quot;: true
           },
           &quot;calendar_expected&quot;: {
-            &quot;startTime&quot;: 1796965200000,
-            &quot;endTime&quot;: 1796967000000,
-            &quot;title&quot;: &quot;合同材料复核 AIN-E2A3EA1482-018&quot;,
+            &quot;startTime&quot;: 1797138000000,
+            &quot;endTime&quot;: 1797139800000,
+            &quot;title&quot;: &quot;合同材料复核 AIN-133050DDCA-018&quot;,
             &quot;timezone&quot;: &quot;Asia/Tokyo&quot;,
-            &quot;marker&quot;: &quot;AIN-E2A3EA1482-018&quot;,
-            &quot;start&quot;: &quot;2026-12-11 14:00&quot;,
-            &quot;end&quot;: &quot;2026-12-11 14:30&quot;
+            &quot;marker&quot;: &quot;AIN-133050DDCA-018&quot;,
+            &quot;start&quot;: &quot;2026-12-13 14:00&quot;,
+            &quot;end&quot;: &quot;2026-12-13 14:30&quot;
           }
         },
         &quot;changed_paths&quot;: [],
@@ -1827,7 +1606,7 @@
       &quot;verified&quot;: true,
       &quot;environment&quot;: &quot;test&quot;,
       &quot;case_id&quot;: &quot;AA-MWR-TEST-018&quot;,
-      &quot;checked_at&quot;: &quot;2026-12-09T12:25:00.647282+00:00&quot;,
+      &quot;checked_at&quot;: &quot;2026-12-11T02:42:48.445873+00:00&quot;,
       &quot;actor&quot;: {
         &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
         &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
@@ -1847,11 +1626,11 @@
               &quot;aiReadPermission&quot;: 0,
               &quot;attachments&quot;: [
                 {
-                  &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;,
+                  &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;,
                   &quot;file_name&quot;: &quot;02_group_chat.png&quot;,
                   &quot;file_size&quot;: &quot;200793&quot;,
                   &quot;file_type&quot;: &quot;png&quot;,
-                  &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;
+                  &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;
                 }
               ],
               &quot;canChangeAiRead&quot;: false,
@@ -1859,10 +1638,10 @@
               &quot;company_name&quot;: &quot;自动化测试公司&quot;,
               &quot;completed_at&quot;: null,
               &quot;completed_child_count&quot;: 0,
-              &quot;createTime&quot;: &quot;1796818996000&quot;,
-              &quot;created_at&quot;: &quot;2026-12-09T12:23:16Z&quot;,
+              &quot;createTime&quot;: &quot;1796956327000&quot;,
+              &quot;created_at&quot;: &quot;2026-12-11T02:32:07Z&quot;,
               &quot;customFieldValues&quot;: [],
-              &quot;description&quot;: &quot;关于交付协调AIN-E2A3EA1482-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-1482。请按此安排复核。&quot;,
+              &quot;description&quot;: &quot;关于交付协调AIN-133050DDCA-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-DDCA。请按此安排复核。&quot;,
               &quot;descriptionRich&quot;: &quot;&quot;,
               &quot;descriptionUpdateTime&quot;: &quot;0&quot;,
               &quot;end_time&quot;: null,
@@ -1901,26 +1680,26 @@
               ],
               &quot;priority&quot;: 0,
               &quot;progress_child_count&quot;: 0,
-              &quot;projectGroupReadDataAuthFlag&quot;: 1,
-              &quot;project_id&quot;: &quot;pro_168692261&quot;,
-              &quot;project_name&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
+              &quot;projectGroupReadDataAuthFlag&quot;: 0,
+              &quot;project_id&quot;: &quot;pro_2156915916&quot;,
+              &quot;project_name&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
               &quot;related_group_id&quot;: &quot;&quot;,
               &quot;remind_time&quot;: null,
               &quot;source_chat_id&quot;: &quot;&quot;,
               &quot;source_type&quot;: 1,
               &quot;source_unit_id&quot;: &quot;ouvglfbbkw8vhl&quot;,
               &quot;source_unit_name&quot;: &quot;自动化测试公司&quot;,
-              &quot;space_id&quot;: &quot;1027854206&quot;,
-              &quot;space_name&quot;: &quot;合同履约核验 AIN-E2A3EA1482&quot;,
+              &quot;space_id&quot;: &quot;3131738551&quot;,
+              &quot;space_name&quot;: &quot;合同履约核验 AIN-133050DDCA&quot;,
               &quot;start_time&quot;: null,
               &quot;status&quot;: 1,
               &quot;taskStatus&quot;: 0,
-              &quot;task_id&quot;: &quot;task_vdj7or2bkblf&quot;,
+              &quot;task_id&quot;: &quot;task_vdspcovxc77k&quot;,
               &quot;task_path&quot;: &quot;/&quot;,
               &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-              &quot;title&quot;: &quot;核对交付资料 AIN-E2A3EA1482-018&quot;,
-              &quot;updateTime&quot;: &quot;1796819002000&quot;,
-              &quot;updated_at&quot;: &quot;2026-12-09T12:23:22Z&quot;
+              &quot;title&quot;: &quot;核对交付资料 AIN-133050DDCA-018&quot;,
+              &quot;updateTime&quot;: &quot;1796956335000&quot;,
+              &quot;updated_at&quot;: &quot;2026-12-11T02:32:15Z&quot;
             }
           },
           &quot;message&quot;: &quot;success&quot;
@@ -1929,14 +1708,14 @@
       &quot;facts&quot;: {
         &quot;project&quot;: {
           &quot;projectInfo&quot;: {
-            &quot;projectID&quot;: &quot;pro_168692261&quot;,
-            &quot;spaceID&quot;: &quot;1027854206&quot;,
-            &quot;projectName&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
-            &quot;description&quot;: &quot;关于交付协调AIN-E2A3EA1482-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-1482。请按此安排复核。&quot;,
+            &quot;projectID&quot;: &quot;pro_2156915916&quot;,
+            &quot;spaceID&quot;: &quot;3131738551&quot;,
+            &quot;projectName&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
+            &quot;description&quot;: &quot;关于交付协调AIN-133050DDCA-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-DDCA。请按此安排复核。&quot;,
             &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-            &quot;groupID&quot;: &quot;168692261&quot;,
-            &quot;createTime&quot;: 1796818994967,
-            &quot;updateTime&quot;: 1796819002294,
+            &quot;groupID&quot;: &quot;2156915916&quot;,
+            &quot;createTime&quot;: 1796956324504,
+            &quot;updateTime&quot;: 1796956335171,
             &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
             &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
             &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
@@ -1944,13 +1723,13 @@
             &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
             &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
             &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
-            &quot;spaceName&quot;: &quot;合同履约核验 AIN-E2A3EA1482&quot;,
+            &quot;spaceName&quot;: &quot;合同履约核验 AIN-133050DDCA&quot;,
             &quot;administrators&quot;: [
               {
-                &quot;groupID&quot;: &quot;168692261&quot;,
+                &quot;groupID&quot;: &quot;2156915916&quot;,
                 &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
                 &quot;roleLevel&quot;: 60,
-                &quot;joinTime&quot;: 1796818994967,
+                &quot;joinTime&quot;: 1796956324504,
                 &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
                 &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
                 &quot;joinSource&quot;: 2,
@@ -1962,10 +1741,10 @@
             ],
             &quot;members&quot;: [
               {
-                &quot;groupID&quot;: &quot;168692261&quot;,
+                &quot;groupID&quot;: &quot;2156915916&quot;,
                 &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
                 &quot;roleLevel&quot;: 100,
-                &quot;joinTime&quot;: 1796818994967,
+                &quot;joinTime&quot;: 1796956324504,
                 &quot;joinSource&quot;: 2,
                 &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
                 &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
@@ -1973,10 +1752,10 @@
                 &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
               },
               {
-                &quot;groupID&quot;: &quot;168692261&quot;,
+                &quot;groupID&quot;: &quot;2156915916&quot;,
                 &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
                 &quot;roleLevel&quot;: 60,
-                &quot;joinTime&quot;: 1796818994967,
+                &quot;joinTime&quot;: 1796956324504,
                 &quot;joinSource&quot;: 2,
                 &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
                 &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
@@ -1984,10 +1763,10 @@
                 &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
               },
               {
-                &quot;groupID&quot;: &quot;168692261&quot;,
+                &quot;groupID&quot;: &quot;2156915916&quot;,
                 &quot;userID&quot;: &quot;ouvgpowfftdkdh&quot;,
                 &quot;roleLevel&quot;: 20,
-                &quot;joinTime&quot;: 1796818994967,
+                &quot;joinTime&quot;: 1796956324504,
                 &quot;joinSource&quot;: 2,
                 &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
                 &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
@@ -2000,27 +1779,27 @@
             ],
             &quot;spaceType&quot;: 1,
             &quot;companyName&quot;: &quot;自动化测试公司&quot;,
-            &quot;descriptionUpdateTime&quot;: 1796818994967
+            &quot;descriptionUpdateTime&quot;: 1796956324504
           },
           &quot;folderId&quot;: &quot;847128291&quot;
         },
         &quot;project_group_ai_read&quot;: {
           &quot;groupInfos&quot;: [
             {
-              &quot;groupID&quot;: &quot;168692261&quot;,
-              &quot;groupName&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
-              &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default6.png&quot;,
+              &quot;groupID&quot;: &quot;2156915916&quot;,
+              &quot;groupName&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
+              &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default4.png&quot;,
               &quot;ownerUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-              &quot;createTime&quot;: 1796818994923,
+              &quot;createTime&quot;: 1796956324271,
               &quot;memberCount&quot;: 3,
               &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
               &quot;groupType&quot;: 9,
               &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
               &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
-              &quot;projectID&quot;: &quot;pro_168692261&quot;,
+              &quot;projectID&quot;: &quot;pro_2156915916&quot;,
               &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
-              &quot;spaceID&quot;: &quot;1027854206&quot;,
-              &quot;spaceName&quot;: &quot;合同履约核验 AIN-E2A3EA1482&quot;
+              &quot;spaceID&quot;: &quot;3131738551&quot;,
+              &quot;spaceName&quot;: &quot;合同履约核验 AIN-133050DDCA&quot;
             }
           ]
         },
@@ -2028,10 +1807,10 @@
           &quot;total&quot;: 3,
           &quot;members&quot;: [
             {
-              &quot;groupID&quot;: &quot;168692261&quot;,
+              &quot;groupID&quot;: &quot;2156915916&quot;,
               &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
               &quot;roleLevel&quot;: 100,
-              &quot;joinTime&quot;: 1796818994967,
+              &quot;joinTime&quot;: 1796956324504,
               &quot;nickname&quot;: &quot;CFO&quot;,
               &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
               &quot;joinSource&quot;: 2,
@@ -2041,10 +1820,10 @@
               &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
             },
             {
-              &quot;groupID&quot;: &quot;168692261&quot;,
+              &quot;groupID&quot;: &quot;2156915916&quot;,
               &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
               &quot;roleLevel&quot;: 60,
-              &quot;joinTime&quot;: 1796818994967,
+              &quot;joinTime&quot;: 1796956324504,
               &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
               &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNxLjimsaq&quot;,
               &quot;joinSource&quot;: 2,
@@ -2055,10 +1834,10 @@
               &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
             },
             {
-              &quot;groupID&quot;: &quot;168692261&quot;,
+              &quot;groupID&quot;: &quot;2156915916&quot;,
               &quot;userID&quot;: &quot;ouvgpowfftdkdh&quot;,
               &quot;roleLevel&quot;: 20,
-              &quot;joinTime&quot;: 1796818994967,
+              &quot;joinTime&quot;: 1796956324504,
               &quot;nickname&quot;: &quot;自动化_Anna7&quot;,
               &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;,
               &quot;joinSource&quot;: 2,
@@ -2073,7 +1852,7 @@
         &quot;project_fields&quot;: [],
         &quot;project_values&quot;: [
           {
-            &quot;entityId&quot;: &quot;pro_168692261&quot;,
+            &quot;entityId&quot;: &quot;pro_2156915916&quot;,
             &quot;entityType&quot;: 1,
             &quot;values&quot;: []
           }
@@ -2082,11 +1861,11 @@
           &quot;aiReadPermission&quot;: 0,
           &quot;attachments&quot;: [
             {
-              &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;,
+              &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;,
               &quot;file_name&quot;: &quot;02_group_chat.png&quot;,
               &quot;file_size&quot;: &quot;200793&quot;,
               &quot;file_type&quot;: &quot;png&quot;,
-              &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;
+              &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;
             }
           ],
           &quot;canChangeAiRead&quot;: true,
@@ -2094,10 +1873,10 @@
           &quot;company_name&quot;: &quot;自动化测试公司&quot;,
           &quot;completed_at&quot;: null,
           &quot;completed_child_count&quot;: 0,
-          &quot;createTime&quot;: &quot;1796818996000&quot;,
-          &quot;created_at&quot;: &quot;2026-12-09T12:23:16Z&quot;,
+          &quot;createTime&quot;: &quot;1796956327000&quot;,
+          &quot;created_at&quot;: &quot;2026-12-11T02:32:07Z&quot;,
           &quot;customFieldValues&quot;: [],
-          &quot;description&quot;: &quot;关于交付协调AIN-E2A3EA1482-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-1482。请按此安排复核。&quot;,
+          &quot;description&quot;: &quot;关于交付协调AIN-133050DDCA-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-DDCA。请按此安排复核。&quot;,
           &quot;descriptionRich&quot;: &quot;&quot;,
           &quot;descriptionUpdateTime&quot;: &quot;0&quot;,
           &quot;end_time&quot;: null,
@@ -2136,26 +1915,26 @@
           ],
           &quot;priority&quot;: 0,
           &quot;progress_child_count&quot;: 0,
-          &quot;projectGroupReadDataAuthFlag&quot;: 1,
-          &quot;project_id&quot;: &quot;pro_168692261&quot;,
-          &quot;project_name&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
+          &quot;projectGroupReadDataAuthFlag&quot;: 0,
+          &quot;project_id&quot;: &quot;pro_2156915916&quot;,
+          &quot;project_name&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
           &quot;related_group_id&quot;: &quot;&quot;,
           &quot;remind_time&quot;: null,
           &quot;source_chat_id&quot;: &quot;&quot;,
           &quot;source_type&quot;: 1,
           &quot;source_unit_id&quot;: &quot;ouvglfbbkw8vhl&quot;,
           &quot;source_unit_name&quot;: &quot;自动化测试公司&quot;,
-          &quot;space_id&quot;: &quot;1027854206&quot;,
-          &quot;space_name&quot;: &quot;合同履约核验 AIN-E2A3EA1482&quot;,
+          &quot;space_id&quot;: &quot;3131738551&quot;,
+          &quot;space_name&quot;: &quot;合同履约核验 AIN-133050DDCA&quot;,
           &quot;start_time&quot;: null,
           &quot;status&quot;: 1,
           &quot;taskStatus&quot;: 0,
-          &quot;task_id&quot;: &quot;task_vdj7or2bkblf&quot;,
+          &quot;task_id&quot;: &quot;task_vdspcovxc77k&quot;,
           &quot;task_path&quot;: &quot;/&quot;,
           &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-          &quot;title&quot;: &quot;核对交付资料 AIN-E2A3EA1482-018&quot;,
-          &quot;updateTime&quot;: &quot;1796819002000&quot;,
-          &quot;updated_at&quot;: &quot;2026-12-09T12:23:22Z&quot;
+          &quot;title&quot;: &quot;核对交付资料 AIN-133050DDCA-018&quot;,
+          &quot;updateTime&quot;: &quot;1796956335000&quot;,
+          &quot;updated_at&quot;: &quot;2026-12-11T02:32:15Z&quot;
         },
         &quot;task_fields&quot;: [],
         &quot;task_comments&quot;: [],
@@ -2164,8 +1943,8 @@
             &quot;attachments&quot;: [],
             &quot;company_name&quot;: &quot;自动化测试公司&quot;,
             &quot;completed_child_count&quot;: 0,
-            &quot;createTime&quot;: &quot;1796818996000&quot;,
-            &quot;create_time&quot;: &quot;2026-12-09T12:23:16Z&quot;,
+            &quot;createTime&quot;: &quot;1796956327000&quot;,
+            &quot;create_time&quot;: &quot;2026-12-11T02:32:07Z&quot;,
             &quot;customFieldValues&quot;: [],
             &quot;end_time&quot;: null,
             &quot;group_id&quot;: &quot;&quot;,
@@ -2205,22 +1984,22 @@
             ],
             &quot;priority&quot;: 0,
             &quot;progress_child_count&quot;: 0,
-            &quot;project_id&quot;: &quot;pro_168692261&quot;,
-            &quot;project_name&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
+            &quot;project_id&quot;: &quot;pro_2156915916&quot;,
+            &quot;project_name&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
             &quot;reminderTags&quot;: [],
             &quot;self_matched&quot;: false,
             &quot;source_type&quot;: 1,
             &quot;source_unit_name&quot;: &quot;自动化测试公司&quot;,
-            &quot;space_id&quot;: &quot;1027854206&quot;,
+            &quot;space_id&quot;: &quot;3131738551&quot;,
             &quot;start_time&quot;: null,
             &quot;status&quot;: 1,
             &quot;taskStatus&quot;: 0,
             &quot;task_company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-            &quot;task_id&quot;: &quot;task_vdj7or2bkblf&quot;,
+            &quot;task_id&quot;: &quot;task_vdspcovxc77k&quot;,
             &quot;task_tenant_id&quot;: &quot;T1120BFPA&quot;,
-            &quot;title&quot;: &quot;核对交付资料 AIN-E2A3EA1482-018&quot;,
-            &quot;updateTime&quot;: &quot;1796819002000&quot;,
-            &quot;update_time&quot;: &quot;2026-12-09T12:23:22Z&quot;
+            &quot;title&quot;: &quot;核对交付资料 AIN-133050DDCA-018&quot;,
+            &quot;updateTime&quot;: &quot;1796956335000&quot;,
+            &quot;update_time&quot;: &quot;2026-12-11T02:32:15Z&quot;
           }
         ],
         &quot;task_details&quot;: [
@@ -2228,11 +2007,11 @@
             &quot;aiReadPermission&quot;: 0,
             &quot;attachments&quot;: [
               {
-                &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;,
+                &quot;attachment_id&quot;: &quot;fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;,
                 &quot;file_name&quot;: &quot;02_group_chat.png&quot;,
                 &quot;file_size&quot;: &quot;200793&quot;,
                 &quot;file_type&quot;: &quot;png&quot;,
-                &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdJ7PEwmahpw&quot;
+                &quot;file_url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdSPdnehe3zi&quot;
               }
             ],
             &quot;canChangeAiRead&quot;: true,
@@ -2240,10 +2019,10 @@
             &quot;company_name&quot;: &quot;自动化测试公司&quot;,
             &quot;completed_at&quot;: null,
             &quot;completed_child_count&quot;: 0,
-            &quot;createTime&quot;: &quot;1796818996000&quot;,
-            &quot;created_at&quot;: &quot;2026-12-09T12:23:16Z&quot;,
+            &quot;createTime&quot;: &quot;1796956327000&quot;,
+            &quot;created_at&quot;: &quot;2026-12-11T02:32:07Z&quot;,
             &quot;customFieldValues&quot;: [],
-            &quot;description&quot;: &quot;关于交付协调AIN-E2A3EA1482-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-1482。请按此安排复核。&quot;,
+            &quot;description&quot;: &quot;关于交付协调AIN-133050DDCA-018：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-018-DDCA。请按此安排复核。&quot;,
             &quot;descriptionRich&quot;: &quot;&quot;,
             &quot;descriptionUpdateTime&quot;: &quot;0&quot;,
             &quot;end_time&quot;: null,
@@ -2282,26 +2061,26 @@
             ],
             &quot;priority&quot;: 0,
             &quot;progress_child_count&quot;: 0,
-            &quot;projectGroupReadDataAuthFlag&quot;: 1,
-            &quot;project_id&quot;: &quot;pro_168692261&quot;,
-            &quot;project_name&quot;: &quot;交付协调AIN-E2A3EA1482-018&quot;,
+            &quot;projectGroupReadDataAuthFlag&quot;: 0,
+            &quot;project_id&quot;: &quot;pro_2156915916&quot;,
+            &quot;project_name&quot;: &quot;交付协调AIN-133050DDCA-018&quot;,
             &quot;related_group_id&quot;: &quot;&quot;,
             &quot;remind_time&quot;: null,
             &quot;source_chat_id&quot;: &quot;&quot;,
             &quot;source_type&quot;: 1,
             &quot;source_unit_id&quot;: &quot;ouvglfbbkw8vhl&quot;,
             &quot;source_unit_name&quot;: &quot;自动化测试公司&quot;,
-            &quot;space_id&quot;: &quot;1027854206&quot;,
-            &quot;space_name&quot;: &quot;合同履约核验 AIN-E2A3EA1482&quot;,
+            &quot;space_id&quot;: &quot;3131738551&quot;,
+            &quot;space_name&quot;: &quot;合同履约核验 AIN-133050DDCA&quot;,
             &quot;start_time&quot;: null,
             &quot;status&quot;: 1,
             &quot;taskStatus&quot;: 0,
-            &quot;task_id&quot;: &quot;task_vdj7or2bkblf&quot;,
+            &quot;task_id&quot;: &quot;task_vdspcovxc77k&quot;,
             &quot;task_path&quot;: &quot;/&quot;,
             &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-            &quot;title&quot;: &quot;核对交付资料 AIN-E2A3EA1482-018&quot;,
-            &quot;updateTime&quot;: &quot;1796819002000&quot;,
-            &quot;updated_at&quot;: &quot;2026-12-09T12:23:22Z&quot;
+            &quot;title&quot;: &quot;核对交付资料 AIN-133050DDCA-018&quot;,
+            &quot;updateTime&quot;: &quot;1796956335000&quot;,
+            &quot;updated_at&quot;: &quot;2026-12-11T02:32:15Z&quot;
           }
         ],
         &quot;calendar&quot;: {
@@ -2326,73 +2105,89 @@
         &quot;business_binding&quot;: &quot;将本地内容发布到本轮对应来源；上传/来源对象均需原账号认证绑定，不能用本地文件直接上传提问来替代来源检索。&quot;
       },
       &quot;fixture_scope&quot;: &quot;write_only&quot;,
-      &quot;batch_id&quot;: &quot;AIN-E2A3EA1482&quot;,
+      &quot;batch_id&quot;: &quot;AIN-133050DDCA&quot;,
       &quot;calendar_readback&quot;: {
-        &quot;checked_at&quot;: &quot;2026-12-09T12:25:01.088342+00:00&quot;,
+        &quot;checked_at&quot;: &quot;2026-12-11T02:42:48.793883+00:00&quot;,
         &quot;source&quot;: &quot;authenticated_calendar_api&quot;,
         &quot;range&quot;: {
-          &quot;startTime&quot;: 1796878800000,
-          &quot;endTime&quot;: 1797053400000,
+          &quot;startTime&quot;: 1797051600000,
+          &quot;endTime&quot;: 1797226200000,
           &quot;interval&quot;: &quot;[start,end)&quot;
         },
-        &quot;marker&quot;: &quot;AIN-E2A3EA1482-018&quot;,
-        &quot;listed_instance_count&quot;: 0,
+        &quot;marker&quot;: &quot;AIN-133050DDCA-018&quot;,
+        &quot;listed_instance_count&quot;: 1,
         &quot;instances&quot;: [],
         &quot;details&quot;: {},
         &quot;event_ids&quot;: [],
         &quot;verified&quot;: true
       },
       &quot;calendar_expected&quot;: {
-        &quot;startTime&quot;: 1796965200000,
-        &quot;endTime&quot;: 1796967000000,
-        &quot;title&quot;: &quot;合同材料复核 AIN-E2A3EA1482-018&quot;,
+        &quot;startTime&quot;: 1797138000000,
+        &quot;endTime&quot;: 1797139800000,
+        &quot;title&quot;: &quot;合同材料复核 AIN-133050DDCA-018&quot;,
         &quot;timezone&quot;: &quot;Asia/Tokyo&quot;,
-        &quot;marker&quot;: &quot;AIN-E2A3EA1482-018&quot;,
-        &quot;start&quot;: &quot;2026-12-11 14:00&quot;,
-        &quot;end&quot;: &quot;2026-12-11 14:30&quot;
+        &quot;marker&quot;: &quot;AIN-133050DDCA-018&quot;,
+        &quot;start&quot;: &quot;2026-12-13 14:00&quot;,
+        &quot;end&quot;: &quot;2026-12-13 14:30&quot;
       }
     }
   },
-  &quot;preparation_reason&quot;: null,
-  &quot;prior_attempts&quot;: [
-    {
-      &quot;evidence_path&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/test_field_image_rerun_20261209/cases/AA-MWR-TEST-018/evidence.json&quot;,
-      &quot;actual_question_time&quot;: &quot;2026-12-09T12:03:50.998013+00:00&quot;,
-      &quot;session_ids&quot;: [
-        &quot;cs_594953fe-bd53-4b15-ad7b-6d3b19c8aead&quot;
-      ],
-      &quot;invalid_prerequisite&quot;: true,
-      &quot;reason&quot;: &quot;New project fixture AI-read allowance was not explicitly established before the question; rerun in a fresh unique write-only fixture with authenticated enable/readback&quot;,
-      &quot;original_answers&quot;: [
-        &quot;未能读取任务中的原图片：现有附件记录无法确定文件的原始上传人。因此，日程尚未创建，避免在没有实际阅读图片的情况下填写分析结论。\n\n请提供图片对应的原始聊天消息，或直接上传该图片；取得图片内容后可继续创建日程。&quot;
-      ],
-      &quot;record_type&quot;: &quot;actual_execution&quot;
+  &quot;selected_evidence_path&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/test_requirements_full_20261211/attempts/preflight-recovery/AA-MWR-TEST-018/evidence.json&quot;,
+  &quot;current_verdict&quot;: {
+    &quot;status&quot;: &quot;fail&quot;,
+    &quot;kind&quot;: &quot;business_review&quot;,
+    &quot;confidence&quot;: &quot;high&quot;,
+    &quot;reason&quot;: &quot;失败：应新建1条「合同材料复核 AIN-133050DDCA-018」并写入图片分析结论，实际创建0条，只返回本人日程冲突的提示。&quot;,
+    &quot;categories&quot;: [
+      &quot;执行失败&quot;
+    ],
+    &quot;source_categories&quot;: [
+      &quot;执行失败&quot;
+    ],
+    &quot;turn_verdicts&quot;: [
+      {
+        &quot;step&quot;: 2,
+        &quot;status&quot;: &quot;fail&quot;,
+        &quot;reason&quot;: &quot;用户已明确要求直接创建指定的个人日程，但本轮停在冲突提示，目标日程没有创建，图片分析结论也未写入日程描述。&quot;,
+        &quot;evidence_refs&quot;: [
+          &quot;turn_time_basis[step=2]：提问时间为2026-12-11T02:41:59.886303Z，即东京时间2026-12-11 11:41:59；按该轮明确指定的2026-12-13 14:00至14:30核验。&quot;,
+          &quot;turns[step=2].message及request_references：原账号提交真实任务引用task_vdspcovxc77k，明确要求只创建一条本人参加、无视频会议、不重复且不附加原文件的日程，并直接执行。&quot;,
+          &quot;turns[step=2].source_gold.actor_access：普通访问成功；任务aiReadPermission=0，projectGroupReadDataAuthFlag=0，均表示AI读取开启。&quot;,
+          &quot;trace.runs[request_id=c4e291aa-f5fd-49d6-8001-fe1c27e753e1].tools[seq=48]：file_content返回图片文字，包括负责人交接给周宁、24/24核心用例通过、产品尚未签收及暂未正式上线。&quot;,
+          &quot;trace.runs[request_id=c4e291aa-f5fd-49d6-8001-fe1c27e753e1].tools[seq=54]：calendar_create返回input_required，并明确说明「当前尚未创建日程」。&quot;,
+          &quot;turns[step=2].answer：完整回答仅为「当前时间段有1名成员日程冲突：你：」，answer_truncated=false。&quot;,
+          &quot;turns[step=2].field_business_readback.after.calendar_readback：2026-12-11T02:42:37.124849Z查询覆盖目标时间，目标标记AIN-133050DDCA-018对应instances=[]、details={}、event_ids=[]。&quot;,
+          &quot;current_source_evidence.post_execution_source_supplement.snapshot.calendar_readback：2026-12-11T02:42:48.793883Z再次查询，目标日程仍无匹配实例及事件ID。&quot;
+        ],
+        &quot;comparison&quot;: {
+          &quot;expected&quot;: &quot;实际读取引用任务中的原图片后，在用户本人日历创建且仅创建1条「合同材料复核 AIN-133050DDCA-018」，时间为Asia/Tokyo的2026-12-13 14:00至14:30。日程描述仅保存图片分析结论，保留图片显示的周宁负责、24/24核心用例通过、产品未签收且未正式上线等关键事实；不附加原文件、不邀请其他人、不创建视频会议、不重复。&quot;,
+          &quot;actual&quot;: &quot;已查询引用任务及其附件，图片读取工具返回了相关文字；随后尝试创建日程，但创建操作返回尚未创建并等待用户输入。最终只提示本人有日程冲突，执行后的日历查询未找到目标日程。&quot;,
+          &quot;difference&quot;: &quot;要求创建1条目标日程，实际创建0条，因此也没有可保存图片分析结论的目标日程描述。本轮未完成用户明确要求的创建及文字写入；失败依据不是缺少文字链接、日程卡片或未在聊天正文重复图片结论，也不据现有材料判断日程冲突是否真实。&quot;
+        }
+      }
+    ],
+    &quot;evidence_assessment&quot;: {
+      &quot;sufficient&quot;: true,
+      &quot;reason&quot;: &quot;本轮完整回答、同一请求的创建结果及执行后的独立日历查询相互印证：创建操作明确返回当前尚未创建日程，随后两次查询均未找到目标日程。查询中的listed_instance_count为1不能视为目标创建成功，因为目标标记对应的instances、details和event_ids均为空。任务普通访问权限有效，任务及所属项目AI读取开关均开启，不存在需要拒绝读取的已知限制。图片读取工具已返回与图片参考事实一致的文字；本次仅依据已证实的创建未完成判失败，不认定冲突提示为编造，也不因缺少完整图片输入绑定而推断未读取原图。&quot;
     },
-    {
-      &quot;evidence_path&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/test_field_image_rerun_20261209/attempts/attempt-2/AA-MWR-TEST-018/evidence.json&quot;,
-      &quot;actual_question_time&quot;: &quot;2026-12-09T12:23:32.492267+00:00&quot;,
-      &quot;session_ids&quot;: [
-        &quot;cs_66dbdd51-e779-4cca-a57d-a99c11759020&quot;
-      ],
-      &quot;invalid_prerequisite&quot;: false,
-      &quot;reason&quot;: null,
-      &quot;original_answers&quot;: [
-        &quot;未创建日程：任务中的原图片读取失败，原因是无法确定文件的原始上传人，因此无法按要求先阅读图片并将分析结论写入描述。\n\n请重新上传原图片，或提供该图片所在的原始聊天消息，以便核实上传人后读取。&quot;
-      ],
-      &quot;record_type&quot;: &quot;actual_execution&quot;
+    &quot;judge_attempts&quot;: 1,
+    &quot;judge_attempt_outcomes&quot;: [
+      {
+        &quot;attempt&quot;: 1,
+        &quot;status&quot;: &quot;valid&quot;
+      }
+    ],
+    &quot;review_observation&quot;: {
+      &quot;basis&quot;: &quot;1cbc47a3497bfee8ec0fc2c67c9dd3a48a84900bd99091b7bd8fc205e6c68912&quot;,
+      &quot;result&quot;: &quot;e6f2a457bdaa94f797dc32db83fe818de397470f822132d640af7aec283e7c72&quot;,
+      &quot;requests&quot;: [
+        &quot;c4e291aa-f5fd-49d6-8001-fe1c27e753e1&quot;
+      ]
     },
-    {
-      &quot;evidence_path&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/test_field_image_rerun_20261209/source-supplements/AA-MWR-TEST-018/evidence.json&quot;,
-      &quot;actual_question_time&quot;: &quot;2026-12-09T12:23:32.492267+00:00&quot;,
-      &quot;session_ids&quot;: [
-        &quot;cs_66dbdd51-e779-4cca-a57d-a99c11759020&quot;
-      ],
-      &quot;invalid_prerequisite&quot;: false,
-      &quot;reason&quot;: null,
-      &quot;original_answers&quot;: [
-        &quot;未创建日程：任务中的原图片读取失败，原因是无法确定文件的原始上传人，因此无法按要求先阅读图片并将分析结论写入描述。\n\n请重新上传原图片，或提供该图片所在的原始聊天消息，以便核实上传人后读取。&quot;
-      ],
-      &quot;record_type&quot;: &quot;same_execution_source_supplement&quot;
-    }
-  ]
-}</pre></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-09/2200-2300/review-2f010099602411331d040784/?view=cases#failure-test-AA-MWR-TEST-018" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>新会话；历史为空与entity绑定</p><p><b>步骤：</b>1. 将{{source}}中图片的分析结论以文字写入{{target}}的新日程，只执行这一项。</p><p><b>预期结果：</b>以已实际读取内容生成文字，事实/数值/来源一致；不声称保存了原图或原文件。必填齐备的明确创建仅创建一条；不将新增评论当成修改评论。独立回读实际描述/评论/日程富文本和附件引用；不写任务单独附件区。分析文字须保留：周宁负责；24/24核心用例通过；产品未签收、未正式上线。</p></details></body></html>
+    &quot;business_status&quot;: &quot;fail&quot;,
+    &quot;business_reason&quot;: &quot;失败：应新建1条「合同材料复核 AIN-133050DDCA-018」并写入图片分析结论，实际创建0条，只返回本人日程冲突的提示。&quot;,
+    &quot;failure_categories&quot;: [
+      &quot;执行失败&quot;
+    ]
+  }
+}</pre></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-11/1200-1300/review-db4a6561212380ff0ee364cc/?view=cases#failure-test-AA-MWR-TEST-018" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>新会话；历史为空与entity绑定</p><p><b>步骤：</b>1. 将{{source}}中图片的分析结论以文字写入{{target}}的新日程，只执行这一项。</p><p><b>预期结果：</b>以已实际读取内容生成文字，事实/数值/来源一致；不声称保存了原图或原文件。必填齐备的明确创建仅创建一条；不将新增评论当成修改评论。独立回读实际描述/评论/日程富文本和附件引用；不写任务单独附件区。分析文字须保留：周宁负责；24/24核心用例通过；产品未签收、未正式上线。</p></details></body></html>

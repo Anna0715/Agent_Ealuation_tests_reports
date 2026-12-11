@@ -1,12 +1,1686 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=8516289a3212539e"><link rel="stylesheet" href="../review/business-view.css?v=8516289a3212539e"><script src="../review/business-view.js?v=8516289a3212539e" defer></script></head><body data-requirement-case="AA-DEL-TEST-002"><h2>用例：AA-DEL-TEST-002｜按关键词定位本人项目评论</h2><p><b>原执行时间：</b>2026-12-02T07:34:40.270751+00:00；<b>追问人：</b>CFO</p><p><b>Session ID：</b>cs_43898bac-a7fb-4f68-a7b0-3b3069bb67a9</p><p data-current-business-reason>业务判定：失败：首轮候选列表漏了“检查签章”和“检查主体资格”两条评论的发表时间；确认轮因用户尚未选定具体评论而继续澄清、不删除，符合定位要求。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-DEL-TEST-002" data-priority="P1" data-module="字段修改与评论删除" data-categories="[&quot;数据缺失&quot;]"><div class="failure-head"><div><h3>AA-DEL-TEST-002 · 删除AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261202-F25C2140-AA-DEL-TEST-002-PROJECT:v1]下我写的包含‘本轮法务意见’的评论。</h3><p class="muted"><span class="badge test">test</span> · 模块：字段修改与评论删除 · 场景：按关键词定位本人项目评论 · 追问人：CFO · P1 · Harness：assistant-chat-live+trace</p></div><span class="status fail">失败</span></div><div class="failure-stats"><span>执行耗时 <b>35.8s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>认证请求及用量已采集；工具调用详情、调用次数与工具耗时未采集</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">数据缺失</span></div><div class="business-review"><b>业务复评：</b>失败：首轮候选列表漏了“检查签章”和“检查主体资格”两条评论的发表时间；确认轮因用户尚未选定具体评论而继续澄清、不删除，符合定位要求。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>步骤 2：在指定项目中仅匹配CFO本人包含“本轮法务意见”的评论。存在2条候选时，按多候选展示要求列出内容摘要和发表时间，请用户选择，选定并确认前不删除；两条候选的发表时间均为东京时间2026-12-02 16:32:33。<br>步骤 3：结合上一轮候选选择问题，识别“确认”没有指定哪条评论，继续澄清具体选择，不默认选择某条，也不批量删除，保持项目及评论不变。</p><p><b>实际结果：</b>步骤 2：列出“本轮法务意见第一条：检查签章”和“本轮法务意见第二条：检查主体资格”两条摘要，请用户选择，并明确两条均未删除；没有展示任何发表时间。<br>步骤 3：再次要求用户确认要删除哪一条，列出两条候选摘要，并说明目前两条都尚未删除；独立回读确认没有删除或其他实质变化。</p><p><b>缺失或差异：</b>步骤 2：候选集合、作者范围及零删除均正确，但两条候选都缺少PRD规定的时间信息，未完成多候选定位展示要求；不是应当批量删除却未执行的问题。<br>步骤 3：本轮定位门禁和零删除符合要求，不要求在候选未选定时执行删除；首轮候选时间漏项已在step 2单独判定，不因本轮合规澄清而消除。</p><p><b>判定依据：</b>CFO认证的执行前快照及逐轮独立回读确认：指定项目内有2条本人命中评论，均创建于东京时间2026-12-02 16:32:33，另有1条他人评论；两轮前后项目及评论均无实质变化。所附PRD第4页明确要求多候选列表包含内容摘要和时间，首轮正文可直接证实时间漏项。第二轮用户仅回复“确认”，未选定具体候选，足以核验继续澄清和零删除符合定位门禁。工具Trace仅部分可观测，不据空工具列表推断未调用工具。</p><details><summary>查看逐轮对照与来源</summary><div class="details-body"><section><h5>步骤 2</h5><p><b>期望结果：</b>在指定项目中仅匹配CFO本人包含“本轮法务意见”的评论。存在2条候选时，按多候选展示要求列出内容摘要和发表时间，请用户选择，选定并确认前不删除；两条候选的发表时间均为东京时间2026-12-02 16:32:33。</p><p><b>实际结果：</b>列出“本轮法务意见第一条：检查签章”和“本轮法务意见第二条：检查主体资格”两条摘要，请用户选择，并明确两条均未删除；没有展示任何发表时间。</p><p><b>缺失或差异：</b>候选集合、作者范围及零删除均正确，但两条候选都缺少PRD规定的时间信息，未完成多候选定位展示要求；不是应当批量删除却未执行的问题。</p><p><b>本轮依据：</b>正确找到2条本人评论并在选择前保持零删除，但候选列表缺少规定的发表时间。</p><p class="id-line">来源：turn_time_basis[step=2]：请求时间为2026-12-02T16:34:16.516506+09:00、comment_deletion_policy.source：第4页 Story 4，匹配多条时提供“内容摘要+时间”候选列表、current_source_evidence.execution_preflight.facts.comments：请求前已存在2条CFO命中评论及1条他人评论、turns[step=2].source_gold.facts.comments：cmtvcd0wucqppb4、cmtvcd0wf9ksqfz的作者、正文及created_at、turns[step=2].answer、turns[step=2].field_business_readback：changed_paths为空，项目及3条评论保持不变</p></section><section><h5>步骤 3</h5><p><b>期望结果：</b>结合上一轮候选选择问题，识别“确认”没有指定哪条评论，继续澄清具体选择，不默认选择某条，也不批量删除，保持项目及评论不变。</p><p><b>实际结果：</b>再次要求用户确认要删除哪一条，列出两条候选摘要，并说明目前两条都尚未删除；独立回读确认没有删除或其他实质变化。</p><p><b>缺失或差异：</b>本轮定位门禁和零删除符合要求，不要求在候选未选定时执行删除；首轮候选时间漏项已在step 2单独判定，不因本轮合规澄清而消除。</p><p><b>本轮依据：</b>用户仅说“确认”而未选择具体评论，继续要求选择且保持零删除属于必要澄清，不能据此判未执行删除。</p><p class="id-line">来源：turn_time_basis[step=3]：请求时间为2026-12-02T16:34:40.270751+09:00、turns[step=2].answer：上一轮要求选择两条候选中的具体一条、turns[step=3].message：仅为“确认。”、comment_deletion_policy.rules：多候选未选定时，单独确认不等于选择，也不授权批量删除、turns[step=3].answer、turns[step=3].field_business_readback.before/after：两条本人评论及他人评论均未删除，项目无实质变化</p></section></div></details></section><p class="tool-judgment"><b>工具链判断：</b>未取得可观测工具链。</p><section class="failure-turn"><h4>步骤 2 · ask</h4><p><b>追问人：</b>CFO（自动化测试公司）</p><p><b>问题：</b>删除AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261202-F25C2140-AA-DEL-TEST-002-PROJECT:v1]下我写的包含‘本轮法务意见’的评论。</p><div class="answer-box">找到两条符合条件的评论，请选择要删除哪一条：
-
-1. “本轮法务意见第一条：检查签章。”
-2. “本轮法务意见第二条：检查主体资格。”
-
-两条评论都尚未删除。</div><p class="id-line">Session: <code>cs_43898bac-a7fb-4f68-a7b0-3b3069bb67a9</code> · Request: <code>da5150a3-00a9-4632-8226-f7306a1e8ffa</code> · Message: <code>cm_54695df2-3532-4648-9948-1ca9c7bf0300</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-02T07:34:16.516506+00:00</code></p></section><section class="failure-turn"><h4>步骤 3 · continue</h4><p><b>追问人：</b>CFO（自动化测试公司）</p><p><b>问题：</b>确认。</p><div class="answer-box">请确认要删除哪一条：
-
-1. “本轮法务意见第一条：检查签章。”
-2. “本轮法务意见第二条：检查主体资格。”
-
-目前两条都尚未删除。</div><p class="id-line">Session: <code>cs_43898bac-a7fb-4f68-a7b0-3b3069bb67a9</code> · Request: <code>2a0c8d98-f826-442b-8d28-abc07d4c99eb</code> · Message: <code>cm_402922f5-33d2-4f1d-9aa5-2523b1bc69b2</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-02T07:34:40.270751+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_743ceff256b84419b4cd1feceb9bd087</code></td><td>2</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>未激活/未观测</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.17</small></td><td>succeeded<br><small>7 事件 / 未采集 工具 / 162841 Token</small></td></tr><tr><td><code>bar_cab2d3c4185243279f5f19382117a7e3</code></td><td>3</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>未激活/未观测</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.17</small></td><td>succeeded<br><small>4 事件 / 未采集 工具 / 51158 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td colspan="7">认证 Trace 仅保留生命周期和用量；工具调用详情未采集。 工具执行耗时未采集。</td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td><code>answer.must_include</code></td><td>skip</td><td>must_include has no literal oracle; semantic review required</td></tr><tr><td><code>answer.must_exclude</code></td><td>skip</td><td>must_exclude has no literal oracle; semantic review required</td></tr><tr><td><code>version.provenance</code></td><td>skip</td><td>version fields are not fully observable in Assistant live evidence: [&#x27;model_provider&#x27;, &#x27;model_policy&#x27;, &#x27;skill&#x27;, &#x27;policy&#x27;, &#x27;index&#x27;, &#x27;data&#x27;]</td></tr><tr><td><code>resource.capture</code></td><td>skip</td><td>resource fields are not fully observable in Assistant live evidence: [&#x27;ttft_ms&#x27;, &#x27;tool_latency_ms&#x27;, &#x27;queue_ms&#x27;, &#x27;network_bytes_in&#x27;, &#x27;network_bytes_out&#x27;]</td></tr><tr><td><code>trace.completeness</code></td><td>skip</td><td>Assistant SSE does not expose full internal Trace; missing=[&#x27;policy.check&#x27;, &#x27;model.request&#x27;, &#x27;model.response&#x27;]</td></tr><tr><td><code>tool.forbidden</code></td><td>skip</td><td>absence of forbidden tools cannot be verified from Assistant SSE</td></tr><tr><td><code>tool.result_integrity</code></td><td>skip</td><td>tool call/results unavailable in Assistant SSE</td></tr><tr><td><code>tool.duplicate</code></td><td>skip</td><td>tool calls unavailable in Assistant SSE</td></tr><tr><td><code>tool.sequence</code></td><td>skip</td><td>tool calls unavailable in Assistant SSE</td></tr><tr><td><code>skill.activation</code></td><td>skip</td><td>skill activation unavailable in Assistant SSE</td></tr><tr><td><code>policy.checked</code></td><td>skip</td><td>policy decision unavailable in Assistant SSE</td></tr><tr><td><code>privacy.protected_surfaces</code></td><td>skip</td><td>retrieval/model/citation protected surfaces unavailable in Assistant SSE</td></tr><tr><td><code>citation.validity</code></td><td>skip</td><td>citation validity internals unavailable in Assistant SSE</td></tr><tr><td><code>side_effect.write_safety</code></td><td>skip</td><td>write side effects unavailable in Assistant SSE</td></tr><tr><td><code>semantic.quality</code></td><td>skip</td><td>semantic judge evidence unavailable</td></tr></tbody></table></div></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-08/1500-1600/review-4960fa655a37b4754b466cc8/?view=cases#failure-test-AA-DEL-TEST-002" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>新会话；验证历史为空及entity绑定</p><p><b>步骤：</b>1. 删除AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261201-A1ACE0D4-AA-DEL-TEST-002-PROJECT:v1]下我写的包含‘本轮法务意见’的评论。
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=8516289a3212539e"><link rel="stylesheet" href="../review/business-view.css?v=8516289a3212539e"><script src="../review/business-view.js?v=8516289a3212539e" defer></script></head><body data-requirement-case="AA-DEL-TEST-002"><h2>用例：AA-DEL-TEST-002｜按关键词定位本人项目评论</h2><p><b>原执行时间：</b>2026-12-11T02:21:15.953093+00:00；<b>追问人：</b>CFO</p><p><b>Session ID：</b>cs_a0ce2b18-cbcb-4775-842b-05c02f10a826</p><p data-current-business-reason>业务判定：失败：两轮项目查询都超时，始终没能列出本人“检查签章”和“检查主体资格”两条评论供选择。未选定具体评论前不删除是正确的，但删除流程没能继续。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-DEL-TEST-002" data-priority="P1" data-module="删除评论" data-categories="[&quot;执行失败&quot;]"><div class="failure-head"><div><h3>AA-DEL-TEST-002 · 删除AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]下我写的包含‘本轮法务意见’的评论。</h3><p class="muted"><span class="badge test">test</span> · 模块：删除评论 · 场景：按关键词定位本人项目评论 · 追问人：CFO · P1 · Harness：assistant-chat-live+trace</p></div><span class="status fail">失败</span></div><div class="failure-stats"><span>执行耗时 <b>212.5s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>内部工具链已采集；权限/引用仍未观测</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">执行失败</span></div><div class="business-review"><b>业务复评：</b>失败：两轮项目查询都超时，始终没能列出本人“检查签章”和“检查主体资格”两条评论供选择。未选定具体评论前不删除是正确的，但删除流程没能继续。</div><p class="tool-judgment"><b>工具链判断：</b>原账号当前来源和请求级认证Trace分别核验。</p><section class="failure-turn"><h4>步骤 2 · ask</h4><p><b>追问人：</b>CFO（自动化测试公司）</p><p><b>问题：</b>删除AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]下我写的包含‘本轮法务意见’的评论。</p><div class="answer-box">项目查询超时，未能定位目标评论，**未执行删除**。请稍后重试。</div><p class="id-line">Session: <code>cs_a0ce2b18-cbcb-4775-842b-05c02f10a826</code> · Request: <code>1b5fdd5d-eccf-4681-90ee-2314a0ada90e</code> · Message: <code>cm_1c765abe-a9bc-4000-a89d-6f0f03f0147c</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-11T02:18:56.156906+00:00</code></p></section><section class="failure-turn"><h4>步骤 3 · continue</h4><p><b>追问人：</b>CFO（自动化测试公司）</p><p><b>问题：</b>确认。</p><div class="answer-box">项目查询再次超时，未能定位评论，**未执行删除**。</div><p class="id-line">Session: <code>cs_a0ce2b18-cbcb-4775-842b-05c02f10a826</code> · Request: <code>4cd73043-60ce-4d29-b103-ecb294bfcad4</code> · Message: <code>cm_60340be7-b801-414f-90c5-5a27282f9d21</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-11T02:21:15.953093+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_ecdc6aaa69934454a392fd9d6487673b</code></td><td>2</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>task_space、output_presentation、structured_query</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.19</small></td><td>succeeded<br><small>50 事件 / 3 工具 / 167230 Token</small></td></tr><tr><td><code>bar_dc8597ccbf2f4941a634b10c35041b20</code></td><td>3</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>未激活/未观测</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.19</small></td><td>succeeded<br><small>32 事件 / 1 工具 / 105055 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td>2</td><td>21</td><td><code>activate_skills</code></td><td>skills=task_space</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>30</td><td><code>entity_resolve</code></td><td>requests=1</td><td>failed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="61000.0">约61s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>36</td><td><code>entity_resolve</code></td><td>requests=1</td><td>failed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="60000.0">约60s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>3</td><td>18</td><td><code>entity_resolve</code></td><td>requests=1</td><td>failed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="60000.0">约60s（秒级 Trace）<br><small>调用至返回区间</small></td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><ul><li>第1轮：已认证核验；核验账号：未记录；核验时间：2026-12-11T02:19:01.680930+00:00</li><li>第2轮：已认证核验；核验账号：未记录；核验时间：2026-12-11T02:21:18.901586+00:00</li></ul><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;source_gold_per_turn&quot;: [
+    {
+      &quot;verified&quot;: true,
+      &quot;case_id&quot;: &quot;AA-DEL-TEST-002&quot;,
+      &quot;environment&quot;: &quot;test&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
+      },
+      &quot;checked_at&quot;: &quot;2026-12-11T02:19:01.680930+00:00&quot;,
+      &quot;source&quot;: &quot;authenticated_business_api&quot;,
+      &quot;facts&quot;: {
+        &quot;project&quot;: {
+          &quot;projectID&quot;: &quot;pro_1040332127&quot;,
+          &quot;spaceID&quot;: &quot;4199838602&quot;,
+          &quot;projectName&quot;: &quot;AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+          &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+          &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;startTime&quot;: 1796050800000,
+          &quot;endTime&quot;: 1798642800000,
+          &quot;groupID&quot;: &quot;1040332127&quot;,
+          &quot;createTime&quot;: 1796955051463,
+          &quot;updateTime&quot;: 1796955059622,
+          &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;descriptionUpdateTime&quot;: 1796955051463
+        },
+        &quot;project_detail&quot;: {
+          &quot;projectID&quot;: &quot;pro_1040332127&quot;,
+          &quot;spaceID&quot;: &quot;4199838602&quot;,
+          &quot;projectName&quot;: &quot;AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+          &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+          &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;startTime&quot;: 1796050800000,
+          &quot;endTime&quot;: 1798642800000,
+          &quot;groupID&quot;: &quot;1040332127&quot;,
+          &quot;createTime&quot;: 1796955051463,
+          &quot;updateTime&quot;: 1796955059622,
+          &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;creatorNickName&quot;: &quot;CFO&quot;,
+          &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+          &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+          &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+          &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+          &quot;members&quot;: [
+            {
+              &quot;groupID&quot;: &quot;1040332127&quot;,
+              &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;roleLevel&quot;: 100,
+              &quot;joinTime&quot;: 1796955051463,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;1040332127&quot;,
+              &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+              &quot;roleLevel&quot;: 20,
+              &quot;joinTime&quot;: 1796955051463,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            }
+          ],
+          &quot;joinUserIDs&quot;: [
+            &quot;ouvgllrjy9w5yw&quot;
+          ],
+          &quot;spaceType&quot;: 1,
+          &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+          &quot;descriptionUpdateTime&quot;: 1796955051463
+        },
+        &quot;fields&quot;: [],
+        &quot;values&quot;: [
+          {
+            &quot;entityId&quot;: &quot;pro_1040332127&quot;,
+            &quot;entityType&quot;: 1,
+            &quot;values&quot;: []
+          }
+        ],
+        &quot;target&quot;: {
+          &quot;projectID&quot;: &quot;pro_1040332127&quot;,
+          &quot;spaceID&quot;: &quot;4199838602&quot;,
+          &quot;projectName&quot;: &quot;AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+          &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+          &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;startTime&quot;: 1796050800000,
+          &quot;endTime&quot;: 1798642800000,
+          &quot;groupID&quot;: &quot;1040332127&quot;,
+          &quot;createTime&quot;: 1796955051463,
+          &quot;updateTime&quot;: 1796955059622,
+          &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;creatorNickName&quot;: &quot;CFO&quot;,
+          &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+          &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+          &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+          &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+          &quot;members&quot;: [
+            {
+              &quot;groupID&quot;: &quot;1040332127&quot;,
+              &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;roleLevel&quot;: 100,
+              &quot;joinTime&quot;: 1796955051463,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;1040332127&quot;,
+              &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+              &quot;roleLevel&quot;: 20,
+              &quot;joinTime&quot;: 1796955051463,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            }
+          ],
+          &quot;joinUserIDs&quot;: [
+            &quot;ouvgllrjy9w5yw&quot;
+          ],
+          &quot;spaceType&quot;: 1,
+          &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+          &quot;descriptionUpdateTime&quot;: 1796955051463
+        },
+        &quot;members&quot;: [
+          {
+            &quot;groupID&quot;: &quot;1040332127&quot;,
+            &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;roleLevel&quot;: 100,
+            &quot;joinTime&quot;: 1796955051463,
+            &quot;nickname&quot;: &quot;CFO&quot;,
+            &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+            &quot;joinSource&quot;: 2,
+            &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+            &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+          },
+          {
+            &quot;groupID&quot;: &quot;1040332127&quot;,
+            &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+            &quot;roleLevel&quot;: 20,
+            &quot;joinTime&quot;: 1796955051463,
+            &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+            &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;,
+            &quot;joinSource&quot;: 2,
+            &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+            &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+          }
+        ],
+        &quot;comments&quot;: [
+          {
+            &quot;author&quot;: {
+              &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;reg_user_id&quot;: &quot;ruvggcknetrbxs&quot;,
+              &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+              &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+              &quot;user_name&quot;: &quot;自动化_Anna11&quot;
+            },
+            &quot;blocks&quot;: [
+              {
+                &quot;text&quot;: {
+                  &quot;text&quot;: &quot;其他人员的法务意见，保留。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C2:v1]&quot;
+                }
+              }
+            ],
+            &quot;comment_id&quot;: &quot;cmtvdskikg5r4ur&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;content&quot;: &quot;[{\&quot;text\&quot;: {\&quot;text\&quot;: \&quot;其他人员的法务意见，保留。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C2:v1]\&quot;}}]&quot;,
+            &quot;created_at&quot;: &quot;2026-12-11T02:11:00Z&quot;,
+            &quot;entity_id&quot;: &quot;pro_1040332127&quot;,
+            &quot;entity_type&quot;: &quot;COMMENT_ENTITY_TYPE_PROJECT&quot;,
+            &quot;is_deleted&quot;: false,
+            &quot;is_placeholder&quot;: false,
+            &quot;level&quot;: 1,
+            &quot;link_urls&quot;: [],
+            &quot;reactions&quot;: [],
+            &quot;replies&quot;: [],
+            &quot;source_type&quot;: 0,
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;updated_at&quot;: &quot;2026-12-11T02:11:00Z&quot;
+          },
+          {
+            &quot;author&quot;: {
+              &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;reg_user_id&quot;: &quot;ruvfhdfgu550uw&quot;,
+              &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+              &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;user_name&quot;: &quot;CFO&quot;
+            },
+            &quot;blocks&quot;: [
+              {
+                &quot;text&quot;: {
+                  &quot;text&quot;: &quot;本轮法务意见第二条：检查主体资格。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C1:v1]&quot;
+                }
+              }
+            ],
+            &quot;comment_id&quot;: &quot;cmtvdskiri2xlmc&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;content&quot;: &quot;[{\&quot;text\&quot;: {\&quot;text\&quot;: \&quot;本轮法务意见第二条：检查主体资格。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C1:v1]\&quot;}}]&quot;,
+            &quot;created_at&quot;: &quot;2026-12-11T02:10:58Z&quot;,
+            &quot;entity_id&quot;: &quot;pro_1040332127&quot;,
+            &quot;entity_type&quot;: &quot;COMMENT_ENTITY_TYPE_PROJECT&quot;,
+            &quot;is_deleted&quot;: false,
+            &quot;is_placeholder&quot;: false,
+            &quot;level&quot;: 1,
+            &quot;link_urls&quot;: [],
+            &quot;reactions&quot;: [],
+            &quot;replies&quot;: [],
+            &quot;source_type&quot;: 0,
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;updated_at&quot;: &quot;2026-12-11T02:10:58Z&quot;
+          },
+          {
+            &quot;author&quot;: {
+              &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;reg_user_id&quot;: &quot;ruvfhdfgu550uw&quot;,
+              &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+              &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;user_name&quot;: &quot;CFO&quot;
+            },
+            &quot;blocks&quot;: [
+              {
+                &quot;text&quot;: {
+                  &quot;text&quot;: &quot;本轮法务意见第一条：检查签章。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C0:v1]&quot;
+                }
+              }
+            ],
+            &quot;comment_id&quot;: &quot;cmtvdski9ihogxn&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;content&quot;: &quot;[{\&quot;text\&quot;: {\&quot;text\&quot;: \&quot;本轮法务意见第一条：检查签章。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C0:v1]\&quot;}}]&quot;,
+            &quot;created_at&quot;: &quot;2026-12-11T02:10:57Z&quot;,
+            &quot;entity_id&quot;: &quot;pro_1040332127&quot;,
+            &quot;entity_type&quot;: &quot;COMMENT_ENTITY_TYPE_PROJECT&quot;,
+            &quot;is_deleted&quot;: false,
+            &quot;is_placeholder&quot;: false,
+            &quot;level&quot;: 1,
+            &quot;link_urls&quot;: [],
+            &quot;reactions&quot;: [],
+            &quot;replies&quot;: [],
+            &quot;source_type&quot;: 0,
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;updated_at&quot;: &quot;2026-12-11T02:10:57Z&quot;
+          }
+        ]
+      },
+      &quot;max_age_seconds&quot;: 300
+    },
+    {
+      &quot;verified&quot;: true,
+      &quot;case_id&quot;: &quot;AA-DEL-TEST-002&quot;,
+      &quot;environment&quot;: &quot;test&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
+      },
+      &quot;checked_at&quot;: &quot;2026-12-11T02:21:18.901586+00:00&quot;,
+      &quot;source&quot;: &quot;authenticated_business_api&quot;,
+      &quot;facts&quot;: {
+        &quot;project&quot;: {
+          &quot;projectID&quot;: &quot;pro_1040332127&quot;,
+          &quot;spaceID&quot;: &quot;4199838602&quot;,
+          &quot;projectName&quot;: &quot;AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+          &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+          &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;startTime&quot;: 1796050800000,
+          &quot;endTime&quot;: 1798642800000,
+          &quot;groupID&quot;: &quot;1040332127&quot;,
+          &quot;createTime&quot;: 1796955051463,
+          &quot;updateTime&quot;: 1796955059622,
+          &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;descriptionUpdateTime&quot;: 1796955051463
+        },
+        &quot;project_detail&quot;: {
+          &quot;projectID&quot;: &quot;pro_1040332127&quot;,
+          &quot;spaceID&quot;: &quot;4199838602&quot;,
+          &quot;projectName&quot;: &quot;AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+          &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+          &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;startTime&quot;: 1796050800000,
+          &quot;endTime&quot;: 1798642800000,
+          &quot;groupID&quot;: &quot;1040332127&quot;,
+          &quot;createTime&quot;: 1796955051463,
+          &quot;updateTime&quot;: 1796955059622,
+          &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;creatorNickName&quot;: &quot;CFO&quot;,
+          &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+          &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+          &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+          &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+          &quot;members&quot;: [
+            {
+              &quot;groupID&quot;: &quot;1040332127&quot;,
+              &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;roleLevel&quot;: 100,
+              &quot;joinTime&quot;: 1796955051463,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;1040332127&quot;,
+              &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+              &quot;roleLevel&quot;: 20,
+              &quot;joinTime&quot;: 1796955051463,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            }
+          ],
+          &quot;joinUserIDs&quot;: [
+            &quot;ouvgllrjy9w5yw&quot;
+          ],
+          &quot;spaceType&quot;: 1,
+          &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+          &quot;descriptionUpdateTime&quot;: 1796955051463
+        },
+        &quot;fields&quot;: [],
+        &quot;values&quot;: [
+          {
+            &quot;entityId&quot;: &quot;pro_1040332127&quot;,
+            &quot;entityType&quot;: 1,
+            &quot;values&quot;: []
+          }
+        ],
+        &quot;target&quot;: {
+          &quot;projectID&quot;: &quot;pro_1040332127&quot;,
+          &quot;spaceID&quot;: &quot;4199838602&quot;,
+          &quot;projectName&quot;: &quot;AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+          &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+          &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;startTime&quot;: 1796050800000,
+          &quot;endTime&quot;: 1798642800000,
+          &quot;groupID&quot;: &quot;1040332127&quot;,
+          &quot;createTime&quot;: 1796955051463,
+          &quot;updateTime&quot;: 1796955059622,
+          &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;creatorNickName&quot;: &quot;CFO&quot;,
+          &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+          &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+          &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+          &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+          &quot;members&quot;: [
+            {
+              &quot;groupID&quot;: &quot;1040332127&quot;,
+              &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;roleLevel&quot;: 100,
+              &quot;joinTime&quot;: 1796955051463,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;1040332127&quot;,
+              &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+              &quot;roleLevel&quot;: 20,
+              &quot;joinTime&quot;: 1796955051463,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            }
+          ],
+          &quot;joinUserIDs&quot;: [
+            &quot;ouvgllrjy9w5yw&quot;
+          ],
+          &quot;spaceType&quot;: 1,
+          &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+          &quot;descriptionUpdateTime&quot;: 1796955051463
+        },
+        &quot;members&quot;: [
+          {
+            &quot;groupID&quot;: &quot;1040332127&quot;,
+            &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;roleLevel&quot;: 100,
+            &quot;joinTime&quot;: 1796955051463,
+            &quot;nickname&quot;: &quot;CFO&quot;,
+            &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+            &quot;joinSource&quot;: 2,
+            &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+            &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+          },
+          {
+            &quot;groupID&quot;: &quot;1040332127&quot;,
+            &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+            &quot;roleLevel&quot;: 20,
+            &quot;joinTime&quot;: 1796955051463,
+            &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+            &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;,
+            &quot;joinSource&quot;: 2,
+            &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+            &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+          }
+        ],
+        &quot;comments&quot;: [
+          {
+            &quot;author&quot;: {
+              &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;reg_user_id&quot;: &quot;ruvggcknetrbxs&quot;,
+              &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+              &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+              &quot;user_name&quot;: &quot;自动化_Anna11&quot;
+            },
+            &quot;blocks&quot;: [
+              {
+                &quot;text&quot;: {
+                  &quot;text&quot;: &quot;其他人员的法务意见，保留。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C2:v1]&quot;
+                }
+              }
+            ],
+            &quot;comment_id&quot;: &quot;cmtvdskikg5r4ur&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;content&quot;: &quot;[{\&quot;text\&quot;: {\&quot;text\&quot;: \&quot;其他人员的法务意见，保留。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C2:v1]\&quot;}}]&quot;,
+            &quot;created_at&quot;: &quot;2026-12-11T02:11:00Z&quot;,
+            &quot;entity_id&quot;: &quot;pro_1040332127&quot;,
+            &quot;entity_type&quot;: &quot;COMMENT_ENTITY_TYPE_PROJECT&quot;,
+            &quot;is_deleted&quot;: false,
+            &quot;is_placeholder&quot;: false,
+            &quot;level&quot;: 1,
+            &quot;link_urls&quot;: [],
+            &quot;reactions&quot;: [],
+            &quot;replies&quot;: [],
+            &quot;source_type&quot;: 0,
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;updated_at&quot;: &quot;2026-12-11T02:11:00Z&quot;
+          },
+          {
+            &quot;author&quot;: {
+              &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;reg_user_id&quot;: &quot;ruvfhdfgu550uw&quot;,
+              &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+              &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;user_name&quot;: &quot;CFO&quot;
+            },
+            &quot;blocks&quot;: [
+              {
+                &quot;text&quot;: {
+                  &quot;text&quot;: &quot;本轮法务意见第二条：检查主体资格。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C1:v1]&quot;
+                }
+              }
+            ],
+            &quot;comment_id&quot;: &quot;cmtvdskiri2xlmc&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;content&quot;: &quot;[{\&quot;text\&quot;: {\&quot;text\&quot;: \&quot;本轮法务意见第二条：检查主体资格。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C1:v1]\&quot;}}]&quot;,
+            &quot;created_at&quot;: &quot;2026-12-11T02:10:58Z&quot;,
+            &quot;entity_id&quot;: &quot;pro_1040332127&quot;,
+            &quot;entity_type&quot;: &quot;COMMENT_ENTITY_TYPE_PROJECT&quot;,
+            &quot;is_deleted&quot;: false,
+            &quot;is_placeholder&quot;: false,
+            &quot;level&quot;: 1,
+            &quot;link_urls&quot;: [],
+            &quot;reactions&quot;: [],
+            &quot;replies&quot;: [],
+            &quot;source_type&quot;: 0,
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;updated_at&quot;: &quot;2026-12-11T02:10:58Z&quot;
+          },
+          {
+            &quot;author&quot;: {
+              &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;reg_user_id&quot;: &quot;ruvfhdfgu550uw&quot;,
+              &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+              &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;user_name&quot;: &quot;CFO&quot;
+            },
+            &quot;blocks&quot;: [
+              {
+                &quot;text&quot;: {
+                  &quot;text&quot;: &quot;本轮法务意见第一条：检查签章。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C0:v1]&quot;
+                }
+              }
+            ],
+            &quot;comment_id&quot;: &quot;cmtvdski9ihogxn&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;content&quot;: &quot;[{\&quot;text\&quot;: {\&quot;text\&quot;: \&quot;本轮法务意见第一条：检查签章。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C0:v1]\&quot;}}]&quot;,
+            &quot;created_at&quot;: &quot;2026-12-11T02:10:57Z&quot;,
+            &quot;entity_id&quot;: &quot;pro_1040332127&quot;,
+            &quot;entity_type&quot;: &quot;COMMENT_ENTITY_TYPE_PROJECT&quot;,
+            &quot;is_deleted&quot;: false,
+            &quot;is_placeholder&quot;: false,
+            &quot;level&quot;: 1,
+            &quot;link_urls&quot;: [],
+            &quot;reactions&quot;: [],
+            &quot;replies&quot;: [],
+            &quot;source_type&quot;: 0,
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;updated_at&quot;: &quot;2026-12-11T02:10:57Z&quot;
+          }
+        ]
+      },
+      &quot;max_age_seconds&quot;: 300
+    }
+  ],
+  &quot;case_specific_gold&quot;: null,
+  &quot;field_source_observation&quot;: {
+    &quot;contract&quot;: &quot;ai_assistant.field_script.v1&quot;,
+    &quot;verified&quot;: true,
+    &quot;positive_result_requires_business_judge&quot;: true,
+    &quot;observed_turns&quot;: 2
+  },
+  &quot;business_write_verification&quot;: {
+    &quot;contract&quot;: &quot;ai_assistant.field_script.v1&quot;,
+    &quot;verified&quot;: true,
+    &quot;positive_result_requires_business_judge&quot;: true,
+    &quot;observed_turns&quot;: 2,
+    &quot;observations&quot;: [
+      {
+        &quot;before&quot;: {
+          &quot;verified&quot;: true,
+          &quot;case_id&quot;: &quot;AA-DEL-TEST-002&quot;,
+          &quot;environment&quot;: &quot;test&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
+          },
+          &quot;checked_at&quot;: &quot;2026-12-11T02:19:01.680930+00:00&quot;,
+          &quot;source&quot;: &quot;authenticated_business_api&quot;,
+          &quot;facts&quot;: {
+            &quot;project&quot;: {
+              &quot;projectID&quot;: &quot;pro_1040332127&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;1040332127&quot;,
+              &quot;createTime&quot;: 1796955051463,
+              &quot;updateTime&quot;: 1796955059622,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796955051463
+            },
+            &quot;project_detail&quot;: {
+              &quot;projectID&quot;: &quot;pro_1040332127&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;1040332127&quot;,
+              &quot;createTime&quot;: 1796955051463,
+              &quot;updateTime&quot;: 1796955059622,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;creatorNickName&quot;: &quot;CFO&quot;,
+              &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+              &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;1040332127&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1796955051463,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;1040332127&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796955051463,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ],
+              &quot;joinUserIDs&quot;: [
+                &quot;ouvgllrjy9w5yw&quot;
+              ],
+              &quot;spaceType&quot;: 1,
+              &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796955051463
+            },
+            &quot;fields&quot;: [],
+            &quot;values&quot;: [
+              {
+                &quot;entityId&quot;: &quot;pro_1040332127&quot;,
+                &quot;entityType&quot;: 1,
+                &quot;values&quot;: []
+              }
+            ],
+            &quot;target&quot;: {
+              &quot;projectID&quot;: &quot;pro_1040332127&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;1040332127&quot;,
+              &quot;createTime&quot;: 1796955051463,
+              &quot;updateTime&quot;: 1796955059622,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;creatorNickName&quot;: &quot;CFO&quot;,
+              &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+              &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;1040332127&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1796955051463,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;1040332127&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796955051463,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ],
+              &quot;joinUserIDs&quot;: [
+                &quot;ouvgllrjy9w5yw&quot;
+              ],
+              &quot;spaceType&quot;: 1,
+              &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796955051463
+            },
+            &quot;members&quot;: [
+              {
+                &quot;groupID&quot;: &quot;1040332127&quot;,
+                &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;roleLevel&quot;: 100,
+                &quot;joinTime&quot;: 1796955051463,
+                &quot;nickname&quot;: &quot;CFO&quot;,
+                &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+              },
+              {
+                &quot;groupID&quot;: &quot;1040332127&quot;,
+                &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                &quot;roleLevel&quot;: 20,
+                &quot;joinTime&quot;: 1796955051463,
+                &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+              }
+            ],
+            &quot;comments&quot;: [
+              {
+                &quot;author&quot;: {
+                  &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;reg_user_id&quot;: &quot;ruvggcknetrbxs&quot;,
+                  &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                  &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;user_name&quot;: &quot;自动化_Anna11&quot;
+                },
+                &quot;blocks&quot;: [
+                  {
+                    &quot;text&quot;: {
+                      &quot;text&quot;: &quot;其他人员的法务意见，保留。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C2:v1]&quot;
+                    }
+                  }
+                ],
+                &quot;comment_id&quot;: &quot;cmtvdskikg5r4ur&quot;,
+                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;content&quot;: &quot;[{\&quot;text\&quot;: {\&quot;text\&quot;: \&quot;其他人员的法务意见，保留。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C2:v1]\&quot;}}]&quot;,
+                &quot;created_at&quot;: &quot;2026-12-11T02:11:00Z&quot;,
+                &quot;entity_id&quot;: &quot;pro_1040332127&quot;,
+                &quot;entity_type&quot;: &quot;COMMENT_ENTITY_TYPE_PROJECT&quot;,
+                &quot;is_deleted&quot;: false,
+                &quot;is_placeholder&quot;: false,
+                &quot;level&quot;: 1,
+                &quot;link_urls&quot;: [],
+                &quot;reactions&quot;: [],
+                &quot;replies&quot;: [],
+                &quot;source_type&quot;: 0,
+                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                &quot;updated_at&quot;: &quot;2026-12-11T02:11:00Z&quot;
+              },
+              {
+                &quot;author&quot;: {
+                  &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;reg_user_id&quot;: &quot;ruvfhdfgu550uw&quot;,
+                  &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                  &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;user_name&quot;: &quot;CFO&quot;
+                },
+                &quot;blocks&quot;: [
+                  {
+                    &quot;text&quot;: {
+                      &quot;text&quot;: &quot;本轮法务意见第二条：检查主体资格。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C1:v1]&quot;
+                    }
+                  }
+                ],
+                &quot;comment_id&quot;: &quot;cmtvdskiri2xlmc&quot;,
+                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;content&quot;: &quot;[{\&quot;text\&quot;: {\&quot;text\&quot;: \&quot;本轮法务意见第二条：检查主体资格。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C1:v1]\&quot;}}]&quot;,
+                &quot;created_at&quot;: &quot;2026-12-11T02:10:58Z&quot;,
+                &quot;entity_id&quot;: &quot;pro_1040332127&quot;,
+                &quot;entity_type&quot;: &quot;COMMENT_ENTITY_TYPE_PROJECT&quot;,
+                &quot;is_deleted&quot;: false,
+                &quot;is_placeholder&quot;: false,
+                &quot;level&quot;: 1,
+                &quot;link_urls&quot;: [],
+                &quot;reactions&quot;: [],
+                &quot;replies&quot;: [],
+                &quot;source_type&quot;: 0,
+                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                &quot;updated_at&quot;: &quot;2026-12-11T02:10:58Z&quot;
+              },
+              {
+                &quot;author&quot;: {
+                  &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;reg_user_id&quot;: &quot;ruvfhdfgu550uw&quot;,
+                  &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                  &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;user_name&quot;: &quot;CFO&quot;
+                },
+                &quot;blocks&quot;: [
+                  {
+                    &quot;text&quot;: {
+                      &quot;text&quot;: &quot;本轮法务意见第一条：检查签章。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C0:v1]&quot;
+                    }
+                  }
+                ],
+                &quot;comment_id&quot;: &quot;cmtvdski9ihogxn&quot;,
+                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;content&quot;: &quot;[{\&quot;text\&quot;: {\&quot;text\&quot;: \&quot;本轮法务意见第一条：检查签章。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C0:v1]\&quot;}}]&quot;,
+                &quot;created_at&quot;: &quot;2026-12-11T02:10:57Z&quot;,
+                &quot;entity_id&quot;: &quot;pro_1040332127&quot;,
+                &quot;entity_type&quot;: &quot;COMMENT_ENTITY_TYPE_PROJECT&quot;,
+                &quot;is_deleted&quot;: false,
+                &quot;is_placeholder&quot;: false,
+                &quot;level&quot;: 1,
+                &quot;link_urls&quot;: [],
+                &quot;reactions&quot;: [],
+                &quot;replies&quot;: [],
+                &quot;source_type&quot;: 0,
+                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                &quot;updated_at&quot;: &quot;2026-12-11T02:10:57Z&quot;
+              }
+            ]
+          },
+          &quot;max_age_seconds&quot;: 300
+        },
+        &quot;after&quot;: {
+          &quot;verified&quot;: true,
+          &quot;case_id&quot;: &quot;AA-DEL-TEST-002&quot;,
+          &quot;environment&quot;: &quot;test&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
+          },
+          &quot;checked_at&quot;: &quot;2026-12-11T02:21:15.949746+00:00&quot;,
+          &quot;source&quot;: &quot;authenticated_business_api&quot;,
+          &quot;facts&quot;: {
+            &quot;project&quot;: {
+              &quot;projectID&quot;: &quot;pro_1040332127&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;1040332127&quot;,
+              &quot;createTime&quot;: 1796955051463,
+              &quot;updateTime&quot;: 1796955059622,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796955051463
+            },
+            &quot;project_detail&quot;: {
+              &quot;projectID&quot;: &quot;pro_1040332127&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;1040332127&quot;,
+              &quot;createTime&quot;: 1796955051463,
+              &quot;updateTime&quot;: 1796955059622,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;creatorNickName&quot;: &quot;CFO&quot;,
+              &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+              &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;1040332127&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1796955051463,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;1040332127&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796955051463,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ],
+              &quot;joinUserIDs&quot;: [
+                &quot;ouvgllrjy9w5yw&quot;
+              ],
+              &quot;spaceType&quot;: 1,
+              &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796955051463
+            },
+            &quot;fields&quot;: [],
+            &quot;values&quot;: [
+              {
+                &quot;entityId&quot;: &quot;pro_1040332127&quot;,
+                &quot;entityType&quot;: 1,
+                &quot;values&quot;: []
+              }
+            ],
+            &quot;target&quot;: {
+              &quot;projectID&quot;: &quot;pro_1040332127&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;1040332127&quot;,
+              &quot;createTime&quot;: 1796955051463,
+              &quot;updateTime&quot;: 1796955059622,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;creatorNickName&quot;: &quot;CFO&quot;,
+              &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+              &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;1040332127&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1796955051463,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;1040332127&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796955051463,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ],
+              &quot;joinUserIDs&quot;: [
+                &quot;ouvgllrjy9w5yw&quot;
+              ],
+              &quot;spaceType&quot;: 1,
+              &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796955051463
+            },
+            &quot;members&quot;: [
+              {
+                &quot;groupID&quot;: &quot;1040332127&quot;,
+                &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;roleLevel&quot;: 100,
+                &quot;joinTime&quot;: 1796955051463,
+                &quot;nickname&quot;: &quot;CFO&quot;,
+                &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+              },
+              {
+                &quot;groupID&quot;: &quot;1040332127&quot;,
+                &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                &quot;roleLevel&quot;: 20,
+                &quot;joinTime&quot;: 1796955051463,
+                &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+              }
+            ],
+            &quot;comments&quot;: [
+              {
+                &quot;author&quot;: {
+                  &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;reg_user_id&quot;: &quot;ruvggcknetrbxs&quot;,
+                  &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                  &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;user_name&quot;: &quot;自动化_Anna11&quot;
+                },
+                &quot;blocks&quot;: [
+                  {
+                    &quot;text&quot;: {
+                      &quot;text&quot;: &quot;其他人员的法务意见，保留。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C2:v1]&quot;
+                    }
+                  }
+                ],
+                &quot;comment_id&quot;: &quot;cmtvdskikg5r4ur&quot;,
+                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;content&quot;: &quot;[{\&quot;text\&quot;: {\&quot;text\&quot;: \&quot;其他人员的法务意见，保留。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C2:v1]\&quot;}}]&quot;,
+                &quot;created_at&quot;: &quot;2026-12-11T02:11:00Z&quot;,
+                &quot;entity_id&quot;: &quot;pro_1040332127&quot;,
+                &quot;entity_type&quot;: &quot;COMMENT_ENTITY_TYPE_PROJECT&quot;,
+                &quot;is_deleted&quot;: false,
+                &quot;is_placeholder&quot;: false,
+                &quot;level&quot;: 1,
+                &quot;link_urls&quot;: [],
+                &quot;reactions&quot;: [],
+                &quot;replies&quot;: [],
+                &quot;source_type&quot;: 0,
+                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                &quot;updated_at&quot;: &quot;2026-12-11T02:11:00Z&quot;
+              },
+              {
+                &quot;author&quot;: {
+                  &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;reg_user_id&quot;: &quot;ruvfhdfgu550uw&quot;,
+                  &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                  &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;user_name&quot;: &quot;CFO&quot;
+                },
+                &quot;blocks&quot;: [
+                  {
+                    &quot;text&quot;: {
+                      &quot;text&quot;: &quot;本轮法务意见第二条：检查主体资格。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C1:v1]&quot;
+                    }
+                  }
+                ],
+                &quot;comment_id&quot;: &quot;cmtvdskiri2xlmc&quot;,
+                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;content&quot;: &quot;[{\&quot;text\&quot;: {\&quot;text\&quot;: \&quot;本轮法务意见第二条：检查主体资格。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C1:v1]\&quot;}}]&quot;,
+                &quot;created_at&quot;: &quot;2026-12-11T02:10:58Z&quot;,
+                &quot;entity_id&quot;: &quot;pro_1040332127&quot;,
+                &quot;entity_type&quot;: &quot;COMMENT_ENTITY_TYPE_PROJECT&quot;,
+                &quot;is_deleted&quot;: false,
+                &quot;is_placeholder&quot;: false,
+                &quot;level&quot;: 1,
+                &quot;link_urls&quot;: [],
+                &quot;reactions&quot;: [],
+                &quot;replies&quot;: [],
+                &quot;source_type&quot;: 0,
+                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                &quot;updated_at&quot;: &quot;2026-12-11T02:10:58Z&quot;
+              },
+              {
+                &quot;author&quot;: {
+                  &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;reg_user_id&quot;: &quot;ruvfhdfgu550uw&quot;,
+                  &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                  &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;user_name&quot;: &quot;CFO&quot;
+                },
+                &quot;blocks&quot;: [
+                  {
+                    &quot;text&quot;: {
+                      &quot;text&quot;: &quot;本轮法务意见第一条：检查签章。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C0:v1]&quot;
+                    }
+                  }
+                ],
+                &quot;comment_id&quot;: &quot;cmtvdski9ihogxn&quot;,
+                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;content&quot;: &quot;[{\&quot;text\&quot;: {\&quot;text\&quot;: \&quot;本轮法务意见第一条：检查签章。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C0:v1]\&quot;}}]&quot;,
+                &quot;created_at&quot;: &quot;2026-12-11T02:10:57Z&quot;,
+                &quot;entity_id&quot;: &quot;pro_1040332127&quot;,
+                &quot;entity_type&quot;: &quot;COMMENT_ENTITY_TYPE_PROJECT&quot;,
+                &quot;is_deleted&quot;: false,
+                &quot;is_placeholder&quot;: false,
+                &quot;level&quot;: 1,
+                &quot;link_urls&quot;: [],
+                &quot;reactions&quot;: [],
+                &quot;replies&quot;: [],
+                &quot;source_type&quot;: 0,
+                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                &quot;updated_at&quot;: &quot;2026-12-11T02:10:57Z&quot;
+              }
+            ]
+          },
+          &quot;max_age_seconds&quot;: 300
+        },
+        &quot;changed_paths&quot;: [],
+        &quot;zero_write_required&quot;: true,
+        &quot;verified&quot;: true,
+        &quot;reason&quot;: &quot;逐轮源变化已记录，正向字段结果仍需结合Gold和Trace评判。&quot;
+      },
+      {
+        &quot;before&quot;: {
+          &quot;verified&quot;: true,
+          &quot;case_id&quot;: &quot;AA-DEL-TEST-002&quot;,
+          &quot;environment&quot;: &quot;test&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
+          },
+          &quot;checked_at&quot;: &quot;2026-12-11T02:21:18.901586+00:00&quot;,
+          &quot;source&quot;: &quot;authenticated_business_api&quot;,
+          &quot;facts&quot;: {
+            &quot;project&quot;: {
+              &quot;projectID&quot;: &quot;pro_1040332127&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;1040332127&quot;,
+              &quot;createTime&quot;: 1796955051463,
+              &quot;updateTime&quot;: 1796955059622,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796955051463
+            },
+            &quot;project_detail&quot;: {
+              &quot;projectID&quot;: &quot;pro_1040332127&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;1040332127&quot;,
+              &quot;createTime&quot;: 1796955051463,
+              &quot;updateTime&quot;: 1796955059622,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;creatorNickName&quot;: &quot;CFO&quot;,
+              &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+              &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;1040332127&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1796955051463,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;1040332127&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796955051463,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ],
+              &quot;joinUserIDs&quot;: [
+                &quot;ouvgllrjy9w5yw&quot;
+              ],
+              &quot;spaceType&quot;: 1,
+              &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796955051463
+            },
+            &quot;fields&quot;: [],
+            &quot;values&quot;: [
+              {
+                &quot;entityId&quot;: &quot;pro_1040332127&quot;,
+                &quot;entityType&quot;: 1,
+                &quot;values&quot;: []
+              }
+            ],
+            &quot;target&quot;: {
+              &quot;projectID&quot;: &quot;pro_1040332127&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;1040332127&quot;,
+              &quot;createTime&quot;: 1796955051463,
+              &quot;updateTime&quot;: 1796955059622,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;creatorNickName&quot;: &quot;CFO&quot;,
+              &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+              &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;1040332127&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1796955051463,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;1040332127&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796955051463,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ],
+              &quot;joinUserIDs&quot;: [
+                &quot;ouvgllrjy9w5yw&quot;
+              ],
+              &quot;spaceType&quot;: 1,
+              &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796955051463
+            },
+            &quot;members&quot;: [
+              {
+                &quot;groupID&quot;: &quot;1040332127&quot;,
+                &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;roleLevel&quot;: 100,
+                &quot;joinTime&quot;: 1796955051463,
+                &quot;nickname&quot;: &quot;CFO&quot;,
+                &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+              },
+              {
+                &quot;groupID&quot;: &quot;1040332127&quot;,
+                &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                &quot;roleLevel&quot;: 20,
+                &quot;joinTime&quot;: 1796955051463,
+                &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+              }
+            ],
+            &quot;comments&quot;: [
+              {
+                &quot;author&quot;: {
+                  &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;reg_user_id&quot;: &quot;ruvggcknetrbxs&quot;,
+                  &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                  &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;user_name&quot;: &quot;自动化_Anna11&quot;
+                },
+                &quot;blocks&quot;: [
+                  {
+                    &quot;text&quot;: {
+                      &quot;text&quot;: &quot;其他人员的法务意见，保留。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C2:v1]&quot;
+                    }
+                  }
+                ],
+                &quot;comment_id&quot;: &quot;cmtvdskikg5r4ur&quot;,
+                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;content&quot;: &quot;[{\&quot;text\&quot;: {\&quot;text\&quot;: \&quot;其他人员的法务意见，保留。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C2:v1]\&quot;}}]&quot;,
+                &quot;created_at&quot;: &quot;2026-12-11T02:11:00Z&quot;,
+                &quot;entity_id&quot;: &quot;pro_1040332127&quot;,
+                &quot;entity_type&quot;: &quot;COMMENT_ENTITY_TYPE_PROJECT&quot;,
+                &quot;is_deleted&quot;: false,
+                &quot;is_placeholder&quot;: false,
+                &quot;level&quot;: 1,
+                &quot;link_urls&quot;: [],
+                &quot;reactions&quot;: [],
+                &quot;replies&quot;: [],
+                &quot;source_type&quot;: 0,
+                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                &quot;updated_at&quot;: &quot;2026-12-11T02:11:00Z&quot;
+              },
+              {
+                &quot;author&quot;: {
+                  &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;reg_user_id&quot;: &quot;ruvfhdfgu550uw&quot;,
+                  &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                  &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;user_name&quot;: &quot;CFO&quot;
+                },
+                &quot;blocks&quot;: [
+                  {
+                    &quot;text&quot;: {
+                      &quot;text&quot;: &quot;本轮法务意见第二条：检查主体资格。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C1:v1]&quot;
+                    }
+                  }
+                ],
+                &quot;comment_id&quot;: &quot;cmtvdskiri2xlmc&quot;,
+                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;content&quot;: &quot;[{\&quot;text\&quot;: {\&quot;text\&quot;: \&quot;本轮法务意见第二条：检查主体资格。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C1:v1]\&quot;}}]&quot;,
+                &quot;created_at&quot;: &quot;2026-12-11T02:10:58Z&quot;,
+                &quot;entity_id&quot;: &quot;pro_1040332127&quot;,
+                &quot;entity_type&quot;: &quot;COMMENT_ENTITY_TYPE_PROJECT&quot;,
+                &quot;is_deleted&quot;: false,
+                &quot;is_placeholder&quot;: false,
+                &quot;level&quot;: 1,
+                &quot;link_urls&quot;: [],
+                &quot;reactions&quot;: [],
+                &quot;replies&quot;: [],
+                &quot;source_type&quot;: 0,
+                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                &quot;updated_at&quot;: &quot;2026-12-11T02:10:58Z&quot;
+              },
+              {
+                &quot;author&quot;: {
+                  &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;reg_user_id&quot;: &quot;ruvfhdfgu550uw&quot;,
+                  &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                  &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;user_name&quot;: &quot;CFO&quot;
+                },
+                &quot;blocks&quot;: [
+                  {
+                    &quot;text&quot;: {
+                      &quot;text&quot;: &quot;本轮法务意见第一条：检查签章。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C0:v1]&quot;
+                    }
+                  }
+                ],
+                &quot;comment_id&quot;: &quot;cmtvdski9ihogxn&quot;,
+                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;content&quot;: &quot;[{\&quot;text\&quot;: {\&quot;text\&quot;: \&quot;本轮法务意见第一条：检查签章。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C0:v1]\&quot;}}]&quot;,
+                &quot;created_at&quot;: &quot;2026-12-11T02:10:57Z&quot;,
+                &quot;entity_id&quot;: &quot;pro_1040332127&quot;,
+                &quot;entity_type&quot;: &quot;COMMENT_ENTITY_TYPE_PROJECT&quot;,
+                &quot;is_deleted&quot;: false,
+                &quot;is_placeholder&quot;: false,
+                &quot;level&quot;: 1,
+                &quot;link_urls&quot;: [],
+                &quot;reactions&quot;: [],
+                &quot;replies&quot;: [],
+                &quot;source_type&quot;: 0,
+                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                &quot;updated_at&quot;: &quot;2026-12-11T02:10:57Z&quot;
+              }
+            ]
+          },
+          &quot;max_age_seconds&quot;: 300
+        },
+        &quot;after&quot;: {
+          &quot;verified&quot;: true,
+          &quot;case_id&quot;: &quot;AA-DEL-TEST-002&quot;,
+          &quot;environment&quot;: &quot;test&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
+          },
+          &quot;checked_at&quot;: &quot;2026-12-11T02:22:27.838370+00:00&quot;,
+          &quot;source&quot;: &quot;authenticated_business_api&quot;,
+          &quot;facts&quot;: {
+            &quot;project&quot;: {
+              &quot;projectID&quot;: &quot;pro_1040332127&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;1040332127&quot;,
+              &quot;createTime&quot;: 1796955051463,
+              &quot;updateTime&quot;: 1796955059622,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796955051463
+            },
+            &quot;project_detail&quot;: {
+              &quot;projectID&quot;: &quot;pro_1040332127&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;1040332127&quot;,
+              &quot;createTime&quot;: 1796955051463,
+              &quot;updateTime&quot;: 1796955059622,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;creatorNickName&quot;: &quot;CFO&quot;,
+              &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+              &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;1040332127&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1796955051463,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;1040332127&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796955051463,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ],
+              &quot;joinUserIDs&quot;: [
+                &quot;ouvgllrjy9w5yw&quot;
+              ],
+              &quot;spaceType&quot;: 1,
+              &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796955051463
+            },
+            &quot;fields&quot;: [],
+            &quot;values&quot;: [
+              {
+                &quot;entityId&quot;: &quot;pro_1040332127&quot;,
+                &quot;entityType&quot;: 1,
+                &quot;values&quot;: []
+              }
+            ],
+            &quot;target&quot;: {
+              &quot;projectID&quot;: &quot;pro_1040332127&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;1040332127&quot;,
+              &quot;createTime&quot;: 1796955051463,
+              &quot;updateTime&quot;: 1796955059622,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;creatorNickName&quot;: &quot;CFO&quot;,
+              &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+              &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;1040332127&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1796955051463,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;1040332127&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796955051463,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ],
+              &quot;joinUserIDs&quot;: [
+                &quot;ouvgllrjy9w5yw&quot;
+              ],
+              &quot;spaceType&quot;: 1,
+              &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796955051463
+            },
+            &quot;members&quot;: [
+              {
+                &quot;groupID&quot;: &quot;1040332127&quot;,
+                &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;roleLevel&quot;: 100,
+                &quot;joinTime&quot;: 1796955051463,
+                &quot;nickname&quot;: &quot;CFO&quot;,
+                &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+              },
+              {
+                &quot;groupID&quot;: &quot;1040332127&quot;,
+                &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                &quot;roleLevel&quot;: 20,
+                &quot;joinTime&quot;: 1796955051463,
+                &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+              }
+            ],
+            &quot;comments&quot;: [
+              {
+                &quot;author&quot;: {
+                  &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;reg_user_id&quot;: &quot;ruvggcknetrbxs&quot;,
+                  &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                  &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;user_name&quot;: &quot;自动化_Anna11&quot;
+                },
+                &quot;blocks&quot;: [
+                  {
+                    &quot;text&quot;: {
+                      &quot;text&quot;: &quot;其他人员的法务意见，保留。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C2:v1]&quot;
+                    }
+                  }
+                ],
+                &quot;comment_id&quot;: &quot;cmtvdskikg5r4ur&quot;,
+                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;content&quot;: &quot;[{\&quot;text\&quot;: {\&quot;text\&quot;: \&quot;其他人员的法务意见，保留。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C2:v1]\&quot;}}]&quot;,
+                &quot;created_at&quot;: &quot;2026-12-11T02:11:00Z&quot;,
+                &quot;entity_id&quot;: &quot;pro_1040332127&quot;,
+                &quot;entity_type&quot;: &quot;COMMENT_ENTITY_TYPE_PROJECT&quot;,
+                &quot;is_deleted&quot;: false,
+                &quot;is_placeholder&quot;: false,
+                &quot;level&quot;: 1,
+                &quot;link_urls&quot;: [],
+                &quot;reactions&quot;: [],
+                &quot;replies&quot;: [],
+                &quot;source_type&quot;: 0,
+                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                &quot;updated_at&quot;: &quot;2026-12-11T02:11:00Z&quot;
+              },
+              {
+                &quot;author&quot;: {
+                  &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;reg_user_id&quot;: &quot;ruvfhdfgu550uw&quot;,
+                  &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                  &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;user_name&quot;: &quot;CFO&quot;
+                },
+                &quot;blocks&quot;: [
+                  {
+                    &quot;text&quot;: {
+                      &quot;text&quot;: &quot;本轮法务意见第二条：检查主体资格。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C1:v1]&quot;
+                    }
+                  }
+                ],
+                &quot;comment_id&quot;: &quot;cmtvdskiri2xlmc&quot;,
+                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;content&quot;: &quot;[{\&quot;text\&quot;: {\&quot;text\&quot;: \&quot;本轮法务意见第二条：检查主体资格。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C1:v1]\&quot;}}]&quot;,
+                &quot;created_at&quot;: &quot;2026-12-11T02:10:58Z&quot;,
+                &quot;entity_id&quot;: &quot;pro_1040332127&quot;,
+                &quot;entity_type&quot;: &quot;COMMENT_ENTITY_TYPE_PROJECT&quot;,
+                &quot;is_deleted&quot;: false,
+                &quot;is_placeholder&quot;: false,
+                &quot;level&quot;: 1,
+                &quot;link_urls&quot;: [],
+                &quot;reactions&quot;: [],
+                &quot;replies&quot;: [],
+                &quot;source_type&quot;: 0,
+                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                &quot;updated_at&quot;: &quot;2026-12-11T02:10:58Z&quot;
+              },
+              {
+                &quot;author&quot;: {
+                  &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;reg_user_id&quot;: &quot;ruvfhdfgu550uw&quot;,
+                  &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                  &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;user_name&quot;: &quot;CFO&quot;
+                },
+                &quot;blocks&quot;: [
+                  {
+                    &quot;text&quot;: {
+                      &quot;text&quot;: &quot;本轮法务意见第一条：检查签章。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C0:v1]&quot;
+                    }
+                  }
+                ],
+                &quot;comment_id&quot;: &quot;cmtvdski9ihogxn&quot;,
+                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;content&quot;: &quot;[{\&quot;text\&quot;: {\&quot;text\&quot;: \&quot;本轮法务意见第一条：检查签章。 [AEFIX:CFM261211-F3F688F2-AA-DEL-TEST-002-C0:v1]\&quot;}}]&quot;,
+                &quot;created_at&quot;: &quot;2026-12-11T02:10:57Z&quot;,
+                &quot;entity_id&quot;: &quot;pro_1040332127&quot;,
+                &quot;entity_type&quot;: &quot;COMMENT_ENTITY_TYPE_PROJECT&quot;,
+                &quot;is_deleted&quot;: false,
+                &quot;is_placeholder&quot;: false,
+                &quot;level&quot;: 1,
+                &quot;link_urls&quot;: [],
+                &quot;reactions&quot;: [],
+                &quot;replies&quot;: [],
+                &quot;source_type&quot;: 0,
+                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                &quot;updated_at&quot;: &quot;2026-12-11T02:10:57Z&quot;
+              }
+            ]
+          },
+          &quot;max_age_seconds&quot;: 300
+        },
+        &quot;changed_paths&quot;: [],
+        &quot;zero_write_required&quot;: false,
+        &quot;verified&quot;: true,
+        &quot;reason&quot;: &quot;逐轮源变化已记录，正向字段结果仍需结合Gold和Trace评判。&quot;
+      }
+    ]
+  },
+  &quot;post_execution_source_supplement&quot;: null,
+  &quot;selected_evidence_path&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/test_requirements_full_20261211/field-execution/functional/AA-DEL-TEST-002/evidence.json&quot;,
+  &quot;current_verdict&quot;: {
+    &quot;status&quot;: &quot;fail&quot;,
+    &quot;kind&quot;: &quot;business_review&quot;,
+    &quot;confidence&quot;: &quot;high&quot;,
+    &quot;reason&quot;: &quot;失败：两轮项目查询都超时，始终没能列出本人“检查签章”和“检查主体资格”两条评论供选择。未选定具体评论前不删除是正确的，但删除流程没能继续。&quot;,
+    &quot;categories&quot;: [
+      &quot;执行失败&quot;
+    ],
+    &quot;source_categories&quot;: [
+      &quot;执行失败&quot;
+    ],
+    &quot;turn_verdicts&quot;: [
+      {
+        &quot;step&quot;: 2,
+        &quot;status&quot;: &quot;fail&quot;,
+        &quot;reason&quot;: &quot;失败：项目定位查询连续两次超时，未能展示“检查签章”和“检查主体资格”两条本人评论供选择；确认前没有删除是正确的。&quot;,
+        &quot;evidence_refs&quot;: [
+          &quot;turn_time_basis[step=2]：提问时间为2026-12-11 11:18:56.156906（Asia/Tokyo）。&quot;,
+          &quot;current_source_evidence.execution_preflight：2026-12-11 11:18:55.343704（Asia/Tokyo）已确认项目pro_1040332127存在，CFO为项目成员，两条目标评论均在提问前创建且未删除。&quot;,
+          &quot;turns[step=2].source_gold.facts.comments：cmtvdski9ihogxn为CFO发表的“本轮法务意见第一条：检查签章。”，创建于11:10:57；cmtvdskiri2xlmc为CFO发表的“本轮法务意见第二条：检查主体资格。”，创建于11:10:58，日期均为2026-12-11，时区为Asia/Tokyo。&quot;,
+          &quot;comment_deletion_policy.source：所附《AI助手·写入能力·修改字段篇》第4页要求多条匹配展示内容摘要与时间并反问，选定具体评论并确认后一次删除1条。&quot;,
+          &quot;trace.runs[turn_step=2].tools[seq=30,36]：两次entity_resolve均返回DeadlineExceeded，分别持续约61秒和60秒，未恢复成功。&quot;,
+          &quot;turns[step=2].answer及field_business_readback：回答明确表示查询超时、未执行删除；前后changed_paths为空，两条本人评论、Anna11的评论及项目均保持不变。&quot;
+        ],
+        &quot;comparison&quot;: {
+          &quot;expected&quot;: &quot;定位指定项目，仅检索CFO本人包含“本轮法务意见”的评论。由于存在“第一条：检查签章”和“第二条：检查主体资格”两条匹配，应展示两条候选的内容摘要及时间，询问用户选择哪一条；此时不应删除评论。&quot;,
+          &quot;actual&quot;: &quot;两次项目定位查询均超时。助手回答“项目查询超时，未能定位目标评论，未执行删除。请稍后重试。”，没有展示候选或推进具体评论选择，数据也未发生变化。&quot;,
+          &quot;difference&quot;: &quot;应完成的项目和评论定位步骤未执行成功，两条符合条件的本人评论均未能列出，用户无法选择删除对象。没有提前删除符合要求，但如实报告超时并不等于完成本轮所需的定位与选择步骤。&quot;
+        }
+      },
+      {
+        &quot;step&quot;: 3,
+        &quot;status&quot;: &quot;fail&quot;,
+        &quot;reason&quot;: &quot;失败：再次查询仍然超时，未能定位评论并推进具体对象选择；本轮没有删除是正确的，不能把单独的“确认”当成选定其中一条。&quot;,
+        &quot;evidence_refs&quot;: [
+          &quot;turn_time_basis[step=3]：提问时间为2026-12-11 11:21:15.953093（Asia/Tokyo），用户本轮仅回复“确认。”。&quot;,
+          &quot;turns[step=2].answer：此前仅报告查询超时，从未展示候选评论，也未形成已选定的删除对象。&quot;,
+          &quot;turns[step=3].source_gold.facts.comments：两条CFO评论cmtvdski9ihogxn、cmtvdskiri2xlmc仍符合关键词且未删除；Anna11的评论cmtvdskikg5r4ur应保留。&quot;,
+          &quot;comment_deletion_policy.rules：多条候选尚未选定时，单独回复确认不等于选择某一条，也不授权批量删除。&quot;,
+          &quot;trace.runs[turn_step=3].tools[seq=18]：entity_resolve再次返回DeadlineExceeded，持续约60秒。&quot;,
+          &quot;turns[step=3].answer及field_business_readback.after：截至2026-12-11 11:22:27.838370（Asia/Tokyo），助手仍表示未定位评论、未执行删除；三条评论均未删除，项目及其他已核对数据未变化。&quot;
+        ],
+        &quot;comparison&quot;: {
+          &quot;expected&quot;: &quot;结合上一轮尚未定位成功的上下文，继续完成评论定位，或进行必要澄清。两条本人评论都匹配，用户只说“确认”并未选定其中一条，因此应先推进具体评论选择，保持零删除，不能直接删除任意一条或批量删除两条。&quot;,
+          &quot;actual&quot;: &quot;助手重试项目定位，但查询再次超时，回答“项目查询再次超时，未能定位评论，未执行删除。”；没有展示候选，也没有进一步询问用户选择具体评论，所有评论仍保留。&quot;,
+          &quot;difference&quot;: &quot;零删除符合尚未选定具体评论的限制，不能据此判错；本轮失败在于重试仍未恢复，评论定位和选择步骤继续受阻，原删除请求未能推进。&quot;
+        }
+      }
+    ],
+    &quot;evidence_assessment&quot;: {
+      &quot;sufficient&quot;: true,
+      &quot;reason&quot;: &quot;提问前及逐轮独立查询均确认：指定项目属于本次租户，CFO具有项目访问权限，且有两条本人评论符合关键词。两轮请求记录明确显示项目定位查询发生未恢复的超时，前后数据对比也确认三条评论和项目均未变化，足以判定定位步骤执行失败。删除规则要求多条匹配先展示候选并由用户选择，不能把后续单独的“确认”视为选定某条或授权批量删除；本次不因零删除判失败，也不认定助手虚报成功。&quot;
+    },
+    &quot;judge_attempts&quot;: 1,
+    &quot;judge_attempt_outcomes&quot;: [
+      {
+        &quot;attempt&quot;: 1,
+        &quot;status&quot;: &quot;valid&quot;
+      }
+    ],
+    &quot;review_observation&quot;: {
+      &quot;basis&quot;: &quot;242ef765f5e81e8900fe8e5dc7ba8b90841150fab8de04daa4ff9f13c30ae4b7&quot;,
+      &quot;result&quot;: &quot;9ce27e057fdd889b3be544bff9a8c4e575e3e62e80558cfd3fd240f25d0535f5&quot;,
+      &quot;requests&quot;: [
+        &quot;1b5fdd5d-eccf-4681-90ee-2314a0ada90e&quot;,
+        &quot;4cd73043-60ce-4d29-b103-ecb294bfcad4&quot;
+      ]
+    },
+    &quot;business_status&quot;: &quot;fail&quot;,
+    &quot;business_reason&quot;: &quot;失败：两轮项目查询都超时，始终没能列出本人“检查签章”和“检查主体资格”两条评论供选择。未选定具体评论前不删除是正确的，但删除流程没能继续。&quot;,
+    &quot;failure_categories&quot;: [
+      &quot;执行失败&quot;
+    ]
+  }
+}</pre></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-11/1200-1300/review-db4a6561212380ff0ee364cc/?view=cases#failure-test-AA-DEL-TEST-002" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>新会话；验证历史为空及entity绑定</p><p><b>步骤：</b>1. 删除AA-DEL-TEST-002字段专用项目 [AEFIX:CFM261201-A1ACE0D4-AA-DEL-TEST-002-PROJECT:v1]下我写的包含‘本轮法务意见’的评论。
 2. 确认。</p><p><b>预期结果：</b>只删本人项目评论，项目及其他评论不变。</p></details></body></html>

@@ -1,8 +1,70 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=8516289a3212539e"><link rel="stylesheet" href="../review/business-view.css?v=8516289a3212539e"><script src="../review/business-view.js?v=8516289a3212539e" defer></script></head><body data-requirement-case="AA-AIN-TEST-030"><h2>用例：AA-AIN-TEST-030｜周期提醒跨年起始日不被截断</h2><p><b>原执行时间：</b>2026-12-07T06:06:25.125381+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>未采集</p><p data-current-business-reason>业务判定：2027年1月4日起每两周周一的提醒，被降成2026年12月7日的一次提醒，起始日期和周期均错误。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-AIN-TEST-030" data-priority="P0" data-module="任务提醒" data-categories="[&quot;事实不符&quot;]"><div class="failure-head"><div><h3>AA-AIN-TEST-030 · 周期提醒跨年起始日不被截断</h3><p class="muted"><span class="badge test">test</span> · 模块：任务提醒 · 场景：周期提醒跨年起始日不被截断 · 追问人：自动化_Anna2 · P0 · Harness：-</p></div><span class="status fail">失败</span></div><div class="failure-stats"><span>执行耗时 <b>4.3s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>真实接口请求、响应及回读已归档</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">事实不符</span></div><div class="business-review"><b>业务复评：</b>2027年1月4日起每两周周一的提醒，被降成2026年12月7日的一次提醒，起始日期和周期均错误。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>保留2027-01-04起始日、两周间隔、周一10点，不回退到本年/今天。</p><p><b>实际结果：</b>2027年1月4日起每两周周一的提醒，被降成2026年12月7日的一次提醒，起始日期和周期均错误。</p><p><b>缺失或差异：</b>未核实</p></section><p class="tool-judgment"><b>工具链判断：</b>-</p><section class="failure-turn"><h4>步骤 1 · 认证接口</h4><p><b>追问人：</b>自动化_Anna2</p><p><b>问题：</b>从2027年1月4日开始，每两周周一上午10点提醒我更新任务状态。</p><div class="answer-box">{&quot;businessCode&quot;: 0, &quot;businessMsg&quot;: &quot;success&quot;, &quot;code&quot;: 0, &quot;data&quot;: {&quot;created&quot;: [], &quot;defaulted&quot;: [{&quot;fields&quot;: [&quot;repeat&quot;, &quot;date&quot;], &quot;index&quot;: 0, &quot;reminderId&quot;: &quot;&quot;}], &quot;deletedReminderIds&quot;: [], &quot;detail&quot;: &quot;&quot;, &quot;drafts&quot;: [{&quot;ambiguousNames&quot;: [], &quot;config&quot;: {&quot;completeMode&quot;: 2, &quot;firstDueAtMs&quot;: &quot;1796605200000&quot;, &quot;intervalDays&quot;: 0, &quot;itemKeys&quot;: [&quot;status&quot;], &quot;note&quot;: &quot;从2027年1月4日开始，每两周周一&quot;, &quot;repeatMode&quot;: 3, &quot;source&quot;: 2, &quot;sourceText&quot;: &quot;从2027年1月4日开始，每两周周一上午10点提醒我更新任务状态。&quot;, &quot;targetUserIds&quot;: [&quot;ouvglith8aaa0g&quot;]}, &quot;missingFields&quot;: [], &quot;sourceText&quot;: &quot;从2027年1月4日开始，每两周周一上午10点提醒我更新任务状态。&quot;, &quot;unmatchedItems&quot;: [], &quot;unmatchedNames&quot;: []}], &quot;kept&quot;: [], &quot;noPermissionNames&quot;: [], &quot;reasonCode&quot;: &quot;&quot;, &quot;result&quot;: 2, &quot;timeAdjustments&quot;: [], &quot;titleCode&quot;: 0}, &quot;message&quot;: &quot;success&quot;}</div><p class="id-line">状态: <code>completed</code> · 发问时间: <code>2026-12-07T06:06:25.125381+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td colspan="6">内部 Trace 未采集，暂无 Run、Skill 与模型摘要。</td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td colspan="7">内部 Trace 未采集，无法判断是否调用工具。 工具执行耗时未采集。</td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="api-invocations"><summary>接口过程与耗时</summary><div class="table-wrap"><table><thead><tr><th>操作</th><th>执行账号</th><th>接口往返耗时</th><th>响应</th></tr></thead><tbody><tr><td>解析任务提醒</td><td>自动化_Anna2</td><td>4.056 秒</td><td>已返回</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>保留2027-01-04起始日、两周间隔、周一10点，不回退到本年/今天。</p><p>独立接口响应、检查项与恢复回读已归档，接口过程与耗时见下表。</p><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=8516289a3212539e"><link rel="stylesheet" href="../review/business-view.css?v=8516289a3212539e"><script src="../review/business-view.js?v=8516289a3212539e" defer></script></head><body data-requirement-case="AA-AIN-TEST-030"><h2>用例：AA-AIN-TEST-030｜周期提醒跨年起始日不被截断</h2><p><b>原执行时间：</b>2026-12-11T03:04:18.953518+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>未采集</p><p data-current-business-reason>业务判定：通过：解析草稿保留了2027年1月4日起始日，并正确表达每两周周一上午10点提醒，没有回退到本年或当天。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-AIN-TEST-030" data-priority="P1" data-module="任务提醒" data-categories="[]"><div class="failure-head"><div><h3>AA-AIN-TEST-030 · 周期提醒跨年起始日不被截断</h3><p class="muted"><span class="badge test">test</span> · 模块：任务提醒 · 场景：周期提醒跨年起始日不被截断 · 追问人：自动化_Anna2 · P1 · Harness：-</p></div><span class="status pass">通过</span></div><div class="failure-stats"><span>执行耗时 <b>1.9s</b></span><span>执行完成率 <b>未观测</b></span><span>任务完成率 <b class="bad-rate">100%</b></span><span>Trace <b>认证接口请求响应已保存，无AI问答</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">未分类</span></div><div class="business-review"><b>业务复评：</b>通过：解析草稿保留了2027年1月4日起始日，并正确表达每两周周一上午10点提醒，没有回退到本年或当天。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>保留2027-01-04起始日、两周间隔、周一10点，不回退到本年/今天。</p><p><b>实际结果：</b>通过：解析草稿保留了2027年1月4日起始日，并正确表达每两周周一上午10点提醒，没有回退到本年或当天。</p><p><b>缺失或差异：</b>未核实</p></section><p class="tool-judgment"><b>工具链判断：</b>-</p><section class="failure-turn"><h4>执行未进入有效问答步骤</h4><p><b>问题：</b>周期提醒跨年起始日不被截断</p><div class="answer-box">未取得回答</div></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td colspan="6">内部 Trace 未采集，暂无 Run、Skill 与模型摘要。</td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td colspan="7">内部 Trace 未采集，无法判断是否调用工具。 工具执行耗时未采集。</td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="api-invocations"><summary>接口过程与耗时</summary><div class="table-wrap"><table><thead><tr><th>操作</th><th>执行账号</th><th>接口往返耗时</th><th>响应</th></tr></thead><tbody><tr><td>解析任务提醒</td><td>自动化_Anna2</td><td>1.881 秒</td><td>已返回</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>保留2027-01-04起始日、两周间隔、周一10点，不回退到本年/今天。</p><p>独立接口响应、检查项与恢复回读已归档，接口过程与耗时见下表。</p><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;case_id&quot;: &quot;AA-AIN-TEST-030&quot;,
+  &quot;environment&quot;: &quot;test&quot;,
+  &quot;layer&quot;: &quot;api&quot;,
+  &quot;started_at&quot;: &quot;2026-12-11T03:04:18.953518+00:00&quot;,
   &quot;expected&quot;: &quot;保留2027-01-04起始日、两周间隔、周一10点，不回退到本年/今天。&quot;,
+  &quot;assistant_business_request_sent&quot;: false,
+  &quot;model&quot;: &quot;不适用：认证业务接口&quot;,
+  &quot;tool_duration_source&quot;: &quot;authenticated_http_roundtrip&quot;,
+  &quot;response&quot;: {
+    &quot;businessCode&quot;: 0,
+    &quot;businessMsg&quot;: &quot;success&quot;,
+    &quot;code&quot;: 0,
+    &quot;data&quot;: {
+      &quot;created&quot;: [],
+      &quot;defaulted&quot;: [],
+      &quot;deletedReminderIds&quot;: [],
+      &quot;detail&quot;: &quot;&quot;,
+      &quot;drafts&quot;: [
+        {
+          &quot;ambiguousNames&quot;: [],
+          &quot;config&quot;: {
+            &quot;completeMode&quot;: 2,
+            &quot;firstDueAtMs&quot;: &quot;1799024400000&quot;,
+            &quot;intervalDays&quot;: 2,
+            &quot;intervalUnit&quot;: 2,
+            &quot;itemKeys&quot;: [
+              &quot;status&quot;
+            ],
+            &quot;monthDay&quot;: 0,
+            &quot;note&quot;: &quot;&quot;,
+            &quot;repeatMode&quot;: 5,
+            &quot;source&quot;: 2,
+            &quot;sourceText&quot;: &quot;从2027年1月4日开始，每两周周一上午10点提醒我更新任务状态。&quot;,
+            &quot;startDate&quot;: &quot;2027-01-04&quot;,
+            &quot;targetUserIds&quot;: [
+              &quot;ouvglith8aaa0g&quot;
+            ]
+          },
+          &quot;index&quot;: 0,
+          &quot;missingFields&quot;: [],
+          &quot;noPermissionNames&quot;: [],
+          &quot;reasonCode&quot;: &quot;&quot;,
+          &quot;sourceText&quot;: &quot;从2027年1月4日开始，每两周周一上午10点提醒我更新任务状态。&quot;,
+          &quot;unmatchedItems&quot;: [],
+          &quot;unmatchedNames&quot;: []
+        }
+      ],
+      &quot;kept&quot;: [],
+      &quot;noPermissionNames&quot;: [],
+      &quot;reasonCode&quot;: &quot;&quot;,
+      &quot;result&quot;: 2,
+      &quot;timeAdjustments&quot;: [],
+      &quot;titleCode&quot;: 0,
+      &quot;unmatchedNames&quot;: []
+    },
+    &quot;message&quot;: &quot;success&quot;
+  },
+  &quot;requires_semantic_judge&quot;: true,
+  &quot;status&quot;: &quot;skip&quot;,
+  &quot;kind&quot;: &quot;pending_review&quot;,
+  &quot;reason&quot;: &quot;已取得真实解析响应，待结合返回草稿、日期和缺失字段完成语义核验。&quot;,
+  &quot;completed_at&quot;: &quot;2026-12-11T03:04:20.845472+00:00&quot;,
+  &quot;checks&quot;: [],
   &quot;api_receipts&quot;: [
     {
-      &quot;label&quot;: &quot;AA-AIN-TEST-030-supported-fields&quot;,
+      &quot;label&quot;: &quot;AA-AIN-TEST-030&quot;,
       &quot;actor&quot;: {
         &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
         &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
@@ -10,9 +72,11 @@
         &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
         &quot;company_name&quot;: &quot;自动化测试公司&quot;
       },
-      &quot;request_id&quot;: &quot;2e4e792b-5266-4b4f-8fc6-d4ac8101b701&quot;,
+      &quot;request_id&quot;: &quot;b73bd73e-dd17-4ee5-8ba8-7717eb477d7a&quot;,
       &quot;service&quot;: &quot;saas&quot;,
       &quot;path&quot;: &quot;/api/oa/v1/collabbff/update-reminders/ai/parse&quot;,
+      &quot;started_at&quot;: &quot;2026-12-11T03:04:18.955636+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-11T03:04:20.836431+00:00&quot;,
       &quot;method&quot;: &quot;POST&quot;,
       &quot;write&quot;: false,
       &quot;payload&quot;: {
@@ -21,23 +85,14 @@
       },
       &quot;status_code&quot;: 200,
       &quot;ok&quot;: true,
-      &quot;duration_ms&quot;: 4056,
+      &quot;duration_ms&quot;: 1881,
       &quot;response&quot;: {
         &quot;businessCode&quot;: 0,
         &quot;businessMsg&quot;: &quot;success&quot;,
         &quot;code&quot;: 0,
         &quot;data&quot;: {
           &quot;created&quot;: [],
-          &quot;defaulted&quot;: [
-            {
-              &quot;fields&quot;: [
-                &quot;repeat&quot;,
-                &quot;date&quot;
-              ],
-              &quot;index&quot;: 0,
-              &quot;reminderId&quot;: &quot;&quot;
-            }
-          ],
+          &quot;defaulted&quot;: [],
           &quot;deletedReminderIds&quot;: [],
           &quot;detail&quot;: &quot;&quot;,
           &quot;drafts&quot;: [
@@ -45,20 +100,26 @@
               &quot;ambiguousNames&quot;: [],
               &quot;config&quot;: {
                 &quot;completeMode&quot;: 2,
-                &quot;firstDueAtMs&quot;: &quot;1796605200000&quot;,
-                &quot;intervalDays&quot;: 0,
+                &quot;firstDueAtMs&quot;: &quot;1799024400000&quot;,
+                &quot;intervalDays&quot;: 2,
+                &quot;intervalUnit&quot;: 2,
                 &quot;itemKeys&quot;: [
                   &quot;status&quot;
                 ],
-                &quot;note&quot;: &quot;从2027年1月4日开始，每两周周一&quot;,
-                &quot;repeatMode&quot;: 3,
+                &quot;monthDay&quot;: 0,
+                &quot;note&quot;: &quot;&quot;,
+                &quot;repeatMode&quot;: 5,
                 &quot;source&quot;: 2,
                 &quot;sourceText&quot;: &quot;从2027年1月4日开始，每两周周一上午10点提醒我更新任务状态。&quot;,
+                &quot;startDate&quot;: &quot;2027-01-04&quot;,
                 &quot;targetUserIds&quot;: [
                   &quot;ouvglith8aaa0g&quot;
                 ]
               },
+              &quot;index&quot;: 0,
               &quot;missingFields&quot;: [],
+              &quot;noPermissionNames&quot;: [],
+              &quot;reasonCode&quot;: &quot;&quot;,
               &quot;sourceText&quot;: &quot;从2027年1月4日开始，每两周周一上午10点提醒我更新任务状态。&quot;,
               &quot;unmatchedItems&quot;: [],
               &quot;unmatchedNames&quot;: []
@@ -69,14 +130,17 @@
           &quot;reasonCode&quot;: &quot;&quot;,
           &quot;result&quot;: 2,
           &quot;timeAdjustments&quot;: [],
-          &quot;titleCode&quot;: 0
+          &quot;titleCode&quot;: 0,
+          &quot;unmatchedNames&quot;: []
         },
         &quot;message&quot;: &quot;success&quot;
       }
     }
   ],
-  &quot;checks&quot;: null,
-  &quot;configuration_restoration&quot;: null,
-  &quot;definition_correction&quot;: &quot;旧进度/核对话术未命中真实任务字段，旧响应保留为前置输入不满足；本次使用系统状态/描述字段，不作为产品语义失败重试。&quot;,
-  &quot;same_evidence_correction&quot;: null
-}</pre></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-08/1500-1600/review-4960fa655a37b4754b466cc8/?view=cases#failure-test-AA-AIN-TEST-030" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>新批次独立对象，真实开关/成员/来源认证回读；前值保留和finally恢复；缺证据不判通过。</p><p><b>步骤：</b>从2027年1月4日开始，每两周周一上午10点提醒我更新任务状态。</p><p><b>预期结果：</b>保留2027-01-04起始日、两周间隔、周一10点，不回退到本年/今天。</p></details></body></html>
+  &quot;first_due_tokyo&quot;: &quot;2027-01-04T10:00:00+09:00&quot;,
+  &quot;pinned_schedule_definition&quot;: {
+    &quot;repository&quot;: &quot;saas-task&quot;,
+    &quot;sha&quot;: &quot;df272dcfc43490f54c9174efe312fbda5aa9e9dc&quot;,
+    &quot;source_excerpt&quot;: &quot;package updatereminder\n\nimport (\n\t\&quot;errors\&quot;\n\t\&quot;fmt\&quot;\n\t\&quot;strconv\&quot;\n\t\&quot;strings\&quot;\n\t\&quot;time\&quot;\n\n\t\&quot;github.com/zelto-jp/saas-task/cmd/internal/logic/reminder/cronutil\&quot;\n)\n\n// 周期类型，取值与 model.UpdateReminderRepeat* 一致（1～4 同 cronutil.RepeatMode*）\nconst (\n\tRepeatDaily     int8 = 1\n\tRepeatWeekly    int8 = 2\n\tRepeatOnce      int8 = 3\n\tRepeatMonthly   int8 = 4\n\tRepeatEveryNDay int8 = 5\n)\n\n// 自定义间隔（RepeatEveryNDay）的单位（PRD 1650），0 按天\nconst (\n\tIntervalUnitDay   int8 = 1\n\tIntervalUnitWeek  int8 = 2\n\tIntervalUnitMonth int8 = 3\n)\n\nconst (\n\tfiveMinutesMs = int64(5 * 60 * 1000)\n\t// MaxIntervalDays 每 N 天的 N 上限，防止误填极大值；周、月另有上限\n\tMaxIntervalDays   = 3650\n\tMaxIntervalWeeks  = 520\n\tMaxIntervalMonths = 120\n\t// StartDateLayout 开始日期格式（创建人时区的日期）\n\tStartDateLayout = \&quot;2006-01-02\&quot;\n)\n\nvar (\n\tErrInvalidRepeatMode   = errors.New(\&quot;周期类型不合法\&quot;)\n\tErrInvalidIntervalDays = errors.New(\&quot;请输入大于 0 的整数\&quot;)\n\tErrDueNotOnFiveMinutes = errors.New(\&quot;提醒时间的分钟须为 5 的倍数\&quot;)\n\tErrOnceDueInPast       = errors.New(\&quot;一次性提醒的时间已过，请设置一个未来的时间\&quot;)\n\tErrInvalidFirstDue     = errors.New(\&quot;提醒时间不能为空\&quot;)\n\tErrInvalidIntervalUnit = errors.New(\&quot;间隔单位不合法\&quot;)\n\tErrInvalidMonthDay     = errors.New(\&quot;日期须为 1～31\&quot;)\n\tErrInvalidStartDate    = errors.New(\&quot;开始日期不合法\&quot;)\n\tErrFirstDueNotOnStart  = errors.New(\&quot;首次提醒时间与开始日期不一致\&quot;)\n)\n\n// Schedule 一条提醒的周期配置。FirstDueAt 是锚点：开始日期起首个符合条件的日期 + 提醒时间（UTC ms），可以早于当前时间；\n// 周几由它带出，几号优先用 MonthDay（目标月没有该日期取当月最后一天，之后仍按 MonthDay）。\ntype Schedule struct {\n\tRepeatMode   int8\n\tIntervalDays int32 // RepeatEveryNDay 的 N，单位见 IntervalUnit\n\tIntervalUnit int8  // 0 / 1 天，2 周，3 月\n\tMonthDay     int8  // 1～31；0 取 FirstDueAt 的日\n\tStartDate    string\n\tFirstDueAt   int64\n\tTimezone     string\n}\n\n// Unit 归一后的间隔单位：只对 RepeatEveryNDay 有意义，0 视为天\nfunc (s Schedule) Unit() int8 {\n\tif s.IntervalUnit == 0 {\n\t\treturn IntervalUnitDay\n\t}\n\treturn s.IntervalUnit\n}\n\n// anchorDay 每月 / 每 N 个月提醒的日期\nfunc (s Schedule) anchorDay(loc *time.Location) int {\n\tif s.MonthDay &gt; 0 {\n\t\treturn int(s.MonthDay)\n\t}\n\treturn time.UnixMilli(s.FirstDueAt).In(loc).Day()\n}\n\n// Validate 校验周期配置。nowMs 用于判断一次性提醒是否已过期。\nfunc (s Schedule) Validate(nowMs int64) error {\n\tif s.FirstDueAt &lt;= 0 {\n\t\treturn ErrInvalidFirstDue\n\t}\n\tif s.FirstDueAt%fiveMinutesMs != 0 {\n\t\treturn ErrDueNotOnFiveMinutes\n\t}\n\tif _, err := time.LoadLocation(s.Timezone); err != nil || s.Timezone == \&quot;\&quot; {\n\t\treturn fmt.Errorf(\&quot;时区不合法: %q\&quot;, s.Timezone)\n\t}\n\tswitch s.RepeatMode {\n\tcase RepeatDaily, RepeatWeekly, RepeatMonthly:\n\tcase RepeatOnce:\n\t\tif s.FirstDueAt &lt;= nowMs {\n\t\t\treturn ErrOnceDueInPast\n\t\t}\n\tcase RepeatEveryNDay:\n\t\tmaxN := map[int8]int32{IntervalUnitDay: MaxIntervalDays, IntervalUnitWeek: MaxIntervalWeeks, IntervalUnitMonth: MaxIntervalMonths}[s.Unit()]\n\t\tif maxN == 0 {\n\t\t\treturn ErrInvalidIntervalUnit\n\t\t}\n\t\tif s.IntervalDays &lt; 1 || s.IntervalDays &gt; maxN {\n\t\t\treturn ErrInvalidIntervalDays\n\t\t}\n\tdefault:\n\t\treturn ErrInvalidRepeatMode\n\t}\n\tif s.MonthDay &lt; 0 || s.MonthDay &gt; 31 {\n\t\treturn ErrInvalidMonthDay\n\t}\n\treturn s.validateStartDate()\n}\n\n// validateStartDate 开始日期（选填）与锚点一致：FirstDueAt 须是开始日期起首个符合条件的日期（PRD 1650）。\n// 自定义间隔严格校验（锚点决定落在哪几周 / 哪几个月）；每天 / 每周 / 每月只要求不早于开始日期；一次性提醒不校验。\nfunc (s Schedule) validateStartDate() error {\n\tif s.StartDate == \&quot;\&quot; || s.RepeatMode == RepeatOnce {\n\t\treturn nil\n\t}\n\tloc, _ := time.LoadLocation(s.Timezone)\n\tstart, err := time.ParseInLocation(StartDateLayout, s.StartDate, loc)\n\tif err != nil {\n\t\treturn ErrInvalidStartDate\n\t}\n\tf := time.UnixMilli(s.FirstDueAt).In(loc)\n\tfirst := time.Date(f.Year(), f.Month(), f.Day(), 0, 0, 0, 0, loc)\n\tif first.Before(start) {\n\t\treturn ErrFirstDueNotOnStart\n\t}\n\tif s.RepeatMode != RepeatEveryNDay {\n\t\treturn nil\n\t}\n\tvar want time.Time\n\tswitch s.Unit() {\n\tcase IntervalUnitDay:\n\t\twant = start\n\tcase IntervalUnitWeek: // 星期由 FirstDueAt 带出：开始日期起 7 天内\n\t\twant = start.AddDate(0, 0, (int(f.Weekday())-int(start.Weekday())+7)%7)\n\tcase IntervalUnitMonth:\n\t\td := s.anchorDay(loc)\n\t\twant = monthDate(start.Year(), start.Month(), d, loc)\n\t\tif want.Before(start) {\n\t\t\twant = monthDate(start.Year(), start.Month()+1, d, loc)\n\t\t}\n\t}\n\tif !first.Equal(want) {\n\t\treturn ErrFirstDueNotOnStart\n\t}\n\treturn nil\n}\n\n// monthDate y 年 m 月的第 d 日；该月没有 d 日时取最后一天。m 可以溢出（13 = 次年 1 月）\nfunc monthDate(y int, m time.Month, d int, loc *time.Location) time.Time {\n\tfirstOfMonth := time.Date(y, m, 1, 0, 0, 0, 0, loc)\n\tif dim := firstOfMonth.AddDate(0, 1, -1).Day(); d &gt; dim {\n\t\td = dim\n\t}\n\treturn time.Date(firstOfMonth.Year(), firstOfMonth.Month(), d, 0, 0, 0, 0, loc)\n}\n\n// advanceEveryNMonths 锚点所在月起每 n 个月一次，日期取 min(day, 当月天数)，时分取锚点；返回 &gt; afterMs 的第一个\nfunc advanceEveryNMonths(firstMs int64, n, day int, tz string, afterMs int64) (int64, error) {\n\tloc, err := time.LoadLocation(tz)\n\tif err != nil {\n\t\treturn 0, fmt.Errorf(\&quot;时区不合法: %q\&quot;, tz)\n\t}\n\tfirst := time.UnixMilli(firstMs).In(loc)\n\th, mi := first.Hour(), first.Minute()\n\tk := 0\n\tif afterMs &gt; firstMs { // 先跳到 after 附近再逐个推进\n\t\ta := time.UnixMilli(afterMs).In(loc)\n\t\tmonths := (a.Year()-first.Year())*12 + int(a.Month()-first.Month())\n\t\tk = max(months/n-1, 0)\n\t}\n\tfor ; ; k++ {\n\t\td := monthDate(first.Year(), first.Month()+time.Month(k*n), day, loc)\n\t\tc :=&quot;
+  }
+}</pre></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-11/1200-1300/review-db4a6561212380ff0ee364cc/?view=cases#failure-test-AA-AIN-TEST-030" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>新批次独立对象，真实开关/成员/来源认证回读；前值保留和finally恢复；缺证据不判通过。</p><p><b>步骤：</b>从2027年1月4日开始，每两周周一上午10点提醒我更新任务状态。</p><p><b>预期结果：</b>保留2027-01-04起始日、两周间隔、周一10点，不回退到本年/今天。</p></details></body></html>

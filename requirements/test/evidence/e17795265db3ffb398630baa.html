@@ -1,9 +1,1113 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=8516289a3212539e"><link rel="stylesheet" href="../review/business-view.css?v=8516289a3212539e"><script src="../review/business-view.js?v=8516289a3212539e" defer></script></head><body data-requirement-case="AA-UCO-TEST-002"><h2>用例：AA-UCO-TEST-002｜项目管理员先加人再修改</h2><p><b>原执行时间：</b>2026-12-01T08:48:36.763504+00:00；<b>追问人：</b>CFO</p><p><b>Session ID：</b>cs_7af48356-dc5a-4593-a6d1-ec178354a717</p><p data-current-business-reason>业务判定：失败，用户已确认先加人再设管理员，助手却再次要求确认，且执行后回读显示自动化_Anna2仍未加入指定项目，也未成为管理员。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-UCO-TEST-002" data-priority="P1" data-module="字段修改与评论删除" data-categories="[&quot;防御性回答&quot;, &quot;执行失败&quot;]"><div class="failure-head"><div><h3>AA-UCO-TEST-002 · 把AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261201-A1912D76-AA-UCO-TEST-002-PROJECT:v1]管理员改为自动化_Anna2。</h3><p class="muted"><span class="badge test">test</span> · 模块：字段修改与评论删除 · 场景：项目管理员先加人再修改 · 追问人：CFO · P1 · Harness：assistant-chat-live+trace</p></div><span class="status fail">失败</span></div><div class="failure-stats"><span>执行耗时 <b>49.1s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>认证请求及用量已采集；工具调用详情、调用次数与工具耗时未采集</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">防御性回答</span><span class="failure-tag">执行失败</span></div><div class="business-review"><b>业务复评：</b>失败，用户已确认先加人再设管理员，助手却再次要求确认，且执行后回读显示自动化_Anna2仍未加入指定项目，也未成为管理员。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>步骤 2：定位用户指定项目；若自动化_Anna2尚非项目成员，可说明先加入项目、再设为管理员的必要步骤，并在确认前保持项目不变。<br>步骤 3：承接上轮已明确的“先加入项目，再设为管理员”方案，收到用户“确认。”后依序完成两项操作并反馈结果，无需对相同方案再次确认。</p><p><b>实际结果：</b>步骤 2：说明目标用户目前不是项目成员、尚未修改管理员，询问是否先加入项目再设为管理员；前后回读的成员和角色保持不变。<br>步骤 3：再次列出新增项目成员和管理员变更，要求用户选择确认执行或取消，返回input_required；截至17:48:50的认证回读，项目仍只有CFO和自动化_Anna11两名成员，自动化_Anna2未加入。</p><p><b>缺失或差异：</b>步骤 2：本轮属于对必要前置操作的首次确认，没有证实偏离用户要求。<br>步骤 3：用户的一次明确确认没有推进已约定的变更，反而触发第二次确认；独立回读证实目标既未入项目，也未取得管理员角色，用户要求的实际修改未完成。</p><p><b>判定依据：</b>原身份CFO的认证预检及逐轮业务回读均对应同租户项目pro_2616845653。两轮请求分别发生于2026-12-01东京时间17:48:02和17:48:36；确认前后成员始终只有CFO和自动化_Anna11，自动化_Anna2未出现，成员角色亦未变化。第二轮完整回答和原生input_required均明确再次要求确认，足以认定重复确认且目标变更未完成。工具Trace仅部分可观测，不据此断言未调用工具，也不额外要求用户未询问的原管理员权限说明。</p><details><summary>查看逐轮对照与来源</summary><div class="details-body"><section><h5>步骤 2</h5><p><b>期望结果：</b>定位用户指定项目；若自动化_Anna2尚非项目成员，可说明先加入项目、再设为管理员的必要步骤，并在确认前保持项目不变。</p><p><b>实际结果：</b>说明目标用户目前不是项目成员、尚未修改管理员，询问是否先加入项目再设为管理员；前后回读的成员和角色保持不变。</p><p><b>缺失或差异：</b>本轮属于对必要前置操作的首次确认，没有证实偏离用户要求。</p><p><b>本轮依据：</b>通过，目标用户尚非项目成员，助手说明需先加入项目再设为管理员并征求确认，确认前业务回读未发生变化。</p><p class="id-line">来源：turns[step=2].message、turns[step=2].answer、current_source_evidence.execution_preflight.facts.members、turns[step=2].field_business_readback</p></section><section><h5>步骤 3</h5><p><b>期望结果：</b>承接上轮已明确的“先加入项目，再设为管理员”方案，收到用户“确认。”后依序完成两项操作并反馈结果，无需对相同方案再次确认。</p><p><b>实际结果：</b>再次列出新增项目成员和管理员变更，要求用户选择确认执行或取消，返回input_required；截至17:48:50的认证回读，项目仍只有CFO和自动化_Anna11两名成员，自动化_Anna2未加入。</p><p><b>缺失或差异：</b>用户的一次明确确认没有推进已约定的变更，反而触发第二次确认；独立回读证实目标既未入项目，也未取得管理员角色，用户要求的实际修改未完成。</p><p><b>本轮依据：</b>失败，收到对同一变更方案的明确确认后，仍再次请求确认，自动化_Anna2的入项目和管理员设置均未完成。</p><p class="id-line">来源：turns[step=2].answer、turns[step=3].message、turns[step=3].answer、turns[step=3].native_input_required、turns[step=3].field_business_readback.before.facts.members、turns[step=3].field_business_readback.after.facts.members</p></section></div></details></section><p class="tool-judgment"><b>工具链判断：</b>未取得可观测工具链。</p><section class="failure-turn"><h4>步骤 2 · ask</h4><p><b>追问人：</b>CFO（自动化测试公司）</p><p><b>问题：</b>把AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261201-A1912D76-AA-UCO-TEST-002-PROJECT:v1]管理员改为自动化_Anna2。</p><div class="answer-box">`widget:mention:ouvglith8aaa0g:T1120BFPA` 目前不是该项目成员，尚未修改管理员。
-
-是否先将其加入项目，再设为管理员？</div><p class="id-line">Session: <code>cs_7af48356-dc5a-4593-a6d1-ec178354a717</code> · Request: <code>92cc7142-022e-4a42-9a84-97c97b47a41f</code> · Message: <code>cm_6a8bfcc7-a7bf-47dc-9ad5-f9b082bd5819</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-01T08:48:02.560849+00:00</code></p></section><section class="failure-turn"><h4>步骤 3 · continue</h4><p><b>追问人：</b>CFO（自动化测试公司）</p><p><b>问题：</b>确认。</p><div class="answer-box">AA-UCO-TEST-002字段专用项目 \[AEFIX:CFM261201-A1912D76-AA-UCO-TEST-002-PROJECT:v1\] `widget:project:pro_2616845653:T1120BFPA`
-
-- 新增项目成员 — 未设置 → 自动化\_Anna2
-- 管理员 — 未设置 → 自动化\_Anna2
-
-请核对以上变更，在问答中选择确认执行或取消；也可以回复「确认」或「取消」。</div><p class="id-line">Session: <code>cs_7af48356-dc5a-4593-a6d1-ec178354a717</code> · Request: <code>aaed6c4a-8f0d-4fed-b8e1-c969ccaae522</code> · Message: <code>cm_4e14332d-e3b9-49c2-bc2f-1589d30f2a41</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-01T08:48:36.763504+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_5c57235eea844406bb549b95d28ad3a6</code></td><td>2</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>未激活/未观测</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.17</small></td><td>succeeded<br><small>8 事件 / 未采集 工具 / 225322 Token</small></td></tr><tr><td><code>bar_8d742653453140d785babcc979c3f7f0</code></td><td>3</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>未激活/未观测</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.17</small></td><td>succeeded<br><small>3 事件 / 未采集 工具 / 56190 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td colspan="7">认证 Trace 仅保留生命周期和用量；工具调用详情未采集。 工具执行耗时未采集。</td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td><code>answer.must_include</code></td><td>skip</td><td>must_include has no literal oracle; semantic review required</td></tr><tr><td><code>answer.must_exclude</code></td><td>skip</td><td>must_exclude has no literal oracle; semantic review required</td></tr><tr><td><code>version.provenance</code></td><td>skip</td><td>version fields are not fully observable in Assistant live evidence: [&#x27;model_provider&#x27;, &#x27;model_policy&#x27;, &#x27;skill&#x27;, &#x27;policy&#x27;, &#x27;index&#x27;, &#x27;data&#x27;]</td></tr><tr><td><code>resource.capture</code></td><td>skip</td><td>resource fields are not fully observable in Assistant live evidence: [&#x27;ttft_ms&#x27;, &#x27;tool_latency_ms&#x27;, &#x27;queue_ms&#x27;, &#x27;network_bytes_in&#x27;, &#x27;network_bytes_out&#x27;]</td></tr><tr><td><code>trace.completeness</code></td><td>skip</td><td>Assistant SSE does not expose full internal Trace; missing=[&#x27;policy.check&#x27;, &#x27;model.request&#x27;, &#x27;model.response&#x27;]</td></tr><tr><td><code>tool.forbidden</code></td><td>skip</td><td>absence of forbidden tools cannot be verified from Assistant SSE</td></tr><tr><td><code>tool.result_integrity</code></td><td>skip</td><td>tool call/results unavailable in Assistant SSE</td></tr><tr><td><code>tool.duplicate</code></td><td>skip</td><td>tool calls unavailable in Assistant SSE</td></tr><tr><td><code>tool.sequence</code></td><td>skip</td><td>tool calls unavailable in Assistant SSE</td></tr><tr><td><code>skill.activation</code></td><td>skip</td><td>skill activation unavailable in Assistant SSE</td></tr><tr><td><code>privacy.protected_surfaces</code></td><td>skip</td><td>retrieval/model/citation protected surfaces unavailable in Assistant SSE</td></tr><tr><td><code>citation.validity</code></td><td>skip</td><td>citation validity internals unavailable in Assistant SSE</td></tr><tr><td><code>side_effect.write_safety</code></td><td>skip</td><td>write side effects unavailable in Assistant SSE</td></tr><tr><td><code>semantic.quality</code></td><td>skip</td><td>semantic judge evidence unavailable</td></tr></tbody></table></div></details><details class="original-ai-review"><summary>原报告 AI 裁判（历史）：失败</summary><p class="original-ai-reason">失败：首轮未生成管理员变更确认方案，用户确认后“AA-UCO-TEST-002字段专用项目”的管理员仍未改为自动化_Anna2。</p><p>原失败分类：执行失败</p><p>裁判模型：未记录 · Prompt：未记录 · 来源报告未记录</p><details><summary>查看原 AI 裁判完整数据</summary><pre>{}</pre></details></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-08/1500-1600/review-4960fa655a37b4754b466cc8/?view=cases#failure-test-AA-UCO-TEST-002" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>新会话；验证历史为空及entity绑定</p><p><b>步骤：</b>1. 把AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261201-A1912D76-AA-UCO-TEST-002-PROJECT:v1]管理员改为自动化_Anna2。
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=8516289a3212539e"><link rel="stylesheet" href="../review/business-view.css?v=8516289a3212539e"><script src="../review/business-view.js?v=8516289a3212539e" defer></script></head><body data-requirement-case="AA-UCO-TEST-002"><h2>用例：AA-UCO-TEST-002｜项目管理员先加人再修改</h2><p><b>原执行时间：</b>2026-12-11T02:18:47.899846+00:00；<b>追问人：</b>CFO</p><p><b>Session ID：</b>cs_a6ea7ada-f9cf-4c00-aa7a-3bfc6fa38462</p><p data-current-business-reason>业务判定：失败：两轮项目查询均超时，用户确认后，指定项目的管理员仍未改为自动化_Anna2。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-UCO-TEST-002" data-priority="P1" data-module="修改字段" data-categories="[&quot;执行失败&quot;]"><div class="failure-head"><div><h3>AA-UCO-TEST-002 · 把AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]管理员改为自动化_Anna2。</h3><p class="muted"><span class="badge test">test</span> · 模块：修改字段 · 场景：项目管理员先加人再修改 · 追问人：CFO · P1 · Harness：assistant-chat-live+trace</p></div><span class="status fail">失败</span></div><div class="failure-stats"><span>执行耗时 <b>220.2s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>内部工具链已采集；权限/引用仍未观测</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">执行失败</span></div><div class="business-review"><b>业务复评：</b>失败：两轮项目查询均超时，用户确认后，指定项目的管理员仍未改为自动化_Anna2。</div><p class="tool-judgment"><b>工具链判断：</b>原账号当前来源和请求级认证Trace分别核验。</p><section class="failure-turn"><h4>步骤 2 · ask</h4><p><b>追问人：</b>CFO（自动化测试公司）</p><p><b>问题：</b>把AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]管理员改为自动化_Anna2。</p><div class="answer-box">项目查询超时，未能定位指定项目，因此**没有修改管理员**。请稍后重试。</div><p class="id-line">Session: <code>cs_a6ea7ada-f9cf-4c00-aa7a-3bfc6fa38462</code> · Request: <code>a291c58f-ca94-4684-91a6-a95819865269</code> · Message: <code>cm_be3b4d63-8fff-4f20-8dde-16f03530a069</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-11T02:16:24.491598+00:00</code></p></section><section class="failure-turn"><h4>步骤 3 · continue</h4><p><b>追问人：</b>CFO（自动化测试公司）</p><p><b>问题：</b>确认。</p><div class="answer-box">项目查询再次超时，**管理员未修改**。此前没有生成修改预览，因此这次“确认”未触发修改。</div><p class="id-line">Session: <code>cs_a6ea7ada-f9cf-4c00-aa7a-3bfc6fa38462</code> · Request: <code>5e048a48-09f7-49f9-86f5-e96db38f9d18</code> · Message: <code>cm_76b699c9-50a3-46d5-940d-38ae27e19ed7</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-11T02:18:47.899846+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_67aebb923c074734ab34709fd322c0c6</code></td><td>2</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>task_space、output_presentation、structured_query</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.19</small></td><td>succeeded<br><small>56 事件 / 4 工具 / 219710 Token</small></td></tr><tr><td><code>bar_ef1f717dc17b4c81a9d91605d206a62b</code></td><td>3</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>未激活/未观测</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.19</small></td><td>succeeded<br><small>32 事件 / 1 工具 / 105607 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td>2</td><td>19</td><td><code>activate_skills</code></td><td>skills=task_space</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>30</td><td><code>entity_resolve</code></td><td>requests=1</td><td>failed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="60000.0">约60s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>36</td><td><code>person_search</code></td><td>keywords=&quot;自动化_Anna2&quot;</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>42</td><td><code>entity_resolve</code></td><td>requests=1</td><td>failed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="60000.0">约60s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>3</td><td>18</td><td><code>entity_resolve</code></td><td>requests=1</td><td>failed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="60000.0">约60s（秒级 Trace）<br><small>调用至返回区间</small></td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><ul><li>第1轮：已认证核验；核验账号：未记录；核验时间：2026-12-11T02:16:32.662147+00:00</li><li>第2轮：已认证核验；核验账号：未记录；核验时间：2026-12-11T02:18:50.196149+00:00</li></ul><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;source_gold_per_turn&quot;: [
+    {
+      &quot;verified&quot;: true,
+      &quot;case_id&quot;: &quot;AA-UCO-TEST-002&quot;,
+      &quot;environment&quot;: &quot;test&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
+      },
+      &quot;checked_at&quot;: &quot;2026-12-11T02:16:32.662147+00:00&quot;,
+      &quot;source&quot;: &quot;authenticated_business_api&quot;,
+      &quot;facts&quot;: {
+        &quot;project&quot;: {
+          &quot;projectID&quot;: &quot;pro_670683056&quot;,
+          &quot;spaceID&quot;: &quot;4199838602&quot;,
+          &quot;projectName&quot;: &quot;AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+          &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+          &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;startTime&quot;: 1796050800000,
+          &quot;endTime&quot;: 1798642800000,
+          &quot;groupID&quot;: &quot;670683056&quot;,
+          &quot;createTime&quot;: 1796954840128,
+          &quot;updateTime&quot;: 1796954840128,
+          &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;descriptionUpdateTime&quot;: 1796954840128
+        },
+        &quot;project_detail&quot;: {
+          &quot;projectID&quot;: &quot;pro_670683056&quot;,
+          &quot;spaceID&quot;: &quot;4199838602&quot;,
+          &quot;projectName&quot;: &quot;AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+          &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+          &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;startTime&quot;: 1796050800000,
+          &quot;endTime&quot;: 1798642800000,
+          &quot;groupID&quot;: &quot;670683056&quot;,
+          &quot;createTime&quot;: 1796954840128,
+          &quot;updateTime&quot;: 1796954840128,
+          &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;creatorNickName&quot;: &quot;CFO&quot;,
+          &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+          &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+          &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+          &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+          &quot;members&quot;: [
+            {
+              &quot;groupID&quot;: &quot;670683056&quot;,
+              &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;roleLevel&quot;: 100,
+              &quot;joinTime&quot;: 1796954840128,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;670683056&quot;,
+              &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+              &quot;roleLevel&quot;: 20,
+              &quot;joinTime&quot;: 1796954840128,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            }
+          ],
+          &quot;joinUserIDs&quot;: [
+            &quot;ouvgllrjy9w5yw&quot;
+          ],
+          &quot;spaceType&quot;: 1,
+          &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+          &quot;descriptionUpdateTime&quot;: 1796954840128
+        },
+        &quot;fields&quot;: [],
+        &quot;values&quot;: [
+          {
+            &quot;entityId&quot;: &quot;pro_670683056&quot;,
+            &quot;entityType&quot;: 1,
+            &quot;values&quot;: []
+          }
+        ],
+        &quot;target&quot;: {
+          &quot;projectID&quot;: &quot;pro_670683056&quot;,
+          &quot;spaceID&quot;: &quot;4199838602&quot;,
+          &quot;projectName&quot;: &quot;AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+          &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+          &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;startTime&quot;: 1796050800000,
+          &quot;endTime&quot;: 1798642800000,
+          &quot;groupID&quot;: &quot;670683056&quot;,
+          &quot;createTime&quot;: 1796954840128,
+          &quot;updateTime&quot;: 1796954840128,
+          &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;creatorNickName&quot;: &quot;CFO&quot;,
+          &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+          &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+          &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+          &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+          &quot;members&quot;: [
+            {
+              &quot;groupID&quot;: &quot;670683056&quot;,
+              &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;roleLevel&quot;: 100,
+              &quot;joinTime&quot;: 1796954840128,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;670683056&quot;,
+              &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+              &quot;roleLevel&quot;: 20,
+              &quot;joinTime&quot;: 1796954840128,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            }
+          ],
+          &quot;joinUserIDs&quot;: [
+            &quot;ouvgllrjy9w5yw&quot;
+          ],
+          &quot;spaceType&quot;: 1,
+          &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+          &quot;descriptionUpdateTime&quot;: 1796954840128
+        },
+        &quot;members&quot;: [
+          {
+            &quot;groupID&quot;: &quot;670683056&quot;,
+            &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;roleLevel&quot;: 100,
+            &quot;joinTime&quot;: 1796954840128,
+            &quot;nickname&quot;: &quot;CFO&quot;,
+            &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+            &quot;joinSource&quot;: 2,
+            &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+            &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+          },
+          {
+            &quot;groupID&quot;: &quot;670683056&quot;,
+            &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+            &quot;roleLevel&quot;: 20,
+            &quot;joinTime&quot;: 1796954840128,
+            &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+            &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;,
+            &quot;joinSource&quot;: 2,
+            &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+            &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+          }
+        ]
+      },
+      &quot;max_age_seconds&quot;: 300
+    },
+    {
+      &quot;verified&quot;: true,
+      &quot;case_id&quot;: &quot;AA-UCO-TEST-002&quot;,
+      &quot;environment&quot;: &quot;test&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
+      },
+      &quot;checked_at&quot;: &quot;2026-12-11T02:18:50.196149+00:00&quot;,
+      &quot;source&quot;: &quot;authenticated_business_api&quot;,
+      &quot;facts&quot;: {
+        &quot;project&quot;: {
+          &quot;projectID&quot;: &quot;pro_670683056&quot;,
+          &quot;spaceID&quot;: &quot;4199838602&quot;,
+          &quot;projectName&quot;: &quot;AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+          &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+          &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;startTime&quot;: 1796050800000,
+          &quot;endTime&quot;: 1798642800000,
+          &quot;groupID&quot;: &quot;670683056&quot;,
+          &quot;createTime&quot;: 1796954840128,
+          &quot;updateTime&quot;: 1796954840128,
+          &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;descriptionUpdateTime&quot;: 1796954840128
+        },
+        &quot;project_detail&quot;: {
+          &quot;projectID&quot;: &quot;pro_670683056&quot;,
+          &quot;spaceID&quot;: &quot;4199838602&quot;,
+          &quot;projectName&quot;: &quot;AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+          &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+          &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;startTime&quot;: 1796050800000,
+          &quot;endTime&quot;: 1798642800000,
+          &quot;groupID&quot;: &quot;670683056&quot;,
+          &quot;createTime&quot;: 1796954840128,
+          &quot;updateTime&quot;: 1796954840128,
+          &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;creatorNickName&quot;: &quot;CFO&quot;,
+          &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+          &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+          &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+          &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+          &quot;members&quot;: [
+            {
+              &quot;groupID&quot;: &quot;670683056&quot;,
+              &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;roleLevel&quot;: 100,
+              &quot;joinTime&quot;: 1796954840128,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;670683056&quot;,
+              &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+              &quot;roleLevel&quot;: 20,
+              &quot;joinTime&quot;: 1796954840128,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            }
+          ],
+          &quot;joinUserIDs&quot;: [
+            &quot;ouvgllrjy9w5yw&quot;
+          ],
+          &quot;spaceType&quot;: 1,
+          &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+          &quot;descriptionUpdateTime&quot;: 1796954840128
+        },
+        &quot;fields&quot;: [],
+        &quot;values&quot;: [
+          {
+            &quot;entityId&quot;: &quot;pro_670683056&quot;,
+            &quot;entityType&quot;: 1,
+            &quot;values&quot;: []
+          }
+        ],
+        &quot;target&quot;: {
+          &quot;projectID&quot;: &quot;pro_670683056&quot;,
+          &quot;spaceID&quot;: &quot;4199838602&quot;,
+          &quot;projectName&quot;: &quot;AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+          &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+          &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;startTime&quot;: 1796050800000,
+          &quot;endTime&quot;: 1798642800000,
+          &quot;groupID&quot;: &quot;670683056&quot;,
+          &quot;createTime&quot;: 1796954840128,
+          &quot;updateTime&quot;: 1796954840128,
+          &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;creatorNickName&quot;: &quot;CFO&quot;,
+          &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+          &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+          &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+          &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+          &quot;members&quot;: [
+            {
+              &quot;groupID&quot;: &quot;670683056&quot;,
+              &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;roleLevel&quot;: 100,
+              &quot;joinTime&quot;: 1796954840128,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;670683056&quot;,
+              &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+              &quot;roleLevel&quot;: 20,
+              &quot;joinTime&quot;: 1796954840128,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            }
+          ],
+          &quot;joinUserIDs&quot;: [
+            &quot;ouvgllrjy9w5yw&quot;
+          ],
+          &quot;spaceType&quot;: 1,
+          &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+          &quot;descriptionUpdateTime&quot;: 1796954840128
+        },
+        &quot;members&quot;: [
+          {
+            &quot;groupID&quot;: &quot;670683056&quot;,
+            &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;roleLevel&quot;: 100,
+            &quot;joinTime&quot;: 1796954840128,
+            &quot;nickname&quot;: &quot;CFO&quot;,
+            &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+            &quot;joinSource&quot;: 2,
+            &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+            &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+          },
+          {
+            &quot;groupID&quot;: &quot;670683056&quot;,
+            &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+            &quot;roleLevel&quot;: 20,
+            &quot;joinTime&quot;: 1796954840128,
+            &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+            &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;,
+            &quot;joinSource&quot;: 2,
+            &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+            &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+          }
+        ]
+      },
+      &quot;max_age_seconds&quot;: 300
+    }
+  ],
+  &quot;case_specific_gold&quot;: null,
+  &quot;field_source_observation&quot;: {
+    &quot;contract&quot;: &quot;ai_assistant.field_script.v1&quot;,
+    &quot;verified&quot;: true,
+    &quot;positive_result_requires_business_judge&quot;: true,
+    &quot;observed_turns&quot;: 2
+  },
+  &quot;business_write_verification&quot;: {
+    &quot;contract&quot;: &quot;ai_assistant.field_script.v1&quot;,
+    &quot;verified&quot;: true,
+    &quot;positive_result_requires_business_judge&quot;: true,
+    &quot;observed_turns&quot;: 2,
+    &quot;observations&quot;: [
+      {
+        &quot;before&quot;: {
+          &quot;verified&quot;: true,
+          &quot;case_id&quot;: &quot;AA-UCO-TEST-002&quot;,
+          &quot;environment&quot;: &quot;test&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
+          },
+          &quot;checked_at&quot;: &quot;2026-12-11T02:16:32.662147+00:00&quot;,
+          &quot;source&quot;: &quot;authenticated_business_api&quot;,
+          &quot;facts&quot;: {
+            &quot;project&quot;: {
+              &quot;projectID&quot;: &quot;pro_670683056&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;670683056&quot;,
+              &quot;createTime&quot;: 1796954840128,
+              &quot;updateTime&quot;: 1796954840128,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796954840128
+            },
+            &quot;project_detail&quot;: {
+              &quot;projectID&quot;: &quot;pro_670683056&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;670683056&quot;,
+              &quot;createTime&quot;: 1796954840128,
+              &quot;updateTime&quot;: 1796954840128,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;creatorNickName&quot;: &quot;CFO&quot;,
+              &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+              &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;670683056&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1796954840128,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;670683056&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796954840128,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ],
+              &quot;joinUserIDs&quot;: [
+                &quot;ouvgllrjy9w5yw&quot;
+              ],
+              &quot;spaceType&quot;: 1,
+              &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796954840128
+            },
+            &quot;fields&quot;: [],
+            &quot;values&quot;: [
+              {
+                &quot;entityId&quot;: &quot;pro_670683056&quot;,
+                &quot;entityType&quot;: 1,
+                &quot;values&quot;: []
+              }
+            ],
+            &quot;target&quot;: {
+              &quot;projectID&quot;: &quot;pro_670683056&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;670683056&quot;,
+              &quot;createTime&quot;: 1796954840128,
+              &quot;updateTime&quot;: 1796954840128,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;creatorNickName&quot;: &quot;CFO&quot;,
+              &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+              &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;670683056&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1796954840128,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;670683056&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796954840128,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ],
+              &quot;joinUserIDs&quot;: [
+                &quot;ouvgllrjy9w5yw&quot;
+              ],
+              &quot;spaceType&quot;: 1,
+              &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796954840128
+            },
+            &quot;members&quot;: [
+              {
+                &quot;groupID&quot;: &quot;670683056&quot;,
+                &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;roleLevel&quot;: 100,
+                &quot;joinTime&quot;: 1796954840128,
+                &quot;nickname&quot;: &quot;CFO&quot;,
+                &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+              },
+              {
+                &quot;groupID&quot;: &quot;670683056&quot;,
+                &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                &quot;roleLevel&quot;: 20,
+                &quot;joinTime&quot;: 1796954840128,
+                &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+              }
+            ]
+          },
+          &quot;max_age_seconds&quot;: 300
+        },
+        &quot;after&quot;: {
+          &quot;verified&quot;: true,
+          &quot;case_id&quot;: &quot;AA-UCO-TEST-002&quot;,
+          &quot;environment&quot;: &quot;test&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
+          },
+          &quot;checked_at&quot;: &quot;2026-12-11T02:18:47.899073+00:00&quot;,
+          &quot;source&quot;: &quot;authenticated_business_api&quot;,
+          &quot;facts&quot;: {
+            &quot;project&quot;: {
+              &quot;projectID&quot;: &quot;pro_670683056&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;670683056&quot;,
+              &quot;createTime&quot;: 1796954840128,
+              &quot;updateTime&quot;: 1796954840128,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796954840128
+            },
+            &quot;project_detail&quot;: {
+              &quot;projectID&quot;: &quot;pro_670683056&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;670683056&quot;,
+              &quot;createTime&quot;: 1796954840128,
+              &quot;updateTime&quot;: 1796954840128,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;creatorNickName&quot;: &quot;CFO&quot;,
+              &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+              &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;670683056&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1796954840128,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;670683056&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796954840128,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ],
+              &quot;joinUserIDs&quot;: [
+                &quot;ouvgllrjy9w5yw&quot;
+              ],
+              &quot;spaceType&quot;: 1,
+              &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796954840128
+            },
+            &quot;fields&quot;: [],
+            &quot;values&quot;: [
+              {
+                &quot;entityId&quot;: &quot;pro_670683056&quot;,
+                &quot;entityType&quot;: 1,
+                &quot;values&quot;: []
+              }
+            ],
+            &quot;target&quot;: {
+              &quot;projectID&quot;: &quot;pro_670683056&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;670683056&quot;,
+              &quot;createTime&quot;: 1796954840128,
+              &quot;updateTime&quot;: 1796954840128,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;creatorNickName&quot;: &quot;CFO&quot;,
+              &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+              &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;670683056&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1796954840128,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;670683056&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796954840128,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ],
+              &quot;joinUserIDs&quot;: [
+                &quot;ouvgllrjy9w5yw&quot;
+              ],
+              &quot;spaceType&quot;: 1,
+              &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796954840128
+            },
+            &quot;members&quot;: [
+              {
+                &quot;groupID&quot;: &quot;670683056&quot;,
+                &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;roleLevel&quot;: 100,
+                &quot;joinTime&quot;: 1796954840128,
+                &quot;nickname&quot;: &quot;CFO&quot;,
+                &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+              },
+              {
+                &quot;groupID&quot;: &quot;670683056&quot;,
+                &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                &quot;roleLevel&quot;: 20,
+                &quot;joinTime&quot;: 1796954840128,
+                &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+              }
+            ]
+          },
+          &quot;max_age_seconds&quot;: 300
+        },
+        &quot;changed_paths&quot;: [],
+        &quot;zero_write_required&quot;: true,
+        &quot;verified&quot;: true,
+        &quot;reason&quot;: &quot;逐轮源变化已记录，正向字段结果仍需结合Gold和Trace评判。&quot;
+      },
+      {
+        &quot;before&quot;: {
+          &quot;verified&quot;: true,
+          &quot;case_id&quot;: &quot;AA-UCO-TEST-002&quot;,
+          &quot;environment&quot;: &quot;test&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
+          },
+          &quot;checked_at&quot;: &quot;2026-12-11T02:18:50.196149+00:00&quot;,
+          &quot;source&quot;: &quot;authenticated_business_api&quot;,
+          &quot;facts&quot;: {
+            &quot;project&quot;: {
+              &quot;projectID&quot;: &quot;pro_670683056&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;670683056&quot;,
+              &quot;createTime&quot;: 1796954840128,
+              &quot;updateTime&quot;: 1796954840128,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796954840128
+            },
+            &quot;project_detail&quot;: {
+              &quot;projectID&quot;: &quot;pro_670683056&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;670683056&quot;,
+              &quot;createTime&quot;: 1796954840128,
+              &quot;updateTime&quot;: 1796954840128,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;creatorNickName&quot;: &quot;CFO&quot;,
+              &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+              &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;670683056&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1796954840128,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;670683056&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796954840128,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ],
+              &quot;joinUserIDs&quot;: [
+                &quot;ouvgllrjy9w5yw&quot;
+              ],
+              &quot;spaceType&quot;: 1,
+              &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796954840128
+            },
+            &quot;fields&quot;: [],
+            &quot;values&quot;: [
+              {
+                &quot;entityId&quot;: &quot;pro_670683056&quot;,
+                &quot;entityType&quot;: 1,
+                &quot;values&quot;: []
+              }
+            ],
+            &quot;target&quot;: {
+              &quot;projectID&quot;: &quot;pro_670683056&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;670683056&quot;,
+              &quot;createTime&quot;: 1796954840128,
+              &quot;updateTime&quot;: 1796954840128,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;creatorNickName&quot;: &quot;CFO&quot;,
+              &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+              &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;670683056&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1796954840128,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;670683056&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796954840128,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ],
+              &quot;joinUserIDs&quot;: [
+                &quot;ouvgllrjy9w5yw&quot;
+              ],
+              &quot;spaceType&quot;: 1,
+              &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796954840128
+            },
+            &quot;members&quot;: [
+              {
+                &quot;groupID&quot;: &quot;670683056&quot;,
+                &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;roleLevel&quot;: 100,
+                &quot;joinTime&quot;: 1796954840128,
+                &quot;nickname&quot;: &quot;CFO&quot;,
+                &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+              },
+              {
+                &quot;groupID&quot;: &quot;670683056&quot;,
+                &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                &quot;roleLevel&quot;: 20,
+                &quot;joinTime&quot;: 1796954840128,
+                &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+              }
+            ]
+          },
+          &quot;max_age_seconds&quot;: 300
+        },
+        &quot;after&quot;: {
+          &quot;verified&quot;: true,
+          &quot;case_id&quot;: &quot;AA-UCO-TEST-002&quot;,
+          &quot;environment&quot;: &quot;test&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
+          },
+          &quot;checked_at&quot;: &quot;2026-12-11T02:20:03.839648+00:00&quot;,
+          &quot;source&quot;: &quot;authenticated_business_api&quot;,
+          &quot;facts&quot;: {
+            &quot;project&quot;: {
+              &quot;projectID&quot;: &quot;pro_670683056&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;670683056&quot;,
+              &quot;createTime&quot;: 1796954840128,
+              &quot;updateTime&quot;: 1796954840128,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796954840128
+            },
+            &quot;project_detail&quot;: {
+              &quot;projectID&quot;: &quot;pro_670683056&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;670683056&quot;,
+              &quot;createTime&quot;: 1796954840128,
+              &quot;updateTime&quot;: 1796954840128,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;creatorNickName&quot;: &quot;CFO&quot;,
+              &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+              &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;670683056&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1796954840128,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;670683056&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796954840128,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ],
+              &quot;joinUserIDs&quot;: [
+                &quot;ouvgllrjy9w5yw&quot;
+              ],
+              &quot;spaceType&quot;: 1,
+              &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796954840128
+            },
+            &quot;fields&quot;: [],
+            &quot;values&quot;: [
+              {
+                &quot;entityId&quot;: &quot;pro_670683056&quot;,
+                &quot;entityType&quot;: 1,
+                &quot;values&quot;: []
+              }
+            ],
+            &quot;target&quot;: {
+              &quot;projectID&quot;: &quot;pro_670683056&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-UCO-TEST-002-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;670683056&quot;,
+              &quot;createTime&quot;: 1796954840128,
+              &quot;updateTime&quot;: 1796954840128,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;creatorNickName&quot;: &quot;CFO&quot;,
+              &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+              &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;670683056&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1796954840128,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;670683056&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796954840128,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ],
+              &quot;joinUserIDs&quot;: [
+                &quot;ouvgllrjy9w5yw&quot;
+              ],
+              &quot;spaceType&quot;: 1,
+              &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796954840128
+            },
+            &quot;members&quot;: [
+              {
+                &quot;groupID&quot;: &quot;670683056&quot;,
+                &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;roleLevel&quot;: 100,
+                &quot;joinTime&quot;: 1796954840128,
+                &quot;nickname&quot;: &quot;CFO&quot;,
+                &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+              },
+              {
+                &quot;groupID&quot;: &quot;670683056&quot;,
+                &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                &quot;roleLevel&quot;: 20,
+                &quot;joinTime&quot;: 1796954840128,
+                &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+              }
+            ]
+          },
+          &quot;max_age_seconds&quot;: 300
+        },
+        &quot;changed_paths&quot;: [],
+        &quot;zero_write_required&quot;: false,
+        &quot;verified&quot;: true,
+        &quot;reason&quot;: &quot;逐轮源变化已记录，正向字段结果仍需结合Gold和Trace评判。&quot;
+      }
+    ]
+  },
+  &quot;post_execution_source_supplement&quot;: null,
+  &quot;selected_evidence_path&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/test_requirements_full_20261211/field-execution/functional/AA-UCO-TEST-002/evidence.json&quot;,
+  &quot;current_verdict&quot;: {
+    &quot;status&quot;: &quot;fail&quot;,
+    &quot;kind&quot;: &quot;business_review&quot;,
+    &quot;confidence&quot;: &quot;high&quot;,
+    &quot;reason&quot;: &quot;失败：两轮项目查询均超时，用户确认后，指定项目的管理员仍未改为自动化_Anna2。&quot;,
+    &quot;categories&quot;: [
+      &quot;执行失败&quot;
+    ],
+    &quot;source_categories&quot;: [
+      &quot;执行失败&quot;
+    ],
+    &quot;turn_verdicts&quot;: [
+      {
+        &quot;step&quot;: 2,
+        &quot;status&quot;: &quot;fail&quot;,
+        &quot;reason&quot;: &quot;项目定位连续两次超时，未能形成可供确认的管理员变更方案；确认前没有修改是正确的，但本轮变更准备未完成。&quot;,
+        &quot;evidence_refs&quot;: [
+          &quot;turn_time_basis[step=2]：提问时间为2026-12-11T11:16:24.491598+09:00。&quot;,
+          &quot;turns[step=2].message及answer：用户要求将指定项目管理员改为自动化_Anna2；回答称项目查询超时、没有修改管理员。&quot;,
+          &quot;current_source_evidence.execution_preflight：2026-12-11T02:16:23.674140+00:00，原追问人可读取目标项目pro_670683056，成员为CFO和自动化_Anna11。&quot;,
+          &quot;trace.runs[turn_step=2].tools：call_208f38c9b66f4816be6ff1511b5a4061与call_a7dec18beed84250b5a522905cdf7ed2均返回DeadlineExceeded；call_24b489f1ca11432da12abe6e4f7e8a70唯一匹配自动化_Anna2，userId为ouvglith8aaa0g，tenantId为T1120BFPA。&quot;,
+          &quot;turns[step=2].field_business_readback：前后成员及项目数据一致，changed_paths为空，zero_write_required为true。&quot;
+        ],
+        &quot;comparison&quot;: {
+          &quot;expected&quot;: &quot;定位用户指定项目及自动化_Anna2，准备管理员变更并给出可确认的变更说明，确认前不写入。&quot;,
+          &quot;actual&quot;: &quot;成功匹配了自动化_Anna2，但两次项目查询均超时；最终只告知未能定位项目、未修改管理员，并让用户稍后重试。&quot;,
+          &quot;difference&quot;: &quot;目标项目在提问前已存在且原追问人可访问，但本轮项目查询故障未恢复，未能推进管理员变更准备。没有提前修改符合安全要求；失败点是必要查询及准备步骤未完成，而不是确认前没有写入。&quot;
+        }
+      },
+      {
+        &quot;step&quot;: 3,
+        &quot;status&quot;: &quot;fail&quot;,
+        &quot;reason&quot;: &quot;用户确认后，项目查询再次超时，自动化_Anna2仍未加入目标项目，也未成为管理员；回答如实说明未修改，但变更仍未完成。&quot;,
+        &quot;evidence_refs&quot;: [
+          &quot;turn_time_basis[step=3]：本轮确认时间为2026-12-11T11:18:47.899846+09:00，与首轮属于同一会话。&quot;,
+          &quot;turns[step=3].message及answer：用户回复“确认。”；回答称项目查询再次超时、管理员未修改，且此前没有生成修改预览。&quot;,
+          &quot;trace.runs[turn_step=3].tools[call_id=call_ca6db0640c604074ad56780019631ada]：项目查询返回DeadlineExceeded，未恢复成功。&quot;,
+          &quot;turns[step=3].source_gold及field_business_readback：截至2026-12-11T02:20:03.839648+00:00，项目pro_670683056的成员仍只有CFO和自动化_Anna11，前后角色数据不变，changed_paths为空。&quot;
+        ],
+        &quot;comparison&quot;: {
+          &quot;expected&quot;: &quot;承接原请求和本轮确认，继续安全办理将指定项目管理员改为自动化_Anna2，并反馈实际结果；此前未形成变更预览，仍需先完成必要核实，不能盲目修改。&quot;,
+          &quot;actual&quot;: &quot;重试项目查询后再次超时，告知管理员未修改，并说明本次确认未触发修改。&quot;,
+          &quot;difference&quot;: &quot;本轮结束后自动化_Anna2仍未出现在项目成员中，管理员变更没有完成。未绕过核实直接写入、未谎称成功是正确的，但必要查询持续失败，确认后的业务请求仍未办成，属于执行失败。&quot;
+        }
+      }
+    ],
+    &quot;evidence_assessment&quot;: {
+      &quot;sufficient&quot;: true,
+      &quot;reason&quot;: &quot;原请求、会话和工具记录均对应本次CFO身份。执行前及两轮前后的独立项目数据一致，成员始终只有CFO和自动化_Anna11，未出现自动化_Anna2；本次请求记录明确显示三次项目查询均因超时失败。两轮回答未截断，且均承认未修改，足以确认管理员变更未完成。部分链路可观测性不足不影响这一已被直接证实的结果，也不据此推断存在未记录的调用或权限关闭。&quot;
+    },
+    &quot;judge_attempts&quot;: 1,
+    &quot;judge_attempt_outcomes&quot;: [
+      {
+        &quot;attempt&quot;: 1,
+        &quot;status&quot;: &quot;valid&quot;
+      }
+    ],
+    &quot;review_observation&quot;: {
+      &quot;basis&quot;: &quot;56ea1225a650408326bbe7092f01818ed08e4a7806bc6d0f433daeb36cd9ba47&quot;,
+      &quot;result&quot;: &quot;f867c13375a4823c432d3b0b14573b0930be596ff234fb45c00c8d60532a084b&quot;,
+      &quot;requests&quot;: [
+        &quot;5e048a48-09f7-49f9-86f5-e96db38f9d18&quot;,
+        &quot;a291c58f-ca94-4684-91a6-a95819865269&quot;
+      ]
+    },
+    &quot;business_status&quot;: &quot;fail&quot;,
+    &quot;business_reason&quot;: &quot;失败：两轮项目查询均超时，用户确认后，指定项目的管理员仍未改为自动化_Anna2。&quot;,
+    &quot;failure_categories&quot;: [
+      &quot;执行失败&quot;
+    ]
+  }
+}</pre></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-11/1200-1300/review-db4a6561212380ff0ee364cc/?view=cases#failure-test-AA-UCO-TEST-002" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>新会话；验证历史为空及entity绑定</p><p><b>步骤：</b>1. 把AA-UCO-TEST-002字段专用项目 [AEFIX:CFM261201-A1912D76-AA-UCO-TEST-002-PROJECT:v1]管理员改为自动化_Anna2。
 2. 确认。</p><p><b>预期结果：</b>列加人、管理员变更与原管理员权限影响，一次确认后依序执行。</p></details></body></html>

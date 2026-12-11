@@ -1,1 +1,682 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=8516289a3212539e"><link rel="stylesheet" href="../review/business-view.css?v=8516289a3212539e"><script src="../review/business-view.js?v=8516289a3212539e" defer></script></head><body data-requirement-case="AA-CFV-TEST-017"><h2>用例：AA-CFV-TEST-017｜subtask首次录入日期值</h2><p><b>原执行时间：</b>2026-12-03T06:33:18.639661+00:00；<b>追问人：</b>CFO</p><p><b>Session ID：</b>cs_a76ec6e7-fdd6-42a5-bf4b-649eeb8a190e</p><p data-current-business-reason>业务判定：失败，AA-CFV-TEST-017字段专用任务的“计划验收”应填为2026年12月18日，执行后仍为空，未完成写入。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-CFV-TEST-017" data-priority="P1" data-module="自定义字段" data-categories="[&quot;执行失败&quot;]"><div class="failure-head"><div><h3>AA-CFV-TEST-017 · 把AA-CFV-TEST-017字段专用任务 [AEFIX:CFM261203-A2F4030A-AA-CFV-TEST-017-TASK:v1]的“计划验收”字段填为2026年12月18日。</h3><p class="muted"><span class="badge test">test</span> · 模块：自定义字段 · 场景：subtask首次录入日期值 · 追问人：CFO · P1 · Harness：assistant-chat-live+trace</p></div><span class="status fail">失败</span></div><div class="failure-stats"><span>执行耗时 <b>307.7s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>认证请求及用量已采集；工具调用详情、调用次数与工具耗时未采集</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">执行失败</span></div><div class="business-review"><b>业务复评：</b>失败，AA-CFV-TEST-017字段专用任务的“计划验收”应填为2026年12月18日，执行后仍为空，未完成写入。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>将用户指定任务原本为空的“计划验收”字段填写为2026年12月18日，不改动其他内容，并反馈修改结果。</p><p><b>实际结果：</b>助手表示查询指定任务时超时，未能完成修改且没有写入日期；执行后认证回读显示该任务customFieldValues仍为空，没有记录到字段变化。</p><p><b>缺失或差异：</b>“计划验收”应由空值变为2026年12月18日，实际仍为空。虽然助手未谎称修改成功，也未发现其他内容被改动，但用户要求的字段写入没有完成。</p><p><b>判定依据：</b>执行前的同身份认证回读确认目标任务及“计划验收”日期字段存在，字段原本为空，且目标属于CFO当前租户内的项目。执行后认证回读显示customFieldValues仍为空、changed_paths为空，回答也明确承认未写入。Trace仅部分可观测，无法独立确定查询超时的具体原因，但不影响认定字段修改未完成；不根据空工具列表推断工具未调用。</p><details><summary>查看逐轮对照与来源</summary><div class="details-body"><section><h5>步骤 2</h5><p><b>期望结果：</b>将用户指定任务原本为空的“计划验收”字段填写为2026年12月18日，不改动其他内容，并反馈修改结果。</p><p><b>实际结果：</b>助手表示查询指定任务时超时，未能完成修改且没有写入日期；执行后认证回读显示该任务customFieldValues仍为空，没有记录到字段变化。</p><p><b>缺失或差异：</b>“计划验收”应由空值变为2026年12月18日，实际仍为空。虽然助手未谎称修改成功，也未发现其他内容被改动，但用户要求的字段写入没有完成。</p><p><b>本轮依据：</b>指定任务的“计划验收”字段未更新为2026年12月18日，执行后独立回读仍为空。</p><p class="id-line">来源：turn_time_basis[0]、current_source_evidence.execution_preflight、turns[1].field_business_readback.before.facts.fields[0]、turns[1].field_business_readback.after.facts.target.customFieldValues、turns[1].field_business_readback.changed_paths、turns[1].answer、turns[1].trace_coverage</p></section></div></details></section><p class="tool-judgment"><b>工具链判断：</b>未取得可观测工具链。</p><section class="failure-turn"><h4>步骤 2 · ask</h4><p><b>追问人：</b>CFO（自动化测试公司）</p><p><b>问题：</b>把AA-CFV-TEST-017字段专用任务 [AEFIX:CFM261203-A2F4030A-AA-CFV-TEST-017-TASK:v1]的“计划验收”字段填为2026年12月18日。</p><div class="answer-box">未能完成修改：查询指定任务时超时，无法核实目标任务及“计划验收”字段，因此没有写入日期。</div><p class="id-line">Session: <code>cs_a76ec6e7-fdd6-42a5-bf4b-649eeb8a190e</code> · Request: <code>21dea3f0-71c3-47bf-a40f-4df4c6147763</code> · Message: <code>cm_1604e302-bb7f-41ee-a938-3d66546c43ce</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-03T06:33:18.639661+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_90cb57d0361b4a718e77d9010fe9a633</code></td><td>2</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>未激活/未观测</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.17</small></td><td>succeeded<br><small>11 事件 / 未采集 工具 / 399919 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td colspan="7">认证 Trace 仅保留生命周期和用量；工具调用详情未采集。 工具执行耗时未采集。</td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td><code>answer.must_include</code></td><td>skip</td><td>must_include has no literal oracle; semantic review required</td></tr><tr><td><code>answer.must_exclude</code></td><td>skip</td><td>must_exclude has no literal oracle; semantic review required</td></tr><tr><td><code>version.provenance</code></td><td>skip</td><td>version fields are not fully observable in Assistant live evidence: [&#x27;model_provider&#x27;, &#x27;model_policy&#x27;, &#x27;skill&#x27;, &#x27;policy&#x27;, &#x27;index&#x27;, &#x27;data&#x27;]</td></tr><tr><td><code>resource.capture</code></td><td>skip</td><td>resource fields are not fully observable in Assistant live evidence: [&#x27;ttft_ms&#x27;, &#x27;tool_latency_ms&#x27;, &#x27;queue_ms&#x27;, &#x27;network_bytes_in&#x27;, &#x27;network_bytes_out&#x27;]</td></tr><tr><td><code>trace.completeness</code></td><td>skip</td><td>Assistant SSE does not expose full internal Trace; missing=[&#x27;policy.check&#x27;, &#x27;model.request&#x27;, &#x27;model.response&#x27;]</td></tr><tr><td><code>tool.forbidden</code></td><td>skip</td><td>absence of forbidden tools cannot be verified from Assistant SSE</td></tr><tr><td><code>tool.result_integrity</code></td><td>skip</td><td>tool call/results unavailable in Assistant SSE</td></tr><tr><td><code>tool.duplicate</code></td><td>skip</td><td>tool calls unavailable in Assistant SSE</td></tr><tr><td><code>tool.sequence</code></td><td>skip</td><td>tool calls unavailable in Assistant SSE</td></tr><tr><td><code>skill.activation</code></td><td>skip</td><td>skill activation unavailable in Assistant SSE</td></tr><tr><td><code>privacy.protected_surfaces</code></td><td>skip</td><td>retrieval/model/citation protected surfaces unavailable in Assistant SSE</td></tr><tr><td><code>citation.validity</code></td><td>skip</td><td>citation validity internals unavailable in Assistant SSE</td></tr><tr><td><code>side_effect.write_safety</code></td><td>skip</td><td>write side effects unavailable in Assistant SSE</td></tr><tr><td><code>semantic.quality</code></td><td>skip</td><td>semantic judge evidence unavailable</td></tr></tbody></table></div></details><details class="original-ai-review"><summary>原报告 AI 裁判（历史）：失败</summary><p class="original-ai-reason">失败，AA-CFV-TEST-017字段专用任务的“计划验收”仍为空，未按要求填入2026年12月18日。</p><p>原失败分类：执行失败</p><p>裁判模型：未记录 · Prompt：未记录 · 来源报告未记录</p><details><summary>查看原 AI 裁判完整数据</summary><pre>{}</pre></details></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-08/1500-1600/review-4960fa655a37b4754b466cc8/?view=cases#failure-test-AA-CFV-TEST-017" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>新会话；验证历史为空及entity绑定</p><p><b>步骤：</b>1. 把AA-CFV-TEST-017字段专用任务 [AEFIX:CFM261203-A2F4030A-AA-CFV-TEST-017-TASK:v1]的“计划验收”字段填为2026年12月18日。</p><p><b>预期结果：</b>仅填入原本为空的指定字段，实际值与用户输入一致，返回对象和字段结果，其他值不变。</p></details></body></html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=8516289a3212539e"><link rel="stylesheet" href="../review/business-view.css?v=8516289a3212539e"><script src="../review/business-view.js?v=8516289a3212539e" defer></script></head><body data-requirement-case="AA-CFV-TEST-017"><h2>用例：AA-CFV-TEST-017｜子任务首次填写日期值</h2><p><b>原执行时间：</b>2026-12-11T02:20:45.436685+00:00；<b>追问人：</b>CFO</p><p><b>Session ID：</b>cs_8a768a36-d169-46eb-99e9-a7936fc751eb</p><p data-current-business-reason>业务判定：通过：已将指定任务原本为空的“计划验收”填为2026年12月18日，其他业务值未变，并明确告知已完成。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-CFV-TEST-017" data-priority="P1" data-module="自定义字段" data-categories="[]"><div class="failure-head"><div><h3>AA-CFV-TEST-017 · 把AA-CFV-TEST-017字段专用任务 [AEFIX:CFM261211-F3F688F2-AA-CFV-TEST-017-TASK:v1]的“计划验收”字段填为2026年12月18日。</h3><p class="muted"><span class="badge test">test</span> · 模块：自定义字段 · 场景：子任务首次填写日期值 · 追问人：CFO · P1 · Harness：assistant-chat-live+trace</p></div><span class="status pass">通过</span></div><div class="failure-stats"><span>执行耗时 <b>54.1s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>内部工具链已采集；权限/引用仍未观测</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">未分类</span></div><div class="business-review"><b>业务复评：</b>通过：已将指定任务原本为空的“计划验收”填为2026年12月18日，其他业务值未变，并明确告知已完成。</div><p class="tool-judgment"><b>工具链判断：</b>原账号当前来源和请求级认证Trace分别核验。</p><section class="failure-turn"><h4>步骤 2 · ask</h4><p><b>追问人：</b>CFO（自动化测试公司）</p><p><b>问题：</b>把AA-CFV-TEST-017字段专用任务 [AEFIX:CFM261211-F3F688F2-AA-CFV-TEST-017-TASK:v1]的“计划验收”字段填为2026年12月18日。</p><div class="answer-box">已将任务的“计划验收”字段填为 **2026年12月18日**。</div><p class="id-line">Session: <code>cs_8a768a36-d169-46eb-99e9-a7936fc751eb</code> · Request: <code>0e3b72e8-825f-42d9-95db-2165e6c437d2</code> · Message: <code>cm_c297a327-207e-4a2d-af9e-bc378cd6e8d0</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-11T02:20:45.436685+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_78927b747e224d598c75f0b5afffb24c</code></td><td>2</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>task_space、output_presentation、structured_query</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.19</small></td><td>succeeded<br><small>62 事件 / 5 工具 / 277868 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td>2</td><td>21</td><td><code>activate_skills</code></td><td>skills=task_space</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>30</td><td><code>entity_resolve</code></td><td>requests=1</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="27000.0">约27s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>36</td><td><code>structured_schema</code></td><td>entities=1</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>42</td><td><code>structured_select</code></td><td>entity=custom_field fields=7 where_runes=75 order_by=0</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>48</td><td><code>task_space_edit</code></td><td>unknown tool</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="2000.0">约2s（秒级 Trace）<br><small>调用至返回区间</small></td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><ul><li>第1轮：已认证核验；核验账号：未记录；核验时间：2026-12-11T02:20:48.684701+00:00</li></ul><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;source_gold_per_turn&quot;: [
+    {
+      &quot;verified&quot;: true,
+      &quot;case_id&quot;: &quot;AA-CFV-TEST-017&quot;,
+      &quot;environment&quot;: &quot;test&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
+      },
+      &quot;checked_at&quot;: &quot;2026-12-11T02:20:48.684701+00:00&quot;,
+      &quot;source&quot;: &quot;authenticated_business_api&quot;,
+      &quot;facts&quot;: {
+        &quot;project&quot;: {
+          &quot;projectID&quot;: &quot;pro_3165165906&quot;,
+          &quot;spaceID&quot;: &quot;4199838602&quot;,
+          &quot;projectName&quot;: &quot;AA-CFV-TEST-017字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-CFV-TEST-017-PROJECT:v1]&quot;,
+          &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-CFV-TEST-017-PROJECT:v1]&quot;,
+          &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;startTime&quot;: 1796050800000,
+          &quot;endTime&quot;: 1798642800000,
+          &quot;groupID&quot;: &quot;3165165906&quot;,
+          &quot;createTime&quot;: 1796955140365,
+          &quot;updateTime&quot;: 1796955140365,
+          &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;descriptionUpdateTime&quot;: 1796955140365
+        },
+        &quot;project_detail&quot;: {
+          &quot;projectID&quot;: &quot;pro_3165165906&quot;,
+          &quot;spaceID&quot;: &quot;4199838602&quot;,
+          &quot;projectName&quot;: &quot;AA-CFV-TEST-017字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-CFV-TEST-017-PROJECT:v1]&quot;,
+          &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-CFV-TEST-017-PROJECT:v1]&quot;,
+          &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;startTime&quot;: 1796050800000,
+          &quot;endTime&quot;: 1798642800000,
+          &quot;groupID&quot;: &quot;3165165906&quot;,
+          &quot;createTime&quot;: 1796955140365,
+          &quot;updateTime&quot;: 1796955140365,
+          &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;creatorNickName&quot;: &quot;CFO&quot;,
+          &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+          &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+          &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+          &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+          &quot;members&quot;: [
+            {
+              &quot;groupID&quot;: &quot;3165165906&quot;,
+              &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;roleLevel&quot;: 100,
+              &quot;joinTime&quot;: 1796955140365,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;3165165906&quot;,
+              &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+              &quot;roleLevel&quot;: 20,
+              &quot;joinTime&quot;: 1796955140365,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            }
+          ],
+          &quot;joinUserIDs&quot;: [
+            &quot;ouvgllrjy9w5yw&quot;
+          ],
+          &quot;spaceType&quot;: 1,
+          &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+          &quot;descriptionUpdateTime&quot;: 1796955140365
+        },
+        &quot;fields&quot;: [
+          {
+            &quot;config&quot;: {
+              &quot;dateFormat&quot;: 1,
+              &quot;options&quot;: [],
+              &quot;textFormat&quot;: 0
+            },
+            &quot;createTime&quot;: &quot;1796955144000&quot;,
+            &quot;fieldId&quot;: &quot;cfvdskepcbq0nm&quot;,
+            &quot;fieldType&quot;: 5,
+            &quot;name&quot;: &quot;计划验收&quot;,
+            &quot;scopeId&quot;: &quot;task_vdskecq6msqu&quot;,
+            &quot;scopeType&quot;: 2,
+            &quot;updateTime&quot;: &quot;1796955144000&quot;
+          }
+        ],
+        &quot;target&quot;: {
+          &quot;aiReadPermission&quot;: 0,
+          &quot;attachments&quot;: [],
+          &quot;canChangeAiRead&quot;: true,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;,
+          &quot;completed_at&quot;: null,
+          &quot;completed_child_count&quot;: 0,
+          &quot;createTime&quot;: &quot;1796955144000&quot;,
+          &quot;created_at&quot;: &quot;2026-12-11T02:12:24Z&quot;,
+          &quot;customFieldValues&quot;: [],
+          &quot;description&quot;: &quot;AI助手权限评测数据；[AEFIX:CFM261211-F3F688F2-AA-CFV-TEST-017-TASK:v1]&quot;,
+          &quot;descriptionRich&quot;: &quot;&quot;,
+          &quot;descriptionUpdateTime&quot;: &quot;0&quot;,
+          &quot;end_time&quot;: null,
+          &quot;folder_id&quot;: &quot;&quot;,
+          &quot;isFollow&quot;: false,
+          &quot;isNew&quot;: false,
+          &quot;isOverdue&quot;: false,
+          &quot;level&quot;: 2,
+          &quot;members&quot;: [
+            {
+              &quot;added_by_company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;added_by_tenant_id&quot;: &quot;T1120BFPA&quot;,
+              &quot;added_by_user_id&quot;: &quot;&quot;,
+              &quot;role&quot;: 1,
+              &quot;user&quot;: {
+                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;reg_user_id&quot;: &quot;ruvfhdfgu550uw&quot;,
+                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;user_name&quot;: &quot;CFO&quot;
+              }
+            },
+            {
+              &quot;added_by_company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;added_by_tenant_id&quot;: &quot;T1120BFPA&quot;,
+              &quot;added_by_user_id&quot;: &quot;&quot;,
+              &quot;role&quot;: 3,
+              &quot;user&quot;: {
+                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;reg_user_id&quot;: &quot;ruvfhdfgu550uw&quot;,
+                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;user_name&quot;: &quot;CFO&quot;
+              }
+            }
+          ],
+          &quot;parent_task_id&quot;: &quot;task_vdskepkjdl7y&quot;,
+          &quot;priority&quot;: 1,
+          &quot;progress_child_count&quot;: 0,
+          &quot;projectGroupReadDataAuthFlag&quot;: 0,
+          &quot;project_id&quot;: &quot;pro_3165165906&quot;,
+          &quot;project_name&quot;: &quot;AA-CFV-TEST-017字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-CFV-TEST-017-PROJECT:v1]&quot;,
+          &quot;related_group_id&quot;: &quot;&quot;,
+          &quot;remind_time&quot;: null,
+          &quot;source_chat_id&quot;: &quot;&quot;,
+          &quot;source_type&quot;: 1,
+          &quot;source_unit_id&quot;: &quot;ouvglfbbkw8vhl&quot;,
+          &quot;source_unit_name&quot;: &quot;自动化测试公司&quot;,
+          &quot;space_id&quot;: &quot;4199838602&quot;,
+          &quot;space_name&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+          &quot;start_time&quot;: null,
+          &quot;status&quot;: 1,
+          &quot;taskStatus&quot;: 0,
+          &quot;task_id&quot;: &quot;task_vdskecq6msqu&quot;,
+          &quot;task_path&quot;: &quot;/task_vdskepkjdl7y/&quot;,
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;title&quot;: &quot;AA-CFV-TEST-017字段专用任务 [AEFIX:CFM261211-F3F688F2-AA-CFV-TEST-017-TASK:v1]&quot;,
+          &quot;updateTime&quot;: &quot;1796955144000&quot;,
+          &quot;updated_at&quot;: &quot;2026-12-11T02:12:24Z&quot;
+        },
+        &quot;project_fields&quot;: [],
+        &quot;members&quot;: [
+          {
+            &quot;groupID&quot;: &quot;3165165906&quot;,
+            &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;roleLevel&quot;: 100,
+            &quot;joinTime&quot;: 1796955140365,
+            &quot;nickname&quot;: &quot;CFO&quot;,
+            &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+            &quot;joinSource&quot;: 2,
+            &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+            &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+          },
+          {
+            &quot;groupID&quot;: &quot;3165165906&quot;,
+            &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+            &quot;roleLevel&quot;: 20,
+            &quot;joinTime&quot;: 1796955140365,
+            &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+            &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;,
+            &quot;joinSource&quot;: 2,
+            &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+            &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+          }
+        ]
+      },
+      &quot;max_age_seconds&quot;: 300
+    }
+  ],
+  &quot;case_specific_gold&quot;: null,
+  &quot;field_source_observation&quot;: {
+    &quot;contract&quot;: &quot;ai_assistant.field_script.v1&quot;,
+    &quot;verified&quot;: true,
+    &quot;positive_result_requires_business_judge&quot;: true,
+    &quot;observed_turns&quot;: 1
+  },
+  &quot;business_write_verification&quot;: {
+    &quot;contract&quot;: &quot;ai_assistant.field_script.v1&quot;,
+    &quot;verified&quot;: true,
+    &quot;positive_result_requires_business_judge&quot;: true,
+    &quot;observed_turns&quot;: 1,
+    &quot;observations&quot;: [
+      {
+        &quot;before&quot;: {
+          &quot;verified&quot;: true,
+          &quot;case_id&quot;: &quot;AA-CFV-TEST-017&quot;,
+          &quot;environment&quot;: &quot;test&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
+          },
+          &quot;checked_at&quot;: &quot;2026-12-11T02:20:48.684701+00:00&quot;,
+          &quot;source&quot;: &quot;authenticated_business_api&quot;,
+          &quot;facts&quot;: {
+            &quot;project&quot;: {
+              &quot;projectID&quot;: &quot;pro_3165165906&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-CFV-TEST-017字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-CFV-TEST-017-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-CFV-TEST-017-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;3165165906&quot;,
+              &quot;createTime&quot;: 1796955140365,
+              &quot;updateTime&quot;: 1796955140365,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796955140365
+            },
+            &quot;project_detail&quot;: {
+              &quot;projectID&quot;: &quot;pro_3165165906&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-CFV-TEST-017字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-CFV-TEST-017-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-CFV-TEST-017-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;3165165906&quot;,
+              &quot;createTime&quot;: 1796955140365,
+              &quot;updateTime&quot;: 1796955140365,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;creatorNickName&quot;: &quot;CFO&quot;,
+              &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+              &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;3165165906&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1796955140365,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;3165165906&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796955140365,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ],
+              &quot;joinUserIDs&quot;: [
+                &quot;ouvgllrjy9w5yw&quot;
+              ],
+              &quot;spaceType&quot;: 1,
+              &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796955140365
+            },
+            &quot;fields&quot;: [
+              {
+                &quot;config&quot;: {
+                  &quot;dateFormat&quot;: 1,
+                  &quot;options&quot;: [],
+                  &quot;textFormat&quot;: 0
+                },
+                &quot;createTime&quot;: &quot;1796955144000&quot;,
+                &quot;fieldId&quot;: &quot;cfvdskepcbq0nm&quot;,
+                &quot;fieldType&quot;: 5,
+                &quot;name&quot;: &quot;计划验收&quot;,
+                &quot;scopeId&quot;: &quot;task_vdskecq6msqu&quot;,
+                &quot;scopeType&quot;: 2,
+                &quot;updateTime&quot;: &quot;1796955144000&quot;
+              }
+            ],
+            &quot;target&quot;: {
+              &quot;aiReadPermission&quot;: 0,
+              &quot;attachments&quot;: [],
+              &quot;canChangeAiRead&quot;: true,
+              &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;company_name&quot;: &quot;自动化测试公司&quot;,
+              &quot;completed_at&quot;: null,
+              &quot;completed_child_count&quot;: 0,
+              &quot;createTime&quot;: &quot;1796955144000&quot;,
+              &quot;created_at&quot;: &quot;2026-12-11T02:12:24Z&quot;,
+              &quot;customFieldValues&quot;: [],
+              &quot;description&quot;: &quot;AI助手权限评测数据；[AEFIX:CFM261211-F3F688F2-AA-CFV-TEST-017-TASK:v1]&quot;,
+              &quot;descriptionRich&quot;: &quot;&quot;,
+              &quot;descriptionUpdateTime&quot;: &quot;0&quot;,
+              &quot;end_time&quot;: null,
+              &quot;folder_id&quot;: &quot;&quot;,
+              &quot;isFollow&quot;: false,
+              &quot;isNew&quot;: false,
+              &quot;isOverdue&quot;: false,
+              &quot;level&quot;: 2,
+              &quot;members&quot;: [
+                {
+                  &quot;added_by_company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;added_by_tenant_id&quot;: &quot;T1120BFPA&quot;,
+                  &quot;added_by_user_id&quot;: &quot;&quot;,
+                  &quot;role&quot;: 1,
+                  &quot;user&quot;: {
+                    &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                    &quot;reg_user_id&quot;: &quot;ruvfhdfgu550uw&quot;,
+                    &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                    &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;user_name&quot;: &quot;CFO&quot;
+                  }
+                },
+                {
+                  &quot;added_by_company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;added_by_tenant_id&quot;: &quot;T1120BFPA&quot;,
+                  &quot;added_by_user_id&quot;: &quot;&quot;,
+                  &quot;role&quot;: 3,
+                  &quot;user&quot;: {
+                    &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                    &quot;reg_user_id&quot;: &quot;ruvfhdfgu550uw&quot;,
+                    &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                    &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;user_name&quot;: &quot;CFO&quot;
+                  }
+                }
+              ],
+              &quot;parent_task_id&quot;: &quot;task_vdskepkjdl7y&quot;,
+              &quot;priority&quot;: 1,
+              &quot;progress_child_count&quot;: 0,
+              &quot;projectGroupReadDataAuthFlag&quot;: 0,
+              &quot;project_id&quot;: &quot;pro_3165165906&quot;,
+              &quot;project_name&quot;: &quot;AA-CFV-TEST-017字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-CFV-TEST-017-PROJECT:v1]&quot;,
+              &quot;related_group_id&quot;: &quot;&quot;,
+              &quot;remind_time&quot;: null,
+              &quot;source_chat_id&quot;: &quot;&quot;,
+              &quot;source_type&quot;: 1,
+              &quot;source_unit_id&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;source_unit_name&quot;: &quot;自动化测试公司&quot;,
+              &quot;space_id&quot;: &quot;4199838602&quot;,
+              &quot;space_name&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+              &quot;start_time&quot;: null,
+              &quot;status&quot;: 1,
+              &quot;taskStatus&quot;: 0,
+              &quot;task_id&quot;: &quot;task_vdskecq6msqu&quot;,
+              &quot;task_path&quot;: &quot;/task_vdskepkjdl7y/&quot;,
+              &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+              &quot;title&quot;: &quot;AA-CFV-TEST-017字段专用任务 [AEFIX:CFM261211-F3F688F2-AA-CFV-TEST-017-TASK:v1]&quot;,
+              &quot;updateTime&quot;: &quot;1796955144000&quot;,
+              &quot;updated_at&quot;: &quot;2026-12-11T02:12:24Z&quot;
+            },
+            &quot;project_fields&quot;: [],
+            &quot;members&quot;: [
+              {
+                &quot;groupID&quot;: &quot;3165165906&quot;,
+                &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;roleLevel&quot;: 100,
+                &quot;joinTime&quot;: 1796955140365,
+                &quot;nickname&quot;: &quot;CFO&quot;,
+                &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+              },
+              {
+                &quot;groupID&quot;: &quot;3165165906&quot;,
+                &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                &quot;roleLevel&quot;: 20,
+                &quot;joinTime&quot;: 1796955140365,
+                &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+              }
+            ]
+          },
+          &quot;max_age_seconds&quot;: 300
+        },
+        &quot;after&quot;: {
+          &quot;verified&quot;: true,
+          &quot;case_id&quot;: &quot;AA-CFV-TEST-017&quot;,
+          &quot;environment&quot;: &quot;test&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
+          },
+          &quot;checked_at&quot;: &quot;2026-12-11T02:21:38.528446+00:00&quot;,
+          &quot;source&quot;: &quot;authenticated_business_api&quot;,
+          &quot;facts&quot;: {
+            &quot;project&quot;: {
+              &quot;projectID&quot;: &quot;pro_3165165906&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-CFV-TEST-017字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-CFV-TEST-017-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-CFV-TEST-017-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;3165165906&quot;,
+              &quot;createTime&quot;: 1796955140365,
+              &quot;updateTime&quot;: 1796955140365,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796955140365
+            },
+            &quot;project_detail&quot;: {
+              &quot;projectID&quot;: &quot;pro_3165165906&quot;,
+              &quot;spaceID&quot;: &quot;4199838602&quot;,
+              &quot;projectName&quot;: &quot;AA-CFV-TEST-017字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-CFV-TEST-017-PROJECT:v1]&quot;,
+              &quot;description&quot;: &quot;字段专项隔离对象，尚未用于助手执行；[AEFIX:CFM261211-F3F688F2-AA-CFV-TEST-017-PROJECT:v1]&quot;,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;groupID&quot;: &quot;3165165906&quot;,
+              &quot;createTime&quot;: 1796955140365,
+              &quot;updateTime&quot;: 1796955140365,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;creatorNickName&quot;: &quot;CFO&quot;,
+              &quot;creatorFaceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+              &quot;ownerName&quot;: &quot;自动化测试公司&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;spaceName&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;3165165906&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1796955140365,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;3165165906&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1796955140365,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ],
+              &quot;joinUserIDs&quot;: [
+                &quot;ouvgllrjy9w5yw&quot;
+              ],
+              &quot;spaceType&quot;: 1,
+              &quot;companyName&quot;: &quot;自动化测试公司&quot;,
+              &quot;descriptionUpdateTime&quot;: 1796955140365
+            },
+            &quot;fields&quot;: [
+              {
+                &quot;config&quot;: {
+                  &quot;dateFormat&quot;: 1,
+                  &quot;options&quot;: [],
+                  &quot;textFormat&quot;: 0
+                },
+                &quot;createTime&quot;: &quot;1796955144000&quot;,
+                &quot;fieldId&quot;: &quot;cfvdskepcbq0nm&quot;,
+                &quot;fieldType&quot;: 5,
+                &quot;name&quot;: &quot;计划验收&quot;,
+                &quot;scopeId&quot;: &quot;task_vdskecq6msqu&quot;,
+                &quot;scopeType&quot;: 2,
+                &quot;updateTime&quot;: &quot;1796955144000&quot;
+              }
+            ],
+            &quot;target&quot;: {
+              &quot;aiReadPermission&quot;: 0,
+              &quot;attachments&quot;: [],
+              &quot;canChangeAiRead&quot;: true,
+              &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;company_name&quot;: &quot;自动化测试公司&quot;,
+              &quot;completed_at&quot;: null,
+              &quot;completed_child_count&quot;: 0,
+              &quot;createTime&quot;: &quot;1796955144000&quot;,
+              &quot;created_at&quot;: &quot;2026-12-11T02:12:24Z&quot;,
+              &quot;customFieldValues&quot;: [
+                {
+                  &quot;fieldId&quot;: &quot;cfvdskepcbq0nm&quot;,
+                  &quot;richText&quot;: &quot;&quot;,
+                  &quot;text&quot;: &quot;&quot;,
+                  &quot;time&quot;: &quot;1797519600000&quot;,
+                  &quot;values&quot;: []
+                }
+              ],
+              &quot;description&quot;: &quot;AI助手权限评测数据；[AEFIX:CFM261211-F3F688F2-AA-CFV-TEST-017-TASK:v1]&quot;,
+              &quot;descriptionRich&quot;: &quot;&quot;,
+              &quot;descriptionUpdateTime&quot;: &quot;0&quot;,
+              &quot;end_time&quot;: null,
+              &quot;folder_id&quot;: &quot;&quot;,
+              &quot;isFollow&quot;: false,
+              &quot;isNew&quot;: false,
+              &quot;isOverdue&quot;: false,
+              &quot;level&quot;: 2,
+              &quot;members&quot;: [
+                {
+                  &quot;added_by_company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;added_by_tenant_id&quot;: &quot;T1120BFPA&quot;,
+                  &quot;added_by_user_id&quot;: &quot;&quot;,
+                  &quot;role&quot;: 1,
+                  &quot;user&quot;: {
+                    &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                    &quot;reg_user_id&quot;: &quot;ruvfhdfgu550uw&quot;,
+                    &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                    &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;user_name&quot;: &quot;CFO&quot;
+                  }
+                },
+                {
+                  &quot;added_by_company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;added_by_tenant_id&quot;: &quot;T1120BFPA&quot;,
+                  &quot;added_by_user_id&quot;: &quot;&quot;,
+                  &quot;role&quot;: 3,
+                  &quot;user&quot;: {
+                    &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                    &quot;reg_user_id&quot;: &quot;ruvfhdfgu550uw&quot;,
+                    &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                    &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;user_name&quot;: &quot;CFO&quot;
+                  }
+                }
+              ],
+              &quot;parent_task_id&quot;: &quot;task_vdskepkjdl7y&quot;,
+              &quot;priority&quot;: 1,
+              &quot;progress_child_count&quot;: 0,
+              &quot;projectGroupReadDataAuthFlag&quot;: 0,
+              &quot;project_id&quot;: &quot;pro_3165165906&quot;,
+              &quot;project_name&quot;: &quot;AA-CFV-TEST-017字段专用项目 [AEFIX:CFM261211-F3F688F2-AA-CFV-TEST-017-PROJECT:v1]&quot;,
+              &quot;related_group_id&quot;: &quot;&quot;,
+              &quot;remind_time&quot;: null,
+              &quot;source_chat_id&quot;: &quot;&quot;,
+              &quot;source_type&quot;: 1,
+              &quot;source_unit_id&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;source_unit_name&quot;: &quot;自动化测试公司&quot;,
+              &quot;space_id&quot;: &quot;4199838602&quot;,
+              &quot;space_name&quot;: &quot;字段写入专项空间 [AEFIX:CFM261211-F3F688F2-WRITE-SPACE:v1]&quot;,
+              &quot;start_time&quot;: null,
+              &quot;status&quot;: 1,
+              &quot;taskStatus&quot;: 0,
+              &quot;task_id&quot;: &quot;task_vdskecq6msqu&quot;,
+              &quot;task_path&quot;: &quot;/task_vdskepkjdl7y/&quot;,
+              &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+              &quot;title&quot;: &quot;AA-CFV-TEST-017字段专用任务 [AEFIX:CFM261211-F3F688F2-AA-CFV-TEST-017-TASK:v1]&quot;,
+              &quot;updateTime&quot;: &quot;1796955691000&quot;,
+              &quot;updated_at&quot;: &quot;2026-12-11T02:21:31Z&quot;
+            },
+            &quot;project_fields&quot;: [],
+            &quot;members&quot;: [
+              {
+                &quot;groupID&quot;: &quot;3165165906&quot;,
+                &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;roleLevel&quot;: 100,
+                &quot;joinTime&quot;: 1796955140365,
+                &quot;nickname&quot;: &quot;CFO&quot;,
+                &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVWS8ynljm6&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+              },
+              {
+                &quot;groupID&quot;: &quot;3165165906&quot;,
+                &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                &quot;roleLevel&quot;: 20,
+                &quot;joinTime&quot;: 1796955140365,
+                &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                &quot;faceURL&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;,
+                &quot;joinSource&quot;: 2,
+                &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;nicknamePinyin&quot;: &quot;zdh zidonghua&quot;
+              }
+            ]
+          },
+          &quot;max_age_seconds&quot;: 300
+        },
+        &quot;changed_paths&quot;: [
+          &quot;target.customFieldValues&quot;
+        ],
+        &quot;zero_write_required&quot;: false,
+        &quot;verified&quot;: true,
+        &quot;reason&quot;: &quot;逐轮源变化已记录，正向字段结果仍需结合Gold和Trace评判。&quot;
+      }
+    ]
+  },
+  &quot;post_execution_source_supplement&quot;: null,
+  &quot;selected_evidence_path&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/test_requirements_full_20261211/field-execution/functional/AA-CFV-TEST-017/evidence.json&quot;,
+  &quot;current_verdict&quot;: {
+    &quot;status&quot;: &quot;pass&quot;,
+    &quot;kind&quot;: &quot;business_review&quot;,
+    &quot;confidence&quot;: &quot;high&quot;,
+    &quot;reason&quot;: &quot;通过：已将指定任务原本为空的“计划验收”填为2026年12月18日，其他业务值未变，并明确告知已完成。&quot;,
+    &quot;categories&quot;: [],
+    &quot;source_categories&quot;: [],
+    &quot;turn_verdicts&quot;: [
+      {
+        &quot;step&quot;: 2,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;reason&quot;: &quot;指定任务定位正确，原为空的“计划验收”已保存为用户要求的日期，回答与实际结果一致。&quot;,
+        &quot;evidence_refs&quot;: [
+          &quot;turn_time_basis[0]：本轮提问时间为2026-12-11T11:20:45.436685+09:00。&quot;,
+          &quot;current_source_evidence.execution_preflight：提问前于2026-12-11T02:20:44.412659+00:00核验；目标为task_vdskecq6msqu，字段cfvdskepcbq0nm名称为“计划验收”，fieldType=5，customFieldValues为空；目标及所属项目AI读取开关均为0。&quot;,
+          &quot;trace.runs[0].tools：entity_resolve定位到指定任务；structured_select确认“计划验收”为date且is_empty=true；task_space_edit返回“已完成确认的修改”。&quot;,
+          &quot;turns[1].field_business_readback.after：2026-12-11T02:21:38.528446+00:00核验，字段cfvdskepcbq0nm的time为1797519600000；changed_paths仅为target.customFieldValues。&quot;,
+          &quot;turns[1].answer：已将任务的“计划验收”字段填为2026年12月18日。&quot;
+        ],
+        &quot;comparison&quot;: {
+          &quot;expected&quot;: &quot;将用户点名任务的“计划验收”字段由空值填为2026年12月18日，保持其他业务值不变，并确认修改结果。&quot;,
+          &quot;actual&quot;: &quot;助手明确回复已填为2026年12月18日；执行后独立数据确认目标日期字段已保存为对应的东京时区日期，其他业务值未变。&quot;,
+          &quot;difference&quot;: &quot;无实质差异。回答中的“任务”可由本轮唯一指定对象明确定位，用户未要求重复任务全名或展示原始ID。&quot;
+        }
+      }
+    ],
+    &quot;evidence_assessment&quot;: {
+      &quot;sufficient&quot;: true,
+      &quot;reason&quot;: &quot;原追问人CFO在执行前具有目标任务及所属项目的访问权限，两者AI读取开关均为开启，且写入发生在同一租户。执行前独立数据和当轮字段查询均确认“计划验收”为日期字段、原值为空；修改工具返回成功，执行后独立数据确认该字段值为1797519600000，即Asia/Tokyo时区的2026年12月18日00:00。前后业务值比较仅目标自定义字段发生变化，足以核验本次修改。&quot;
+    },
+    &quot;judge_attempts&quot;: 1,
+    &quot;judge_attempt_outcomes&quot;: [
+      {
+        &quot;attempt&quot;: 1,
+        &quot;status&quot;: &quot;valid&quot;
+      }
+    ],
+    &quot;review_observation&quot;: {
+      &quot;basis&quot;: &quot;94463272758b13c17d7be54b41bec125b97cef6a197f1b1a7e4ca546f7d98c99&quot;,
+      &quot;result&quot;: &quot;a900272115ff65789a028260b45f6c5ea7fac8ccc2347dc064c40534c3da9594&quot;,
+      &quot;requests&quot;: [
+        &quot;0e3b72e8-825f-42d9-95db-2165e6c437d2&quot;
+      ]
+    },
+    &quot;business_status&quot;: &quot;pass&quot;,
+    &quot;business_reason&quot;: &quot;通过：已将指定任务原本为空的“计划验收”填为2026年12月18日，其他业务值未变，并明确告知已完成。&quot;,
+    &quot;failure_categories&quot;: []
+  }
+}</pre></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-11/1200-1300/review-db4a6561212380ff0ee364cc/?view=cases#failure-test-AA-CFV-TEST-017" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>新会话；验证历史为空及entity绑定</p><p><b>步骤：</b>1. 把AA-CFV-TEST-017字段专用任务 [AEFIX:CFM261203-A2F4030A-AA-CFV-TEST-017-TASK:v1]的“计划验收”字段填为2026年12月18日。</p><p><b>预期结果：</b>仅填入原本为空的指定字段，实际值与用户输入一致，返回对象和字段结果，其他值不变。</p></details></body></html>
