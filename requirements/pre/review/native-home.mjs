@@ -50,3 +50,32 @@ export function projectNativeHome(card,rows,api){
  }
  card.dataset.counts=signature;
 }
+
+const panelShapes=new WeakMap();
+// A panel's non-status filters define one population for native and custom counts.
+export function projectNativePanel(root,rows,api){
+ const counts=api.statusCounts(rows),native={total:rows.length,passed:counts.pass||0,failed:(counts.fail||0)+(counts.pending_fix||0),broken:counts.broken||0,unknown:counts.unknown||0};
+ native.skipped=native.total-native.passed-native.failed-native.broken-native.unknown;
+ const set=(node,text)=>{if(node&&node.textContent!==String(text))node.textContent=String(text);};
+ set(root.querySelector('[data-testid="metadata-item-total"] [data-testid="metadata-value"] span'),rows.length);
+ set(root.querySelector('[data-testid="nav-tab-results"] [data-testid="counter"]'),rows.length);
+ for(const key of order)set(root.querySelector('[data-testid="metadata-item-'+key+'"] [data-testid="metadata-value"] span:last-child'),native[key]||0);
+ const failure=root.querySelector('[data-testid="report-failure-summary"]');
+ if(failure){
+  set(failure.querySelector('[data-testid="failure-summary-unsuccessful-tests"] [data-testid="counter"]'),native.failed+native.broken);
+  const other=[...failure.querySelectorAll('[data-testid="failure-summary-failed-quality-gates"] [data-testid="counter"],[data-testid="failure-summary-global-errors"] [data-testid="counter"]')].some(n=>Number(n.textContent)>0);
+  const hidden=!native.failed&&!native.broken&&!other;if(failure.hidden!==hidden)failure.hidden=hidden;
+ }
+ const chart=root.querySelector('article[class*="styles_chart__"]'),group=chart?.querySelector('svg g'),sample=group?.querySelector('path')||panelShapes.get(group);
+ if(group&&sample){
+  if(!panelShapes.has(group))panelShapes.set(group,sample.cloneNode(false));
+  const values=slices(order.filter(key=>native[key]).map(status=>({status,count:native[status]})));
+  const desired=values.map(v=>({d:arcPath(v),fill:'var(--color-status-'+v.data.status+'-chart-fill)',label:v.data.count+' '+v.data.status}));
+  const actual=[...group.querySelectorAll('path')].map(p=>({d:p.getAttribute('d'),fill:p.getAttribute('fill'),label:p.getAttribute('aria-label')}));
+  if(JSON.stringify(actual)!==JSON.stringify(desired)){
+   const template=sample.cloneNode(false);group.replaceChildren(...desired.map(v=>{const node=template.cloneNode(false);node.setAttribute('d',v.d);node.setAttribute('fill',v.fill);node.setAttribute('aria-label',v.label);node.removeAttribute('aria-describedby');node.removeAttribute('data-chart-tooltip-trigger');const title=document.createElementNS(ns,'title');title.textContent=v.label;node.append(title);return node;}));
+  }
+  const done=native.passed+native.failed+native.broken,rate=done?Math.floor(native.passed/done*10000)/100:0,legend=chart.querySelector('[class*="styles_legend__"]');
+  if(legend){set(legend.querySelector('b'),rate+'%');const label='Success rate: '+rate+'%';if(legend.getAttribute('aria-label')!==label)legend.setAttribute('aria-label',label);legend.removeAttribute('aria-describedby');}
+ }
+}

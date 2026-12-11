@@ -7,7 +7,7 @@ const statuses=['passed','failed','broken','skipped','unknown'];
 const projectsReason=row=>(row.reviewed||row.current_reset)?typeof row.current_reason==='string':hasPlainLanguage(row);
 export const nativeStatus=row=>({pass:'passed',fail:'failed',pending_fix:'failed',skip:'skipped',pending_qa:'skipped',deferred:'skipped'}[row.current_status]||row.original_status);
 const rowFor=(value,rows)=>rows.get(String(value.name||'').split('｜')[0]);
-export function projectAllure(value,pathname,current,filter=null){
+export function projectAllure(value,pathname,current,filter=null,statisticsFilter=null){
  const rows=new Map(current.map(r=>[r.case_id,r]));
  if(value?.root&&value.leavesById&&value.groupsById){
   const data=structuredClone(value);
@@ -25,6 +25,7 @@ export function projectAllure(value,pathname,current,filter=null){
   visit(data.root);return data;
  }
  if(/\/widgets\/(?:[^/]+\/)?statistic\.json$/.test(pathname)){
+  if(statisticsFilter){const data={...value,total:0,...Object.fromEntries(statuses.map(key=>[key,0]))};for(const row of current.filter(statisticsFilter)){data.total++;const key=nativeStatus(row);data[key]=(data[key]||0)+1;}return data;}
   const data={...value};for(const row of current){const before=row.original_status,after=nativeStatus(row);if(before===after)continue;data[before]=Math.max(0,(data[before]||0)-1);data[after]=(data[after]||0)+1;}return data;
  }
  if(/\/data\/test-results\/[^/]+\.json$/.test(pathname)){
@@ -91,16 +92,16 @@ export function projectIframeVerdict(doc,row){
  }
  return false;
 }
-export function installProjection(base,getRows,onError=()=>{},canRefresh=()=>true,getFilter=()=>null){
+export function installProjection(base,getRows,onError=()=>{},canRefresh=()=>true,getFilter=()=>null,getStatisticsFilter=()=>null){
  const original=window.fetch.bind(window),root=new URL('../'+base.panel+'/',import.meta.url).pathname;
  const read=createReportDataCache(original);
  window.fetch=async(input,init)=>{const url=new URL(typeof input==='string'||input instanceof URL?input:input.url,location.href),method=init?.method||input?.method||'GET';
   if(method.toUpperCase()!=='GET'||url.origin!==location.origin||!url.pathname.startsWith(root)||!url.pathname.endsWith('.json'))return original(input,init);
   if(!/\/(?:tree|statistic)\.json$|\/data\/test-results\/[^/]+\.json$/.test(url.pathname))return original(input,init);
   const record=await read(input,init);if(record.response)return record.response.clone();
-  const selection=getFilter();const data=projectAllure(record.value,url.pathname,getRows(),selection?.predicate);const headers=new Headers(record.headers);headers.delete('content-length');headers.delete('content-encoding');return new Response(JSON.stringify(data),{status:record.status,statusText:record.statusText,headers});
+  const selection=getFilter();const data=projectAllure(record.value,url.pathname,getRows(),selection?.predicate,getStatisticsFilter()?.predicate);const headers=new Headers(record.headers);headers.delete('content-length');headers.delete('content-encoding');return new Response(JSON.stringify(data),{status:record.status,statusText:record.statusText,headers});
  };
- const fingerprint=rows=>JSON.stringify([getFilter()?.key,rows.map(r=>[r.case_id,r.current_status,r.current_reason,r.raw_status,r.reviewed,nativeStatus(r),r.reviewed?r.saved.override.failure_categories:[]])]);
+ const fingerprint=rows=>JSON.stringify([getFilter()?.key,getStatisticsFilter()?.key,rows.map(r=>[r.case_id,r.current_status,r.current_reason,r.raw_status,r.reviewed,nativeStatus(r),r.reviewed?r.saved.override.failure_categories:[]])]);
  let wanted=fingerprint(getRows()),applied=getFilter()?null:wanted,running=false,timer=null,disposed=false;
  function schedule(delay=0){if(disposed||timer!==null||running||wanted===applied)return;timer=setTimeout(()=>{timer=null;refresh();},delay);}
  async function refresh(){

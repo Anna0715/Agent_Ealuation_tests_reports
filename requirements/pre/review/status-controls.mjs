@@ -98,10 +98,11 @@ export function installStatusControls(getRows, onChange) {
   }
   function mount() {
     const native = document.querySelector('[data-testid="metadata-item-passed"],[data-testid="metadata-item-failed"],[data-testid="metadata-item-skipped"],[data-testid="metadata-item-broken"],[data-testid="metadata-item-unknown"]')?.parentElement;
-    if (native) {
-      native.dataset.reportStatusAggregate = '';
-      // Mount below the entire metadata row, not inside its horizontal layout.
-      const metadata = native.parentElement;
+    const total = document.querySelector('[data-testid="metadata-item-total"]');
+    const metadata = native?.parentElement || total?.parentElement?.parentElement;
+    if (metadata) {
+      if(native)native.dataset.reportStatusAggregate = '';
+      // Empty native results omit status buttons; the total row still anchors controls.
       metadata.dataset.reportStatusMetadata = '';
       if (summary.previousElementSibling !== metadata) metadata.after(summary);
       resize();
@@ -111,7 +112,6 @@ export function installStatusControls(getRows, onChange) {
       nativeFilters.dataset.reportStatusAggregate = '';
       if (shortcuts.previousElementSibling !== nativeFilters) nativeFilters.after(shortcuts);
     }
-    const total = document.querySelector('[data-testid="metadata-item-total"]');
     if (total && !total.dataset.reportStatusReset) {
       total.dataset.reportStatusReset = '';
       total.addEventListener('click', () => select(''));

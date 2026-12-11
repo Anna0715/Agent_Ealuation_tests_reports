@@ -2,7 +2,7 @@ const asset=name=>{const url=new URL(name,import.meta.url);url.search=new URL(im
 const {validateSnapshot,automaticReason}=await import(asset('./review-core.mjs'));
 const {installProjection}=await import(asset('./review-projection.mjs'));
 const {installStatusControls}=await import(asset('./status-controls.mjs'));
-const {projectNativeHome}=await import(asset('./native-home.mjs'));
+const {projectNativeHome,projectNativePanel}=await import(asset('./native-home.mjs'));
 const {BusinessFilter}=await import(asset('./business-filter.mjs'));
 const env=document.body.dataset.reportEnvironment||'test',panel=document.body.dataset.requirementPanel||'';
 const data=await Promise.all((panel?[panel]:['agent','mac','ios']).map(name=>fetch(asset('./'+name+'.json'),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('需求报告暂时不可用');return r.json()})));
@@ -35,6 +35,9 @@ function currentRows(){
 }
 let projection=null,statusControls=null,caseFilter=null,caseFilterRoot=null,businessFilter=null,businessFilterRoot=null;
 function matchesBusiness(row){return !businessFilter?.selected.size||businessFilter.selected.has(row.requirement);}
+function scopeFilter(){const ids=caseFilter?.selected,names=businessFilter?.selected;return ids?.size||names?.size?{key:JSON.stringify([[...(ids||[])].sort(),[...(names||[])].sort()]),predicate:row=>(!ids?.size||ids.has(row.case_id))&&matchesBusiness(row)}:null;}
+function scopedRows(rows=currentRows()){const scope=scopeFilter();return scope?rows.filter(scope.predicate):rows;}
+function filterChanged(){statusControls?.update(scopedRows());updateCaseChoices();projection?.update(currentRows());mount();}
 function updateCaseChoices(){caseFilter?.setRows(currentRows().filter(r=>(!statusControls?.selection||statusControls.selection.predicate(r))&&matchesBusiness(r)));}
 function combinedFilter(){
  const status=statusControls?.selection,ids=caseFilter?.selected,names=businessFilter?.selected;
@@ -42,15 +45,15 @@ function combinedFilter(){
 }
 if(panel){
  businessFilterRoot=document.createElement('details');businessFilterRoot.id='requirement-business-filter';
- businessFilter=new BusinessFilter(businessFilterRoot,allRows,names=>{const url=new URL(location.href);if(names.length)url.searchParams.set('requirements',names.join(','));else url.searchParams.delete('requirements');history.replaceState(history.state,'',url);updateCaseChoices();projection?.update(currentRows());});
+ businessFilter=new BusinessFilter(businessFilterRoot,allRows,names=>{const url=new URL(location.href);if(names.length)url.searchParams.set('requirements',names.join(','));else url.searchParams.delete('requirements');history.replaceState(history.state,'',url);filterChanged();});
  businessFilter.setSelected((new URL(location.href).searchParams.get('requirements')||'').split(',').filter(Boolean));
  caseFilterRoot=document.createElement('details');caseFilterRoot.id='requirement-case-filter';
- caseFilter=new window.AgentTestBrowser.CaseIdFilter(caseFilterRoot,ids=>{const url=new URL(location.href);if(ids.length)url.searchParams.set('cases',ids.join(','));else url.searchParams.delete('cases');history.replaceState(history.state,'',url);projection?.update(currentRows());});
+ caseFilter=new window.AgentTestBrowser.CaseIdFilter(caseFilterRoot,ids=>{const url=new URL(location.href);if(ids.length)url.searchParams.set('cases',ids.join(','));else url.searchParams.delete('cases');history.replaceState(history.state,'',url);filterChanged();});
  caseFilter.setSelected((new URL(location.href).searchParams.get('cases')||'').split(',').filter(Boolean));caseFilter.setRows(currentRows());
- statusControls=installStatusControls(currentRows,()=>{updateCaseChoices();projection?.update(currentRows());});
+ statusControls=installStatusControls(scopedRows,filterChanged);
  updateCaseChoices();
- projection=installProjection({panel,rows:base.rows},currentRows,e=>{stale=e.message;update();},()=>!host.dialog.open,combinedFilter);
- window.addEventListener('popstate',()=>{caseFilter.setSelected((new URL(location.href).searchParams.get('cases')||'').split(',').filter(Boolean));businessFilter.setSelected((new URL(location.href).searchParams.get('requirements')||'').split(',').filter(Boolean));updateCaseChoices();projection?.update(currentRows());});
+ projection=installProjection({panel,rows:base.rows},currentRows,e=>{stale=e.message;update();},()=>!host.dialog.open,combinedFilter,scopeFilter);
+ window.addEventListener('popstate',()=>{caseFilter.setSelected((new URL(location.href).searchParams.get('cases')||'').split(',').filter(Boolean));businessFilter.setSelected((new URL(location.href).searchParams.get('requirements')||'').split(',').filter(Boolean));filterChanged();});
 }
 function currentCase(){const id=location.hash.slice(1).split('/')[0];return currentRows().find(r=>r.result_id===id);}
 function openReview(row,status=''){
@@ -65,6 +68,7 @@ function mount(){
  const nativeTools=document.querySelector('[data-testid="toggle-layout-button"]')?.parentElement;
  const header=nativeTools||document.querySelector('header');if(header&&tools.parentElement!==header){header.dataset.requirementTools='';header.append(tools);}
  statusControls?.mount();
+ if(panel)projectNativePanel(document,scopedRows(),window.AgentTestBrowser);
  const severity=document.querySelector('[data-testid="severity-filter"]'),filterBar=severity?.parentElement?.parentElement;
  if(filterBar&&businessFilterRoot&&businessFilterRoot.parentElement!==filterBar){filterBar.dataset.requirementFilterBar='';filterBar.append(businessFilterRoot);}
  if(businessFilterRoot?.open)businessFilter.fit();
@@ -103,7 +107,7 @@ function updateHome(){
 }
 function update(){
  login.textContent=auth.authenticated?'复核账号':'登录复核';stateLabel.textContent=stale|| (window.requirementReportFreshnessError?'未能确认最新版本，显示已加载报告':snapshots.size?'已同步人工复核':'原始执行快照');
- const rows=currentRows();statusControls?.update(rows);updateCaseChoices();projection?.update(rows);mount();
+ const rows=currentRows();statusControls?.update(scopedRows(rows));updateCaseChoices();projection?.update(rows);mount();
 }
 async function sync(){
  if(syncing||document.hidden)return;syncing=true;
