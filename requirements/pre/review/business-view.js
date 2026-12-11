@@ -43,7 +43,7 @@
         const summary=detail.querySelector(':scope > summary');if(!summary)continue;
         if(!summary.querySelector('.ui-api-response-copy')){
           const button=document.createElement('button');button.type='button';button.className='ui-api-response-copy';
-          button.setAttribute('aria-label',detail.matches('.ui-api-curl')?'复制完整 curl 命令':'复制完整接口响应');button.textContent='复制';summary.appendChild(button);
+          button.setAttribute('aria-label',detail.matches('.ui-api-curl')?'复制完整 curl 命令':detail.closest('[data-message-sdk-evidence]')?'复制完整 SDK 核验记录':'复制完整接口响应');button.textContent='复制';summary.appendChild(button);
         }
         if(!summary.querySelector('.ui-api-copy-status')){
           const status=document.createElement('span');status.className='ui-api-copy-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');summary.appendChild(status);
@@ -66,7 +66,7 @@
     if(button.disabled)return;
     const detail=button.closest('.ui-api-response-json,.ui-api-curl'),pre=detail?.querySelector(':scope > pre');if(!pre)return;
     const value=pre.textContent,feedback=detail.querySelector('.ui-api-copy-status');
-    const label=detail.matches('.ui-api-curl')?'curl 命令':'接口响应';button.copyFeedbackToken={};
+    const label=detail.matches('.ui-api-curl')?'curl 命令':detail.closest('[data-message-sdk-evidence]')?'SDK 核验记录':'接口响应';button.copyFeedbackToken={};
     const show=(label,state,message)=>{button.textContent=label;button.dataset.copyState=state;if(feedback)feedback.textContent=message;};
     button.disabled=true;
     let copied=false;
