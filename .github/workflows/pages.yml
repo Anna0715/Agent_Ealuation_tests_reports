@@ -30,15 +30,41 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Check out the pinned Pages deployment action
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: actions/deploy-pages
+          ref: d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
+          path: _deploy-pages
+          persist-credentials: false
+      - name: Honor the configured 30 minute Pages synchronization wait
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          action = Path('_deploy-pages/dist/index.js')
+          source = action.read_bytes()
+          expected_sha256 = '174c91e5f9c2c52d83234bbb33b417e16620e7f032501a8cf5c0f853075d3f8a'
+          if hashlib.sha256(source).hexdigest() != expected_sha256:
+              raise SystemExit('Pinned Pages deployment action content differs')
+          text = source.decode('utf-8')
+          previous = 'const MAX_TIMEOUT = 600000'
+          if text.count(previous) != 1:
+              raise SystemExit('Pages timeout setting is not unique')
+          action.write_text(text.replace(previous, 'const MAX_TIMEOUT = 1800000', 1))
+          print('Pages synchronization wait: 30 minutes; deployment logic and authorization unchanged')
+          PY
       - name: Deploy the report site
         id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        uses: ./_deploy-pages
         with:
           timeout: '1800000'
           reporting_interval: '10000'
