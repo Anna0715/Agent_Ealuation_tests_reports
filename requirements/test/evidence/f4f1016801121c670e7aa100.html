@@ -1,0 +1,235 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=8516289a3212539e"><link rel="stylesheet" href="../review/business-view.css?v=8516289a3212539e"><script src="../review/business-view.js?v=8516289a3212539e" defer></script></head><body data-requirement-case="AA-UI-HL-MAC-110"><h2>用例：AA-UI-HL-MAC-110｜文件名划词按已有复制范围展示</h2><p><b>原执行时间：</b>2026-12-11T09:51:40.483000+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>未采集</p><p data-current-business-reason>业务判定：文件名按当前可选范围处理，整条引用保持正确文件名和原消息。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-UI-HL-MAC-110" data-priority="P1" data-module="划词问AI" data-categories="[]"><div class="failure-head"><div><h3>AA-UI-HL-MAC-110 · 文件名划词按已有复制范围展示</h3><p class="muted"><span class="badge test">test</span> · 模块：划词问AI · 场景：文件名划词按已有复制范围展示 · 追问人：自动化_Anna2 · P1 · Harness：-</p></div><span class="status pass">通过</span></div><div class="failure-stats"><span>执行耗时 <b>未采集</b></span><span>执行完成率 <b>未观测</b></span><span>任务完成率 <b class="bad-rate">100%</b></span><span>Trace <b>本例未发起AI问答</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">未分类</span></div><div class="business-review"><b>业务复评：</b>文件名按当前可选范围处理，整条引用保持正确文件名和原消息。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>可选区域遵循已有基线；不支持局部选择不判缺入口；整条文件名与资源对应。</p><p><b>实际结果：</b>文件名按当前可选范围处理，整条引用保持正确文件名和原消息。</p><p><b>缺失或差异：</b>文件名按当前可选范围处理，整条引用保持正确文件名和原消息。</p><details class="ui-api-response-evidence"><summary>接口响应与界面归属核验</summary><p><b>核查结论：</b>未核实</p><section class="ui-api-response"><p><b>当次客户端真实接收的接口响应</b></p><p>接口：<code>POST /chat/assistant/suggestions</code></p><p>账号：自动化_Anna2；时间：2026-12-11T09:50:40.934Z</p><p>请求 ID：未采集；接口耗时：未采集</p><p>对象：未核实（未核实）</p><p>证据关系：同次UI操作实际抓取，不以独立接口回读代替。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;suggestions&quot;: [
+      {
+        &quot;text&quot;: &quot;我关注的任务有哪些卡点和阻塞？&quot;,
+        &quot;prompt&quot;: &quot;检查任务「核对交付资料 AIN-7D4364CECB-037」的描述、记录、评论，明确相关的聊天消息和汇报，整理推进该任务仍需满足的前置条件以及当前尚未解决的阻塞。逐项列出正在等待的对象或人员、当前情况、对该任务的影响、已有约定、建议处理动作。&quot;
+      },
+      {
+        &quot;text&quot;: &quot;我关注的任务哪些已逾期或即将到期？&quot;,
+        &quot;prompt&quot;: &quot;查询我直接关注的任务，以及项目「交付协调AIN-EC1544A9CB-044」和项目「公开交付 AIS-BE50D85772-021」下的任务，按任务ID去重，仅筛选“待启动”或“进行中”。\n按用户时区分组：已逾期指日期型截止早于今天，或具体截止时刻早于当前时刻；即将到期指日期型截止在今天至今天＋6天内，或时间型截止大于等于当前时刻且早于今天＋7天的00:00。已逾期不重复计入即将到期，“已完成”“已暂停”不计入。\n展示任务、所属项目、负责人、状态、截止时间及来源；结合相关聊天消息和汇报补充实际进展、阻塞和风险。无截止时间单列，不判断为逾期。&quot;
+      },
+      {
+        &quot;text&quot;: &quot;最近有哪些我承诺过的事情需要再检查？&quot;,
+        &quot;prompt&quot;: &quot;检索最近7天聊天消息中我明确承诺执行的工作事项，结合后续消息及任务空间中任务核对执行状态。\n分别输出已完成、仍需跟进、状态待确认的事项；列出承诺内容、时间、明确截止日期、已有进展、匹配任务及来源。\n建议我如何确认或跟进，不替我回复或改任务。&quot;
+      }
+    ],
+    &quot;action&quot;: {
+      &quot;type&quot;: &quot;automation&quot;,
+      &quot;text&quot;: &quot;每日未读消息总结&quot;,
+      &quot;prompt&quot;: &quot;帮我创建一个自动化任务。\n任务内容是：整理截至本次执行时刻的所有未读消息，按会话归类，提炼发送人、时间、核心内容与需要跟进的事项；如无未读消息，明确说明。\n执行时间是：每天9:30&quot;,
+      &quot;title&quot;: &quot;定时任务&quot;
+    }
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/assistant/suggestions -H &#x27;Content-Type: application/json&#x27; -H &#x27;[REDACTED] --data-raw &#x27;{&quot;tenantId&quot;:&quot;T1120BFPA&quot;}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次客户端真实接收的接口响应</b></p><p>接口：<code>POST /msg/get_favorite_count</code></p><p>账号：自动化_Anna2；时间：2026-12-11T09:50:41.113Z</p><p>请求 ID：未采集；接口耗时：未采集</p><p>对象：未核实（未核实）</p><p>证据关系：同次UI操作实际抓取，不以独立接口回读代替。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;baseResp&quot;: {}
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/msg/get_favorite_count -H &#x27;Content-Type: application/json&#x27; -H &#x27;[REDACTED] --data-raw &#x27;{&quot;conversation_id&quot;:&quot;sg_295927200&quot;}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次客户端真实接收的接口响应</b></p><p>接口：<code>POST /msg/get_pin_message_count</code></p><p>账号：自动化_Anna2；时间：2026-12-11T09:50:41.160Z</p><p>请求 ID：未采集；接口耗时：未采集</p><p>对象：未核实（未核实）</p><p>证据关系：同次UI操作实际抓取，不以独立接口回读代替。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;baseResp&quot;: {}
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/msg/get_pin_message_count -H &#x27;Content-Type: application/json&#x27; -H &#x27;[REDACTED] --data-raw &#x27;{&quot;conversation_id&quot;:&quot;sg_295927200&quot;}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次客户端真实接收的接口响应</b></p><p>接口：<code>POST /chat/assistant/suggestions</code></p><p>账号：自动化_Anna2；时间：2026-12-11T09:50:41.344Z</p><p>请求 ID：未采集；接口耗时：未采集</p><p>对象：未核实（未核实）</p><p>证据关系：同次UI操作实际抓取，不以独立接口回读代替。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;suggestions&quot;: [
+      {
+        &quot;text&quot;: &quot;帮我总结这个群的未读消息&quot;,
+        &quot;prompt&quot;: &quot;总结我在这个群的未读消息，整理讨论重点、重要决定、工作安排，以及明确需要我回应或确认的事项。按议题合并重复内容。必要时读取更早上下文帮助理解，但不将其计入未读消息。&quot;
+      },
+      {
+        &quot;text&quot;: &quot;汇总这个群本周讨论的项目进展&quot;,
+        &quot;prompt&quot;: &quot;找出这个群本周讨论过的项目，综合群内相关消息、回复，以及关联任务空间项目、任务记录和汇报内容，按项目整理已完成成果、正在推进的工作、关键问题及下一步安排。任务空间与群内反馈存在冲突时并列呈现。&quot;
+      },
+      {
+        &quot;text&quot;: &quot;总结这个群关联项目的当前进展&quot;,
+        &quot;prompt&quot;: &quot;查询与这个群存在实际关联的任务空间项目。\n综合项目及所属任务记录、群内聊天消息和相关汇报，按项目整理整体进展、已完成成果、正在推进的工作、关键风险与阻塞及下一步安排。按需追溯仍未解决的问题。任务空间与聊天、汇报中的实际进展存在冲突时提示核实。&quot;
+      }
+    ],
+    &quot;action&quot;: {
+      &quot;type&quot;: &quot;automation&quot;,
+      &quot;text&quot;: &quot;定期帮我总结汇报中需要我拍板的事&quot;,
+      &quot;prompt&quot;: &quot;帮我创建一个自动化任务。\n任务内容是：读取最近 7 天我收到的所有汇报（日报、周报、月报，含补交），以及汇报评论和相关聊天消息，找出明确需要我作出决定、审批、调配资源或授权的事项。重点关注项目「公开交付 AIS-BE50D85772-021」。只纳入：明确请示我的、需要我在多个方案中选择的、需要和我过的，超出汇报人权限需要上级决定的。结合后续聊天和汇报排除已经处理的事项。按紧急程度排序，每项列出：事项、提出人/团队、背景（2 句以内）、可选方案及来源。\n执行时间是：每周一早上9点&quot;,
+      &quot;title&quot;: &quot;定时任务&quot;
+    }
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/assistant/suggestions -H &#x27;Content-Type: application/json&#x27; -H &#x27;[REDACTED] --data-raw &#x27;{&quot;tenantId&quot;:&quot;T1120BFPA&quot;,&quot;biz&quot;:&quot;group_chat&quot;,&quot;attachments&quot;:{&quot;conversations&quot;:[{&quot;conversationId&quot;:&quot;sg_295927200&quot;,&quot;title&quot;:&quot;交付协调AIS-5DE86E1AFB-015&quot;,&quot;tenantId&quot;:&quot;T1120BFPA&quot;}]}}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次客户端真实接收的接口响应</b></p><p>接口：<code>POST /msg/get_favorite_count</code></p><p>账号：自动化_Anna2；时间：2026-12-11T09:50:42.008Z</p><p>请求 ID：未采集；接口耗时：未采集</p><p>对象：未核实（未核实）</p><p>证据关系：同次UI操作实际抓取，不以独立接口回读代替。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;baseResp&quot;: {}
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/msg/get_favorite_count -H &#x27;Content-Type: application/json&#x27; -H &#x27;[REDACTED] --data-raw &#x27;{&quot;conversation_id&quot;:&quot;sg_3745730619&quot;}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次客户端真实接收的接口响应</b></p><p>接口：<code>POST /msg/get_pin_message_count</code></p><p>账号：自动化_Anna2；时间：2026-12-11T09:50:42.009Z</p><p>请求 ID：未采集；接口耗时：未采集</p><p>对象：未核实（未核实）</p><p>证据关系：同次UI操作实际抓取，不以独立接口回读代替。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;baseResp&quot;: {}
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/msg/get_pin_message_count -H &#x27;Content-Type: application/json&#x27; -H &#x27;[REDACTED] --data-raw &#x27;{&quot;conversation_id&quot;:&quot;sg_3745730619&quot;}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次客户端真实接收的接口响应</b></p><p>接口：<code>POST /chat/assistant/suggestions</code></p><p>账号：自动化_Anna2；时间：2026-12-11T09:50:42.129Z</p><p>请求 ID：未采集；接口耗时：未采集</p><p>对象：未核实（未核实）</p><p>证据关系：同次UI操作实际抓取，不以独立接口回读代替。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;suggestions&quot;: [
+      {
+        &quot;text&quot;: &quot;列出这个群需要我确认的事项&quot;,
+        &quot;prompt&quot;: &quot;从这个群的历史消息中，识别需要我确认、选择或作出决定，且截至当前仍待处理的事项。\n列出待确认内容、必要背景、已提出的选项、明确的时间要求及来源，并结合后续讨论排除已确认、已撤回或已失效的请求。&quot;
+      },
+      {
+        &quot;text&quot;: &quot;总结这个群关联项目的当前进展&quot;,
+        &quot;prompt&quot;: &quot;查询与这个群存在实际关联的任务空间项目。\n综合项目及所属任务记录、群内聊天消息和相关汇报，按项目整理整体进展、已完成成果、正在推进的工作、关键风险与阻塞及下一步安排。按需追溯仍未解决的问题。任务空间与聊天、汇报中的实际进展存在冲突时提示核实。&quot;
+      },
+      {
+        &quot;text&quot;: &quot;汇总这个群关联任务的当前进展&quot;,
+        &quot;prompt&quot;: &quot;查询与这个群存在实际关联的任务空间任务。\n综合任务记录、群内聊天消息及相关汇报，逐项整理任务名称、执行人、系统状态、截止时间、已完成内容、剩余工作、当前阻塞及下一步安排。按需追溯仍有效的进展与阻塞信息。任务空间与聊天、汇报中的实际进展存在冲突时提示核实。&quot;
+      }
+    ],
+    &quot;action&quot;: {
+      &quot;type&quot;: &quot;task&quot;,
+      &quot;text&quot;: &quot;帮我在任务空间创建一个任务&quot;,
+      &quot;prompt&quot;: &quot;帮我在任务空间创建一个任务，请引导我补充创建所需的信息。\n先确定任务名称和所属项目。遇到重名或指代不清时，列出候选让我选择。任务描述、执行人、截止时间、优先级等选填信息未提供时按默认规则处理，不必追问。&quot;,
+      &quot;title&quot;: &quot;新建任务&quot;
+    }
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/assistant/suggestions -H &#x27;Content-Type: application/json&#x27; -H &#x27;[REDACTED] --data-raw &#x27;{&quot;tenantId&quot;:&quot;T1120BFPA&quot;,&quot;biz&quot;:&quot;group_chat&quot;,&quot;attachments&quot;:{&quot;conversations&quot;:[{&quot;conversationId&quot;:&quot;sg_3745730619&quot;,&quot;title&quot;:&quot;交付协调AIS-502565F967-003&quot;,&quot;tenantId&quot;:&quot;T1120BFPA&quot;}]}}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次客户端真实接收的接口响应</b></p><p>接口：<code>POST /msg/get_favorite_count</code></p><p>账号：自动化_Anna2；时间：2026-12-11T09:51:38.721Z</p><p>请求 ID：未采集；接口耗时：未采集</p><p>对象：未核实（未核实）</p><p>证据关系：同次UI操作实际抓取，不以独立接口回读代替。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;baseResp&quot;: {}
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/msg/get_favorite_count -H &#x27;Content-Type: application/json&#x27; -H &#x27;[REDACTED] --data-raw &#x27;{&quot;conversation_id&quot;:&quot;sg_295927200&quot;}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次客户端真实接收的接口响应</b></p><p>接口：<code>POST /msg/get_pin_message_count</code></p><p>账号：自动化_Anna2；时间：2026-12-11T09:51:38.722Z</p><p>请求 ID：未采集；接口耗时：未采集</p><p>对象：未核实（未核实）</p><p>证据关系：同次UI操作实际抓取，不以独立接口回读代替。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;baseResp&quot;: {}
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/msg/get_pin_message_count -H &#x27;Content-Type: application/json&#x27; -H &#x27;[REDACTED] --data-raw &#x27;{&quot;conversation_id&quot;:&quot;sg_295927200&quot;}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次客户端真实接收的接口响应</b></p><p>接口：<code>POST /chat/assistant/suggestions</code></p><p>账号：自动化_Anna2；时间：2026-12-11T09:51:38.730Z</p><p>请求 ID：未采集；接口耗时：未采集</p><p>对象：未核实（未核实）</p><p>证据关系：同次UI操作实际抓取，不以独立接口回读代替。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;suggestions&quot;: [
+      {
+        &quot;text&quot;: &quot;这个群最近有哪些@我的消息？&quot;,
+        &quot;prompt&quot;: &quot;检索这个群近期明确@我的消息，涵盖提问、通知、知会、工作安排及确认请求。\n按时间倒序整理发送人、发送时间、主要内容，结合必要上下文理解消息意图；明确需要我回应或处理的事项单独标明，并根据后续讨论说明是否已有答复或处理反馈。排除仅@全体成员的消息。&quot;
+      },
+      {
+        &quot;text&quot;: &quot;帮我总结这个群的未读消息&quot;,
+        &quot;prompt&quot;: &quot;总结我在这个群的未读消息，整理讨论重点、重要决定、工作安排，以及明确需要我回应或确认的事项。按议题合并重复内容。必要时读取更早上下文帮助理解，但不将其计入未读消息。&quot;
+      },
+      {
+        &quot;text&quot;: &quot;总结这个群关联项目的当前进展&quot;,
+        &quot;prompt&quot;: &quot;查询与这个群存在实际关联的任务空间项目。\n综合项目及所属任务记录、群内聊天消息和相关汇报，按项目整理整体进展、已完成成果、正在推进的工作、关键风险与阻塞及下一步安排。按需追溯仍未解决的问题。任务空间与聊天、汇报中的实际进展存在冲突时提示核实。&quot;
+      }
+    ],
+    &quot;action&quot;: {
+      &quot;type&quot;: &quot;automation&quot;,
+      &quot;text&quot;: &quot;定期提醒项目「公开交付 AIS-BE50D85772-021」已逾期或即将到期的任务&quot;,
+      &quot;prompt&quot;: &quot;帮我创建一个自动化任务。\n任务内容是：查询任务空间中我负责的项目「公开交付 AIS-BE50D85772-021」里的未完成任务，分别列出已逾期任务和即将逾期任务。无截止日期单列。展示任务名称、所属项目、状态、截止日期/时间、逾期时长、系统优先级和来源。根据期限和已知依赖给出建议处理顺序。\n执行时间是：每周一10:00&quot;,
+      &quot;title&quot;: &quot;定时任务&quot;
+    }
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/assistant/suggestions -H &#x27;Content-Type: application/json&#x27; -H &#x27;[REDACTED] --data-raw &#x27;{&quot;tenantId&quot;:&quot;T1120BFPA&quot;,&quot;biz&quot;:&quot;group_chat&quot;,&quot;attachments&quot;:{&quot;conversations&quot;:[{&quot;conversationId&quot;:&quot;sg_295927200&quot;,&quot;title&quot;:&quot;交付协调AIS-5DE86E1AFB-015&quot;,&quot;tenantId&quot;:&quot;T1120BFPA&quot;}]}}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次客户端真实接收的接口响应</b></p><p>接口：<code>POST /chat/assistant/suggestions</code></p><p>账号：自动化_Anna2；时间：2026-12-11T09:51:40.317Z</p><p>请求 ID：未采集；接口耗时：未采集</p><p>对象：未核实（未核实）</p><p>证据关系：同次UI操作实际抓取，不以独立接口回读代替。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;suggestions&quot;: [
+      {
+        &quot;text&quot;: &quot;汇总这个群关联任务的当前进展&quot;,
+        &quot;prompt&quot;: &quot;查询与这个群存在实际关联的任务空间任务。\n综合任务记录、群内聊天消息及相关汇报，逐项整理任务名称、执行人、系统状态、截止时间、已完成内容、剩余工作、当前阻塞及下一步安排。按需追溯仍有效的进展与阻塞信息。任务空间与聊天、汇报中的实际进展存在冲突时提示核实。&quot;
+      },
+      {
+        &quot;text&quot;: &quot;总结这个群关联项目的当前进展&quot;,
+        &quot;prompt&quot;: &quot;查询与这个群存在实际关联的任务空间项目。\n综合项目及所属任务记录、群内聊天消息和相关汇报，按项目整理整体进展、已完成成果、正在推进的工作、关键风险与阻塞及下一步安排。按需追溯仍未解决的问题。任务空间与聊天、汇报中的实际进展存在冲突时提示核实。&quot;
+      },
+      {
+        &quot;text&quot;: &quot;群里有哪些安排后还没完成的工作？&quot;,
+        &quot;prompt&quot;: &quot;从这个群的历史消息中，找出明确安排、承诺或约定执行的工作，结合后续回复与讨论核实当前完成情况。列出仍未完成的工作、明确的负责人、时间要求、已有进展及消息来源。可结合任务空间记录和相关汇报核实进展。&quot;
+      }
+    ],
+    &quot;action&quot;: {
+      &quot;type&quot;: &quot;automation&quot;,
+      &quot;text&quot;: &quot;每日未读消息总结&quot;,
+      &quot;prompt&quot;: &quot;帮我创建一个自动化任务。\n任务内容是：整理截至本次执行时刻的所有未读消息，按会话归类，提炼发送人、时间、核心内容与需要跟进的事项；如无未读消息，明确说明。\n执行时间是：每天9:30&quot;,
+      &quot;title&quot;: &quot;定时任务&quot;
+    }
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/assistant/suggestions -H &#x27;Content-Type: application/json&#x27; -H &#x27;[REDACTED] --data-raw &#x27;{&quot;tenantId&quot;:&quot;T1120BFPA&quot;,&quot;biz&quot;:&quot;group_chat&quot;,&quot;attachments&quot;:{&quot;conversations&quot;:[{&quot;conversationId&quot;:&quot;sg_295927200&quot;,&quot;title&quot;:&quot;交付协调AIS-5DE86E1AFB-015&quot;,&quot;tenantId&quot;:&quot;T1120BFPA&quot;}]}}&#x27;</pre></details></section><p><b>尚未证明：</b>缺失的当次响应不补造；独立来源与客户端响应分别标注。引用菜单、输入焦点等纯前端行为按真实界面检查。</p></details></section><p class="tool-judgment"><b>工具链判断：</b>-</p><section class="failure-turn"><h4>执行未进入有效问答步骤</h4><p><b>问题：</b>文件名划词按已有复制范围展示</p><div class="answer-box">未取得回答</div></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td colspan="6">内部 Trace 未采集，暂无 Run、Skill 与模型摘要。</td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td colspan="7">内部 Trace 未采集，无法判断是否调用工具。 工具执行耗时未采集。</td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="ui-execution-evidence" open><summary>UI验证分支与截图</summary><p>文件名按当前可选范围处理，整条引用保持正确文件名和原消息。</p><ol><li><p><b>通过：</b>当次真实UI操作</p><div class="ui-screenshot-links"><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-4b345f587b392c19f3e5c930/ui-evidence/AA-UI-HL-MAC-110-02ec3a1bdc74.png" data-screenshot-preview aria-haspopup="dialog">查看截图 · 当次真实客户端截图</a></div></li></ol><details><summary>逐次工具调用与核验耗时</summary><table><thead><tr><th>调用</th><th>耗时</th></tr></thead><tbody><tr><td>Playwright专用Mac客户端真实交互</td><td>未采集</td></tr></tbody></table></details></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><p>独立接口响应、检查项与恢复回读已归档，接口过程与耗时见下表。</p><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;record_path&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/highlight_full_20261211/ui/results.json&quot;,
+  &quot;client_test_conditions&quot;: {
+    &quot;feature_gate_override&quot;: {
+      &quot;ai-assistant-report&quot;: true
+    }
+  },
+  &quot;permission_state&quot;: null,
+  &quot;permission_control_evidence&quot;: null,
+  &quot;code_snapshot_reference&quot;: null,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;整条引用指向当前原消息&quot;,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;name&quot;: &quot;选区和复制遵循现有支持范围&quot;,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;name&quot;: &quot;未误触导航&quot;,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;name&quot;: &quot;真实文件名保留&quot;,
+      &quot;passed&quot;: true
+    }
+  ],
+  &quot;quote_data&quot;: [
+    {
+      &quot;text&quot;: &quot;[文件] delivery-1.txt&quot;,
+      &quot;props&quot;: {
+        &quot;quote&quot;: {
+          &quot;sourceType&quot;: &quot;msg&quot;,
+          &quot;sourceMessageId&quot;: &quot;sg_295927200:1&quot;,
+          &quot;text&quot;: &quot;[文件] delivery-1.txt&quot;,
+          &quot;quoteType&quot;: 1,
+          &quot;imRef&quot;: {
+            &quot;conversationID&quot;: &quot;sg_295927200&quot;,
+            &quot;clientMsgID&quot;: &quot;f71aba7e-7812-419d-89dc-54dab29c7f84&quot;,
+            &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+            &quot;editTime&quot;: 0
+          },
+          &quot;contextKey&quot;: &quot;group:sg_295927200&quot;
+        }
+      },
+      &quot;source&quot;: &quot;same_native_renderer_readonly_store&quot;
+    }
+  ],
+  &quot;streams&quot;: [],
+  &quot;source_mutation&quot;: null,
+  &quot;same_evidence_corrections&quot;: null,
+  &quot;restored_result_index&quot;: null,
+  &quot;definition_correction&quot;: null,
+  &quot;client_version&quot;: &quot;1.1.115&quot;,
+  &quot;asar_sha256&quot;: &quot;7a3e2f5a6684ad4c63167397ac559225b1bbcded1cfd8edc28b1cecb3ddd838e&quot;,
+  &quot;source_registry&quot;: &quot;test_data/ai_assiatant/requirements/sources/highlight-ask-ai.json&quot;,
+  &quot;recorded_input_evidence&quot;: {
+    &quot;event_count&quot;: 23,
+    &quot;source_record&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/highlight_full_20261211/ui/results.json&quot;,
+    &quot;note&quot;: &quot;录屏已显示当次真实点击，完整坐标时间日志保留在原始执行记录。&quot;
+  }
+}</pre></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-11/1800-1900/review-4b345f587b392c19f3e5c930/?view=cases#failure-test-AA-UI-HL-MAC-110" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>仅使用本轮隔离夹具；认证核对提问账号、普通读取权限、实际AI读取开关、消息ID/原类型/原内容。每case新建并核验空AI会话和当前对象绑定，归档实际请求响应和精确Trace。 窗口C271D(2)，Mac解锁；录屏采集真实触点。</p><p><b>步骤：</b>先用复制确认文件名可选范围，再尝试局部划词；随后整条引用文件。</p><p><b>预期结果：</b>可选区域遵循已有基线；不支持局部选择不判缺入口；整条文件名与资源对应。</p></details></body></html>

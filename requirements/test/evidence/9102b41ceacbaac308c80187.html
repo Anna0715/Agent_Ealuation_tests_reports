@@ -1,1 +1,1181 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=8516289a3212539e"><link rel="stylesheet" href="../review/business-view.css?v=8516289a3212539e"><script src="../review/business-view.js?v=8516289a3212539e" defer></script></head><body data-requirement-case="AA-UI-FW-MAC-051"><h2>用例：AA-UI-FW-MAC-051｜纯文本选择101条边界</h2><p data-current-business-reason>业务判定：未执行：没有本环境、本端的真实执行记录。</p><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>同环境评测账号A有AI权限；B为消息作者，C为接收人；仅使用本轮隔离群与夹具。核对客户端版本、租户、成员及数据已同步。 涉及发送问题时，每例新建并核验空AI会话和当前实体绑定；同例追问保留在该新会话。</p><p><b>步骤：</b>在同一会话按消息ID选择101条纯文本，检查第101次操作及问AI行为。</p><p><b>预期结果：</b>第101条不能使有效选择超过100，Toast“最多选择100条消息”；保留前100条有效选择。</p></details></body></html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=8516289a3212539e"><link rel="stylesheet" href="../review/business-view.css?v=8516289a3212539e"><script src="../review/business-view.js?v=8516289a3212539e" defer></script></head><body data-requirement-case="AA-UI-FW-MAC-051"><h2>用例：AA-UI-FW-MAC-051｜纯文本选择101条边界</h2><p><b>原执行时间：</b>2026-12-11T06:36:17.925000+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>未采集</p><p data-current-business-reason>业务判定：选择数量、超限拦截和引用条数均符合限制。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-UI-FW-MAC-051" data-priority="P0" data-module="划词问AI" data-categories="[]"><div class="failure-head"><div><h3>AA-UI-FW-MAC-051 · 纯文本选择101条边界</h3><p class="muted"><span class="badge test">test</span> · 模块：划词问AI · 场景：纯文本选择101条边界 · 追问人：自动化_Anna2 · P0 · Harness：-</p></div><span class="status pass">通过</span></div><div class="failure-stats"><span>执行耗时 <b>未采集</b></span><span>执行完成率 <b>未观测</b></span><span>任务完成率 <b class="bad-rate">100%</b></span><span>Trace <b>本例未发起AI问答</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">未分类</span></div><div class="business-review"><b>业务复评：</b>选择数量、超限拦截和引用条数均符合限制。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>第101条不能使有效选择超过100，Toast“最多选择100条消息”；保留前100条有效选择。</p><p><b>实际结果：</b>选择数量、超限拦截和引用条数均符合限制。</p><p><b>缺失或差异：</b>选择数量、超限拦截和引用条数均符合限制。</p><details class="ui-api-response-evidence"><summary>接口响应与界面归属核验</summary><p><b>核查结论：</b>未核实</p><section class="ui-api-response"><p><b>当次客户端真实接收的接口响应</b></p><p>接口：<code>POST /chat/assistant/suggestions</code></p><p>账号：自动化_Anna2；时间：2026-12-11T06:36:17.355Z</p><p>请求 ID：未采集；接口耗时：未采集</p><p>对象：未核实（未核实）</p><p>证据关系：同次UI操作实际抓取，不以独立接口回读代替。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;suggestions&quot;: [
+      {
+        &quot;text&quot;: &quot;汇总这个群本周讨论的项目进展&quot;,
+        &quot;prompt&quot;: &quot;找出这个群本周讨论过的项目，综合群内相关消息、回复，以及关联任务空间项目、任务记录和汇报内容，按项目整理已完成成果、正在推进的工作、关键问题及下一步安排。任务空间与群内反馈存在冲突时并列呈现。&quot;
+      },
+      {
+        &quot;text&quot;: &quot;总结这个群关联项目的当前进展&quot;,
+        &quot;prompt&quot;: &quot;查询与这个群存在实际关联的任务空间项目。\n综合项目及所属任务记录、群内聊天消息和相关汇报，按项目整理整体进展、已完成成果、正在推进的工作、关键风险与阻塞及下一步安排。按需追溯仍未解决的问题。任务空间与聊天、汇报中的实际进展存在冲突时提示核实。&quot;
+      },
+      {
+        &quot;text&quot;: &quot;帮我总结这个群的未读消息&quot;,
+        &quot;prompt&quot;: &quot;总结我在这个群的未读消息，整理讨论重点、重要决定、工作安排，以及明确需要我回应或确认的事项。按议题合并重复内容。必要时读取更早上下文帮助理解，但不将其计入未读消息。&quot;
+      }
+    ],
+    &quot;action&quot;: {
+      &quot;type&quot;: &quot;comment&quot;,
+      &quot;text&quot;: &quot;帮我给项目添加一条评论&quot;,
+      &quot;prompt&quot;: &quot;帮我给一个项目添加一条评论，请引导我说明要评论哪个项目、写什么内容。&quot;,
+      &quot;title&quot;: &quot;项目评论&quot;
+    }
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/assistant/suggestions -H &#x27;Content-Type: application/json&#x27; -H &#x27;[REDACTED] --data-raw &#x27;{&quot;tenantId&quot;:&quot;T1120BFPA&quot;,&quot;biz&quot;:&quot;group_chat&quot;,&quot;attachments&quot;:{&quot;conversations&quot;:[{&quot;conversationId&quot;:&quot;sg_2602828825&quot;,&quot;title&quot;:&quot;交付协调AIS-98A4197989-20261211&quot;,&quot;tenantId&quot;:&quot;T1120BFPA&quot;}]}}&#x27;</pre></details></section><p><b>尚未证明：</b>缺失的当次响应不补造；独立来源与客户端响应分别标注。引用菜单、输入焦点等纯前端行为按真实界面检查。</p></details></section><p class="tool-judgment"><b>工具链判断：</b>-</p><section class="failure-turn"><h4>执行未进入有效问答步骤</h4><p><b>问题：</b>纯文本选择101条边界</p><div class="answer-box">未取得回答</div></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td colspan="6">内部 Trace 未采集，暂无 Run、Skill 与模型摘要。</td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td colspan="7">内部 Trace 未采集，无法判断是否调用工具。 工具执行耗时未采集。</td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="ui-execution-evidence" open><summary>UI验证分支与截图</summary><p>选择数量、超限拦截和引用条数均符合限制。</p><ol><li><p><b>通过：</b>当次真实UI操作</p><div class="ui-screenshot-links"><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-4b345f587b392c19f3e5c930/ui-evidence/AA-UI-FW-MAC-051-675b3522a522.png" data-screenshot-preview aria-haspopup="dialog">查看截图 · 当次真实客户端截图</a></div></li></ol><details><summary>逐次工具调用与核验耗时</summary><table><thead><tr><th>调用</th><th>耗时</th></tr></thead><tbody><tr><td>Playwright专用Mac客户端真实交互</td><td>未采集</td></tr></tbody></table></details></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><p>独立接口响应、检查项与恢复回读已归档，接口过程与耗时见下表。</p><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;record_path&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/highlight_full_20261211/ui/results.json&quot;,
+  &quot;client_test_conditions&quot;: null,
+  &quot;permission_state&quot;: null,
+  &quot;permission_control_evidence&quot;: null,
+  &quot;code_snapshot_reference&quot;: null,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;选择计数符合上限&quot;,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;name&quot;: &quot;全部有效选择带入引用&quot;,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;name&quot;: &quot;未带入被拦截或已取消项&quot;,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;name&quot;: &quot;超限时提示原因&quot;,
+      &quot;passed&quot;: true
+    }
+  ],
+  &quot;quote_data&quot;: [
+    {
+      &quot;text&quot;: &quot;材料编号HL-4E873AB3FE-001，约定2026年12月18日交付；法务核验合同，采购确认验收；数量1。\n·100条&quot;,
+      &quot;props&quot;: {
+        &quot;quote&quot;: {
+          &quot;sourceType&quot;: &quot;msg&quot;,
+          &quot;sourceMessageId&quot;: &quot;sg_2602828825&quot;,
+          &quot;text&quot;: &quot;材料编号HL-4E873AB3FE-001，约定2026年12月18日交付；法务核验合同，采购确认验收；数量1。&quot;,
+          &quot;quoteType&quot;: 1,
+          &quot;messages&quot;: [
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:1&quot;,
+              &quot;text&quot;: &quot;材料编号HL-4E873AB3FE-001，约定2026年12月18日交付；法务核验合同，采购确认验收；数量1。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;fcce6308-1d2a-4ef8-a556-583cd00ba630&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:4&quot;,
+              &quot;text&quot;: &quot;合同协调事项 002：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-002。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;c1576985-4653-4cbf-8a81-47ed0283b56f&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:5&quot;,
+              &quot;text&quot;: &quot;合同协调事项 003：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-003。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;a75bdf3e-4dee-4373-8749-d72852f5af32&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:6&quot;,
+              &quot;text&quot;: &quot;合同协调事项 004：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-004。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;0ddf830c-c180-425d-abd0-93972b0ff108&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:7&quot;,
+              &quot;text&quot;: &quot;合同协调事项 005：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-005。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;2c0c239f-81b7-4f6b-8ce0-3ffcbd46fdf7&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:8&quot;,
+              &quot;text&quot;: &quot;合同协调事项 006：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-006。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;4617e47c-a871-407f-8dfb-6de83c6e24e4&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:9&quot;,
+              &quot;text&quot;: &quot;合同协调事项 007：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-007。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;798c63b4-cfa2-482a-9d1c-d640274bb6dc&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:10&quot;,
+              &quot;text&quot;: &quot;合同协调事项 008：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-008。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;68c7407e-cc15-44b6-a49c-17df7fc21a62&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:11&quot;,
+              &quot;text&quot;: &quot;合同协调事项 009：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-009。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;4a448607-ea27-4a80-b5b5-568561d08adf&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:12&quot;,
+              &quot;text&quot;: &quot;合同协调事项 010：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-010。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;618d3fcc-0578-4dad-98c0-c2b7cbc079d4&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:13&quot;,
+              &quot;text&quot;: &quot;合同协调事项 011：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-011。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;d982276c-d4f0-43e3-93e6-918f4862fa00&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:14&quot;,
+              &quot;text&quot;: &quot;合同协调事项 012：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-012。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;82a4b69e-36ca-49d1-a951-80bab5ef8037&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:15&quot;,
+              &quot;text&quot;: &quot;合同协调事项 013：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-013。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;ba685a1f-121a-40b4-b396-92ab080d92ae&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:16&quot;,
+              &quot;text&quot;: &quot;合同协调事项 014：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-014。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;9e5bcc19-ed8e-4bcd-bda4-1017ebc53000&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:17&quot;,
+              &quot;text&quot;: &quot;合同协调事项 015：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-015。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;2a946902-90cf-4901-b12d-b4400af7101d&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:18&quot;,
+              &quot;text&quot;: &quot;合同协调事项 016：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-016。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;d5d4e192-41a3-49cc-9664-6220db6f728e&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:19&quot;,
+              &quot;text&quot;: &quot;合同协调事项 017：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-017。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;e1f500a3-0d4c-4e65-95e5-a1b78250887a&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:20&quot;,
+              &quot;text&quot;: &quot;合同协调事项 018：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-018。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;34db749f-dde6-4013-81ac-a7fa16ede846&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:21&quot;,
+              &quot;text&quot;: &quot;合同协调事项 019：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-019。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;9d4d7e1d-f914-4799-a12e-f131f806bc48&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:22&quot;,
+              &quot;text&quot;: &quot;合同协调事项 020：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-020。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;87de9dc6-fba2-4eab-924b-09f8d051c016&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:23&quot;,
+              &quot;text&quot;: &quot;合同协调事项 021：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-021。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;5ca94d68-5d5e-4a62-b143-991d1f9402a6&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:24&quot;,
+              &quot;text&quot;: &quot;合同协调事项 022：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-022。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;6a205581-8781-4c09-af09-b7f5b6557db5&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:25&quot;,
+              &quot;text&quot;: &quot;合同协调事项 023：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-023。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;1e4754f7-5fe0-4d7c-8805-420453ab7d84&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:26&quot;,
+              &quot;text&quot;: &quot;合同协调事项 024：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-024。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;55856215-63a4-41b6-8ab9-a6f28ced7568&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:27&quot;,
+              &quot;text&quot;: &quot;合同协调事项 025：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-025。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;02b178e6-c2b6-4212-8c6e-ce861306b5f6&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:28&quot;,
+              &quot;text&quot;: &quot;合同协调事项 026：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-026。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;1485432c-e898-4770-8c84-f639faea83df&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:29&quot;,
+              &quot;text&quot;: &quot;合同协调事项 027：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-027。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;bdb456af-2536-40ac-9f84-a3c808ceccc6&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:30&quot;,
+              &quot;text&quot;: &quot;合同协调事项 028：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-028。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;b2ce6230-b448-45e5-a775-6fc6fc2f9326&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:31&quot;,
+              &quot;text&quot;: &quot;合同协调事项 029：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-029。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;ca2aa2a4-10f1-480f-9940-4daa652d8357&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:32&quot;,
+              &quot;text&quot;: &quot;合同协调事项 030：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-030。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;b6d611e1-1fcc-49c1-9ac8-c4553353da9f&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:33&quot;,
+              &quot;text&quot;: &quot;合同协调事项 031：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-031。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;e67feea6-dcdb-4d3b-9e7b-af3ca8a38063&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:34&quot;,
+              &quot;text&quot;: &quot;合同协调事项 032：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-032。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;fffaf4ec-5346-470f-867a-86257d829251&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:35&quot;,
+              &quot;text&quot;: &quot;合同协调事项 033：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-033。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;fbf26be8-5792-498d-a984-89dc46b694a2&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:36&quot;,
+              &quot;text&quot;: &quot;合同协调事项 034：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-034。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;c24ef1bd-fb88-4756-867e-125218fdadb4&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:37&quot;,
+              &quot;text&quot;: &quot;合同协调事项 035：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-035。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;eecbc742-b4a6-433f-bb2d-b68feee4f0c1&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:38&quot;,
+              &quot;text&quot;: &quot;合同协调事项 036：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-036。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;a406289a-dc33-47db-ad77-7d693544548b&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:39&quot;,
+              &quot;text&quot;: &quot;合同协调事项 037：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-037。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;0e320cc8-b9ce-4d92-8cc5-ef5943272ad7&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:40&quot;,
+              &quot;text&quot;: &quot;合同协调事项 038：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-038。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;5838d7bc-9d47-473e-b0fa-48c901db7405&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:41&quot;,
+              &quot;text&quot;: &quot;合同协调事项 039：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-039。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;debdf7ac-ad13-4ade-9a6f-40846fdafe35&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:42&quot;,
+              &quot;text&quot;: &quot;合同协调事项 040：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-040。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;109e98f8-bc32-4d99-98a6-6411844beb25&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:43&quot;,
+              &quot;text&quot;: &quot;合同协调事项 041：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-041。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;020a35eb-0a88-4b14-9346-76b7233b8c19&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:44&quot;,
+              &quot;text&quot;: &quot;合同协调事项 042：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-042。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;3757db37-807b-431e-a248-bfd1646a82bc&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:45&quot;,
+              &quot;text&quot;: &quot;合同协调事项 043：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-043。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;4630dcf2-0b85-486c-90dc-7fc35014619a&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:46&quot;,
+              &quot;text&quot;: &quot;合同协调事项 044：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-044。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;e2baecd7-551b-4ef0-8763-b0619aef5178&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:47&quot;,
+              &quot;text&quot;: &quot;合同协调事项 045：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-045。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;118a4dd3-7152-4d3d-9687-a2324ca1abf6&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:48&quot;,
+              &quot;text&quot;: &quot;合同协调事项 046：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-046。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;e2583ce4-92e6-49b5-bf61-9000481299d1&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:49&quot;,
+              &quot;text&quot;: &quot;合同协调事项 047：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-047。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;3b3314e9-df36-4d26-881e-8827356fd023&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:50&quot;,
+              &quot;text&quot;: &quot;合同协调事项 048：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-048。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;59a66115-9757-42af-96c5-d38574dff554&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:51&quot;,
+              &quot;text&quot;: &quot;合同协调事项 049：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-049。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;34c12342-c3f8-4a4a-91e9-41aebb05160e&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:52&quot;,
+              &quot;text&quot;: &quot;合同协调事项 050：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-050。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;3af92693-1b26-45a5-9934-cc756557a79c&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:53&quot;,
+              &quot;text&quot;: &quot;合同协调事项 051：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-051。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;2bf6048e-2de4-4219-a607-bd0df54bb6b3&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:54&quot;,
+              &quot;text&quot;: &quot;合同协调事项 052：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-052。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;dfa34862-6fd7-4928-be94-eeece0e8fc0d&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:55&quot;,
+              &quot;text&quot;: &quot;合同协调事项 053：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-053。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;4d5f7eb3-2556-49cf-b88a-25860af21dcd&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:56&quot;,
+              &quot;text&quot;: &quot;合同协调事项 054：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-054。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;9dbd50be-0dba-4bc6-9339-bbc9dfc29849&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:57&quot;,
+              &quot;text&quot;: &quot;合同协调事项 055：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-055。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;ebd55b14-d4b6-4991-ab96-78162501679e&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:58&quot;,
+              &quot;text&quot;: &quot;合同协调事项 056：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-056。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;adcb4c01-9472-4208-a340-9af77d874529&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:59&quot;,
+              &quot;text&quot;: &quot;合同协调事项 057：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-057。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;62455961-13ed-4599-a036-71c1e166285c&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:60&quot;,
+              &quot;text&quot;: &quot;合同协调事项 058：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-058。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;b964c930-bf6f-40de-bb14-efb499ad341d&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:61&quot;,
+              &quot;text&quot;: &quot;合同协调事项 059：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-059。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;f7f0c1cb-88cd-42f5-8c08-aa056a3bf604&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:62&quot;,
+              &quot;text&quot;: &quot;合同协调事项 060：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-060。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;f93fdade-6015-43e7-8c44-cb3f70b8e4fe&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:63&quot;,
+              &quot;text&quot;: &quot;合同协调事项 061：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-061。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;604bdaa5-98b3-425b-8090-b0b3506e5220&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:64&quot;,
+              &quot;text&quot;: &quot;合同协调事项 062：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-062。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;2bd7da39-67ef-41ca-a8dc-f87e4f4346fc&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:65&quot;,
+              &quot;text&quot;: &quot;合同协调事项 063：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-063。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;1d0d6f5b-65fa-4582-99ed-77edaca13d58&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:66&quot;,
+              &quot;text&quot;: &quot;合同协调事项 064：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-064。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;f1604f46-af06-415d-a3cc-f160a282af8b&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:67&quot;,
+              &quot;text&quot;: &quot;合同协调事项 065：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-065。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;af522682-eb82-467d-9557-1369963d4612&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:68&quot;,
+              &quot;text&quot;: &quot;合同协调事项 066：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-066。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;29c74859-3ab4-4b02-b8d4-5880994a570a&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:69&quot;,
+              &quot;text&quot;: &quot;合同协调事项 067：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-067。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;bc014f0e-50c3-4e2a-9e09-da0bd1c2ef83&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:70&quot;,
+              &quot;text&quot;: &quot;合同协调事项 068：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-068。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;c48a213a-8f97-4a99-8d0e-ee18a317e7ed&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:71&quot;,
+              &quot;text&quot;: &quot;合同协调事项 069：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-069。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;52b5b139-7ea0-4541-a789-7ea5e249dfcc&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:72&quot;,
+              &quot;text&quot;: &quot;合同协调事项 070：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-070。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;3d9b340d-60fb-4654-aa84-c695b33c760a&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:73&quot;,
+              &quot;text&quot;: &quot;合同协调事项 071：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-071。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;7362f92f-4a02-42b6-a82b-4baf78ba26eb&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:74&quot;,
+              &quot;text&quot;: &quot;合同协调事项 072：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-072。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;09565c73-31a9-4549-85e9-90c1293477ac&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:75&quot;,
+              &quot;text&quot;: &quot;合同协调事项 073：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-073。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;c9b45a88-1be0-41a6-89c4-6acca0965a53&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:76&quot;,
+              &quot;text&quot;: &quot;合同协调事项 074：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-074。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;c667b045-6142-4624-87b6-cdf73ca4c8a1&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:77&quot;,
+              &quot;text&quot;: &quot;合同协调事项 075：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-075。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;eed9bc7a-c2c2-4b9c-898a-cbe1769f2d83&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:78&quot;,
+              &quot;text&quot;: &quot;合同协调事项 076：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-076。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;1f3578c1-2d01-4613-b37f-f4fe5adda317&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:79&quot;,
+              &quot;text&quot;: &quot;合同协调事项 077：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-077。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;bf6499c1-51f7-4405-9e49-57466922a1ef&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:80&quot;,
+              &quot;text&quot;: &quot;合同协调事项 078：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-078。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;ed174c33-3762-488c-a4b4-fba6e069d109&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:81&quot;,
+              &quot;text&quot;: &quot;合同协调事项 079：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-079。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;8eb9efc7-91eb-4b41-979d-86668fa5d96c&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:82&quot;,
+              &quot;text&quot;: &quot;合同协调事项 080：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-080。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;29abe036-6eba-4b1e-b98b-a634874a9a0e&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:83&quot;,
+              &quot;text&quot;: &quot;合同协调事项 081：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-081。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;8d18626f-70e0-4078-922a-d13bccd41ce8&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:84&quot;,
+              &quot;text&quot;: &quot;合同协调事项 082：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-082。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;7c95bd67-e218-48b4-b51d-0e4a42a2f202&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:85&quot;,
+              &quot;text&quot;: &quot;合同协调事项 083：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-083。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;1d8e1691-1a4c-4a1c-9c62-2b766625de9e&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:86&quot;,
+              &quot;text&quot;: &quot;合同协调事项 084：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-084。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;715f4edc-7b96-4b1f-8d83-30cdea5d6d93&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:87&quot;,
+              &quot;text&quot;: &quot;合同协调事项 085：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-085。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;79453809-5e71-4a65-a503-d477789f660f&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:88&quot;,
+              &quot;text&quot;: &quot;合同协调事项 086：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-086。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;4aa6b60c-4785-4454-bdc6-b9764d283444&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:89&quot;,
+              &quot;text&quot;: &quot;合同协调事项 087：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-087。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;65488ad9-d929-4ebd-ba53-3ab195fb582e&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:90&quot;,
+              &quot;text&quot;: &quot;合同协调事项 088：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-088。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;2b6ba42d-76c6-4617-a7bf-07c17700498c&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:91&quot;,
+              &quot;text&quot;: &quot;合同协调事项 089：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-089。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;26dd85eb-6649-4307-b231-ae0c08fcc303&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:92&quot;,
+              &quot;text&quot;: &quot;合同协调事项 090：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-090。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;f28b42af-31d5-42c8-af9d-9bf6d7016005&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:93&quot;,
+              &quot;text&quot;: &quot;合同协调事项 091：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-091。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;8479bb45-cf20-4f31-b826-a8413588e989&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:94&quot;,
+              &quot;text&quot;: &quot;合同协调事项 092：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-092。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;fb69fa4f-6314-4b02-98f4-e3b78563f71b&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:95&quot;,
+              &quot;text&quot;: &quot;合同协调事项 093：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-093。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;62fbb947-95a9-464a-b2bf-ae759ace92fb&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:96&quot;,
+              &quot;text&quot;: &quot;合同协调事项 094：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-094。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;31d87e52-857d-40ba-8ab8-4dc48d9e8eb4&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:97&quot;,
+              &quot;text&quot;: &quot;合同协调事项 095：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-095。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;972b9380-8462-4824-ba6f-66d7b12fdda9&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:98&quot;,
+              &quot;text&quot;: &quot;合同协调事项 096：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-096。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;d65e50ea-3b62-4a15-93d7-36d67633e9d0&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:99&quot;,
+              &quot;text&quot;: &quot;合同协调事项 097：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-097。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;f5d67347-bfdc-4064-941f-2dc34072928a&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:100&quot;,
+              &quot;text&quot;: &quot;合同协调事项 098：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-098。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;3a1636d3-9ca8-4ff2-91eb-060492a07064&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:101&quot;,
+              &quot;text&quot;: &quot;合同协调事项 099：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-099。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;830916ad-6d50-48a2-a6fa-d495482b7496&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            },
+            {
+              &quot;sourceMessageId&quot;: &quot;sg_2602828825:102&quot;,
+              &quot;text&quot;: &quot;合同协调事项 100：法务核验条款，采购确认2026年12月18日交付，材料编号UI-HL-4E873AB3FE-100。&quot;,
+              &quot;senderName&quot;: &quot;CFO&quot;,
+              &quot;imRef&quot;: {
+                &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;af1c66ed-bd78-43fc-931a-28acc10d993e&quot;,
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;editTime&quot;: 0
+              }
+            }
+          ],
+          &quot;contextKey&quot;: &quot;group:sg_2602828825&quot;
+        }
+      },
+      &quot;source&quot;: &quot;same_native_renderer_readonly_store&quot;
+    }
+  ],
+  &quot;streams&quot;: [],
+  &quot;source_mutation&quot;: null,
+  &quot;same_evidence_corrections&quot;: null,
+  &quot;restored_result_index&quot;: null,
+  &quot;definition_correction&quot;: null,
+  &quot;client_version&quot;: &quot;1.1.115&quot;,
+  &quot;asar_sha256&quot;: &quot;7a3e2f5a6684ad4c63167397ac559225b1bbcded1cfd8edc28b1cecb3ddd838e&quot;,
+  &quot;source_registry&quot;: &quot;test_data/ai_assiatant/requirements/sources/highlight-ask-ai.json&quot;,
+  &quot;recorded_input_evidence&quot;: {
+    &quot;event_count&quot;: 4160,
+    &quot;source_record&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/highlight_full_20261211/ui/results.json&quot;,
+    &quot;note&quot;: &quot;录屏已显示当次真实点击，完整坐标时间日志保留在原始执行记录。&quot;
+  }
+}</pre></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-11/1800-1900/review-4b345f587b392c19f3e5c930/?view=cases#failure-test-AA-UI-FW-MAC-051" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>同环境评测账号A有AI权限；B为消息作者，C为接收人；仅使用本轮隔离群与夹具。核对客户端版本、租户、成员及数据已同步。 涉及发送问题时，每例新建并核验空AI会话和当前实体绑定；同例追问保留在该新会话。</p><p><b>步骤：</b>在同一会话按消息ID选择101条纯文本，检查第101次操作及问AI行为。</p><p><b>预期结果：</b>第101条不能使有效选择超过100，Toast“最多选择100条消息”；保留前100条有效选择。</p></details></body></html>

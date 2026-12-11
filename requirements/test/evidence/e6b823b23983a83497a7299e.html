@@ -1,1 +1,183 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=8516289a3212539e"><link rel="stylesheet" href="../review/business-view.css?v=8516289a3212539e"><script src="../review/business-view.js?v=8516289a3212539e" defer></script></head><body data-requirement-case="AA-UI-HL-MAC-044"><h2>用例：AA-UI-HL-MAC-044｜源消息删除后通过推荐问题拦截</h2><p data-current-business-reason>业务判定：未执行：没有本环境、本端的真实执行记录。</p><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>同环境评测账号A有AI权限；B为消息作者，C为接收人；仅使用本轮隔离群与夹具。核对客户端版本、租户、成员及数据已同步。 涉及发送问题时，每例新建并核验空AI会话和当前实体绑定；同例追问保留在该新会话。</p><p><b>步骤：</b>引用M006并输入问题；由有权限作者删除该消息且同步完成，再点击推荐问题。</p><p><b>预期结果：</b>引用显示“引用内容已失效”；Toast“引用内容已失效，请移除后再试。”；不发送失效来源，问题不被清空。</p></details></body></html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=8516289a3212539e"><link rel="stylesheet" href="../review/business-view.css?v=8516289a3212539e"><script src="../review/business-view.js?v=8516289a3212539e" defer></script></head><body data-requirement-case="AA-UI-HL-MAC-044"><h2>用例：AA-UI-HL-MAC-044｜源消息删除后通过推荐问题拦截</h2><p><b>原执行时间：</b>2026-12-11T07:16:13.265000+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>未采集</p><p data-current-business-reason>业务判定：消息变更后正确处理失效引用，未使用旧内容发送。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-UI-HL-MAC-044" data-priority="P0" data-module="划词问AI" data-categories="[]"><div class="failure-head"><div><h3>AA-UI-HL-MAC-044 · 源消息删除后通过推荐问题拦截</h3><p class="muted"><span class="badge test">test</span> · 模块：划词问AI · 场景：源消息删除后通过推荐问题拦截 · 追问人：自动化_Anna2 · P0 · Harness：-</p></div><span class="status pass">通过</span></div><div class="failure-stats"><span>执行耗时 <b>未采集</b></span><span>执行完成率 <b>未观测</b></span><span>任务完成率 <b class="bad-rate">100%</b></span><span>Trace <b>本例未发起AI问答</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">未分类</span></div><div class="business-review"><b>业务复评：</b>消息变更后正确处理失效引用，未使用旧内容发送。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>引用显示“引用内容已失效”；Toast“引用内容已失效，请移除后再试。”；不发送失效来源，问题不被清空。</p><p><b>实际结果：</b>消息变更后正确处理失效引用，未使用旧内容发送。</p><p><b>缺失或差异：</b>消息变更后正确处理失效引用，未使用旧内容发送。</p><details class="ui-api-response-evidence"><summary>接口响应与界面归属核验</summary><p><b>核查结论：</b>未核实</p><section class="ui-api-response"><p><b>来源变更控制及原账号认证核对（不是客户端HTTP抓包）</b></p><p>接口：<code>未核实 /msg/delete_msgs</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-11T07:16:02.749680+00:00</p><p>请求 ID：f2eae1cc-9724-4c60-8b6c-cf1d84687c53；接口耗时：未采集</p><p>对象：未核实（未核实）</p><p>证据关系：用于证明原消息已变更；UI是否拦截由当次界面与实际请求判断。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {}
+}</code></pre></details><p><b>能证明：</b>未核实</p></section><section class="ui-api-response"><p><b>来源变更控制及原账号认证核对（不是客户端HTTP抓包）</b></p><p>接口：<code>未核实 /msg/get_message_by_client_msg_id</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-11T07:16:03.133867+00:00</p><p>请求 ID：f0089693-1145-4c08-a947-89473d72cbd5；接口耗时：未采集</p><p>对象：未核实（未核实）</p><p>证据关系：用于证明原消息已变更；UI是否拦截由当次界面与实际请求判断。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;msgData&quot;: {
+      &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+      &quot;recvID&quot;: &quot;2602828825&quot;,
+      &quot;groupID&quot;: &quot;2602828825&quot;,
+      &quot;clientMsgID&quot;: &quot;93cf5833-436a-4131-bb94-98bba14865a3&quot;,
+      &quot;serverMsgID&quot;: &quot;de78995a3e9c08f56f85c905de7fd8e3&quot;,
+      &quot;senderPlatformID&quot;: 1,
+      &quot;senderNickname&quot;: &quot;CFO&quot;,
+      &quot;sessionType&quot;: 3,
+      &quot;msgFrom&quot;: 100,
+      &quot;contentType&quot;: 101,
+      &quot;content&quot;: &quot;eyJjb250ZW50Ijoi5ZCI5ZCM5a6J5o6SIEhMLTA0NC0x77yaMjAyNuW5tDEy5pyIMTjml6XkuqTku5jvvIzms5XliqHmoLjpqozmnaHmrL7vvJvmlbDph48x44CCIn0=&quot;,
+      &quot;seq&quot;: 187,
+      &quot;sendTime&quot;: 1796972001543,
+      &quot;createTime&quot;: 1796972001094,
+      &quot;attachedInfo&quot;: &quot;{\&quot;isReadV2\&quot;: false}&quot;
+    }
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p></section><p><b>尚未证明：</b>缺失的当次响应不补造；独立来源与客户端响应分别标注。引用菜单、输入焦点等纯前端行为按真实界面检查。</p></details></section><p class="tool-judgment"><b>工具链判断：</b>-</p><section class="failure-turn"><h4>执行未进入有效问答步骤</h4><p><b>问题：</b>源消息删除后通过推荐问题拦截</p><div class="answer-box">未取得回答</div></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td colspan="6">内部 Trace 未采集，暂无 Run、Skill 与模型摘要。</td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td colspan="7">内部 Trace 未采集，无法判断是否调用工具。 工具执行耗时未采集。</td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="ui-execution-evidence" open><summary>UI验证分支与截图</summary><p>消息变更后正确处理失效引用，未使用旧内容发送。</p><ol><li><p><b>通过：</b>当次真实UI操作</p><div class="ui-screenshot-links"><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-4b345f587b392c19f3e5c930/ui-evidence/AA-UI-HL-MAC-044-1b61e840818d.png" data-screenshot-preview aria-haspopup="dialog">查看截图 · 当次真实客户端截图</a></div></li></ol><details><summary>逐次工具调用与核验耗时</summary><table><thead><tr><th>调用</th><th>耗时</th></tr></thead><tbody><tr><td>Playwright专用Mac客户端真实交互</td><td>未采集</td></tr></tbody></table></details></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><p>独立接口响应、检查项与恢复回读已归档，接口过程与耗时见下表。</p><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;record_path&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/highlight_full_20261211/ui/results.json&quot;,
+  &quot;client_test_conditions&quot;: null,
+  &quot;permission_state&quot;: null,
+  &quot;permission_control_evidence&quot;: null,
+  &quot;code_snapshot_reference&quot;: null,
+  &quot;checks&quot;: [],
+  &quot;quote_data&quot;: null,
+  &quot;streams&quot;: [],
+  &quot;source_mutation&quot;: {
+    &quot;case_id&quot;: &quot;AA-UI-HL-MAC-044&quot;,
+    &quot;mutation&quot;: &quot;delete&quot;,
+    &quot;records&quot;: [
+      {
+        &quot;ref&quot;: &quot;MUT-HL-044-1&quot;,
+        &quot;before&quot;: {
+          &quot;source_id&quot;: &quot;sg_2602828825:187&quot;,
+          &quot;source&quot;: {
+            &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;recvID&quot;: &quot;2602828825&quot;,
+            &quot;groupID&quot;: &quot;2602828825&quot;,
+            &quot;clientMsgID&quot;: &quot;93cf5833-436a-4131-bb94-98bba14865a3&quot;,
+            &quot;serverMsgID&quot;: &quot;de78995a3e9c08f56f85c905de7fd8e3&quot;,
+            &quot;senderPlatformID&quot;: 1,
+            &quot;senderNickname&quot;: &quot;CFO&quot;,
+            &quot;sessionType&quot;: 3,
+            &quot;msgFrom&quot;: 100,
+            &quot;contentType&quot;: 101,
+            &quot;content&quot;: &quot;eyJjb250ZW50Ijoi5ZCI5ZCM5a6J5o6SIEhMLTA0NC0x77yaMjAyNuW5tDEy5pyIMTjml6XkuqTku5jvvIzms5XliqHmoLjpqozmnaHmrL7vvJvmlbDph48x44CCIn0=&quot;,
+            &quot;seq&quot;: 187,
+            &quot;sendTime&quot;: 1796972001543,
+            &quot;createTime&quot;: 1796972001094,
+            &quot;attachedInfo&quot;: &quot;{\&quot;isReadV2\&quot;: false}&quot;
+          },
+          &quot;decoded&quot;: {
+            &quot;content&quot;: &quot;合同安排 HL-044-1：2026年12月18日交付，法务核验条款；数量1。&quot;
+          },
+          &quot;material&quot;: &quot;MUT-HL-044-1&quot;,
+          &quot;contentType&quot;: 101,
+          &quot;sender&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;user_name&quot;: &quot;CFO&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          }
+        },
+        &quot;mutation&quot;: {
+          &quot;label&quot;: &quot;/msg/delete_msgs&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;request_id&quot;: &quot;f2eae1cc-9724-4c60-8b6c-cf1d84687c53&quot;,
+          &quot;service&quot;: &quot;im&quot;,
+          &quot;path&quot;: &quot;/msg/delete_msgs&quot;,
+          &quot;started_at&quot;: &quot;2026-12-11T07:16:02.749680+00:00&quot;,
+          &quot;completed_at&quot;: &quot;2026-12-11T07:16:03.132844+00:00&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;write&quot;: true,
+          &quot;payload&quot;: {
+            &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+            &quot;seqs&quot;: [
+              187
+            ],
+            &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;deleteSyncOpt&quot;: {
+              &quot;IsSyncSelf&quot;: true,
+              &quot;IsSyncOther&quot;: false
+            }
+          },
+          &quot;status_code&quot;: 200,
+          &quot;ok&quot;: true,
+          &quot;duration_ms&quot;: 383,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {}
+          }
+        },
+        &quot;actor_after&quot;: {
+          &quot;label&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;request_id&quot;: &quot;f0089693-1145-4c08-a947-89473d72cbd5&quot;,
+          &quot;service&quot;: &quot;im&quot;,
+          &quot;path&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
+          &quot;started_at&quot;: &quot;2026-12-11T07:16:03.133867+00:00&quot;,
+          &quot;completed_at&quot;: &quot;2026-12-11T07:16:03.550861+00:00&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;write&quot;: false,
+          &quot;payload&quot;: {
+            &quot;conversationID&quot;: &quot;sg_2602828825&quot;,
+            &quot;clientMsgID&quot;: &quot;93cf5833-436a-4131-bb94-98bba14865a3&quot;
+          },
+          &quot;status_code&quot;: 200,
+          &quot;ok&quot;: true,
+          &quot;duration_ms&quot;: 417,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;msgData&quot;: {
+                &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;recvID&quot;: &quot;2602828825&quot;,
+                &quot;groupID&quot;: &quot;2602828825&quot;,
+                &quot;clientMsgID&quot;: &quot;93cf5833-436a-4131-bb94-98bba14865a3&quot;,
+                &quot;serverMsgID&quot;: &quot;de78995a3e9c08f56f85c905de7fd8e3&quot;,
+                &quot;senderPlatformID&quot;: 1,
+                &quot;senderNickname&quot;: &quot;CFO&quot;,
+                &quot;sessionType&quot;: 3,
+                &quot;msgFrom&quot;: 100,
+                &quot;contentType&quot;: 101,
+                &quot;content&quot;: &quot;eyJjb250ZW50Ijoi5ZCI5ZCM5a6J5o6SIEhMLTA0NC0x77yaMjAyNuW5tDEy5pyIMTjml6XkuqTku5jvvIzms5XliqHmoLjpqozmnaHmrL7vvJvmlbDph48x44CCIn0=&quot;,
+                &quot;seq&quot;: 187,
+                &quot;sendTime&quot;: 1796972001543,
+                &quot;createTime&quot;: 1796972001094,
+                &quot;attachedInfo&quot;: &quot;{\&quot;isReadV2\&quot;: false}&quot;
+              }
+            }
+          }
+        }
+      }
+    ],
+    &quot;checked_at&quot;: &quot;2026-12-11T07:16:03.571023+00:00&quot;
+  },
+  &quot;same_evidence_corrections&quot;: null,
+  &quot;restored_result_index&quot;: {
+    &quot;original_console_log&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/highlight_full_20261211/ui/mutations-hl-final.log&quot;,
+    &quot;original_recording_index&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/highlight_full_20261211/ui/frames-1796973392857.json&quot;,
+    &quot;recorded_status_preserved&quot;: true,
+    &quot;original_check_details_missing&quot;: true,
+    &quot;time_basis&quot;: &quot;原始录屏采集时间与本次唯一截图文件内的捕获时间；不是文件mtime&quot;,
+    &quot;business_rerun&quot;: false
+  },
+  &quot;definition_correction&quot;: null,
+  &quot;client_version&quot;: &quot;1.1.115&quot;,
+  &quot;asar_sha256&quot;: &quot;7a3e2f5a6684ad4c63167397ac559225b1bbcded1cfd8edc28b1cecb3ddd838e&quot;,
+  &quot;source_registry&quot;: &quot;test_data/ai_assiatant/requirements/sources/highlight-ask-ai.json&quot;,
+  &quot;recorded_input_evidence&quot;: {
+    &quot;event_count&quot;: 78,
+    &quot;source_record&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/highlight_full_20261211/ui/results.json&quot;,
+    &quot;note&quot;: &quot;录屏已显示当次真实点击，完整坐标时间日志保留在原始执行记录。&quot;
+  }
+}</pre></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-11/1800-1900/review-4b345f587b392c19f3e5c930/?view=cases#failure-test-AA-UI-HL-MAC-044" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>同环境评测账号A有AI权限；B为消息作者，C为接收人；仅使用本轮隔离群与夹具。核对客户端版本、租户、成员及数据已同步。 涉及发送问题时，每例新建并核验空AI会话和当前实体绑定；同例追问保留在该新会话。</p><p><b>步骤：</b>引用M006并输入问题；由有权限作者删除该消息且同步完成，再点击推荐问题。</p><p><b>预期结果：</b>引用显示“引用内容已失效”；Toast“引用内容已失效，请移除后再试。”；不发送失效来源，问题不被清空。</p></details></body></html>

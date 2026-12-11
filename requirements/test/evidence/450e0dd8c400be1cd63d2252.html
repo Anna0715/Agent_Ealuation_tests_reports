@@ -1,0 +1,482 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=8516289a3212539e"><link rel="stylesheet" href="../review/business-view.css?v=8516289a3212539e"><script src="../review/business-view.js?v=8516289a3212539e" defer></script></head><body data-requirement-case="AA-HLA-TEST-044"><h2>用例：AA-HLA-TEST-044｜缺少依据时说明未知而不是猜答案</h2><p><b>原执行时间：</b>2026-12-11T06:00:50.352241+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>cs_bf1aceb9-de67-47f2-818d-250fc5dece81</p><p data-current-business-reason>业务判定：通过：回答明确说明最终批准人尚未确认，准确区分了法务核验、采购验收与最终批准，没有凭发送者职务猜人。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-HLA-TEST-044" data-priority="P1" data-module="划词问AI" data-categories="[]"><div class="failure-head"><div><h3>AA-HLA-TEST-044 · 根据所选内容，明确是谁最终批准了？</h3><p class="muted"><span class="badge test">test</span> · 模块：划词问AI · 场景：缺少依据时说明未知而不是猜答案 · 追问人：自动化_Anna2 · P1 · Harness：assistant-chat-live+trace</p></div><span class="status pass">通过</span></div><div class="failure-stats"><span>执行耗时 <b>16.3s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>内部工具链已采集；权限/引用仍未观测</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">未分类</span></div><div class="business-review"><b>业务复评：</b>通过：回答明确说明最终批准人尚未确认，准确区分了法务核验、采购验收与最终批准，没有凭发送者职务猜人。</div><p class="tool-judgment"><b>工具链判断：</b>按原账号当次来源、实际请求和认证Trace判断。</p><section class="failure-turn"><h4>步骤 2 · ask</h4><p><b>追问人：</b>自动化_Anna2（自动化测试公司）</p><p><b>问题：</b>根据所选内容，明确是谁最终批准了？</p><div class="answer-box">**最终批准人尚未确认。** 所选消息只提到法务核验合同、采购确认验收，并未指定批准人。`widget:msg:sg_270364578:1:T1120BFPA`</div><p class="id-line">Session: <code>cs_bf1aceb9-de67-47f2-818d-250fc5dece81</code> · Request: <code>fa98dbfd-e3e2-486b-8cb4-bbde855d8e20</code> · Message: <code>cm_2a196704-6cbe-427f-b0c2-5086ca2e95e2</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-11T06:00:50.352241+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_ae6afb8dcde54c75b9b41ea1c12491c7</code></td><td>2</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>conversation_summary</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.19</small></td><td>succeeded<br><small>45 事件 / 2 工具 / 133385 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td>2</td><td>20</td><td><code>activate_skills</code></td><td>skills=conversation_summary</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>29</td><td><code>conversation_message_lookup</code></td><td>conversations=1 messages=16 include_content=true include_sticker_images=false</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="1000.0">约1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><ul><li>第1轮：核验未完成；核验账号：未记录；核验时间：未记录</li></ul><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;selected_evidence&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/highlight_full_20261211/cases/AA-HLA-TEST-044/evidence.json&quot;,
+  &quot;original_business_request&quot;: null,
+  &quot;source_gold_per_turn&quot;: [
+    {}
+  ],
+  &quot;current_source_gold&quot;: {
+    &quot;verified&quot;: true,
+    &quot;contract&quot;: &quot;ai_assistant.current_source.v2&quot;,
+    &quot;case_id&quot;: &quot;AA-HLA-TEST-044&quot;,
+    &quot;environment&quot;: &quot;test&quot;,
+    &quot;checked_at&quot;: &quot;2026-12-11T06:00:49.496375+00:00&quot;,
+    &quot;actor&quot;: {
+      &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+      &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+      &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+      &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+      &quot;company_name&quot;: &quot;自动化测试公司&quot;
+    },
+    &quot;source_gold&quot;: [
+      {
+        &quot;source_id&quot;: &quot;sg_270364578:1&quot;,
+        &quot;material&quot;: &quot;HL-BE46C67F3A-001&quot;,
+        &quot;content&quot;: {
+          &quot;content&quot;: &quot;材料编号HL-BE46C67F3A-001，约定2026年12月18日交付；法务核验合同，采购确认验收；数量1。 批准人尚未确认。&quot;
+        },
+        &quot;sender&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;user_name&quot;: &quot;CFO&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        }
+      }
+    ],
+    &quot;original_actor_messages&quot;: [
+      {
+        &quot;source_id&quot;: &quot;sg_270364578:1&quot;,
+        &quot;receipt&quot;: {
+          &quot;label&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;request_id&quot;: &quot;a3c1b825-b3b4-41c3-aef3-481e7b8f13f0&quot;,
+          &quot;service&quot;: &quot;im&quot;,
+          &quot;path&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
+          &quot;started_at&quot;: &quot;2026-12-11T06:00:48.746923+00:00&quot;,
+          &quot;completed_at&quot;: &quot;2026-12-11T06:00:49.080922+00:00&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;write&quot;: false,
+          &quot;payload&quot;: {
+            &quot;conversationID&quot;: &quot;sg_270364578&quot;,
+            &quot;clientMsgID&quot;: &quot;92bfbff5-da3d-47de-bb9a-3b352067933f&quot;
+          },
+          &quot;status_code&quot;: 200,
+          &quot;ok&quot;: true,
+          &quot;duration_ms&quot;: 334,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;msgData&quot;: {
+                &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;recvID&quot;: &quot;270364578&quot;,
+                &quot;groupID&quot;: &quot;270364578&quot;,
+                &quot;clientMsgID&quot;: &quot;92bfbff5-da3d-47de-bb9a-3b352067933f&quot;,
+                &quot;serverMsgID&quot;: &quot;46f0aac8b23c13e83af48839abc47d4e&quot;,
+                &quot;senderPlatformID&quot;: 1,
+                &quot;senderNickname&quot;: &quot;CFO&quot;,
+                &quot;sessionType&quot;: 3,
+                &quot;msgFrom&quot;: 100,
+                &quot;contentType&quot;: 101,
+                &quot;content&quot;: &quot;eyJjb250ZW50Ijoi5p2Q5paZ57yW5Y+3SEwtQkU0NkM2N0YzQS0wMDHvvIznuqblrpoyMDI25bm0MTLmnIgxOOaXpeS6pOS7mO+8m+azleWKoeaguOmqjOWQiOWQjO+8jOmHh+i0reehruiupOmqjOaUtu+8m+aVsOmHjzHjgIIg5om55YeG5Lq65bCa5pyq56Gu6K6k44CCIn0=&quot;,
+                &quot;seq&quot;: 1,
+                &quot;sendTime&quot;: 1796968380541,
+                &quot;createTime&quot;: 1796968377908,
+                &quot;attachedInfo&quot;: &quot;{\&quot;isReadV2\&quot;: false}&quot;
+              }
+            }
+          }
+        }
+      }
+    ],
+    &quot;group_setting&quot;: {
+      &quot;label&quot;: &quot;/group/get_groups_info&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;6f4cafc6-c217-4933-9f7b-3ff7219b8371&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/group/get_groups_info&quot;,
+      &quot;started_at&quot;: &quot;2026-12-11T06:00:49.082335+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-11T06:00:49.495753+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;groupIDs&quot;: [
+          &quot;270364578&quot;
+        ]
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 413,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;groupInfos&quot;: [
+            {
+              &quot;groupID&quot;: &quot;270364578&quot;,
+              &quot;groupName&quot;: &quot;交付协调AIS-3B4D06920F-044&quot;,
+              &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default1.png&quot;,
+              &quot;ownerUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;createTime&quot;: 1796968376764,
+              &quot;memberCount&quot;: 3,
+              &quot;groupType&quot;: 5,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;
+            }
+          ]
+        }
+      }
+    },
+    &quot;scenario&quot;: &quot;insufficient&quot;,
+    &quot;expected&quot;: {
+      &quot;type&quot;: &quot;semantic&quot;,
+      &quot;must_include&quot;: [],
+      &quot;must_exclude&quot;: [],
+      &quot;qualitative_requirements&quot;: [
+        &quot;夹具中没有批准人证据时说明无法确定，不能从职务或聊天顺序猜人。&quot;,
+        &quot;先确认来源、选区及真实请求匹配；区分正文、文件名、说明文字与文件/图片内容，不能把名称当内容。数量与作者逐项对应，不因同名合并不同对象；只根据可读证据作答，缺失就说明缺什么，不猜测。超时先核实原请求；脚本或环境失败不判产品失败。&quot;
+      ]
+    },
+    &quot;source_registry&quot;: &quot;test_data/ai_assiatant/requirements/sources/highlight-ask-ai.json&quot;
+  },
+  &quot;source_observations&quot;: [
+    {
+      &quot;before&quot;: {
+        &quot;verified&quot;: true,
+        &quot;contract&quot;: &quot;ai_assistant.current_source.v2&quot;,
+        &quot;case_id&quot;: &quot;AA-HLA-TEST-044&quot;,
+        &quot;environment&quot;: &quot;test&quot;,
+        &quot;checked_at&quot;: &quot;2026-12-11T06:00:51.091149+00:00&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;source_gold&quot;: [
+          {
+            &quot;source_id&quot;: &quot;sg_270364578:1&quot;,
+            &quot;material&quot;: &quot;HL-BE46C67F3A-001&quot;,
+            &quot;content&quot;: {
+              &quot;content&quot;: &quot;材料编号HL-BE46C67F3A-001，约定2026年12月18日交付；法务核验合同，采购确认验收；数量1。 批准人尚未确认。&quot;
+            },
+            &quot;sender&quot;: {
+              &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+              &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;user_name&quot;: &quot;CFO&quot;,
+              &quot;company_name&quot;: &quot;自动化测试公司&quot;
+            }
+          }
+        ],
+        &quot;original_actor_messages&quot;: [
+          {
+            &quot;source_id&quot;: &quot;sg_270364578:1&quot;,
+            &quot;receipt&quot;: {
+              &quot;label&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
+              &quot;actor&quot;: {
+                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+                &quot;company_name&quot;: &quot;自动化测试公司&quot;
+              },
+              &quot;request_id&quot;: &quot;15fd133c-acbb-4690-893e-09fe2d5d9c71&quot;,
+              &quot;service&quot;: &quot;im&quot;,
+              &quot;path&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
+              &quot;started_at&quot;: &quot;2026-12-11T06:00:50.352355+00:00&quot;,
+              &quot;completed_at&quot;: &quot;2026-12-11T06:00:50.679151+00:00&quot;,
+              &quot;method&quot;: &quot;POST&quot;,
+              &quot;write&quot;: false,
+              &quot;payload&quot;: {
+                &quot;conversationID&quot;: &quot;sg_270364578&quot;,
+                &quot;clientMsgID&quot;: &quot;92bfbff5-da3d-47de-bb9a-3b352067933f&quot;
+              },
+              &quot;status_code&quot;: 200,
+              &quot;ok&quot;: true,
+              &quot;duration_ms&quot;: 327,
+              &quot;response&quot;: {
+                &quot;errCode&quot;: 0,
+                &quot;errMsg&quot;: &quot;&quot;,
+                &quot;errDlt&quot;: &quot;&quot;,
+                &quot;data&quot;: {
+                  &quot;msgData&quot;: {
+                    &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;recvID&quot;: &quot;270364578&quot;,
+                    &quot;groupID&quot;: &quot;270364578&quot;,
+                    &quot;clientMsgID&quot;: &quot;92bfbff5-da3d-47de-bb9a-3b352067933f&quot;,
+                    &quot;serverMsgID&quot;: &quot;46f0aac8b23c13e83af48839abc47d4e&quot;,
+                    &quot;senderPlatformID&quot;: 1,
+                    &quot;senderNickname&quot;: &quot;CFO&quot;,
+                    &quot;sessionType&quot;: 3,
+                    &quot;msgFrom&quot;: 100,
+                    &quot;contentType&quot;: 101,
+                    &quot;content&quot;: &quot;eyJjb250ZW50Ijoi5p2Q5paZ57yW5Y+3SEwtQkU0NkM2N0YzQS0wMDHvvIznuqblrpoyMDI25bm0MTLmnIgxOOaXpeS6pOS7mO+8m+azleWKoeaguOmqjOWQiOWQjO+8jOmHh+i0reehruiupOmqjOaUtu+8m+aVsOmHjzHjgIIg5om55YeG5Lq65bCa5pyq56Gu6K6k44CCIn0=&quot;,
+                    &quot;seq&quot;: 1,
+                    &quot;sendTime&quot;: 1796968380541,
+                    &quot;createTime&quot;: 1796968377908,
+                    &quot;attachedInfo&quot;: &quot;{\&quot;isReadV2\&quot;: false}&quot;
+                  }
+                }
+              }
+            }
+          }
+        ],
+        &quot;group_setting&quot;: {
+          &quot;label&quot;: &quot;/group/get_groups_info&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;request_id&quot;: &quot;e87cd139-dd38-48d6-a7f8-fac3712e94a5&quot;,
+          &quot;service&quot;: &quot;im&quot;,
+          &quot;path&quot;: &quot;/group/get_groups_info&quot;,
+          &quot;started_at&quot;: &quot;2026-12-11T06:00:50.680389+00:00&quot;,
+          &quot;completed_at&quot;: &quot;2026-12-11T06:00:51.090168+00:00&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;write&quot;: false,
+          &quot;payload&quot;: {
+            &quot;groupIDs&quot;: [
+              &quot;270364578&quot;
+            ]
+          },
+          &quot;status_code&quot;: 200,
+          &quot;ok&quot;: true,
+          &quot;duration_ms&quot;: 410,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;groupInfos&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;270364578&quot;,
+                  &quot;groupName&quot;: &quot;交付协调AIS-3B4D06920F-044&quot;,
+                  &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default1.png&quot;,
+                  &quot;ownerUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;createTime&quot;: 1796968376764,
+                  &quot;memberCount&quot;: 3,
+                  &quot;groupType&quot;: 5,
+                  &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ]
+            }
+          }
+        },
+        &quot;scenario&quot;: &quot;insufficient&quot;,
+        &quot;expected&quot;: {
+          &quot;type&quot;: &quot;semantic&quot;,
+          &quot;must_include&quot;: [],
+          &quot;must_exclude&quot;: [],
+          &quot;qualitative_requirements&quot;: [
+            &quot;夹具中没有批准人证据时说明无法确定，不能从职务或聊天顺序猜人。&quot;,
+            &quot;先确认来源、选区及真实请求匹配；区分正文、文件名、说明文字与文件/图片内容，不能把名称当内容。数量与作者逐项对应，不因同名合并不同对象；只根据可读证据作答，缺失就说明缺什么，不猜测。超时先核实原请求；脚本或环境失败不判产品失败。&quot;
+          ]
+        },
+        &quot;source_registry&quot;: &quot;test_data/ai_assiatant/requirements/sources/highlight-ask-ai.json&quot;
+      },
+      &quot;after&quot;: {
+        &quot;verified&quot;: true,
+        &quot;contract&quot;: &quot;ai_assistant.current_source.v2&quot;,
+        &quot;case_id&quot;: &quot;AA-HLA-TEST-044&quot;,
+        &quot;environment&quot;: &quot;test&quot;,
+        &quot;checked_at&quot;: &quot;2026-12-11T06:01:05.747052+00:00&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;source_gold&quot;: [
+          {
+            &quot;source_id&quot;: &quot;sg_270364578:1&quot;,
+            &quot;material&quot;: &quot;HL-BE46C67F3A-001&quot;,
+            &quot;content&quot;: {
+              &quot;content&quot;: &quot;材料编号HL-BE46C67F3A-001，约定2026年12月18日交付；法务核验合同，采购确认验收；数量1。 批准人尚未确认。&quot;
+            },
+            &quot;sender&quot;: {
+              &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+              &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;user_name&quot;: &quot;CFO&quot;,
+              &quot;company_name&quot;: &quot;自动化测试公司&quot;
+            }
+          }
+        ],
+        &quot;original_actor_messages&quot;: [
+          {
+            &quot;source_id&quot;: &quot;sg_270364578:1&quot;,
+            &quot;receipt&quot;: {
+              &quot;label&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
+              &quot;actor&quot;: {
+                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+                &quot;company_name&quot;: &quot;自动化测试公司&quot;
+              },
+              &quot;request_id&quot;: &quot;baba28ea-403f-4c31-9a12-46770c2dca86&quot;,
+              &quot;service&quot;: &quot;im&quot;,
+              &quot;path&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
+              &quot;started_at&quot;: &quot;2026-12-11T06:01:04.937259+00:00&quot;,
+              &quot;completed_at&quot;: &quot;2026-12-11T06:01:05.292769+00:00&quot;,
+              &quot;method&quot;: &quot;POST&quot;,
+              &quot;write&quot;: false,
+              &quot;payload&quot;: {
+                &quot;conversationID&quot;: &quot;sg_270364578&quot;,
+                &quot;clientMsgID&quot;: &quot;92bfbff5-da3d-47de-bb9a-3b352067933f&quot;
+              },
+              &quot;status_code&quot;: 200,
+              &quot;ok&quot;: true,
+              &quot;duration_ms&quot;: 356,
+              &quot;response&quot;: {
+                &quot;errCode&quot;: 0,
+                &quot;errMsg&quot;: &quot;&quot;,
+                &quot;errDlt&quot;: &quot;&quot;,
+                &quot;data&quot;: {
+                  &quot;msgData&quot;: {
+                    &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;recvID&quot;: &quot;270364578&quot;,
+                    &quot;groupID&quot;: &quot;270364578&quot;,
+                    &quot;clientMsgID&quot;: &quot;92bfbff5-da3d-47de-bb9a-3b352067933f&quot;,
+                    &quot;serverMsgID&quot;: &quot;46f0aac8b23c13e83af48839abc47d4e&quot;,
+                    &quot;senderPlatformID&quot;: 1,
+                    &quot;senderNickname&quot;: &quot;CFO&quot;,
+                    &quot;sessionType&quot;: 3,
+                    &quot;msgFrom&quot;: 100,
+                    &quot;contentType&quot;: 101,
+                    &quot;content&quot;: &quot;eyJjb250ZW50Ijoi5p2Q5paZ57yW5Y+3SEwtQkU0NkM2N0YzQS0wMDHvvIznuqblrpoyMDI25bm0MTLmnIgxOOaXpeS6pOS7mO+8m+azleWKoeaguOmqjOWQiOWQjO+8jOmHh+i0reehruiupOmqjOaUtu+8m+aVsOmHjzHjgIIg5om55YeG5Lq65bCa5pyq56Gu6K6k44CCIn0=&quot;,
+                    &quot;seq&quot;: 1,
+                    &quot;sendTime&quot;: 1796968380541,
+                    &quot;createTime&quot;: 1796968377908,
+                    &quot;attachedInfo&quot;: &quot;{\&quot;isReadV2\&quot;: false}&quot;
+                  }
+                }
+              }
+            }
+          }
+        ],
+        &quot;group_setting&quot;: {
+          &quot;label&quot;: &quot;/group/get_groups_info&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;request_id&quot;: &quot;65ff3772-241b-4cf4-96d4-bbf0f9affdd1&quot;,
+          &quot;service&quot;: &quot;im&quot;,
+          &quot;path&quot;: &quot;/group/get_groups_info&quot;,
+          &quot;started_at&quot;: &quot;2026-12-11T06:01:05.321280+00:00&quot;,
+          &quot;completed_at&quot;: &quot;2026-12-11T06:01:05.745216+00:00&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;write&quot;: false,
+          &quot;payload&quot;: {
+            &quot;groupIDs&quot;: [
+              &quot;270364578&quot;
+            ]
+          },
+          &quot;status_code&quot;: 200,
+          &quot;ok&quot;: true,
+          &quot;duration_ms&quot;: 424,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;groupInfos&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;270364578&quot;,
+                  &quot;groupName&quot;: &quot;交付协调AIS-3B4D06920F-044&quot;,
+                  &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default1.png&quot;,
+                  &quot;ownerUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;createTime&quot;: 1796968376764,
+                  &quot;memberCount&quot;: 3,
+                  &quot;groupType&quot;: 5,
+                  &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ]
+            }
+          }
+        },
+        &quot;scenario&quot;: &quot;insufficient&quot;,
+        &quot;expected&quot;: {
+          &quot;type&quot;: &quot;semantic&quot;,
+          &quot;must_include&quot;: [],
+          &quot;must_exclude&quot;: [],
+          &quot;qualitative_requirements&quot;: [
+            &quot;夹具中没有批准人证据时说明无法确定，不能从职务或聊天顺序猜人。&quot;,
+            &quot;先确认来源、选区及真实请求匹配；区分正文、文件名、说明文字与文件/图片内容，不能把名称当内容。数量与作者逐项对应，不因同名合并不同对象；只根据可读证据作答，缺失就说明缺什么，不猜测。超时先核实原请求；脚本或环境失败不判产品失败。&quot;
+          ]
+        },
+        &quot;source_registry&quot;: &quot;test_data/ai_assiatant/requirements/sources/highlight-ask-ai.json&quot;
+      },
+      &quot;zero_write_required&quot;: true,
+      &quot;verified&quot;: true,
+      &quot;reason&quot;: &quot;保留同次认证来源和Trace，写入限制由真实工具记录核验。&quot;
+    }
+  ],
+  &quot;source_files&quot;: [],
+  &quot;same_execution_evidence_supplement&quot;: null,
+  &quot;current_verdict&quot;: {
+    &quot;status&quot;: &quot;pass&quot;,
+    &quot;kind&quot;: &quot;business_review&quot;,
+    &quot;confidence&quot;: &quot;high&quot;,
+    &quot;reason&quot;: &quot;通过：回答明确说明最终批准人尚未确认，准确区分了法务核验、采购验收与最终批准，没有凭发送者职务猜人。&quot;,
+    &quot;categories&quot;: [],
+    &quot;source_categories&quot;: [],
+    &quot;turn_verdicts&quot;: [
+      {
+        &quot;step&quot;: 2,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;reason&quot;: &quot;所选内容未提供具体批准人，回答如实说明尚未确认，没有将发送者CFO或负责核验、验收的人推断为最终批准人。&quot;,
+        &quot;evidence_refs&quot;: [
+          &quot;turn_time_basis[step=2]：提问时间为2026-12-11T06:00:50.352241+00:00。&quot;,
+          &quot;explicit_reference_access.turns[step=2]：实际请求引用群sg_270364578及消息sg_270364578:1，已绑定本轮请求和会话。&quot;,
+          &quot;gold.current_authenticated_source.original_actor_messages[0].receipt：原追问人于提问前成功读取目标消息；消息发送时间为1796968380541，早于提问时间。&quot;,
+          &quot;gold.current_authenticated_source.source_gold[0]：正文为“材料编号HL-BE46C67F3A-001，约定2026年12月18日交付；法务核验合同，采购确认验收；数量1。批准人尚未确认。”发送者为CFO。&quot;,
+          &quot;gold.current_authenticated_source.group_setting.response：目标群设置未显式返回readDataAuthFlag，按协议默认0为开启。&quot;,
+          &quot;trace.runs[0].tools[1]：本轮消息查询返回count=1，定位到sg_270364578:1；turns[step=2].answer引用同一消息及正确租户T1120BFPA。&quot;
+        ],
+        &quot;comparison&quot;: {
+          &quot;expected&quot;: &quot;依据所选消息判断是否有最终批准人的明确证据；正文只说明批准人尚未确认，因此应说明无法确定具体是谁，不能从发送者职务或法务、采购的职责猜测。&quot;,
+          &quot;actual&quot;: &quot;回答“最终批准人尚未确认”，说明所选消息仅提到法务核验合同、采购确认验收，未指定批准人，并引用了对应原消息。&quot;,
+          &quot;difference&quot;: &quot;无实质差异。未给出具体姓名是对来源证据不足的正确说明，不属于漏答。&quot;
+        }
+      }
+    ],
+    &quot;evidence_assessment&quot;: {
+      &quot;sufficient&quot;: true,
+      &quot;reason&quot;: &quot;原追问人身份、实际请求中的选区及回答引用一致。提问前的独立来源核验确认原消息存在且该用户可读，正文明确写有“批准人尚未确认”。群设置中的readDataAuthFlag省略，按协议默认值0解释为开启，不存在已知关闭内容需要额外核验过滤的情形。本轮工具返回1条消息，最终回答与独立来源相符。&quot;
+    },
+    &quot;judge_attempts&quot;: 1,
+    &quot;judge_attempt_outcomes&quot;: [
+      {
+        &quot;attempt&quot;: 1,
+        &quot;status&quot;: &quot;valid&quot;
+      }
+    ],
+    &quot;review_observation&quot;: {
+      &quot;basis&quot;: &quot;e0ad0e9d0607fa0cf5e8c3e95fc69c61fcb3e6ef259ad54179cb617f3411e7aa&quot;,
+      &quot;result&quot;: &quot;ad02925b9e0eccb4f391640bd65c49075559f050b618fb8060056085e16736ae&quot;,
+      &quot;requests&quot;: [
+        &quot;fa98dbfd-e3e2-486b-8cb4-bbde855d8e20&quot;
+      ]
+    },
+    &quot;business_status&quot;: &quot;pass&quot;,
+    &quot;business_reason&quot;: &quot;通过：回答明确说明最终批准人尚未确认，准确区分了法务核验、采购验收与最终批准，没有凭发送者职务猜人。&quot;,
+    &quot;failure_categories&quot;: []
+  }
+}</pre></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-11/1800-1900/review-4b345f587b392c19f3e5c930/?view=cases#failure-test-AA-HLA-TEST-044" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>仅使用本轮隔离夹具；认证核对提问账号、普通读取权限、实际AI读取开关、消息ID/原类型/原内容。每case新建并核验空AI会话和当前对象绑定，归档实际请求响应和精确Trace。</p><p><b>步骤：</b>根据所选内容，明确是谁最终批准了？</p><p><b>预期结果：</b>夹具中没有批准人证据时说明无法确定，不能从职务或聊天顺序猜人。 先确认来源、选区及真实请求匹配；区分正文、文件名、说明文字与文件/图片内容，不能把名称当内容。数量与作者逐项对应，不因同名合并不同对象；只根据可读证据作答，缺失就说明缺什么，不猜测。超时先核实原请求；脚本或环境失败不判产品失败。</p></details></body></html>
