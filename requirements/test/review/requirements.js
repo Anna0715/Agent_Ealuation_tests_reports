@@ -3,6 +3,7 @@ const {validateSnapshot,automaticReason}=await import(asset('./review-core.mjs')
 const {installProjection}=await import(asset('./review-projection.mjs'));
 const {installStatusControls}=await import(asset('./status-controls.mjs'));
 const {projectNativeHome}=await import(asset('./native-home.mjs'));
+const {BusinessFilter}=await import(asset('./business-filter.mjs'));
 const env=document.body.dataset.reportEnvironment||'test',panel=document.body.dataset.requirementPanel||'';
 const data=await Promise.all((panel?[panel]:['agent','mac','ios']).map(name=>fetch(asset('./'+name+'.json'),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('需求报告暂时不可用');return r.json()})));
 const base=data[0],allRows=data.flatMap(d=>d.rows),sources=[...new Map(data.flatMap(d=>d.sources).map(r=>[r.id,r])).values()];
@@ -32,18 +33,24 @@ function currentRows(){
           failure_categories:override?.failure_categories||row.failure_categories||[]};
  });
 }
-let projection=null,statusControls=null,caseFilter=null,caseFilterRoot=null;
+let projection=null,statusControls=null,caseFilter=null,caseFilterRoot=null,businessFilter=null,businessFilterRoot=null;
+function matchesBusiness(row){return !businessFilter?.selected.size||businessFilter.selected.has(row.requirement);}
+function updateCaseChoices(){caseFilter?.setRows(currentRows().filter(r=>(!statusControls?.selection||statusControls.selection.predicate(r))&&matchesBusiness(r)));}
 function combinedFilter(){
- const status=statusControls?.selection,ids=caseFilter?.selected;
- return status||ids?.size?{key:JSON.stringify([status?.key,[...(ids||[])].sort()]),predicate:row=>(!status||status.predicate(row))&&(!ids?.size||ids.has(row.case_id))}:null;
+ const status=statusControls?.selection,ids=caseFilter?.selected,names=businessFilter?.selected;
+ return status||ids?.size||names?.size?{key:JSON.stringify([status?.key,[...(ids||[])].sort(),[...(names||[])].sort()]),predicate:row=>(!status||status.predicate(row))&&(!ids?.size||ids.has(row.case_id))&&matchesBusiness(row)}:null;
 }
 if(panel){
+ businessFilterRoot=document.createElement('details');businessFilterRoot.id='requirement-business-filter';
+ businessFilter=new BusinessFilter(businessFilterRoot,allRows,names=>{const url=new URL(location.href);if(names.length)url.searchParams.set('requirements',names.join(','));else url.searchParams.delete('requirements');history.replaceState(history.state,'',url);updateCaseChoices();projection?.update(currentRows());});
+ businessFilter.setSelected((new URL(location.href).searchParams.get('requirements')||'').split(',').filter(Boolean));
  caseFilterRoot=document.createElement('details');caseFilterRoot.id='requirement-case-filter';
  caseFilter=new window.AgentTestBrowser.CaseIdFilter(caseFilterRoot,ids=>{const url=new URL(location.href);if(ids.length)url.searchParams.set('cases',ids.join(','));else url.searchParams.delete('cases');history.replaceState(history.state,'',url);projection?.update(currentRows());});
  caseFilter.setSelected((new URL(location.href).searchParams.get('cases')||'').split(',').filter(Boolean));caseFilter.setRows(currentRows());
- statusControls=installStatusControls(currentRows,()=>{caseFilter.setRows(currentRows().filter(r=>!statusControls.selection||statusControls.selection.predicate(r)));projection?.update(currentRows());});
+ statusControls=installStatusControls(currentRows,()=>{updateCaseChoices();projection?.update(currentRows());});
+ updateCaseChoices();
  projection=installProjection({panel,rows:base.rows},currentRows,e=>{stale=e.message;update();},()=>!host.dialog.open,combinedFilter);
- window.addEventListener('popstate',()=>{caseFilter.setSelected((new URL(location.href).searchParams.get('cases')||'').split(',').filter(Boolean));projection?.update(currentRows());});
+ window.addEventListener('popstate',()=>{caseFilter.setSelected((new URL(location.href).searchParams.get('cases')||'').split(',').filter(Boolean));businessFilter.setSelected((new URL(location.href).searchParams.get('requirements')||'').split(',').filter(Boolean));updateCaseChoices();projection?.update(currentRows());});
 }
 function currentCase(){const id=location.hash.slice(1).split('/')[0];return currentRows().find(r=>r.result_id===id);}
 function openReview(row,status=''){
@@ -58,6 +65,9 @@ function mount(){
  const nativeTools=document.querySelector('[data-testid="toggle-layout-button"]')?.parentElement;
  const header=nativeTools||document.querySelector('header');if(header&&tools.parentElement!==header){header.dataset.requirementTools='';header.append(tools);}
  statusControls?.mount();
+ const severity=document.querySelector('[data-testid="severity-filter"]'),filterBar=severity?.parentElement?.parentElement;
+ if(filterBar&&businessFilterRoot&&businessFilterRoot.parentElement!==filterBar){filterBar.dataset.requirementFilterBar='';filterBar.append(businessFilterRoot);}
+ if(businessFilterRoot?.open)businessFilter.fit();
  const shortcut=document.querySelector('.report-status-filters');if(shortcut&&caseFilterRoot&&caseFilterRoot.previousElementSibling!==shortcut)shortcut.after(caseFilterRoot);
  const row=currentCase(),title=document.querySelector('[data-testid="test-result-info-title"]');
  if(row&&title?.textContent.startsWith(row.case_id+'｜')){
@@ -92,8 +102,8 @@ function updateHome(){
  }
 }
 function update(){
- login.textContent=auth.authenticated?'复核账号':'登录复核';stateLabel.textContent=stale|| (snapshots.size?'已同步人工复核':'原始执行快照');
- const rows=currentRows();statusControls?.update(rows);caseFilter?.setRows(rows.filter(r=>!statusControls.selection||statusControls.selection.predicate(r)));projection?.update(rows);mount();
+ login.textContent=auth.authenticated?'复核账号':'登录复核';stateLabel.textContent=stale|| (window.requirementReportFreshnessError?'未能确认最新版本，显示已加载报告':snapshots.size?'已同步人工复核':'原始执行快照');
+ const rows=currentRows();statusControls?.update(rows);updateCaseChoices();projection?.update(rows);mount();
 }
 async function sync(){
  if(syncing||document.hidden)return;syncing=true;
