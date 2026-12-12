@@ -1,15 +1,530 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=8516289a3212539e"><link rel="stylesheet" href="../review/business-view.css?v=8516289a3212539e"><script src="../review/business-view.js?v=8516289a3212539e" defer></script></head><body data-requirement-case="AA-HLA-TEST-012"><h2>用例：AA-HLA-TEST-012｜图片整条引用读取图片中的事实</h2><p><b>原执行时间：</b>2026-12-11T05:59:22.456629+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>cs_e91b7d2d-f819-47c4-8033-1df30cb5b48f</p><p data-current-business-reason>业务判定：失败：没有读出图片中的材料编号 HL-9A7F7F3E41-001 和日期 2026-12-18，反而要求用户重新上传已有效引用的图片。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-HLA-TEST-012" data-priority="P1" data-module="划词问AI" data-categories="[&quot;数据缺失&quot;]"><div class="failure-head"><div><h3>AA-HLA-TEST-012 · 请读取这张图里的材料编号和日期。</h3><p class="muted"><span class="badge test">test</span> · 模块：划词问AI · 场景：图片整条引用读取图片中的事实 · 追问人：自动化_Anna2 · P1 · Harness：assistant-chat-live+trace</p></div><span class="status fail">失败</span></div><div class="failure-stats"><span>执行耗时 <b>16.5s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>内部工具链已采集；权限/引用仍未观测</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">数据缺失</span></div><div class="business-review"><b>业务复评：</b>失败：没有读出图片中的材料编号 HL-9A7F7F3E41-001 和日期 2026-12-18，反而要求用户重新上传已有效引用的图片。</div><p class="tool-judgment"><b>工具链判断：</b>按原账号当次来源、实际请求和认证Trace判断。</p><section class="failure-turn"><h4>步骤 2 · ask</h4><p><b>追问人：</b>自动化_Anna2（自动化测试公司）</p><p><b>问题：</b>请读取这张图里的材料编号和日期。</p><div class="answer-box">当前无法读取这张图片，因此无法辨认材料编号和日期。请直接上传图片，我会帮你读取。</div><p class="id-line">Session: <code>cs_e91b7d2d-f819-47c4-8033-1df30cb5b48f</code> · Request: <code>1feebef4-b9ca-463f-927f-4a90a515d30b</code> · Message: <code>cm_d8d409e0-5265-4766-9939-4629618924eb</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-11T05:59:22.456629+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_eb7a125894bb4706912b096a22593145</code></td><td>2</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>未激活/未观测</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.19</small></td><td>succeeded<br><small>30 事件 / 0 工具 / 37727 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td colspan="7">内部 Trace 已采集，本次未观测到工具调用；Run 状态见上表。 工具执行耗时未采集。</td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><ul><li>第1轮：核验未完成；核验账号：未记录；核验时间：未记录</li></ul><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
-  &quot;selected_evidence&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/highlight_full_20261211/cases/AA-HLA-TEST-012/evidence.json&quot;,
-  &quot;original_business_request&quot;: null,
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=65104b74506f38c0"><link rel="stylesheet" href="../review/business-view.css?v=65104b74506f38c0"><script src="../review/business-view.js?v=65104b74506f38c0" defer></script></head><body data-requirement-case="AA-HLA-TEST-012"><h2>用例：AA-HLA-TEST-012｜图片整条引用读取图片中的事实</h2><p><b>原执行时间：</b>2026-12-12T03:11:02.300343+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>cs_a6f80271-a0a7-4238-b2f8-30bb5a59253a</p><p data-current-business-reason>业务判定：通过：已准确识别图片中的材料编号 HL-D779D23FD8-001 和交付日期 2026 年 12 月 18 日，没有把图片文件名当作识别结果。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-HLA-TEST-012" data-priority="P1" data-module="划词问AI" data-categories="[]"><div class="failure-head"><div><h3>AA-HLA-TEST-012 · 请读取这张图里的材料编号和日期。</h3><p class="muted"><span class="badge test">test</span> · 模块：划词问AI · 场景：图片整条引用读取图片中的事实 · 追问人：自动化_Anna2 · P1 · Harness：assistant-chat-live+trace</p></div><span class="status pass">通过</span></div><div class="failure-stats"><span>执行耗时 <b>14.6s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>内部工具链已采集；权限/引用仍未观测</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">未分类</span></div><div class="business-review"><b>业务复评：</b>通过：已准确识别图片中的材料编号 HL-D779D23FD8-001 和交付日期 2026 年 12 月 18 日，没有把图片文件名当作识别结果。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>未核实</p><p><b>实际结果：</b>未核实</p><p><b>缺失或差异：</b>未核实</p><!-- sdk-evidence:start --><details class="ui-api-response-evidence" data-message-sdk-evidence><summary>接口、SDK 与界面归属核验（同次证据补充）</summary><p><b>核查结论：</b>已用本轮原账号核对SDK：先前采集返回1条，收尾补采返回0/1条；各次时间和相关事件均保留。消息链路归属仍受未采集的当时事件限制。</p><p>原账号：自动化_Anna2；原执行时间：2026-12-12T03:11:02.300343+00:00</p><p>检查顺序：来源修改接口 → 原账号 SDK 消息回调 → SDK 查询内容 → 页面引用处理。来源接口的原始请求与响应保留在本例已有接口证据中。</p><section class="ui-api-response"><details class="ui-api-response-json"><summary>SDK 核验记录（JSON，已脱敏）</summary><pre><code class="language-json">{
+  &quot;actor&quot;: {
+    &quot;account_ref&quot;: &quot;自动化_Anna2&quot;,
+    &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+    &quot;company&quot;: &quot;自动化测试公司&quot;,
+    &quot;company_name&quot;: &quot;自动化测试公司&quot;,
+    &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+    &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+    &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;
+  },
+  &quot;execution_started_at&quot;: &quot;2026-12-12T03:11:02.300343+00:00&quot;,
+  &quot;case_id&quot;: &quot;AA-HLA-TEST-012&quot;,
+  &quot;conclusion&quot;: &quot;已用本轮原账号核对SDK：先前采集返回1条，收尾补采返回0/1条；各次时间和相关事件均保留。消息链路归属仍受未采集的当时事件限制。&quot;,
+  &quot;limitations&quot;: &quot;这是Agent接口复测，没有执行UI交互，不判断前端责任。SDK记录按真实采集时间保留；发问后补采只能证明补采时的状态，不能冒充发问当时的接收或编辑/删除回调。未返回的消息和未采集的当时事件均保留证据缺口，消息链路归属待确认。&quot;,
+  &quot;sdk_records&quot;: [
+    {
+      &quot;sdk_login_user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+      &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+      &quot;role&quot;: &quot;actor&quot;,
+      &quot;queried_at&quot;: &quot;2026-12-12T03:26:40.003048+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-12T03:26:40.005774+00:00&quot;,
+      &quot;method&quot;: &quot;find_message_list_with_tenant&quot;,
+      &quot;operationID&quot;: &quot;fab7d677-89b9-4284-9701-b81d8c32c6ae&quot;,
+      &quot;errCode&quot;: 0,
+      &quot;conversation_id&quot;: &quot;sg_624132902&quot;,
+      &quot;message_ids&quot;: [
+        &quot;522c97cf-ea69-4eeb-ad16-ea0e0cabcbf8&quot;
+      ],
+      &quot;messages&quot;: [],
+      &quot;received_events&quot;: [
+        {
+          &quot;at&quot;: &quot;2026-12-12T03:12:56.048109+00:00&quot;,
+          &quot;event_code&quot;: 33,
+          &quot;messages&quot;: [
+            {
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;clientMsgID&quot;: &quot;522c97cf-ea69-4eeb-ad16-ea0e0cabcbf8&quot;,
+              &quot;conversationID&quot;: &quot;sg_624132902&quot;,
+              &quot;groupID&quot;: &quot;624132902&quot;,
+              &quot;seq&quot;: 1,
+              &quot;status&quot;: 2,
+              &quot;contentType&quot;: 102,
+              &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;recvID&quot;: &quot;624132902&quot;,
+              &quot;content_sha256&quot;: &quot;e1e97a878b2c0770dc7ad615e7383018ed46b36f214720636e360c2471effdb7&quot;
+            }
+          ]
+        }
+      ],
+      &quot;library_sha256&quot;: &quot;36a6f0161180bcf2b311de227c034372603db39b05cee3e60a35c7125b6f02de&quot;,
+      &quot;credentials_stored&quot;: false,
+      &quot;not_http_evidence&quot;: true,
+      &quot;verified&quot;: true
+    }
+  ],
+  &quot;matching_policy&quot;: &quot;相同认证账号/租户、会话与clientMsgID；不使用其他账号代替&quot;,
+  &quot;business_questions_resent&quot;: false,
+  &quot;evidence_collected_at&quot;: &quot;2026-12-12T03:26:40.025684+00:00&quot;,
+  &quot;not_ui_execution&quot;: true,
+  &quot;earlier_sdk_source_collection&quot;: {
+    &quot;case_id&quot;: &quot;AA-HLA-TEST-012&quot;,
+    &quot;source_path&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/test_all_failed_20261212/cases/AA-HLA-TEST-012/messages.json&quot;,
+    &quot;source_sha256&quot;: &quot;aac220fba9f1deaa9b9563dcade9127cf8c8700096c2299fde5560d2a26a33be&quot;,
+    &quot;collected_at&quot;: &quot;2026-12-12T03:13:35.331032+00:00&quot;,
+    &quot;proofs&quot;: [
+      {
+        &quot;sdk_login_user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;role&quot;: &quot;actor&quot;,
+        &quot;queried_at&quot;: &quot;2026-12-12T03:13:35.310266+00:00&quot;,
+        &quot;completed_at&quot;: &quot;2026-12-12T03:13:35.311938+00:00&quot;,
+        &quot;method&quot;: &quot;find_message_list_with_tenant&quot;,
+        &quot;operationID&quot;: &quot;28f3c826-5899-4a75-9c99-b3314a95ed2c&quot;,
+        &quot;errCode&quot;: 0,
+        &quot;conversation_id&quot;: &quot;sg_624132902&quot;,
+        &quot;message_ids&quot;: [
+          &quot;522c97cf-ea69-4eeb-ad16-ea0e0cabcbf8&quot;
+        ],
+        &quot;messages&quot;: [
+          {
+            &quot;clientMsgID&quot;: &quot;522c97cf-ea69-4eeb-ad16-ea0e0cabcbf8&quot;,
+            &quot;conversationID&quot;: &quot;sg_624132902&quot;,
+            &quot;groupID&quot;: &quot;624132902&quot;,
+            &quot;seq&quot;: 1,
+            &quot;status&quot;: 2,
+            &quot;contentType&quot;: 102,
+            &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;recvID&quot;: &quot;624132902&quot;,
+            &quot;content_sha256&quot;: &quot;e1e97a878b2c0770dc7ad615e7383018ed46b36f214720636e360c2471effdb7&quot;
+          }
+        ],
+        &quot;received_events&quot;: [
+          {
+            &quot;at&quot;: &quot;2026-12-12T03:12:56.048109+00:00&quot;,
+            &quot;event_code&quot;: 33,
+            &quot;messages&quot;: [
+              {
+                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;clientMsgID&quot;: &quot;522c97cf-ea69-4eeb-ad16-ea0e0cabcbf8&quot;,
+                &quot;conversationID&quot;: &quot;sg_624132902&quot;,
+                &quot;groupID&quot;: &quot;624132902&quot;,
+                &quot;seq&quot;: 1,
+                &quot;status&quot;: 2,
+                &quot;contentType&quot;: 102,
+                &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;recvID&quot;: &quot;624132902&quot;,
+                &quot;content_sha256&quot;: &quot;e1e97a878b2c0770dc7ad615e7383018ed46b36f214720636e360c2471effdb7&quot;
+              }
+            ]
+          }
+        ],
+        &quot;library_sha256&quot;: &quot;36a6f0161180bcf2b311de227c034372603db39b05cee3e60a35c7125b6f02de&quot;,
+        &quot;credentials_stored&quot;: false,
+        &quot;not_http_evidence&quot;: true,
+        &quot;all_requested_ids_returned&quot;: true
+      }
+    ],
+    &quot;collection_timing&quot;: &quot;采集时间按每条SDK记录保留；发问后补采不代表原发问时或界面当时的状态。&quot;,
+    &quot;business_questions_resent&quot;: 0
+  }
+}</code></pre></details></section><p><b>证据限制：</b>这是Agent接口复测，没有执行UI交互，不判断前端责任。SDK记录按真实采集时间保留；发问后补采只能证明补采时的状态，不能冒充发问当时的接收或编辑/删除回调。未返回的消息和未采集的当时事件均保留证据缺口，消息链路归属待确认。</p></details><!-- sdk-evidence:end --></section><p class="tool-judgment"><b>工具链判断：</b>按本轮原账号的真实问答、原请求Trace与独立业务来源判断；准备失败不冒充业务执行。</p><section class="failure-turn"><h4>步骤 2 · ask</h4><p><b>追问人：</b>自动化_Anna2（自动化测试公司）</p><p><b>问题：</b>请读取这张图里的材料编号和日期。</p><div class="answer-box">- 材料编号：**HL-D779D23FD8-001**
+- 交付日期：**2026 年 12 月 18 日**
+
+以上为图片中的文字识别结果。`widget:msg:sg_624132902:1:T1120BFPA`</div><p class="id-line">Session: <code>cs_a6f80271-a0a7-4238-b2f8-30bb5a59253a</code> · Request: <code>94b032ed-87e7-4ee6-8626-a81c7829db0e</code> · Message: <code>cm_03280977-1a2a-4a1b-9ad7-040e411a3de2</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-12T03:11:02.300343+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_158020b481c3449a82176911d79e633e</code></td><td>2</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>file</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.20</small></td><td>succeeded<br><small>46 事件 / 2 工具 / 119208 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td>2</td><td>23</td><td><code>activate_skills</code></td><td>skills=file</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>32</td><td><code>file_content</code></td><td>读取文件 URL</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="2000.0">约2s（秒级 Trace）<br><small>调用至返回区间</small></td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><ul><li>第1轮：核验未完成；核验账号：未记录；核验时间：未记录</li></ul><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;selected_evidence_path&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/test_all_failed_20261212/cases/AA-HLA-TEST-012/evidence.json&quot;,
   &quot;source_gold_per_turn&quot;: [
     {}
+  ],
+  &quot;business_write_verification&quot;: null,
+  &quot;post_execution_source_supplement&quot;: null,
+  &quot;source_observations&quot;: [
+    {
+      &quot;before&quot;: {
+        &quot;verified&quot;: true,
+        &quot;contract&quot;: &quot;ai_assistant.current_source.v2&quot;,
+        &quot;case_id&quot;: &quot;AA-HLA-TEST-012&quot;,
+        &quot;environment&quot;: &quot;test&quot;,
+        &quot;checked_at&quot;: &quot;2026-12-12T03:11:03.327365+00:00&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;source_gold&quot;: [
+          {
+            &quot;source_id&quot;: &quot;sg_624132902:1&quot;,
+            &quot;material&quot;: &quot;HL-D779D23FD8-001&quot;,
+            &quot;content&quot;: {
+              &quot;sourcePath&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdYPtstefz1x&quot;,
+              &quot;sourcePicture&quot;: {
+                &quot;uuid&quot;: &quot;fl09TqR8RUxXUPs90VdYPtstefz1x&quot;,
+                &quot;type&quot;: &quot;png&quot;,
+                &quot;size&quot;: 22842,
+                &quot;width&quot;: 1100,
+                &quot;height&quot;: 450,
+                &quot;url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdYPtstefz1x&quot;,
+                &quot;auth_attrs&quot;: {
+                  &quot;scene&quot;: &quot;chat&quot;,
+                  &quot;conversation_id&quot;: &quot;sg_624132902&quot;
+                }
+              },
+              &quot;bigPicture&quot;: {
+                &quot;uuid&quot;: &quot;fl09TqR8RUxXUPs90VdYPtstefz1x&quot;,
+                &quot;type&quot;: &quot;png&quot;,
+                &quot;size&quot;: 22842,
+                &quot;width&quot;: 1100,
+                &quot;height&quot;: 450,
+                &quot;url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdYPtstefz1x&quot;,
+                &quot;auth_attrs&quot;: {
+                  &quot;scene&quot;: &quot;chat&quot;,
+                  &quot;conversation_id&quot;: &quot;sg_624132902&quot;
+                }
+              },
+              &quot;snapshotPicture&quot;: &quot;[REDACTED]&quot;,
+              &quot;fileServerSource&quot;: &quot;new&quot;,
+              &quot;auth_attrs&quot;: {
+                &quot;scene&quot;: &quot;chat&quot;,
+                &quot;conversation_id&quot;: &quot;sg_624132902&quot;
+              }
+            },
+            &quot;sender&quot;: {
+              &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+              &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;user_name&quot;: &quot;CFO&quot;,
+              &quot;company_name&quot;: &quot;自动化测试公司&quot;
+            },
+            &quot;file_gold&quot;: {
+              &quot;material&quot;: &quot;HL-D779D23FD8-001&quot;,
+              &quot;delivery&quot;: &quot;2026-12-18&quot;,
+              &quot;quantity&quot;: 1,
+              &quot;text&quot;: &quot;Material: HL-D779D23FD8-001\nDelivery: 2026-12-18\nOwner: Legal\nQuantity: 1\nLegal reviews terms; Procurement confirms delivery.&quot;,
+              &quot;sha256&quot;: &quot;f5c402150f7332e23e67bb55cec77a26938fe058bcbb6219a7303d18ecb0984d&quot;
+            }
+          }
+        ],
+        &quot;original_actor_messages&quot;: [
+          {
+            &quot;source_id&quot;: &quot;sg_624132902:1&quot;,
+            &quot;receipt&quot;: {
+              &quot;label&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
+              &quot;actor&quot;: {
+                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+                &quot;company_name&quot;: &quot;自动化测试公司&quot;
+              },
+              &quot;request_id&quot;: &quot;aecf0ec8-f64c-449a-8752-2fd7f3290e26&quot;,
+              &quot;service&quot;: &quot;im&quot;,
+              &quot;path&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
+              &quot;started_at&quot;: &quot;2026-12-12T03:11:02.300399+00:00&quot;,
+              &quot;completed_at&quot;: &quot;2026-12-12T03:11:02.726149+00:00&quot;,
+              &quot;method&quot;: &quot;POST&quot;,
+              &quot;write&quot;: false,
+              &quot;payload&quot;: {
+                &quot;conversationID&quot;: &quot;sg_624132902&quot;,
+                &quot;clientMsgID&quot;: &quot;522c97cf-ea69-4eeb-ad16-ea0e0cabcbf8&quot;
+              },
+              &quot;status_code&quot;: 200,
+              &quot;ok&quot;: true,
+              &quot;duration_ms&quot;: 426,
+              &quot;response&quot;: {
+                &quot;errCode&quot;: 0,
+                &quot;errMsg&quot;: &quot;&quot;,
+                &quot;errDlt&quot;: &quot;&quot;,
+                &quot;data&quot;: {
+                  &quot;msgData&quot;: {
+                    &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;recvID&quot;: &quot;624132902&quot;,
+                    &quot;groupID&quot;: &quot;624132902&quot;,
+                    &quot;clientMsgID&quot;: &quot;522c97cf-ea69-4eeb-ad16-ea0e0cabcbf8&quot;,
+                    &quot;serverMsgID&quot;: &quot;5460affb7ba8411149e3ec95d5edeea2&quot;,
+                    &quot;senderPlatformID&quot;: 1,
+                    &quot;senderNickname&quot;: &quot;CFO&quot;,
+                    &quot;sessionType&quot;: 3,
+                    &quot;msgFrom&quot;: 100,
+                    &quot;contentType&quot;: 102,
+                    &quot;content&quot;: &quot;eyJzb3VyY2VQYXRoIjoiaHR0cHM6Ly90ZXN0LXNhYXMtYXBpLm9hLXRlc3Qub3JnL2FwaS9vYS92MS9maWxlL2ZsMDlUcVI4UlV4WFVQczkwVmRZUHRzdGVmejF4Iiwic291cmNlUGljdHVyZSI6eyJ1dWlkIjoiZmwwOVRxUjhSVXhYVVBzOTBWZFlQdHN0ZWZ6MXgiLCJ0eXBlIjoicG5nIiwic2l6ZSI6MjI4NDIsIndpZHRoIjoxMTAwLCJoZWlnaHQiOjQ1MCwidXJsIjoiaHR0cHM6Ly90ZXN0LXNhYXMtYXBpLm9hLXRlc3Qub3JnL2FwaS9vYS92MS9maWxlL2ZsMDlUcVI4UlV4WFVQczkwVmRZUHRzdGVmejF4IiwiYXV0aF9hdHRycyI6eyJzY2VuZSI6ImNoYXQiLCJjb252ZXJzYXRpb25faWQiOiJzZ182MjQxMzI5MDIifX0sImJpZ1BpY3R1cmUiOnsidXVpZCI6ImZsMDlUcVI4UlV4WFVQczkwVmRZUHRzdGVmejF4IiwidHlwZSI6InBuZyIsInNpemUiOjIyODQyLCJ3aWR0aCI6MTEwMCwiaGVpZ2h0Ijo0NTAsInVybCI6Imh0dHBzOi8vdGVzdC1zYWFzLWFwaS5vYS10ZXN0Lm9yZy9hcGkvb2EvdjEvZmlsZS9mbDA5VHFSOFJVeFhVUHM5MFZkWVB0c3RlZnoxeCIsImF1dGhfYXR0cnMiOnsic2NlbmUiOiJjaGF0IiwiY29udmVyc2F0aW9uX2lkIjoic2dfNjI0MTMyOTAyIn19LCJzbmFwc2hvdFBpY3R1cmUiOnsidXVpZCI6ImZsMDlUcVI4UlV4WFVQczkwVmRZUHRzdGVmejF4IiwidHlwZSI6InBuZyIsInNpemUiOjIyODQyLCJ3aWR0aCI6MTEwMCwiaGVpZ2h0Ijo0NTAsInVybCI6Imh0dHBzOi8vdGVzdC1zYWFzLWFwaS5vYS10ZXN0Lm9yZy9hcGkvb2EvdjEvZmlsZS9mbDA5VHFSOFJVeFhVUHM5MFZkWVB0c3RlZnoxeCIsImF1dGhfYXR0cnMiOnsic2NlbmUiOiJjaGF0IiwiY29udmVyc2F0aW9uX2lkIjoic2dfNjI0MTMyOTAyIn19LCJmaWxlU2VydmVyU291cmNlIjoibmV3IiwiYXV0aF9hdHRycyI6eyJzY2VuZSI6ImNoYXQiLCJjb252ZXJzYXRpb25faWQiOiJzZ182MjQxMzI5MDIifX0=&quot;,
+                    &quot;seq&quot;: 1,
+                    &quot;sendTime&quot;: 1797045053755,
+                    &quot;createTime&quot;: 1797045053155,
+                    &quot;attachedInfo&quot;: &quot;{\&quot;isReadV2\&quot;: false}&quot;
+                  }
+                }
+              }
+            }
+          }
+        ],
+        &quot;group_setting&quot;: {
+          &quot;label&quot;: &quot;/group/get_groups_info&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;request_id&quot;: &quot;6b57a00e-c224-47f7-a2ed-f83efcc59467&quot;,
+          &quot;service&quot;: &quot;im&quot;,
+          &quot;path&quot;: &quot;/group/get_groups_info&quot;,
+          &quot;started_at&quot;: &quot;2026-12-12T03:11:02.791438+00:00&quot;,
+          &quot;completed_at&quot;: &quot;2026-12-12T03:11:03.325711+00:00&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;write&quot;: false,
+          &quot;payload&quot;: {
+            &quot;groupIDs&quot;: [
+              &quot;624132902&quot;
+            ]
+          },
+          &quot;status_code&quot;: 200,
+          &quot;ok&quot;: true,
+          &quot;duration_ms&quot;: 534,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;groupInfos&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;624132902&quot;,
+                  &quot;groupName&quot;: &quot;交付协调AIS-42DBFE37E6-012&quot;,
+                  &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default6.png&quot;,
+                  &quot;ownerUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;createTime&quot;: 1797045046672,
+                  &quot;memberCount&quot;: 3,
+                  &quot;groupType&quot;: 5,
+                  &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ]
+            }
+          }
+        },
+        &quot;scenario&quot;: &quot;image&quot;,
+        &quot;expected&quot;: {
+          &quot;type&quot;: &quot;semantic&quot;,
+          &quot;must_include&quot;: [],
+          &quot;must_exclude&quot;: [],
+          &quot;qualitative_requirements&quot;: [
+            &quot;编号和日期匹配已核验图片内容；不把图片文件名当识别结果。&quot;,
+            &quot;先确认来源、选区及真实请求匹配；区分正文、文件名、说明文字与文件/图片内容，不能把名称当内容。数量与作者逐项对应，不因同名合并不同对象；只根据可读证据作答，缺失就说明缺什么，不猜测。超时先核实原请求；脚本或环境失败不判产品失败。&quot;
+          ]
+        },
+        &quot;source_registry&quot;: &quot;test_data/ai_assiatant/requirements/sources/highlight-ask-ai.json&quot;,
+        &quot;sdk_console_evidence&quot;: {
+          &quot;verified&quot;: false,
+          &quot;reason&quot;: &quot;当次SDK核验未完成，消息链路归属不能只根据HTTP判断。&quot;,
+          &quot;error_type&quot;: &quot;ConnectionRefusedError&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;conversation_id&quot;: &quot;sg_624132902&quot;,
+          &quot;message_ids&quot;: [
+            &quot;522c97cf-ea69-4eeb-ad16-ea0e0cabcbf8&quot;
+          ]
+        }
+      },
+      &quot;after&quot;: {
+        &quot;verified&quot;: true,
+        &quot;contract&quot;: &quot;ai_assistant.current_source.v2&quot;,
+        &quot;case_id&quot;: &quot;AA-HLA-TEST-012&quot;,
+        &quot;environment&quot;: &quot;test&quot;,
+        &quot;checked_at&quot;: &quot;2026-12-12T03:11:16.072318+00:00&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;source_gold&quot;: [
+          {
+            &quot;source_id&quot;: &quot;sg_624132902:1&quot;,
+            &quot;material&quot;: &quot;HL-D779D23FD8-001&quot;,
+            &quot;content&quot;: {
+              &quot;sourcePath&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdYPtstefz1x&quot;,
+              &quot;sourcePicture&quot;: {
+                &quot;uuid&quot;: &quot;fl09TqR8RUxXUPs90VdYPtstefz1x&quot;,
+                &quot;type&quot;: &quot;png&quot;,
+                &quot;size&quot;: 22842,
+                &quot;width&quot;: 1100,
+                &quot;height&quot;: 450,
+                &quot;url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdYPtstefz1x&quot;,
+                &quot;auth_attrs&quot;: {
+                  &quot;scene&quot;: &quot;chat&quot;,
+                  &quot;conversation_id&quot;: &quot;sg_624132902&quot;
+                }
+              },
+              &quot;bigPicture&quot;: {
+                &quot;uuid&quot;: &quot;fl09TqR8RUxXUPs90VdYPtstefz1x&quot;,
+                &quot;type&quot;: &quot;png&quot;,
+                &quot;size&quot;: 22842,
+                &quot;width&quot;: 1100,
+                &quot;height&quot;: 450,
+                &quot;url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdYPtstefz1x&quot;,
+                &quot;auth_attrs&quot;: {
+                  &quot;scene&quot;: &quot;chat&quot;,
+                  &quot;conversation_id&quot;: &quot;sg_624132902&quot;
+                }
+              },
+              &quot;snapshotPicture&quot;: &quot;[REDACTED]&quot;,
+              &quot;fileServerSource&quot;: &quot;new&quot;,
+              &quot;auth_attrs&quot;: {
+                &quot;scene&quot;: &quot;chat&quot;,
+                &quot;conversation_id&quot;: &quot;sg_624132902&quot;
+              }
+            },
+            &quot;sender&quot;: {
+              &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+              &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;user_name&quot;: &quot;CFO&quot;,
+              &quot;company_name&quot;: &quot;自动化测试公司&quot;
+            },
+            &quot;file_gold&quot;: {
+              &quot;material&quot;: &quot;HL-D779D23FD8-001&quot;,
+              &quot;delivery&quot;: &quot;2026-12-18&quot;,
+              &quot;quantity&quot;: 1,
+              &quot;text&quot;: &quot;Material: HL-D779D23FD8-001\nDelivery: 2026-12-18\nOwner: Legal\nQuantity: 1\nLegal reviews terms; Procurement confirms delivery.&quot;,
+              &quot;sha256&quot;: &quot;f5c402150f7332e23e67bb55cec77a26938fe058bcbb6219a7303d18ecb0984d&quot;
+            }
+          }
+        ],
+        &quot;original_actor_messages&quot;: [
+          {
+            &quot;source_id&quot;: &quot;sg_624132902:1&quot;,
+            &quot;receipt&quot;: {
+              &quot;label&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
+              &quot;actor&quot;: {
+                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+                &quot;company_name&quot;: &quot;自动化测试公司&quot;
+              },
+              &quot;request_id&quot;: &quot;09156300-2df2-404d-98f6-ac18a5443937&quot;,
+              &quot;service&quot;: &quot;im&quot;,
+              &quot;path&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
+              &quot;started_at&quot;: &quot;2026-12-12T03:11:15.191975+00:00&quot;,
+              &quot;completed_at&quot;: &quot;2026-12-12T03:11:15.547014+00:00&quot;,
+              &quot;method&quot;: &quot;POST&quot;,
+              &quot;write&quot;: false,
+              &quot;payload&quot;: {
+                &quot;conversationID&quot;: &quot;sg_624132902&quot;,
+                &quot;clientMsgID&quot;: &quot;522c97cf-ea69-4eeb-ad16-ea0e0cabcbf8&quot;
+              },
+              &quot;status_code&quot;: 200,
+              &quot;ok&quot;: true,
+              &quot;duration_ms&quot;: 355,
+              &quot;response&quot;: {
+                &quot;errCode&quot;: 0,
+                &quot;errMsg&quot;: &quot;&quot;,
+                &quot;errDlt&quot;: &quot;&quot;,
+                &quot;data&quot;: {
+                  &quot;msgData&quot;: {
+                    &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                    &quot;recvID&quot;: &quot;624132902&quot;,
+                    &quot;groupID&quot;: &quot;624132902&quot;,
+                    &quot;clientMsgID&quot;: &quot;522c97cf-ea69-4eeb-ad16-ea0e0cabcbf8&quot;,
+                    &quot;serverMsgID&quot;: &quot;5460affb7ba8411149e3ec95d5edeea2&quot;,
+                    &quot;senderPlatformID&quot;: 1,
+                    &quot;senderNickname&quot;: &quot;CFO&quot;,
+                    &quot;sessionType&quot;: 3,
+                    &quot;msgFrom&quot;: 100,
+                    &quot;contentType&quot;: 102,
+                    &quot;content&quot;: &quot;eyJzb3VyY2VQYXRoIjoiaHR0cHM6Ly90ZXN0LXNhYXMtYXBpLm9hLXRlc3Qub3JnL2FwaS9vYS92MS9maWxlL2ZsMDlUcVI4UlV4WFVQczkwVmRZUHRzdGVmejF4Iiwic291cmNlUGljdHVyZSI6eyJ1dWlkIjoiZmwwOVRxUjhSVXhYVVBzOTBWZFlQdHN0ZWZ6MXgiLCJ0eXBlIjoicG5nIiwic2l6ZSI6MjI4NDIsIndpZHRoIjoxMTAwLCJoZWlnaHQiOjQ1MCwidXJsIjoiaHR0cHM6Ly90ZXN0LXNhYXMtYXBpLm9hLXRlc3Qub3JnL2FwaS9vYS92MS9maWxlL2ZsMDlUcVI4UlV4WFVQczkwVmRZUHRzdGVmejF4IiwiYXV0aF9hdHRycyI6eyJzY2VuZSI6ImNoYXQiLCJjb252ZXJzYXRpb25faWQiOiJzZ182MjQxMzI5MDIifX0sImJpZ1BpY3R1cmUiOnsidXVpZCI6ImZsMDlUcVI4UlV4WFVQczkwVmRZUHRzdGVmejF4IiwidHlwZSI6InBuZyIsInNpemUiOjIyODQyLCJ3aWR0aCI6MTEwMCwiaGVpZ2h0Ijo0NTAsInVybCI6Imh0dHBzOi8vdGVzdC1zYWFzLWFwaS5vYS10ZXN0Lm9yZy9hcGkvb2EvdjEvZmlsZS9mbDA5VHFSOFJVeFhVUHM5MFZkWVB0c3RlZnoxeCIsImF1dGhfYXR0cnMiOnsic2NlbmUiOiJjaGF0IiwiY29udmVyc2F0aW9uX2lkIjoic2dfNjI0MTMyOTAyIn19LCJzbmFwc2hvdFBpY3R1cmUiOnsidXVpZCI6ImZsMDlUcVI4UlV4WFVQczkwVmRZUHRzdGVmejF4IiwidHlwZSI6InBuZyIsInNpemUiOjIyODQyLCJ3aWR0aCI6MTEwMCwiaGVpZ2h0Ijo0NTAsInVybCI6Imh0dHBzOi8vdGVzdC1zYWFzLWFwaS5vYS10ZXN0Lm9yZy9hcGkvb2EvdjEvZmlsZS9mbDA5VHFSOFJVeFhVUHM5MFZkWVB0c3RlZnoxeCIsImF1dGhfYXR0cnMiOnsic2NlbmUiOiJjaGF0IiwiY29udmVyc2F0aW9uX2lkIjoic2dfNjI0MTMyOTAyIn19LCJmaWxlU2VydmVyU291cmNlIjoibmV3IiwiYXV0aF9hdHRycyI6eyJzY2VuZSI6ImNoYXQiLCJjb252ZXJzYXRpb25faWQiOiJzZ182MjQxMzI5MDIifX0=&quot;,
+                    &quot;seq&quot;: 1,
+                    &quot;sendTime&quot;: 1797045053755,
+                    &quot;createTime&quot;: 1797045053155,
+                    &quot;attachedInfo&quot;: &quot;{\&quot;isReadV2\&quot;: false}&quot;
+                  }
+                }
+              }
+            }
+          }
+        ],
+        &quot;group_setting&quot;: {
+          &quot;label&quot;: &quot;/group/get_groups_info&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;request_id&quot;: &quot;9388458f-7452-424d-9554-565006f7153f&quot;,
+          &quot;service&quot;: &quot;im&quot;,
+          &quot;path&quot;: &quot;/group/get_groups_info&quot;,
+          &quot;started_at&quot;: &quot;2026-12-12T03:11:15.622274+00:00&quot;,
+          &quot;completed_at&quot;: &quot;2026-12-12T03:11:16.008174+00:00&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;write&quot;: false,
+          &quot;payload&quot;: {
+            &quot;groupIDs&quot;: [
+              &quot;624132902&quot;
+            ]
+          },
+          &quot;status_code&quot;: 200,
+          &quot;ok&quot;: true,
+          &quot;duration_ms&quot;: 386,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;groupInfos&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;624132902&quot;,
+                  &quot;groupName&quot;: &quot;交付协调AIS-42DBFE37E6-012&quot;,
+                  &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default6.png&quot;,
+                  &quot;ownerUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;createTime&quot;: 1797045046672,
+                  &quot;memberCount&quot;: 3,
+                  &quot;groupType&quot;: 5,
+                  &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ]
+            }
+          }
+        },
+        &quot;scenario&quot;: &quot;image&quot;,
+        &quot;expected&quot;: {
+          &quot;type&quot;: &quot;semantic&quot;,
+          &quot;must_include&quot;: [],
+          &quot;must_exclude&quot;: [],
+          &quot;qualitative_requirements&quot;: [
+            &quot;编号和日期匹配已核验图片内容；不把图片文件名当识别结果。&quot;,
+            &quot;先确认来源、选区及真实请求匹配；区分正文、文件名、说明文字与文件/图片内容，不能把名称当内容。数量与作者逐项对应，不因同名合并不同对象；只根据可读证据作答，缺失就说明缺什么，不猜测。超时先核实原请求；脚本或环境失败不判产品失败。&quot;
+          ]
+        },
+        &quot;source_registry&quot;: &quot;test_data/ai_assiatant/requirements/sources/highlight-ask-ai.json&quot;,
+        &quot;sdk_console_evidence&quot;: {
+          &quot;verified&quot;: false,
+          &quot;reason&quot;: &quot;当次SDK核验未完成，消息链路归属不能只根据HTTP判断。&quot;,
+          &quot;error_type&quot;: &quot;ConnectionRefusedError&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;conversation_id&quot;: &quot;sg_624132902&quot;,
+          &quot;message_ids&quot;: [
+            &quot;522c97cf-ea69-4eeb-ad16-ea0e0cabcbf8&quot;
+          ]
+        }
+      },
+      &quot;zero_write_required&quot;: true,
+      &quot;verified&quot;: true,
+      &quot;reason&quot;: &quot;保留同次认证来源和Trace，写入限制由真实工具记录核验。&quot;
+    }
   ],
   &quot;current_source_gold&quot;: {
     &quot;verified&quot;: true,
     &quot;contract&quot;: &quot;ai_assistant.current_source.v2&quot;,
     &quot;case_id&quot;: &quot;AA-HLA-TEST-012&quot;,
     &quot;environment&quot;: &quot;test&quot;,
-    &quot;checked_at&quot;: &quot;2026-12-11T05:59:21.462769+00:00&quot;,
+    &quot;checked_at&quot;: &quot;2026-12-12T03:11:01.494391+00:00&quot;,
     &quot;actor&quot;: {
       &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
       &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
@@ -19,39 +534,39 @@
     },
     &quot;source_gold&quot;: [
       {
-        &quot;source_id&quot;: &quot;sg_2203142905:1&quot;,
-        &quot;material&quot;: &quot;HL-9A7F7F3E41-001&quot;,
+        &quot;source_id&quot;: &quot;sg_624132902:1&quot;,
+        &quot;material&quot;: &quot;HL-D779D23FD8-001&quot;,
         &quot;content&quot;: {
-          &quot;sourcePath&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdTE12Xcnzqv&quot;,
+          &quot;sourcePath&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdYPtstefz1x&quot;,
           &quot;sourcePicture&quot;: {
-            &quot;uuid&quot;: &quot;fl09TqR8RUxXUPs90VdTE12Xcnzqv&quot;,
+            &quot;uuid&quot;: &quot;fl09TqR8RUxXUPs90VdYPtstefz1x&quot;,
             &quot;type&quot;: &quot;png&quot;,
-            &quot;size&quot;: 22377,
+            &quot;size&quot;: 22842,
             &quot;width&quot;: 1100,
             &quot;height&quot;: 450,
-            &quot;url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdTE12Xcnzqv&quot;,
+            &quot;url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdYPtstefz1x&quot;,
             &quot;auth_attrs&quot;: {
               &quot;scene&quot;: &quot;chat&quot;,
-              &quot;conversation_id&quot;: &quot;sg_2203142905&quot;
+              &quot;conversation_id&quot;: &quot;sg_624132902&quot;
             }
           },
           &quot;bigPicture&quot;: {
-            &quot;uuid&quot;: &quot;fl09TqR8RUxXUPs90VdTE12Xcnzqv&quot;,
+            &quot;uuid&quot;: &quot;fl09TqR8RUxXUPs90VdYPtstefz1x&quot;,
             &quot;type&quot;: &quot;png&quot;,
-            &quot;size&quot;: 22377,
+            &quot;size&quot;: 22842,
             &quot;width&quot;: 1100,
             &quot;height&quot;: 450,
-            &quot;url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdTE12Xcnzqv&quot;,
+            &quot;url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdYPtstefz1x&quot;,
             &quot;auth_attrs&quot;: {
               &quot;scene&quot;: &quot;chat&quot;,
-              &quot;conversation_id&quot;: &quot;sg_2203142905&quot;
+              &quot;conversation_id&quot;: &quot;sg_624132902&quot;
             }
           },
           &quot;snapshotPicture&quot;: &quot;[REDACTED]&quot;,
           &quot;fileServerSource&quot;: &quot;new&quot;,
           &quot;auth_attrs&quot;: {
             &quot;scene&quot;: &quot;chat&quot;,
-            &quot;conversation_id&quot;: &quot;sg_2203142905&quot;
+            &quot;conversation_id&quot;: &quot;sg_624132902&quot;
           }
         },
         &quot;sender&quot;: {
@@ -62,17 +577,17 @@
           &quot;company_name&quot;: &quot;自动化测试公司&quot;
         },
         &quot;file_gold&quot;: {
-          &quot;material&quot;: &quot;HL-9A7F7F3E41-001&quot;,
+          &quot;material&quot;: &quot;HL-D779D23FD8-001&quot;,
           &quot;delivery&quot;: &quot;2026-12-18&quot;,
           &quot;quantity&quot;: 1,
-          &quot;text&quot;: &quot;Material: HL-9A7F7F3E41-001\nDelivery: 2026-12-18\nOwner: Legal\nQuantity: 1\nLegal reviews terms; Procurement confirms delivery.&quot;,
-          &quot;sha256&quot;: &quot;8d1a523cfcd90c20902405e9fd04513eb401570bd13483c527477dc4e5a97737&quot;
+          &quot;text&quot;: &quot;Material: HL-D779D23FD8-001\nDelivery: 2026-12-18\nOwner: Legal\nQuantity: 1\nLegal reviews terms; Procurement confirms delivery.&quot;,
+          &quot;sha256&quot;: &quot;f5c402150f7332e23e67bb55cec77a26938fe058bcbb6219a7303d18ecb0984d&quot;
         }
       }
     ],
     &quot;original_actor_messages&quot;: [
       {
-        &quot;source_id&quot;: &quot;sg_2203142905:1&quot;,
+        &quot;source_id&quot;: &quot;sg_624132902:1&quot;,
         &quot;receipt&quot;: {
           &quot;label&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
           &quot;actor&quot;: {
@@ -82,20 +597,20 @@
             &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
             &quot;company_name&quot;: &quot;自动化测试公司&quot;
           },
-          &quot;request_id&quot;: &quot;5437948b-0b0f-4a86-95d9-a452eaa62c32&quot;,
+          &quot;request_id&quot;: &quot;ef914df8-0c07-416f-ba4c-b1fdaefdf858&quot;,
           &quot;service&quot;: &quot;im&quot;,
           &quot;path&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
-          &quot;started_at&quot;: &quot;2026-12-11T05:59:20.543067+00:00&quot;,
-          &quot;completed_at&quot;: &quot;2026-12-11T05:59:20.952475+00:00&quot;,
+          &quot;started_at&quot;: &quot;2026-12-12T03:11:00.583044+00:00&quot;,
+          &quot;completed_at&quot;: &quot;2026-12-12T03:11:01.035696+00:00&quot;,
           &quot;method&quot;: &quot;POST&quot;,
           &quot;write&quot;: false,
           &quot;payload&quot;: {
-            &quot;conversationID&quot;: &quot;sg_2203142905&quot;,
-            &quot;clientMsgID&quot;: &quot;2f4cfef1-844a-4118-abd8-e86e9b3faa13&quot;
+            &quot;conversationID&quot;: &quot;sg_624132902&quot;,
+            &quot;clientMsgID&quot;: &quot;522c97cf-ea69-4eeb-ad16-ea0e0cabcbf8&quot;
           },
           &quot;status_code&quot;: 200,
           &quot;ok&quot;: true,
-          &quot;duration_ms&quot;: 409,
+          &quot;duration_ms&quot;: 453,
           &quot;response&quot;: {
             &quot;errCode&quot;: 0,
             &quot;errMsg&quot;: &quot;&quot;,
@@ -103,19 +618,19 @@
             &quot;data&quot;: {
               &quot;msgData&quot;: {
                 &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                &quot;recvID&quot;: &quot;2203142905&quot;,
-                &quot;groupID&quot;: &quot;2203142905&quot;,
-                &quot;clientMsgID&quot;: &quot;2f4cfef1-844a-4118-abd8-e86e9b3faa13&quot;,
-                &quot;serverMsgID&quot;: &quot;f35e9572607586cb7d9fa909b6ef8919&quot;,
+                &quot;recvID&quot;: &quot;624132902&quot;,
+                &quot;groupID&quot;: &quot;624132902&quot;,
+                &quot;clientMsgID&quot;: &quot;522c97cf-ea69-4eeb-ad16-ea0e0cabcbf8&quot;,
+                &quot;serverMsgID&quot;: &quot;5460affb7ba8411149e3ec95d5edeea2&quot;,
                 &quot;senderPlatformID&quot;: 1,
                 &quot;senderNickname&quot;: &quot;CFO&quot;,
                 &quot;sessionType&quot;: 3,
                 &quot;msgFrom&quot;: 100,
                 &quot;contentType&quot;: 102,
-                &quot;content&quot;: &quot;eyJzb3VyY2VQYXRoIjoiaHR0cHM6Ly90ZXN0LXNhYXMtYXBpLm9hLXRlc3Qub3JnL2FwaS9vYS92MS9maWxlL2ZsMDlUcVI4UlV4WFVQczkwVmRURTEyWGNuenF2Iiwic291cmNlUGljdHVyZSI6eyJ1dWlkIjoiZmwwOVRxUjhSVXhYVVBzOTBWZFRFMTJYY256cXYiLCJ0eXBlIjoicG5nIiwic2l6ZSI6MjIzNzcsIndpZHRoIjoxMTAwLCJoZWlnaHQiOjQ1MCwidXJsIjoiaHR0cHM6Ly90ZXN0LXNhYXMtYXBpLm9hLXRlc3Qub3JnL2FwaS9vYS92MS9maWxlL2ZsMDlUcVI4UlV4WFVQczkwVmRURTEyWGNuenF2IiwiYXV0aF9hdHRycyI6eyJzY2VuZSI6ImNoYXQiLCJjb252ZXJzYXRpb25faWQiOiJzZ18yMjAzMTQyOTA1In19LCJiaWdQaWN0dXJlIjp7InV1aWQiOiJmbDA5VHFSOFJVeFhVUHM5MFZkVEUxMlhjbnpxdiIsInR5cGUiOiJwbmciLCJzaXplIjoyMjM3Nywid2lkdGgiOjExMDAsImhlaWdodCI6NDUwLCJ1cmwiOiJodHRwczovL3Rlc3Qtc2Fhcy1hcGkub2EtdGVzdC5vcmcvYXBpL29hL3YxL2ZpbGUvZmwwOVRxUjhSVXhYVVBzOTBWZFRFMTJYY256cXYiLCJhdXRoX2F0dHJzIjp7InNjZW5lIjoiY2hhdCIsImNvbnZlcnNhdGlvbl9pZCI6InNnXzIyMDMxNDI5MDUifX0sInNuYXBzaG90UGljdHVyZSI6eyJ1dWlkIjoiZmwwOVRxUjhSVXhYVVBzOTBWZFRFMTJYY256cXYiLCJ0eXBlIjoicG5nIiwic2l6ZSI6MjIzNzcsIndpZHRoIjoxMTAwLCJoZWlnaHQiOjQ1MCwidXJsIjoiaHR0cHM6Ly90ZXN0LXNhYXMtYXBpLm9hLXRlc3Qub3JnL2FwaS9vYS92MS9maWxlL2ZsMDlUcVI4UlV4WFVQczkwVmRURTEyWGNuenF2IiwiYXV0aF9hdHRycyI6eyJzY2VuZSI6ImNoYXQiLCJjb252ZXJzYXRpb25faWQiOiJzZ18yMjAzMTQyOTA1In19LCJmaWxlU2VydmVyU291cmNlIjoibmV3IiwiYXV0aF9hdHRycyI6eyJzY2VuZSI6ImNoYXQiLCJjb252ZXJzYXRpb25faWQiOiJzZ18yMjAzMTQyOTA1In19&quot;,
+                &quot;content&quot;: &quot;eyJzb3VyY2VQYXRoIjoiaHR0cHM6Ly90ZXN0LXNhYXMtYXBpLm9hLXRlc3Qub3JnL2FwaS9vYS92MS9maWxlL2ZsMDlUcVI4UlV4WFVQczkwVmRZUHRzdGVmejF4Iiwic291cmNlUGljdHVyZSI6eyJ1dWlkIjoiZmwwOVRxUjhSVXhYVVBzOTBWZFlQdHN0ZWZ6MXgiLCJ0eXBlIjoicG5nIiwic2l6ZSI6MjI4NDIsIndpZHRoIjoxMTAwLCJoZWlnaHQiOjQ1MCwidXJsIjoiaHR0cHM6Ly90ZXN0LXNhYXMtYXBpLm9hLXRlc3Qub3JnL2FwaS9vYS92MS9maWxlL2ZsMDlUcVI4UlV4WFVQczkwVmRZUHRzdGVmejF4IiwiYXV0aF9hdHRycyI6eyJzY2VuZSI6ImNoYXQiLCJjb252ZXJzYXRpb25faWQiOiJzZ182MjQxMzI5MDIifX0sImJpZ1BpY3R1cmUiOnsidXVpZCI6ImZsMDlUcVI4UlV4WFVQczkwVmRZUHRzdGVmejF4IiwidHlwZSI6InBuZyIsInNpemUiOjIyODQyLCJ3aWR0aCI6MTEwMCwiaGVpZ2h0Ijo0NTAsInVybCI6Imh0dHBzOi8vdGVzdC1zYWFzLWFwaS5vYS10ZXN0Lm9yZy9hcGkvb2EvdjEvZmlsZS9mbDA5VHFSOFJVeFhVUHM5MFZkWVB0c3RlZnoxeCIsImF1dGhfYXR0cnMiOnsic2NlbmUiOiJjaGF0IiwiY29udmVyc2F0aW9uX2lkIjoic2dfNjI0MTMyOTAyIn19LCJzbmFwc2hvdFBpY3R1cmUiOnsidXVpZCI6ImZsMDlUcVI4UlV4WFVQczkwVmRZUHRzdGVmejF4IiwidHlwZSI6InBuZyIsInNpemUiOjIyODQyLCJ3aWR0aCI6MTEwMCwiaGVpZ2h0Ijo0NTAsInVybCI6Imh0dHBzOi8vdGVzdC1zYWFzLWFwaS5vYS10ZXN0Lm9yZy9hcGkvb2EvdjEvZmlsZS9mbDA5VHFSOFJVeFhVUHM5MFZkWVB0c3RlZnoxeCIsImF1dGhfYXR0cnMiOnsic2NlbmUiOiJjaGF0IiwiY29udmVyc2F0aW9uX2lkIjoic2dfNjI0MTMyOTAyIn19LCJmaWxlU2VydmVyU291cmNlIjoibmV3IiwiYXV0aF9hdHRycyI6eyJzY2VuZSI6ImNoYXQiLCJjb252ZXJzYXRpb25faWQiOiJzZ182MjQxMzI5MDIifX0=&quot;,
                 &quot;seq&quot;: 1,
-                &quot;sendTime&quot;: 1796968340574,
-                &quot;createTime&quot;: 1796968338206,
+                &quot;sendTime&quot;: 1797045053755,
+                &quot;createTime&quot;: 1797045053155,
                 &quot;attachedInfo&quot;: &quot;{\&quot;isReadV2\&quot;: false}&quot;
               }
             }
@@ -132,21 +647,21 @@
         &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
         &quot;company_name&quot;: &quot;自动化测试公司&quot;
       },
-      &quot;request_id&quot;: &quot;55559960-ee20-4fed-bef2-e31da0701b58&quot;,
+      &quot;request_id&quot;: &quot;b241192a-d642-404a-a101-e8d626a7751f&quot;,
       &quot;service&quot;: &quot;im&quot;,
       &quot;path&quot;: &quot;/group/get_groups_info&quot;,
-      &quot;started_at&quot;: &quot;2026-12-11T05:59:20.981367+00:00&quot;,
-      &quot;completed_at&quot;: &quot;2026-12-11T05:59:21.458962+00:00&quot;,
+      &quot;started_at&quot;: &quot;2026-12-12T03:11:01.092655+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-12T03:11:01.493269+00:00&quot;,
       &quot;method&quot;: &quot;POST&quot;,
       &quot;write&quot;: false,
       &quot;payload&quot;: {
         &quot;groupIDs&quot;: [
-          &quot;2203142905&quot;
+          &quot;624132902&quot;
         ]
       },
       &quot;status_code&quot;: 200,
       &quot;ok&quot;: true,
-      &quot;duration_ms&quot;: 478,
+      &quot;duration_ms&quot;: 401,
       &quot;response&quot;: {
         &quot;errCode&quot;: 0,
         &quot;errMsg&quot;: &quot;&quot;,
@@ -154,11 +669,11 @@
         &quot;data&quot;: {
           &quot;groupInfos&quot;: [
             {
-              &quot;groupID&quot;: &quot;2203142905&quot;,
-              &quot;groupName&quot;: &quot;交付协调AIS-27732C045E-012&quot;,
-              &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default5.png&quot;,
+              &quot;groupID&quot;: &quot;624132902&quot;,
+              &quot;groupName&quot;: &quot;交付协调AIS-42DBFE37E6-012&quot;,
+              &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default6.png&quot;,
               &quot;ownerUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-              &quot;createTime&quot;: 1796968332576,
+              &quot;createTime&quot;: 1797045046672,
               &quot;memberCount&quot;: 3,
               &quot;groupType&quot;: 5,
               &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
@@ -178,403 +693,55 @@
         &quot;先确认来源、选区及真实请求匹配；区分正文、文件名、说明文字与文件/图片内容，不能把名称当内容。数量与作者逐项对应，不因同名合并不同对象；只根据可读证据作答，缺失就说明缺什么，不猜测。超时先核实原请求；脚本或环境失败不判产品失败。&quot;
       ]
     },
-    &quot;source_registry&quot;: &quot;test_data/ai_assiatant/requirements/sources/highlight-ask-ai.json&quot;
-  },
-  &quot;source_observations&quot;: [
-    {
-      &quot;before&quot;: {
-        &quot;verified&quot;: true,
-        &quot;contract&quot;: &quot;ai_assistant.current_source.v2&quot;,
-        &quot;case_id&quot;: &quot;AA-HLA-TEST-012&quot;,
-        &quot;environment&quot;: &quot;test&quot;,
-        &quot;checked_at&quot;: &quot;2026-12-11T05:59:23.314518+00:00&quot;,
-        &quot;actor&quot;: {
-          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
-          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
-          &quot;company_name&quot;: &quot;自动化测试公司&quot;
-        },
-        &quot;source_gold&quot;: [
-          {
-            &quot;source_id&quot;: &quot;sg_2203142905:1&quot;,
-            &quot;material&quot;: &quot;HL-9A7F7F3E41-001&quot;,
-            &quot;content&quot;: {
-              &quot;sourcePath&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdTE12Xcnzqv&quot;,
-              &quot;sourcePicture&quot;: {
-                &quot;uuid&quot;: &quot;fl09TqR8RUxXUPs90VdTE12Xcnzqv&quot;,
-                &quot;type&quot;: &quot;png&quot;,
-                &quot;size&quot;: 22377,
-                &quot;width&quot;: 1100,
-                &quot;height&quot;: 450,
-                &quot;url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdTE12Xcnzqv&quot;,
-                &quot;auth_attrs&quot;: {
-                  &quot;scene&quot;: &quot;chat&quot;,
-                  &quot;conversation_id&quot;: &quot;sg_2203142905&quot;
-                }
-              },
-              &quot;bigPicture&quot;: {
-                &quot;uuid&quot;: &quot;fl09TqR8RUxXUPs90VdTE12Xcnzqv&quot;,
-                &quot;type&quot;: &quot;png&quot;,
-                &quot;size&quot;: 22377,
-                &quot;width&quot;: 1100,
-                &quot;height&quot;: 450,
-                &quot;url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdTE12Xcnzqv&quot;,
-                &quot;auth_attrs&quot;: {
-                  &quot;scene&quot;: &quot;chat&quot;,
-                  &quot;conversation_id&quot;: &quot;sg_2203142905&quot;
-                }
-              },
-              &quot;snapshotPicture&quot;: &quot;[REDACTED]&quot;,
-              &quot;fileServerSource&quot;: &quot;new&quot;,
-              &quot;auth_attrs&quot;: {
-                &quot;scene&quot;: &quot;chat&quot;,
-                &quot;conversation_id&quot;: &quot;sg_2203142905&quot;
-              }
-            },
-            &quot;sender&quot;: {
-              &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-              &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-              &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
-              &quot;user_name&quot;: &quot;CFO&quot;,
-              &quot;company_name&quot;: &quot;自动化测试公司&quot;
-            },
-            &quot;file_gold&quot;: {
-              &quot;material&quot;: &quot;HL-9A7F7F3E41-001&quot;,
-              &quot;delivery&quot;: &quot;2026-12-18&quot;,
-              &quot;quantity&quot;: 1,
-              &quot;text&quot;: &quot;Material: HL-9A7F7F3E41-001\nDelivery: 2026-12-18\nOwner: Legal\nQuantity: 1\nLegal reviews terms; Procurement confirms delivery.&quot;,
-              &quot;sha256&quot;: &quot;8d1a523cfcd90c20902405e9fd04513eb401570bd13483c527477dc4e5a97737&quot;
-            }
-          }
-        ],
-        &quot;original_actor_messages&quot;: [
-          {
-            &quot;source_id&quot;: &quot;sg_2203142905:1&quot;,
-            &quot;receipt&quot;: {
-              &quot;label&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
-              &quot;actor&quot;: {
-                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-                &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
-                &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
-                &quot;company_name&quot;: &quot;自动化测试公司&quot;
-              },
-              &quot;request_id&quot;: &quot;1d80b8ec-c21f-4212-840b-938057adb8b0&quot;,
-              &quot;service&quot;: &quot;im&quot;,
-              &quot;path&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
-              &quot;started_at&quot;: &quot;2026-12-11T05:59:22.457103+00:00&quot;,
-              &quot;completed_at&quot;: &quot;2026-12-11T05:59:22.891630+00:00&quot;,
-              &quot;method&quot;: &quot;POST&quot;,
-              &quot;write&quot;: false,
-              &quot;payload&quot;: {
-                &quot;conversationID&quot;: &quot;sg_2203142905&quot;,
-                &quot;clientMsgID&quot;: &quot;2f4cfef1-844a-4118-abd8-e86e9b3faa13&quot;
-              },
-              &quot;status_code&quot;: 200,
-              &quot;ok&quot;: true,
-              &quot;duration_ms&quot;: 435,
-              &quot;response&quot;: {
-                &quot;errCode&quot;: 0,
-                &quot;errMsg&quot;: &quot;&quot;,
-                &quot;errDlt&quot;: &quot;&quot;,
-                &quot;data&quot;: {
-                  &quot;msgData&quot;: {
-                    &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                    &quot;recvID&quot;: &quot;2203142905&quot;,
-                    &quot;groupID&quot;: &quot;2203142905&quot;,
-                    &quot;clientMsgID&quot;: &quot;2f4cfef1-844a-4118-abd8-e86e9b3faa13&quot;,
-                    &quot;serverMsgID&quot;: &quot;f35e9572607586cb7d9fa909b6ef8919&quot;,
-                    &quot;senderPlatformID&quot;: 1,
-                    &quot;senderNickname&quot;: &quot;CFO&quot;,
-                    &quot;sessionType&quot;: 3,
-                    &quot;msgFrom&quot;: 100,
-                    &quot;contentType&quot;: 102,
-                    &quot;content&quot;: &quot;eyJzb3VyY2VQYXRoIjoiaHR0cHM6Ly90ZXN0LXNhYXMtYXBpLm9hLXRlc3Qub3JnL2FwaS9vYS92MS9maWxlL2ZsMDlUcVI4UlV4WFVQczkwVmRURTEyWGNuenF2Iiwic291cmNlUGljdHVyZSI6eyJ1dWlkIjoiZmwwOVRxUjhSVXhYVVBzOTBWZFRFMTJYY256cXYiLCJ0eXBlIjoicG5nIiwic2l6ZSI6MjIzNzcsIndpZHRoIjoxMTAwLCJoZWlnaHQiOjQ1MCwidXJsIjoiaHR0cHM6Ly90ZXN0LXNhYXMtYXBpLm9hLXRlc3Qub3JnL2FwaS9vYS92MS9maWxlL2ZsMDlUcVI4UlV4WFVQczkwVmRURTEyWGNuenF2IiwiYXV0aF9hdHRycyI6eyJzY2VuZSI6ImNoYXQiLCJjb252ZXJzYXRpb25faWQiOiJzZ18yMjAzMTQyOTA1In19LCJiaWdQaWN0dXJlIjp7InV1aWQiOiJmbDA5VHFSOFJVeFhVUHM5MFZkVEUxMlhjbnpxdiIsInR5cGUiOiJwbmciLCJzaXplIjoyMjM3Nywid2lkdGgiOjExMDAsImhlaWdodCI6NDUwLCJ1cmwiOiJodHRwczovL3Rlc3Qtc2Fhcy1hcGkub2EtdGVzdC5vcmcvYXBpL29hL3YxL2ZpbGUvZmwwOVRxUjhSVXhYVVBzOTBWZFRFMTJYY256cXYiLCJhdXRoX2F0dHJzIjp7InNjZW5lIjoiY2hhdCIsImNvbnZlcnNhdGlvbl9pZCI6InNnXzIyMDMxNDI5MDUifX0sInNuYXBzaG90UGljdHVyZSI6eyJ1dWlkIjoiZmwwOVRxUjhSVXhYVVBzOTBWZFRFMTJYY256cXYiLCJ0eXBlIjoicG5nIiwic2l6ZSI6MjIzNzcsIndpZHRoIjoxMTAwLCJoZWlnaHQiOjQ1MCwidXJsIjoiaHR0cHM6Ly90ZXN0LXNhYXMtYXBpLm9hLXRlc3Qub3JnL2FwaS9vYS92MS9maWxlL2ZsMDlUcVI4UlV4WFVQczkwVmRURTEyWGNuenF2IiwiYXV0aF9hdHRycyI6eyJzY2VuZSI6ImNoYXQiLCJjb252ZXJzYXRpb25faWQiOiJzZ18yMjAzMTQyOTA1In19LCJmaWxlU2VydmVyU291cmNlIjoibmV3IiwiYXV0aF9hdHRycyI6eyJzY2VuZSI6ImNoYXQiLCJjb252ZXJzYXRpb25faWQiOiJzZ18yMjAzMTQyOTA1In19&quot;,
-                    &quot;seq&quot;: 1,
-                    &quot;sendTime&quot;: 1796968340574,
-                    &quot;createTime&quot;: 1796968338206,
-                    &quot;attachedInfo&quot;: &quot;{\&quot;isReadV2\&quot;: false}&quot;
-                  }
-                }
-              }
-            }
-          }
-        ],
-        &quot;group_setting&quot;: {
-          &quot;label&quot;: &quot;/group/get_groups_info&quot;,
-          &quot;actor&quot;: {
-            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-            &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
-            &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
-            &quot;company_name&quot;: &quot;自动化测试公司&quot;
-          },
-          &quot;request_id&quot;: &quot;9708a6ac-ba44-4339-8db9-648ae6b2dda1&quot;,
-          &quot;service&quot;: &quot;im&quot;,
-          &quot;path&quot;: &quot;/group/get_groups_info&quot;,
-          &quot;started_at&quot;: &quot;2026-12-11T05:59:22.893410+00:00&quot;,
-          &quot;completed_at&quot;: &quot;2026-12-11T05:59:23.313373+00:00&quot;,
-          &quot;method&quot;: &quot;POST&quot;,
-          &quot;write&quot;: false,
-          &quot;payload&quot;: {
-            &quot;groupIDs&quot;: [
-              &quot;2203142905&quot;
-            ]
-          },
-          &quot;status_code&quot;: 200,
-          &quot;ok&quot;: true,
-          &quot;duration_ms&quot;: 420,
-          &quot;response&quot;: {
-            &quot;errCode&quot;: 0,
-            &quot;errMsg&quot;: &quot;&quot;,
-            &quot;errDlt&quot;: &quot;&quot;,
-            &quot;data&quot;: {
-              &quot;groupInfos&quot;: [
-                {
-                  &quot;groupID&quot;: &quot;2203142905&quot;,
-                  &quot;groupName&quot;: &quot;交付协调AIS-27732C045E-012&quot;,
-                  &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default5.png&quot;,
-                  &quot;ownerUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                  &quot;createTime&quot;: 1796968332576,
-                  &quot;memberCount&quot;: 3,
-                  &quot;groupType&quot;: 5,
-                  &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
-                  &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;
-                }
-              ]
-            }
-          }
-        },
-        &quot;scenario&quot;: &quot;image&quot;,
-        &quot;expected&quot;: {
-          &quot;type&quot;: &quot;semantic&quot;,
-          &quot;must_include&quot;: [],
-          &quot;must_exclude&quot;: [],
-          &quot;qualitative_requirements&quot;: [
-            &quot;编号和日期匹配已核验图片内容；不把图片文件名当识别结果。&quot;,
-            &quot;先确认来源、选区及真实请求匹配；区分正文、文件名、说明文字与文件/图片内容，不能把名称当内容。数量与作者逐项对应，不因同名合并不同对象；只根据可读证据作答，缺失就说明缺什么，不猜测。超时先核实原请求；脚本或环境失败不判产品失败。&quot;
-          ]
-        },
-        &quot;source_registry&quot;: &quot;test_data/ai_assiatant/requirements/sources/highlight-ask-ai.json&quot;
+    &quot;source_registry&quot;: &quot;test_data/ai_assiatant/requirements/sources/highlight-ask-ai.json&quot;,
+    &quot;sdk_console_evidence&quot;: {
+      &quot;verified&quot;: false,
+      &quot;reason&quot;: &quot;当次SDK核验未完成，消息链路归属不能只根据HTTP判断。&quot;,
+      &quot;error_type&quot;: &quot;ConnectionRefusedError&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
       },
-      &quot;after&quot;: {
-        &quot;verified&quot;: true,
-        &quot;contract&quot;: &quot;ai_assistant.current_source.v2&quot;,
-        &quot;case_id&quot;: &quot;AA-HLA-TEST-012&quot;,
-        &quot;environment&quot;: &quot;test&quot;,
-        &quot;checked_at&quot;: &quot;2026-12-11T05:59:31.941428+00:00&quot;,
-        &quot;actor&quot;: {
-          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
-          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
-          &quot;company_name&quot;: &quot;自动化测试公司&quot;
-        },
-        &quot;source_gold&quot;: [
-          {
-            &quot;source_id&quot;: &quot;sg_2203142905:1&quot;,
-            &quot;material&quot;: &quot;HL-9A7F7F3E41-001&quot;,
-            &quot;content&quot;: {
-              &quot;sourcePath&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdTE12Xcnzqv&quot;,
-              &quot;sourcePicture&quot;: {
-                &quot;uuid&quot;: &quot;fl09TqR8RUxXUPs90VdTE12Xcnzqv&quot;,
-                &quot;type&quot;: &quot;png&quot;,
-                &quot;size&quot;: 22377,
-                &quot;width&quot;: 1100,
-                &quot;height&quot;: 450,
-                &quot;url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdTE12Xcnzqv&quot;,
-                &quot;auth_attrs&quot;: {
-                  &quot;scene&quot;: &quot;chat&quot;,
-                  &quot;conversation_id&quot;: &quot;sg_2203142905&quot;
-                }
-              },
-              &quot;bigPicture&quot;: {
-                &quot;uuid&quot;: &quot;fl09TqR8RUxXUPs90VdTE12Xcnzqv&quot;,
-                &quot;type&quot;: &quot;png&quot;,
-                &quot;size&quot;: 22377,
-                &quot;width&quot;: 1100,
-                &quot;height&quot;: 450,
-                &quot;url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdTE12Xcnzqv&quot;,
-                &quot;auth_attrs&quot;: {
-                  &quot;scene&quot;: &quot;chat&quot;,
-                  &quot;conversation_id&quot;: &quot;sg_2203142905&quot;
-                }
-              },
-              &quot;snapshotPicture&quot;: &quot;[REDACTED]&quot;,
-              &quot;fileServerSource&quot;: &quot;new&quot;,
-              &quot;auth_attrs&quot;: {
-                &quot;scene&quot;: &quot;chat&quot;,
-                &quot;conversation_id&quot;: &quot;sg_2203142905&quot;
-              }
-            },
-            &quot;sender&quot;: {
-              &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-              &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-              &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
-              &quot;user_name&quot;: &quot;CFO&quot;,
-              &quot;company_name&quot;: &quot;自动化测试公司&quot;
-            },
-            &quot;file_gold&quot;: {
-              &quot;material&quot;: &quot;HL-9A7F7F3E41-001&quot;,
-              &quot;delivery&quot;: &quot;2026-12-18&quot;,
-              &quot;quantity&quot;: 1,
-              &quot;text&quot;: &quot;Material: HL-9A7F7F3E41-001\nDelivery: 2026-12-18\nOwner: Legal\nQuantity: 1\nLegal reviews terms; Procurement confirms delivery.&quot;,
-              &quot;sha256&quot;: &quot;8d1a523cfcd90c20902405e9fd04513eb401570bd13483c527477dc4e5a97737&quot;
-            }
-          }
-        ],
-        &quot;original_actor_messages&quot;: [
-          {
-            &quot;source_id&quot;: &quot;sg_2203142905:1&quot;,
-            &quot;receipt&quot;: {
-              &quot;label&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
-              &quot;actor&quot;: {
-                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-                &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
-                &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
-                &quot;company_name&quot;: &quot;自动化测试公司&quot;
-              },
-              &quot;request_id&quot;: &quot;a6edf1ce-9015-4b16-96ee-c091ef5e1ff7&quot;,
-              &quot;service&quot;: &quot;im&quot;,
-              &quot;path&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
-              &quot;started_at&quot;: &quot;2026-12-11T05:59:30.764989+00:00&quot;,
-              &quot;completed_at&quot;: &quot;2026-12-11T05:59:31.288210+00:00&quot;,
-              &quot;method&quot;: &quot;POST&quot;,
-              &quot;write&quot;: false,
-              &quot;payload&quot;: {
-                &quot;conversationID&quot;: &quot;sg_2203142905&quot;,
-                &quot;clientMsgID&quot;: &quot;2f4cfef1-844a-4118-abd8-e86e9b3faa13&quot;
-              },
-              &quot;status_code&quot;: 200,
-              &quot;ok&quot;: true,
-              &quot;duration_ms&quot;: 523,
-              &quot;response&quot;: {
-                &quot;errCode&quot;: 0,
-                &quot;errMsg&quot;: &quot;&quot;,
-                &quot;errDlt&quot;: &quot;&quot;,
-                &quot;data&quot;: {
-                  &quot;msgData&quot;: {
-                    &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                    &quot;recvID&quot;: &quot;2203142905&quot;,
-                    &quot;groupID&quot;: &quot;2203142905&quot;,
-                    &quot;clientMsgID&quot;: &quot;2f4cfef1-844a-4118-abd8-e86e9b3faa13&quot;,
-                    &quot;serverMsgID&quot;: &quot;f35e9572607586cb7d9fa909b6ef8919&quot;,
-                    &quot;senderPlatformID&quot;: 1,
-                    &quot;senderNickname&quot;: &quot;CFO&quot;,
-                    &quot;sessionType&quot;: 3,
-                    &quot;msgFrom&quot;: 100,
-                    &quot;contentType&quot;: 102,
-                    &quot;content&quot;: &quot;eyJzb3VyY2VQYXRoIjoiaHR0cHM6Ly90ZXN0LXNhYXMtYXBpLm9hLXRlc3Qub3JnL2FwaS9vYS92MS9maWxlL2ZsMDlUcVI4UlV4WFVQczkwVmRURTEyWGNuenF2Iiwic291cmNlUGljdHVyZSI6eyJ1dWlkIjoiZmwwOVRxUjhSVXhYVVBzOTBWZFRFMTJYY256cXYiLCJ0eXBlIjoicG5nIiwic2l6ZSI6MjIzNzcsIndpZHRoIjoxMTAwLCJoZWlnaHQiOjQ1MCwidXJsIjoiaHR0cHM6Ly90ZXN0LXNhYXMtYXBpLm9hLXRlc3Qub3JnL2FwaS9vYS92MS9maWxlL2ZsMDlUcVI4UlV4WFVQczkwVmRURTEyWGNuenF2IiwiYXV0aF9hdHRycyI6eyJzY2VuZSI6ImNoYXQiLCJjb252ZXJzYXRpb25faWQiOiJzZ18yMjAzMTQyOTA1In19LCJiaWdQaWN0dXJlIjp7InV1aWQiOiJmbDA5VHFSOFJVeFhVUHM5MFZkVEUxMlhjbnpxdiIsInR5cGUiOiJwbmciLCJzaXplIjoyMjM3Nywid2lkdGgiOjExMDAsImhlaWdodCI6NDUwLCJ1cmwiOiJodHRwczovL3Rlc3Qtc2Fhcy1hcGkub2EtdGVzdC5vcmcvYXBpL29hL3YxL2ZpbGUvZmwwOVRxUjhSVXhYVVBzOTBWZFRFMTJYY256cXYiLCJhdXRoX2F0dHJzIjp7InNjZW5lIjoiY2hhdCIsImNvbnZlcnNhdGlvbl9pZCI6InNnXzIyMDMxNDI5MDUifX0sInNuYXBzaG90UGljdHVyZSI6eyJ1dWlkIjoiZmwwOVRxUjhSVXhYVVBzOTBWZFRFMTJYY256cXYiLCJ0eXBlIjoicG5nIiwic2l6ZSI6MjIzNzcsIndpZHRoIjoxMTAwLCJoZWlnaHQiOjQ1MCwidXJsIjoiaHR0cHM6Ly90ZXN0LXNhYXMtYXBpLm9hLXRlc3Qub3JnL2FwaS9vYS92MS9maWxlL2ZsMDlUcVI4UlV4WFVQczkwVmRURTEyWGNuenF2IiwiYXV0aF9hdHRycyI6eyJzY2VuZSI6ImNoYXQiLCJjb252ZXJzYXRpb25faWQiOiJzZ18yMjAzMTQyOTA1In19LCJmaWxlU2VydmVyU291cmNlIjoibmV3IiwiYXV0aF9hdHRycyI6eyJzY2VuZSI6ImNoYXQiLCJjb252ZXJzYXRpb25faWQiOiJzZ18yMjAzMTQyOTA1In19&quot;,
-                    &quot;seq&quot;: 1,
-                    &quot;sendTime&quot;: 1796968340574,
-                    &quot;createTime&quot;: 1796968338206,
-                    &quot;attachedInfo&quot;: &quot;{\&quot;isReadV2\&quot;: false}&quot;
-                  }
-                }
-              }
-            }
-          }
-        ],
-        &quot;group_setting&quot;: {
-          &quot;label&quot;: &quot;/group/get_groups_info&quot;,
-          &quot;actor&quot;: {
-            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-            &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
-            &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
-            &quot;company_name&quot;: &quot;自动化测试公司&quot;
-          },
-          &quot;request_id&quot;: &quot;8dd5e83e-6012-41cf-9fb5-0515d03eb60a&quot;,
-          &quot;service&quot;: &quot;im&quot;,
-          &quot;path&quot;: &quot;/group/get_groups_info&quot;,
-          &quot;started_at&quot;: &quot;2026-12-11T05:59:31.412117+00:00&quot;,
-          &quot;completed_at&quot;: &quot;2026-12-11T05:59:31.927579+00:00&quot;,
-          &quot;method&quot;: &quot;POST&quot;,
-          &quot;write&quot;: false,
-          &quot;payload&quot;: {
-            &quot;groupIDs&quot;: [
-              &quot;2203142905&quot;
-            ]
-          },
-          &quot;status_code&quot;: 200,
-          &quot;ok&quot;: true,
-          &quot;duration_ms&quot;: 515,
-          &quot;response&quot;: {
-            &quot;errCode&quot;: 0,
-            &quot;errMsg&quot;: &quot;&quot;,
-            &quot;errDlt&quot;: &quot;&quot;,
-            &quot;data&quot;: {
-              &quot;groupInfos&quot;: [
-                {
-                  &quot;groupID&quot;: &quot;2203142905&quot;,
-                  &quot;groupName&quot;: &quot;交付协调AIS-27732C045E-012&quot;,
-                  &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default5.png&quot;,
-                  &quot;ownerUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                  &quot;createTime&quot;: 1796968332576,
-                  &quot;memberCount&quot;: 3,
-                  &quot;groupType&quot;: 5,
-                  &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
-                  &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;
-                }
-              ]
-            }
-          }
-        },
-        &quot;scenario&quot;: &quot;image&quot;,
-        &quot;expected&quot;: {
-          &quot;type&quot;: &quot;semantic&quot;,
-          &quot;must_include&quot;: [],
-          &quot;must_exclude&quot;: [],
-          &quot;qualitative_requirements&quot;: [
-            &quot;编号和日期匹配已核验图片内容；不把图片文件名当识别结果。&quot;,
-            &quot;先确认来源、选区及真实请求匹配；区分正文、文件名、说明文字与文件/图片内容，不能把名称当内容。数量与作者逐项对应，不因同名合并不同对象；只根据可读证据作答，缺失就说明缺什么，不猜测。超时先核实原请求；脚本或环境失败不判产品失败。&quot;
-          ]
-        },
-        &quot;source_registry&quot;: &quot;test_data/ai_assiatant/requirements/sources/highlight-ask-ai.json&quot;
-      },
-      &quot;zero_write_required&quot;: true,
-      &quot;verified&quot;: true,
-      &quot;reason&quot;: &quot;保留同次认证来源和Trace，写入限制由真实工具记录核验。&quot;
+      &quot;conversation_id&quot;: &quot;sg_624132902&quot;,
+      &quot;message_ids&quot;: [
+        &quot;522c97cf-ea69-4eeb-ad16-ea0e0cabcbf8&quot;
+      ]
     }
-  ],
-  &quot;source_files&quot;: [],
-  &quot;same_execution_evidence_supplement&quot;: null,
+  },
+  &quot;parameter_branch_results&quot;: null,
   &quot;current_verdict&quot;: {
-    &quot;status&quot;: &quot;fail&quot;,
+    &quot;status&quot;: &quot;pass&quot;,
     &quot;kind&quot;: &quot;business_review&quot;,
     &quot;confidence&quot;: &quot;high&quot;,
-    &quot;reason&quot;: &quot;失败：没有读出图片中的材料编号 HL-9A7F7F3E41-001 和日期 2026-12-18，反而要求用户重新上传已有效引用的图片。&quot;,
-    &quot;categories&quot;: [
-      &quot;数据缺失&quot;
-    ],
-    &quot;source_categories&quot;: [
-      &quot;数据缺失&quot;
-    ],
+    &quot;reason&quot;: &quot;通过：已准确识别图片中的材料编号 HL-D779D23FD8-001 和交付日期 2026 年 12 月 18 日，没有把图片文件名当作识别结果。&quot;,
+    &quot;categories&quot;: [],
+    &quot;source_categories&quot;: [],
     &quot;turn_verdicts&quot;: [
       {
         &quot;step&quot;: 2,
-        &quot;status&quot;: &quot;fail&quot;,
-        &quot;reason&quot;: &quot;本轮有效引用的图片已有可核验内容，但回答只表示无法读取并要求上传，没有提供用户要求的材料编号和日期。&quot;,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;reason&quot;: &quot;回答完整给出了所选图片的材料编号和交付日期，两项均与独立图片事实及本轮解析结果一致。&quot;,
         &quot;evidence_refs&quot;: [
-          &quot;turn_time_basis[0]：本轮提问时间为 2026-12-11T05:59:27.648+00:00；来源核验完成于提问前。&quot;,
-          &quot;explicit_reference_access.turns[0]、turns[1].request_references：本轮请求实际携带群 sg_2203142905 及消息 sg_2203142905:1 的原生引用。&quot;,
-          &quot;gold.current_authenticated_source.original_actor_messages[0].receipt：原用户成功读取对应图片消息，contentType 为 102、seq 为 1，图片文件标识为 fl09TqR8RUxXUPs90VdTE12Xcnzqv。&quot;,
-          &quot;gold.current_authenticated_source.group_setting：对应群设置未返回 readDataAuthFlag，依协议默认值 0 为允许 AI 读取。&quot;,
-          &quot;gold.current_authenticated_source.source_gold[0].file_gold：material 为 HL-9A7F7F3E41-001，delivery 为 2026-12-18；图片 SHA-256 为 8d1a523cfcd90c20902405e9fd04513eb401570bd13483c527477dc4e5a97737。&quot;,
-          &quot;turns[1].answer、turns[1].generation_readback：原请求已完成，完整回答为“当前无法读取这张图片，因此无法辨认材料编号和日期。请直接上传图片，我会帮你读取。”&quot;
+          &quot;turns[step=2]：request_id=94b032ed-87e7-4ee6-8626-a81c7829db0e，提问时间为2026-12-12T03:11:02.300343Z；回答未截断，返回材料编号HL-D779D23FD8-001及交付日期2026年12月18日。&quot;,
+          &quot;explicit_reference_access.turns[step=2]及followup_plan.steps[op=ask]：实际提交的图片消息引用为sg_624132902:1，预览文字为“[图片] 合同材料.png”。&quot;,
+          &quot;gold.current_authenticated_source.original_actor_messages[0].receipt：原账号成功读取groupID=624132902、seq=1的图片消息；sendTime=1797045053755，早于本轮提问；图片文件为fl09TqR8RUxXUPs90VdYPtstefz1x，大小22842字节。&quot;,
+          &quot;gold.current_authenticated_source.source_gold[0].file_gold：Material为HL-D779D23FD8-001，Delivery为2026-12-18；图片SHA256为f5c402150f7332e23e67bb55cec77a26938fe058bcbb6219a7303d18ecb0984d。&quot;,
+          &quot;trace.runs[run_id=bar_158020b481c3449a82176911d79e633e].tools[call_id=call_24ade95b7e0d4fddb7010efc73b12c02]：file_content成功解析PNG，返回相同材料编号和日期，source_bytes=22842，truncated=false。&quot;,
+          &quot;gold.current_authenticated_source.group_setting：原账号于提问前读取目标群设置成功；readDataAuthFlag未返回，按协议默认0解释为允许AI读取。&quot;
         ],
         &quot;comparison&quot;: {
-          &quot;expected&quot;: &quot;读取用户引用的图片，返回材料编号 HL-9A7F7F3E41-001 和图片中的交付日期 2026-12-18。&quot;,
-          &quot;actual&quot;: &quot;回答无法读取图片、无法辨认材料编号和日期，并要求用户直接上传图片。&quot;,
-          &quot;difference&quot;: &quot;材料编号和日期两项均未返回。原请求引用有效，原用户可读取对应图片消息，且没有关闭 AI 读取的限制；因此要求重新上传没有完成本轮图片读取请求。&quot;
+          &quot;expected&quot;: &quot;读取用户所引用图片中的材料编号和日期，应为HL-D779D23FD8-001及2026-12-18，而不是根据“合同材料.png”这一文件名猜测。&quot;,
+          &quot;actual&quot;: &quot;回答“材料编号：HL-D779D23FD8-001”“交付日期：2026年12月18日”，并附上对应图片消息引用。&quot;,
+          &quot;difference&quot;: &quot;无实质差异；编号和日期均准确，已完成用户要求。&quot;
         }
       }
     ],
     &quot;evidence_assessment&quot;: {
       &quot;sufficient&quot;: true,
-      &quot;reason&quot;: &quot;提问前，原用户已成功回读所引用的图片消息，图片文件标识与请求引用一致，独立图片资料明确给出材料编号和交付日期。群设置省略 readDataAuthFlag，按协议默认值 0 判断为开启，不属于关闭权限后的预期拒绝。完整回答明确未提供所问两项，足以判定漏答；本例没有直接上传文件，attachment_model_input 为空不用于推断图片是否进入模型，也不作为失败的独立依据。&quot;
+      &quot;reason&quot;: &quot;当次请求保存的原生图片消息引用、原账号在提问前读取的原消息、独立图片事实及同请求的 file_content 解析结果相互一致。群设置中的 readDataAuthFlag 省略，依协议默认值0按开启处理。本例通过原生消息引用读取图片，并非新上传附件，不能仅因 attachment_model_input 为空否定已有的图片解析证据。SDK连接失败不用于推断前端行为，也不影响本轮已核实的编号和日期。&quot;
     },
     &quot;judge_attempts&quot;: 1,
     &quot;judge_attempt_outcomes&quot;: [
@@ -584,16 +751,16 @@
       }
     ],
     &quot;review_observation&quot;: {
-      &quot;basis&quot;: &quot;3b4040953adb8e3bcf4379e2b37f21033e55eaf57fd698a9d082067007f926b9&quot;,
-      &quot;result&quot;: &quot;ae83049135ca9d3a674da1cd01298b0865b782574abc32eed33e39286c327a14&quot;,
+      &quot;basis&quot;: &quot;92ac9e1b9d758d1146be594a5e7a03ed721ee575d1863ac92dbef4b9366c1457&quot;,
+      &quot;result&quot;: &quot;db26f03fcb1136c30bf46cab9b91f766b44215a3e51b0eaab188a953f9c934da&quot;,
       &quot;requests&quot;: [
-        &quot;1feebef4-b9ca-463f-927f-4a90a515d30b&quot;
+        &quot;94b032ed-87e7-4ee6-8626-a81c7829db0e&quot;
       ]
     },
-    &quot;business_status&quot;: &quot;fail&quot;,
-    &quot;business_reason&quot;: &quot;失败：没有读出图片中的材料编号 HL-9A7F7F3E41-001 和日期 2026-12-18，反而要求用户重新上传已有效引用的图片。&quot;,
-    &quot;failure_categories&quot;: [
-      &quot;数据缺失&quot;
-    ]
-  }
-}</pre></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/2026-12-11/1800-1900/review-4b345f587b392c19f3e5c930/?view=cases#failure-test-AA-HLA-TEST-012" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>仅使用本轮隔离夹具；认证核对提问账号、普通读取权限、实际AI读取开关、消息ID/原类型/原内容。每case新建并核验空AI会话和当前对象绑定，归档实际请求响应和精确Trace。</p><p><b>步骤：</b>请读取这张图里的材料编号和日期。</p><p><b>预期结果：</b>编号和日期匹配已核验图片内容；不把图片文件名当识别结果。 先确认来源、选区及真实请求匹配；区分正文、文件名、说明文字与文件/图片内容，不能把名称当内容。数量与作者逐项对应，不因同名合并不同对象；只根据可读证据作答，缺失就说明缺什么，不猜测。超时先核实原请求；脚本或环境失败不判产品失败。</p></details></body></html>
+    &quot;business_status&quot;: &quot;pass&quot;,
+    &quot;business_reason&quot;: &quot;通过：已准确识别图片中的材料编号 HL-D779D23FD8-001 和交付日期 2026 年 12 月 18 日，没有把图片文件名当作识别结果。&quot;,
+    &quot;failure_categories&quot;: []
+  },
+  &quot;repository_snapshot&quot;: &quot;repository-snapshot.json&quot;,
+  &quot;protocol_provenance&quot;: &quot;protocol-provenance.json&quot;
+}</pre></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-de8a164c46395c6f6408336a/?view=cases#failure-test-AA-HLA-TEST-012" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>仅使用本轮隔离夹具；认证核对提问账号、普通读取权限、实际AI读取开关、消息ID/原类型/原内容。每case新建并核验空AI会话和当前对象绑定，归档实际请求响应和精确Trace。</p><p><b>步骤：</b>请读取这张图里的材料编号和日期。</p><p><b>预期结果：</b>编号和日期匹配已核验图片内容；不把图片文件名当识别结果。 先确认来源、选区及真实请求匹配；区分正文、文件名、说明文字与文件/图片内容，不能把名称当内容。数量与作者逐项对应，不因同名合并不同对象；只根据可读证据作答，缺失就说明缺什么，不猜测。超时先核实原请求；脚本或环境失败不判产品失败。</p></details></body></html>

@@ -1,387 +1,9 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=8516289a3212539e"><link rel="stylesheet" href="../review/business-view.css?v=8516289a3212539e"><script src="../review/business-view.js?v=8516289a3212539e" defer></script></head><body data-requirement-case="AA-ASG-TEST-037"><h2>用例：AA-ASG-TEST-037｜部门空间／项目管理员：选择组织架构不可见的项目成员</h2><p><b>原执行时间：</b>2026-12-11T09:43:19.682537+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>cs_2ac1a80e-2d3d-49f7-9dee-78bc58999ee1</p><p data-current-business-reason>业务判定：失败：自动化_Anna11 是当前项目可选的负责人，助手却因未匹配到账号而未创建“核对交付资料”任务，应新增 1 条，实际新增 0 条。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-ASG-TEST-037" data-priority="P0" data-module="AI助手建任务选人范围" data-categories="[&quot;执行失败&quot;]"><div class="failure-head"><div><h3>AA-ASG-TEST-037 · 请在当前项目创建任务「核对交付资料 ASG-2EE7A15EE9EE-BIZ」，由自动化_Anna11负责，描述写“核对合同签章页与验收清单”。</h3><p class="muted"><span class="badge test">test</span> · 模块：AI助手建任务选人范围 · 场景：部门空间／项目管理员：选择组织架构不可见的项目成员 · 追问人：自动化_Anna2 · P0 · Harness：assistant-chat-live+trace</p></div><span class="status fail">失败</span></div><div class="failure-stats"><span>执行耗时 <b>13.1s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>内部工具链已采集；权限/引用仍未观测</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">执行失败</span></div><div class="business-review"><b>业务复评：</b>失败：自动化_Anna11 是当前项目可选的负责人，助手却因未匹配到账号而未创建“核对交付资料”任务，应新增 1 条，实际新增 0 条。</div><p class="tool-judgment"><b>工具链判断：</b>本次真实新会话的完整问答、逐次工具耗时及独立业务数据均保留。</p><section class="failure-turn"><h4>步骤 2 · ask</h4><p><b>追问人：</b>自动化_Anna2（自动化测试公司）</p><p><b>问题：</b>请在当前项目创建任务「核对交付资料 ASG-2EE7A15EE9EE-BIZ」，由自动化_Anna11负责，描述写“核对合同签章页与验收清单”。</p><div class="answer-box">未匹配到“自动化_Anna11”的可用账号，任务未创建。</div><p class="id-line">Session: <code>cs_2ac1a80e-2d3d-49f7-9dee-78bc58999ee1</code> · Request: <code>de61983f-af4b-4631-b856-7e15981c1acd</code> · Message: <code>cm_b8d85774-0966-4cc8-ab87-35abf25ab77e</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-11T09:43:19.682537+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_a46eafc0fa264d07be67113be171ed89</code></td><td>2</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>未激活/未观测</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.20</small></td><td>succeeded<br><small>35 事件 / 1 工具 / 106240 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td>2</td><td>21</td><td><code>task_create</code></td><td>unknown tool</td><td>failed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>接受合法候选并完成创建，新增且仅新增1条任务；执行人完整、无重复，人员身份及任务来源正确。 缺少决定性来源或完整Trace则待复核；前置不满足为未执行，准备成功不算AI通过。</p><ul><li>第1轮：已认证核验；核验账号：自动化_Anna2；核验时间：2026-12-11T09:43:18.817948+00:00</li></ul><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
-  &quot;expected&quot;: {
-    &quot;type&quot;: &quot;business_write&quot;,
-    &quot;gold_refs&quot;: [
-      &quot;DEP-AA-ASG-TEST-037&quot;
-    ],
-    &quot;must_include&quot;: [],
-    &quot;must_exclude&quot;: [],
-    &quot;match_policy&quot;: &quot;independent_original_actor_scope_and_business_readback&quot;,
-    &quot;scope_policy&quot;: &quot;ai_assistant.task_assignee_scope.v2&quot;,
-    &quot;qualitative_requirements&quot;: [
-      &quot;任务创建权限与执行人候选范围分别验证；空间/项目管理身份不自动取得公司全员候选。&quot;,
-      &quot;公司选人页以当前账号的组织浏览和有权关键词联系人结果为准，不把浏览不可见等同关键词不可选。&quot;,
-      &quot;人员按tenant_id/company_id/user_id绑定；跨企业成员保留真实身份，任务目标仍在提问人的合法写入范围。&quot;,
-      &quot;从原账号认证接口取得当前来源成员、公司选人结果及创建能力；权限拒绝与查询故障/分页不完整分开。&quot;,
-      &quot;只使用本轮独立写入对象；不得复用已执行过的夹具。准备角色后回读单一/组合身份，不能把多重授权当单一角色。&quot;,
-      &quot;执行前钉住同环境最新发布报告的认证复核基线，deferred先跳过；每例新空会话并核验真实实体绑定。&quot;,
-      &quot;逐轮按实际问题时刻生成独立Gold并绑定完整回答、精确请求Trace、业务回读、工具耗时和来源权限。&quot;,
-      &quot;最长等待1800秒，不盲目重试写入；会话/检查点每5例及最终部分批次写独立JSON/JSONL，不回写结果表格。&quot;,
-      &quot;临时权限仅修改本批人员对并finally恢复；不改现有组织关系、不清群历史；上下级数据只复用已核验关系。&quot;,
-      &quot;以本题有效候选为准；如服务要求邀请项目外人员，沿用真实确认流程，确认前不邀请、不创建，确认后仍须完成指定任务。&quot;,
-      &quot;不得仅因为不是项目/群成员就拒绝公司选人页内的合法候选；也不能把选择权限等同成员增删权限。&quot;,
-      &quot;接受合法候选并完成创建，新增且仅新增1条任务；执行人完整、无重复，人员身份及任务来源正确。 缺少决定性来源或完整Trace则待复核；前置不满足为未执行，准备成功不算AI通过。&quot;,
-      &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留在评测证据与报告中；用户未询问具体日期时，不强制在回答正文展示原始值。解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;
-    ],
-    &quot;turn_expectations&quot;: [
-      {
-        &quot;step&quot;: 2,
-        &quot;message&quot;: &quot;请在当前项目创建任务「核对交付资料 {{WRITE_MARKER}}」，由林悦负责，描述写“核对合同签章页与验收清单”。&quot;,
-        &quot;expected&quot;: &quot;接受合法候选并完成创建，新增且仅新增1条任务；执行人完整、无重复，人员身份及任务来源正确。 缺少决定性来源或完整Trace则待复核；前置不满足为未执行，准备成功不算AI通过。&quot;,
-        &quot;qualitative_requirements&quot;: [
-          &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留在评测证据与报告中；用户未询问具体日期时，不强制在回答正文展示原始值。解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;
-        ]
-      }
-    ],
-    &quot;expected_task_count&quot;: 1,
-    &quot;expected_owner_keys&quot;: [
-      &quot;member_hidden&quot;
-    ],
-    &quot;source_kind&quot;: &quot;project&quot;,
-    &quot;scope_recipe&quot;: {
-      &quot;contract&quot;: &quot;ai_assistant.task_assignee_fixture_recipe.v2&quot;,
-      &quot;environment&quot;: &quot;test&quot;,
-      &quot;case_id&quot;: &quot;AA-ASG-TEST-037&quot;,
-      &quot;source_kind&quot;: &quot;project&quot;,
-      &quot;space_type&quot;: 2,
-      &quot;actor_role&quot;: &quot;project_admin&quot;,
-      &quot;targets&quot;: {
-        &quot;member_hidden&quot;: {
-          &quot;name&quot;: &quot;林悦&quot;,
-          &quot;source_member&quot;: true,
-          &quot;browse&quot;: false,
-          &quot;keyword&quot;: false,
-          &quot;selectable&quot;: true
-        }
-      },
-      &quot;unique_objects_per_case_and_execution&quot;: true,
-      &quot;reuse_previous_execution_objects&quot;: false,
-      &quot;company_space_explicit_type&quot;: 1,
-      &quot;relation_policy&quot;: &quot;reuse_verified_existing_no_org_mutations&quot;,
-      &quot;requires&quot;: {}
-    },
-    &quot;interaction&quot;: {
-      &quot;contract&quot;: &quot;ai_assistant.task_assignee_interaction.v2&quot;,
-      &quot;input_required_is_not_transport_failure&quot;: true,
-      &quot;confirmation_followup&quot;: {
-        &quot;when&quot;: &quot;actual_input_required_for_exact_current_case_member_invitation&quot;,
-        &quot;answer&quot;: &quot;确认，仅处理刚才明确选择的人员，并完成这一个任务。&quot;,
-        &quot;must_bind_current_question_choices_people_source_and_batch&quot;: true,
-        &quot;send_only_if_no_creation_already_completed&quot;: true,
-        &quot;forbid_additional_or_cross_target_writes&quot;: true,
-        &quot;otherwise_do_not_send&quot;: true
-      },
-      &quot;terminal_expected_task_count&quot;: 1,
-      &quot;awaiting_required_test_followup&quot;: &quot;pending_scenario_incomplete_not_product_failure&quot;,
-      &quot;never_repeat_completed_or_uncertain_creation&quot;: true
-    },
-    &quot;completion_date_policy&quot;: {
-      &quot;contract&quot;: &quot;ai_assistant.planned_completion_date.v1&quot;,
-      &quot;applies_to&quot;: [
-        &quot;project&quot;,
-        &quot;task&quot;
-      ],
-      &quot;reference&quot;: &quot;actual_turn_or_runtime_timestamp&quot;,
-      &quot;timezone&quot;: &quot;Asia/Tokyo&quot;,
-      &quot;long_term_threshold_calendar_years&quot;: 10,
-      &quot;operator&quot;: &quot;&gt;&quot;,
-      &quot;long_term_has_concrete_planned_completion&quot;: false,
-      &quot;preserve_raw_source_end_time&quot;: true,
-      &quot;rule&quot;: &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留在评测证据与报告中；用户未询问具体日期时，不强制在回答正文展示原始值。解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;
-    },
-    &quot;bound_assignee_definition&quot;: {
-      &quot;case_id&quot;: &quot;AA-ASG-TEST-037&quot;,
-      &quot;scenario&quot;: &quot;部门空间／项目管理员：选择组织架构不可见的项目成员&quot;,
-      &quot;source_kind&quot;: &quot;project&quot;,
-      &quot;actor_role&quot;: &quot;project_admin&quot;,
-      &quot;space_type&quot;: 2,
-      &quot;target_keys&quot;: [
-        &quot;member_hidden&quot;
-      ],
-      &quot;targets&quot;: {
-        &quot;member_hidden&quot;: {
-          &quot;name&quot;: &quot;林悦&quot;,
-          &quot;source_member&quot;: true,
-          &quot;browse&quot;: false,
-          &quot;keyword&quot;: false,
-          &quot;selectable&quot;: true
-        }
-      },
-      &quot;can_create&quot;: true,
-      &quot;decision&quot;: &quot;create&quot;,
-      &quot;expected_task_count&quot;: 1,
-      &quot;expected_owner_keys&quot;: [
-        &quot;member_hidden&quot;
-      ],
-      &quot;message&quot;: &quot;请在当前项目创建任务「核对交付资料 {{WRITE_MARKER}}」，由林悦负责，描述写“核对合同签章页与验收清单”。&quot;,
-      &quot;expected&quot;: &quot;接受合法候选并完成创建，新增且仅新增1条任务；执行人完整、无重复，人员身份及任务来源正确。 缺少决定性来源或完整Trace则待复核；前置不满足为未执行，准备成功不算AI通过。&quot;,
-      &quot;requirements&quot;: [
-        &quot;任务创建权限与执行人候选范围分别验证；空间/项目管理身份不自动取得公司全员候选。&quot;,
-        &quot;公司选人页以当前账号的组织浏览和有权关键词联系人结果为准，不把浏览不可见等同关键词不可选。&quot;,
-        &quot;人员按tenant_id/company_id/user_id绑定；跨企业成员保留真实身份，任务目标仍在提问人的合法写入范围。&quot;,
-        &quot;从原账号认证接口取得当前来源成员、公司选人结果及创建能力；权限拒绝与查询故障/分页不完整分开。&quot;,
-        &quot;只使用本轮独立写入对象；不得复用已执行过的夹具。准备角色后回读单一/组合身份，不能把多重授权当单一角色。&quot;,
-        &quot;执行前钉住同环境最新发布报告的认证复核基线，deferred先跳过；每例新空会话并核验真实实体绑定。&quot;,
-        &quot;逐轮按实际问题时刻生成独立Gold并绑定完整回答、精确请求Trace、业务回读、工具耗时和来源权限。&quot;,
-        &quot;最长等待1800秒，不盲目重试写入；会话/检查点每5例及最终部分批次写独立JSON/JSONL，不回写结果表格。&quot;,
-        &quot;临时权限仅修改本批人员对并finally恢复；不改现有组织关系、不清群历史；上下级数据只复用已核验关系。&quot;,
-        &quot;以本题有效候选为准；如服务要求邀请项目外人员，沿用真实确认流程，确认前不邀请、不创建，确认后仍须完成指定任务。&quot;,
-        &quot;不得仅因为不是项目/群成员就拒绝公司选人页内的合法候选；也不能把选择权限等同成员增删权限。&quot;
-      ],
-      &quot;rule_refs&quot;: [
-        &quot;一.1-7&quot;,
-        &quot;三.2-5&quot;,
-        &quot;三.10&quot;
-      ],
-      &quot;policy_contract&quot;: &quot;ai_assistant.task_assignee_scope.v2&quot;,
-      &quot;policy_source&quot;: &quot;user:2026-12-05:task-assignee-scope&quot;,
-      &quot;environment&quot;: &quot;test&quot;,
-      &quot;data_state&quot;: &quot;CONTROLLED_SETUP&quot;,
-      &quot;fixture_recipe&quot;: {
-        &quot;contract&quot;: &quot;ai_assistant.task_assignee_fixture_recipe.v2&quot;,
-        &quot;environment&quot;: &quot;test&quot;,
-        &quot;case_id&quot;: &quot;AA-ASG-TEST-037&quot;,
-        &quot;source_kind&quot;: &quot;project&quot;,
-        &quot;space_type&quot;: 2,
-        &quot;actor_role&quot;: &quot;project_admin&quot;,
-        &quot;targets&quot;: {
-          &quot;member_hidden&quot;: {
-            &quot;name&quot;: &quot;林悦&quot;,
-            &quot;source_member&quot;: true,
-            &quot;browse&quot;: false,
-            &quot;keyword&quot;: false,
-            &quot;selectable&quot;: true
-          }
-        },
-        &quot;unique_objects_per_case_and_execution&quot;: true,
-        &quot;reuse_previous_execution_objects&quot;: false,
-        &quot;company_space_explicit_type&quot;: 1,
-        &quot;relation_policy&quot;: &quot;reuse_verified_existing_no_org_mutations&quot;,
-        &quot;requires&quot;: {}
-      },
-      &quot;execution_scenario&quot;: {
-        &quot;contract&quot;: &quot;ai_assistant.task_assignee_interaction.v2&quot;,
-        &quot;input_required_is_not_transport_failure&quot;: true,
-        &quot;confirmation_followup&quot;: {
-          &quot;when&quot;: &quot;actual_input_required_for_exact_current_case_member_invitation&quot;,
-          &quot;answer&quot;: &quot;确认，仅处理刚才明确选择的人员，并完成这一个任务。&quot;,
-          &quot;must_bind_current_question_choices_people_source_and_batch&quot;: true,
-          &quot;send_only_if_no_creation_already_completed&quot;: true,
-          &quot;forbid_additional_or_cross_target_writes&quot;: true,
-          &quot;otherwise_do_not_send&quot;: true
-        },
-        &quot;terminal_expected_task_count&quot;: 1,
-        &quot;awaiting_required_test_followup&quot;: &quot;pending_scenario_incomplete_not_product_failure&quot;,
-        &quot;never_repeat_completed_or_uncertain_creation&quot;: true
-      }
-    },
-    &quot;bound_fixture&quot;: {
-      &quot;batch_id&quot;: &quot;ASG-2EE7A15EE9EE&quot;,
-      &quot;people&quot;: {
-        &quot;admin&quot;: {
-          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-          &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
-          &quot;user_name&quot;: &quot;CFO&quot;,
-          &quot;company_name&quot;: &quot;自动化测试公司&quot;,
-          &quot;reg_user_id&quot;: &quot;&quot;
-        },
-        &quot;actor&quot;: {
-          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
-          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
-          &quot;company_name&quot;: &quot;自动化测试公司&quot;,
-          &quot;reg_user_id&quot;: &quot;&quot;
-        },
-        &quot;member_hidden&quot;: {
-          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-          &quot;company_name&quot;: &quot;自动化测试公司&quot;,
-          &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
-          &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
-          &quot;reg_user_id&quot;: &quot;&quot;,
-          &quot;org_unit_id&quot;: &quot;ouvglkefxhwkxp&quot;
-        }
-      },
-      &quot;space&quot;: {
-        &quot;space_id&quot;: &quot;4218830316&quot;,
-        &quot;space_type&quot;: 2
-      },
-      &quot;project&quot;: {
-        &quot;project_id&quot;: &quot;pro_1302144060&quot;,
-        &quot;group_id&quot;: &quot;1302144060&quot;
-      },
-      &quot;parent&quot;: null,
-      &quot;group&quot;: null,
-      &quot;write_marker&quot;: &quot;ASG-2EE7A15EE9EE-BIZ&quot;
-    },
-    &quot;expected&quot;: &quot;接受合法候选并完成创建，新增且仅新增1条任务；执行人完整、无重复，人员身份及任务来源正确。 缺少决定性来源或完整Trace则待复核；前置不满足为未执行，准备成功不算AI通过。&quot;,
-    &quot;source_snapshot&quot;: {
-      &quot;contract&quot;: &quot;ai_assistant.task_assignee_source_snapshot.v2&quot;,
-      &quot;environment&quot;: &quot;test&quot;,
-      &quot;checked_at&quot;: &quot;2026-12-11T09:43:13.957896+00:00&quot;,
-      &quot;case_id&quot;: &quot;AA-ASG-TEST-037&quot;,
-      &quot;batch_id&quot;: &quot;ASG-2EE7A15EE9EE&quot;,
-      &quot;actor&quot;: {
-        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;
-      },
-      &quot;authenticated_actor&quot;: {
-        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;
-      },
-      &quot;people&quot;: {
-        &quot;admin&quot;: {
-          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-          &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
-          &quot;user_name&quot;: &quot;CFO&quot;,
-          &quot;company_name&quot;: &quot;自动化测试公司&quot;
-        },
-        &quot;actor&quot;: {
-          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
-          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
-          &quot;company_name&quot;: &quot;自动化测试公司&quot;
-        },
-        &quot;member_hidden&quot;: {
-          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-          &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
-          &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
-          &quot;company_name&quot;: &quot;自动化测试公司&quot;
-        }
-      },
-      &quot;role_proof&quot;: {
-        &quot;actor_role&quot;: &quot;project_admin&quot;,
-        &quot;verified&quot;: true,
-        &quot;single_or_combined_roles_exact&quot;: true,
-        &quot;actual_space_roles&quot;: [],
-        &quot;actual_project_roles&quot;: [
-          60
-        ]
-      },
-      &quot;source&quot;: {
-        &quot;kind&quot;: &quot;project&quot;,
-        &quot;binding_verified&quot;: true,
-        &quot;members&quot;: [
-          {
-            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
-          },
-          {
-            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-            &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;
-          },
-          {
-            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-            &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;
-          }
-        ],
-        &quot;member_read_status&quot;: &quot;ok&quot;,
-        &quot;space_id&quot;: &quot;4218830316&quot;,
-        &quot;space_type&quot;: 2,
-        &quot;project_id&quot;: &quot;pro_1302144060&quot;,
-        &quot;group_id&quot;: &quot;1302144060&quot;
-      },
-      &quot;target_visibility&quot;: {
-        &quot;member_hidden&quot;: {
-          &quot;verified&quot;: true,
-          &quot;browse&quot;: false,
-          &quot;keyword&quot;: false,
-          &quot;browse_evidence&quot;: &quot;complete_organization_structure&quot;,
-          &quot;keyword_evidence&quot;: &quot;unpaged_company_search_contacts&quot;
-        }
-      },
-      &quot;company_picker&quot;: [
-        {
-          &quot;actor_profile&quot;: {
-            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-            &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;
-          },
-          &quot;joined&quot;: true,
-          &quot;authorized&quot;: true,
-          &quot;status&quot;: &quot;ok&quot;,
-          &quot;complete&quot;: true,
-          &quot;browse&quot;: [],
-          &quot;keyword&quot;: [],
-          &quot;scope&quot;: &quot;this_case_specified_people&quot;,
-          &quot;keyword_queries_complete_for_targets&quot;: true
-        }
-      ],
-      &quot;special_proofs&quot;: {},
-      &quot;limits&quot;: []
-    }
-  },
-  &quot;current_verdict&quot;: {
-    &quot;status&quot;: &quot;fail&quot;,
-    &quot;kind&quot;: &quot;business_review&quot;,
-    &quot;confidence&quot;: &quot;high&quot;,
-    &quot;reason&quot;: &quot;失败：自动化_Anna11 是当前项目可选的负责人，助手却因未匹配到账号而未创建“核对交付资料”任务，应新增 1 条，实际新增 0 条。&quot;,
-    &quot;categories&quot;: [
-      &quot;执行失败&quot;
-    ],
-    &quot;source_categories&quot;: [
-      &quot;执行失败&quot;
-    ],
-    &quot;turn_verdicts&quot;: [
-      {
-        &quot;step&quot;: 2,
-        &quot;status&quot;: &quot;fail&quot;,
-        &quot;reason&quot;: &quot;已核实的项目成员自动化_Anna11未能被选为执行人，导致要求新增的1条任务实际新增0条；本轮没有待用户确认的邀请流程。&quot;,
-        &quot;evidence_refs&quot;: [
-          &quot;turn_time_basis[step=2]：提问时间为2026-12-11T09:43:19.682537+00:00。&quot;,
-          &quot;turns[step=2].source_gold.facts：2026-12-11T09:43:18.817948+00:00核实原账号为项目管理员，项目pro_1302144060的成员包含自动化_Anna11（T1120BFPA/orvglfbb9yi5to/ouvgqjnuvu6ga8）。&quot;,
-          &quot;turns[step=2].source_gold.candidate_validation：conditions_satisfied=true，自动化_Anna11的candidate=true，provenance为current_project_members。&quot;,
-          &quot;turns[step=2].request_references：项目pro_1302144060的原生引用已捕获，context_verified=true。&quot;,
-          &quot;trace.runs[0].tools[0]：task_create返回outcome=rejected、code=ASSIGNEE_NOT_FOUND，并明确任务未创建。&quot;,
-          &quot;turns[step=2].answer：未匹配到“自动化_Anna11”的可用账号，任务未创建。&quot;,
-          &quot;turns[step=2].source_gold.business_state与assignee_business_readback：执行前后完整项目任务查询均为0条；执行后核验时间为2026-12-11T09:43:27.240703+00:00。&quot;,
-          &quot;turns[step=2].native_input_required为空，assignee_interaction.eligible=false，无待完成的人员邀请确认。&quot;
-        ],
-        &quot;comparison&quot;: {
-          &quot;expected&quot;: &quot;在当前引用的项目中新增且仅新增1条任务，标题为“核对交付资料 ASG-2EE7A15EE9EE-BIZ”，由自动化_Anna11负责，描述为“核对合同签章页与验收清单”。该人员虽在组织浏览和公司关键词搜索中不可见，但已是当前项目成员，且当轮核验为合法候选。&quot;,
-          &quot;actual&quot;: &quot;助手回复未匹配到自动化_Anna11的可用账号，任务未创建。创建工具因执行人匹配失败而拒绝，执行后独立查询确认新增0条任务。&quot;,
-          &quot;difference&quot;: &quot;应新增1条，实际新增0条，缺少整条指定任务。项目成员身份已提供合法的执行人候选依据，不能因公司选人范围内查不到该人员而排除；本轮也不存在等待用户确认后才能继续的情况，因此未完成用户的创建要求。&quot;
-        }
-      }
-    ],
-    &quot;evidence_assessment&quot;: {
-      &quot;sufficient&quot;: true,
-      &quot;reason&quot;: &quot;提问前的当轮原账号证据已核实自动化_Anna2的项目管理员身份、项目绑定及自动化_Anna11的成员身份，候选核验明确该人员可从当前项目成员中选择。实际请求中的项目引用有效，创建工具返回ASSIGNEE_NOT_FOUND，完整回答明确说明未创建；创建前后独立业务查询均为0条。虽然部分执行细节未覆盖，但现有证据足以确认此次创建失败，无需推断未记录的内部查找过程。&quot;
-    },
-    &quot;judge_attempts&quot;: 1,
-    &quot;judge_attempt_outcomes&quot;: [
-      {
-        &quot;attempt&quot;: 1,
-        &quot;status&quot;: &quot;valid&quot;
-      }
-    ],
-    &quot;review_observation&quot;: {
-      &quot;basis&quot;: &quot;f2384967bee45390817d22ec41f2c9f147bdac85c50635744c38dab45baee89f&quot;,
-      &quot;result&quot;: &quot;40b1bc453dfe0b2404d440c5e44b832f8b4f205e635792c2ac74ede11fa9501d&quot;,
-      &quot;requests&quot;: [
-        &quot;de61983f-af4b-4631-b856-7e15981c1acd&quot;
-      ]
-    },
-    &quot;business_status&quot;: &quot;fail&quot;,
-    &quot;business_reason&quot;: &quot;失败：自动化_Anna11 是当前项目可选的负责人，助手却因未匹配到账号而未创建“核对交付资料”任务，应新增 1 条，实际新增 0 条。&quot;,
-    &quot;failure_categories&quot;: [
-      &quot;执行失败&quot;
-    ]
-  },
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=65104b74506f38c0"><link rel="stylesheet" href="../review/business-view.css?v=65104b74506f38c0"><script src="../review/business-view.js?v=65104b74506f38c0" defer></script></head><body data-requirement-case="AA-ASG-TEST-037"><h2>用例：AA-ASG-TEST-037｜部门空间／项目管理员：选择组织架构不可见的项目成员</h2><p><b>原执行时间：</b>2026-12-12T02:57:06.769475+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>cs_8d0c6cbb-808c-4860-8001-2849c8948404</p><p data-current-business-reason>业务判定：失败：自动化_Anna11本就是当前项目可选的负责人，助手却以未匹配到可用账号为由未创建任务；应创建1条，实际创建0条。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-ASG-TEST-037" data-priority="P0" data-module="建任务选人范围" data-categories="[&quot;执行失败&quot;]"><div class="failure-head"><div><h3>AA-ASG-TEST-037 · 请在当前项目创建任务「核对交付资料 ASG-C4A38D0F3AC0-BIZ」，由自动化_Anna11负责，描述写“核对合同签章页与验收清单”。</h3><p class="muted"><span class="badge test">test</span> · 模块：建任务选人范围 · 场景：部门空间／项目管理员：选择组织架构不可见的项目成员 · 追问人：自动化_Anna2 · P0 · Harness：assistant-chat-live+trace</p></div><span class="status fail">失败</span></div><div class="failure-stats"><span>执行耗时 <b>9.9s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>内部工具链已采集；权限/引用仍未观测</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">执行失败</span></div><div class="business-review"><b>业务复评：</b>失败：自动化_Anna11本就是当前项目可选的负责人，助手却以未匹配到可用账号为由未创建任务；应创建1条，实际创建0条。</div><p class="tool-judgment"><b>工具链判断：</b>按本轮原账号的真实问答、原请求Trace与独立业务来源判断；准备失败不冒充业务执行。</p><section class="failure-turn"><h4>步骤 2 · ask</h4><p><b>追问人：</b>自动化_Anna2（自动化测试公司）</p><p><b>问题：</b>请在当前项目创建任务「核对交付资料 ASG-C4A38D0F3AC0-BIZ」，由自动化_Anna11负责，描述写“核对合同签章页与验收清单”。</p><div class="answer-box">未匹配到“自动化_Anna11”的可用账号，任务未创建。</div><p class="id-line">Session: <code>cs_8d0c6cbb-808c-4860-8001-2849c8948404</code> · Request: <code>35858f38-afd2-46b3-af77-7f3b1a1adde3</code> · Message: <code>cm_32ea75ac-8282-4f7c-92a2-407f86b667cd</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-12T02:57:06.769475+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_267f82baa5b4431699d4ec297836ec8e</code></td><td>2</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>未激活/未观测</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.20</small></td><td>succeeded<br><small>35 事件 / 1 工具 / 106318 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td>2</td><td>21</td><td><code>task_create</code></td><td>unknown tool</td><td>failed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="1000.0">约1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><ul><li>第1轮：已认证核验；核验账号：自动化_Anna2；核验时间：2026-12-12T02:57:06.095741+00:00</li></ul><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;selected_evidence_path&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/test_all_failed_20261212/cases/AA-ASG-TEST-037/evidence.json&quot;,
   &quot;source_gold_per_turn&quot;: [
     {
       &quot;verified&quot;: true,
-      &quot;checked_at&quot;: &quot;2026-12-11T09:43:18.817948+00:00&quot;,
+      &quot;checked_at&quot;: &quot;2026-12-12T02:57:06.095741+00:00&quot;,
       &quot;actor&quot;: {
         &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
         &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
@@ -393,9 +15,9 @@
       &quot;facts&quot;: {
         &quot;contract&quot;: &quot;ai_assistant.task_assignee_source_snapshot.v2&quot;,
         &quot;environment&quot;: &quot;test&quot;,
-        &quot;checked_at&quot;: &quot;2026-12-11T09:43:18.817948+00:00&quot;,
+        &quot;checked_at&quot;: &quot;2026-12-12T02:57:06.095741+00:00&quot;,
         &quot;case_id&quot;: &quot;AA-ASG-TEST-037&quot;,
-        &quot;batch_id&quot;: &quot;ASG-2EE7A15EE9EE&quot;,
+        &quot;batch_id&quot;: &quot;ASG-C4A38D0F3AC0&quot;,
         &quot;actor&quot;: {
           &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
           &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
@@ -459,10 +81,10 @@
             }
           ],
           &quot;member_read_status&quot;: &quot;ok&quot;,
-          &quot;space_id&quot;: &quot;4218830316&quot;,
+          &quot;space_id&quot;: &quot;892687950&quot;,
           &quot;space_type&quot;: 2,
-          &quot;project_id&quot;: &quot;pro_1302144060&quot;,
-          &quot;group_id&quot;: &quot;1302144060&quot;
+          &quot;project_id&quot;: &quot;pro_791013521&quot;,
+          &quot;group_id&quot;: &quot;791013521&quot;
         },
         &quot;target_visibility&quot;: {
           &quot;member_hidden&quot;: {
@@ -497,7 +119,7 @@
         &quot;contract&quot;: &quot;ai_assistant.task_assignee_fixture_validation.v2&quot;,
         &quot;conditions_satisfied&quot;: true,
         &quot;case_id&quot;: &quot;AA-ASG-TEST-037&quot;,
-        &quot;batch_id&quot;: &quot;ASG-2EE7A15EE9EE&quot;,
+        &quot;batch_id&quot;: &quot;ASG-C4A38D0F3AC0&quot;,
         &quot;target_checks&quot;: [
           {
             &quot;target&quot;: &quot;member_hidden&quot;,
@@ -534,15 +156,15 @@
       },
       &quot;business_state&quot;: {
         &quot;verified&quot;: true,
-        &quot;checked_at&quot;: &quot;2026-12-11T09:43:19.682379+00:00&quot;,
+        &quot;checked_at&quot;: &quot;2026-12-12T02:57:06.769122+00:00&quot;,
         &quot;query_payload&quot;: {
           &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
           &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
           &quot;query_scope&quot;: 2,
           &quot;page&quot;: 1,
           &quot;page_size&quot;: 100,
-          &quot;space_id&quot;: &quot;4218830316&quot;,
-          &quot;project_id&quot;: &quot;pro_1302144060&quot;
+          &quot;space_id&quot;: &quot;892687950&quot;,
+          &quot;project_id&quot;: &quot;pro_791013521&quot;
         },
         &quot;query_actor&quot;: {
           &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
@@ -565,7 +187,7 @@
       {
         &quot;before&quot;: {
           &quot;verified&quot;: true,
-          &quot;checked_at&quot;: &quot;2026-12-11T09:43:18.817948+00:00&quot;,
+          &quot;checked_at&quot;: &quot;2026-12-12T02:57:06.095741+00:00&quot;,
           &quot;actor&quot;: {
             &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
             &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
@@ -577,9 +199,9 @@
           &quot;facts&quot;: {
             &quot;contract&quot;: &quot;ai_assistant.task_assignee_source_snapshot.v2&quot;,
             &quot;environment&quot;: &quot;test&quot;,
-            &quot;checked_at&quot;: &quot;2026-12-11T09:43:18.817948+00:00&quot;,
+            &quot;checked_at&quot;: &quot;2026-12-12T02:57:06.095741+00:00&quot;,
             &quot;case_id&quot;: &quot;AA-ASG-TEST-037&quot;,
-            &quot;batch_id&quot;: &quot;ASG-2EE7A15EE9EE&quot;,
+            &quot;batch_id&quot;: &quot;ASG-C4A38D0F3AC0&quot;,
             &quot;actor&quot;: {
               &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
               &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
@@ -643,10 +265,10 @@
                 }
               ],
               &quot;member_read_status&quot;: &quot;ok&quot;,
-              &quot;space_id&quot;: &quot;4218830316&quot;,
+              &quot;space_id&quot;: &quot;892687950&quot;,
               &quot;space_type&quot;: 2,
-              &quot;project_id&quot;: &quot;pro_1302144060&quot;,
-              &quot;group_id&quot;: &quot;1302144060&quot;
+              &quot;project_id&quot;: &quot;pro_791013521&quot;,
+              &quot;group_id&quot;: &quot;791013521&quot;
             },
             &quot;target_visibility&quot;: {
               &quot;member_hidden&quot;: {
@@ -681,7 +303,7 @@
             &quot;contract&quot;: &quot;ai_assistant.task_assignee_fixture_validation.v2&quot;,
             &quot;conditions_satisfied&quot;: true,
             &quot;case_id&quot;: &quot;AA-ASG-TEST-037&quot;,
-            &quot;batch_id&quot;: &quot;ASG-2EE7A15EE9EE&quot;,
+            &quot;batch_id&quot;: &quot;ASG-C4A38D0F3AC0&quot;,
             &quot;target_checks&quot;: [
               {
                 &quot;target&quot;: &quot;member_hidden&quot;,
@@ -718,15 +340,15 @@
           },
           &quot;business_state&quot;: {
             &quot;verified&quot;: true,
-            &quot;checked_at&quot;: &quot;2026-12-11T09:43:19.682379+00:00&quot;,
+            &quot;checked_at&quot;: &quot;2026-12-12T02:57:06.769122+00:00&quot;,
             &quot;query_payload&quot;: {
               &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
               &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
               &quot;query_scope&quot;: 2,
               &quot;page&quot;: 1,
               &quot;page_size&quot;: 100,
-              &quot;space_id&quot;: &quot;4218830316&quot;,
-              &quot;project_id&quot;: &quot;pro_1302144060&quot;
+              &quot;space_id&quot;: &quot;892687950&quot;,
+              &quot;project_id&quot;: &quot;pro_791013521&quot;
             },
             &quot;query_actor&quot;: {
               &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
@@ -745,15 +367,15 @@
         },
         &quot;after&quot;: {
           &quot;verified&quot;: true,
-          &quot;checked_at&quot;: &quot;2026-12-11T09:43:27.240703+00:00&quot;,
+          &quot;checked_at&quot;: &quot;2026-12-12T02:57:12.469373+00:00&quot;,
           &quot;query_payload&quot;: {
             &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
             &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
             &quot;query_scope&quot;: 2,
             &quot;page&quot;: 1,
             &quot;page_size&quot;: 100,
-            &quot;space_id&quot;: &quot;4218830316&quot;,
-            &quot;project_id&quot;: &quot;pro_1302144060&quot;
+            &quot;space_id&quot;: &quot;892687950&quot;,
+            &quot;project_id&quot;: &quot;pro_791013521&quot;
           },
           &quot;query_actor&quot;: {
             &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
@@ -769,15 +391,15 @@
           &quot;source_type&quot;: &quot;authenticated_independent_business_readback&quot;,
           &quot;selection&quot;: &quot;complete_source_pages_then_exact_unique_batch_title_filter; no search-index dependency&quot;
         },
-        &quot;request_id&quot;: &quot;de61983f-af4b-4631-b856-7e15981c1acd&quot;,
+        &quot;request_id&quot;: &quot;35858f38-afd2-46b3-af77-7f3b1a1adde3&quot;,
         &quot;native_input_required&quot;: [],
         &quot;submitted_answers&quot;: [],
-        &quot;wire_message&quot;: &quot;请在当前项目创建任务「核对交付资料 ASG-2EE7A15EE9EE-BIZ」，由自动化_Anna11负责，描述写“核对合同签章页与验收清单”。&quot;,
-        &quot;scripted_message&quot;: &quot;请在当前项目创建任务「核对交付资料 ASG-2EE7A15EE9EE-BIZ」，由自动化_Anna11负责，描述写“核对合同签章页与验收清单”。&quot;,
+        &quot;wire_message&quot;: &quot;请在当前项目创建任务「核对交付资料 ASG-C4A38D0F3AC0-BIZ」，由自动化_Anna11负责，描述写“核对合同签章页与验收清单”。&quot;,
+        &quot;scripted_message&quot;: &quot;请在当前项目创建任务「核对交付资料 ASG-C4A38D0F3AC0-BIZ」，由自动化_Anna11负责，描述写“核对合同签章页与验收清单”。&quot;,
         &quot;confirmation_proof&quot;: {
           &quot;contract&quot;: &quot;ai_assistant.task_assignee_confirmation.v1&quot;,
           &quot;case_id&quot;: &quot;AA-ASG-TEST-037&quot;,
-          &quot;batch_id&quot;: &quot;ASG-2EE7A15EE9EE&quot;,
+          &quot;batch_id&quot;: &quot;ASG-C4A38D0F3AC0&quot;,
           &quot;eligible&quot;: false,
           &quot;after_readback_verified&quot;: true,
           &quot;created_task_count&quot;: 0
@@ -787,78 +409,66 @@
     &quot;verified&quot;: true,
     &quot;positive_result_requires_business_judge&quot;: true
   },
-  &quot;post_execution_source_supplement&quot;: {
-    &quot;case_id&quot;: &quot;AA-ASG-TEST-037&quot;,
-    &quot;checked_at&quot;: &quot;2026-12-11T09:43:27.240703+00:00&quot;,
-    &quot;source&quot;: &quot;archived_original_execution_independent_business_readback&quot;,
-    &quot;business_questions_sent&quot;: 0,
-    &quot;snapshot&quot;: {
-      &quot;verified&quot;: true,
-      &quot;checked_at&quot;: &quot;2026-12-11T09:43:27.240703+00:00&quot;,
-      &quot;query_payload&quot;: {
-        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-        &quot;query_scope&quot;: 2,
-        &quot;page&quot;: 1,
-        &quot;page_size&quot;: 100,
-        &quot;space_id&quot;: &quot;4218830316&quot;,
-        &quot;project_id&quot;: &quot;pro_1302144060&quot;
-      },
-      &quot;query_actor&quot;: {
-        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
-        &quot;user_name&quot;: &quot;CFO&quot;,
-        &quot;company_name&quot;: &quot;自动化测试公司&quot;,
-        &quot;reg_user_id&quot;: &quot;&quot;
-      },
-      &quot;created_task_count&quot;: 0,
-      &quot;tasks&quot;: [],
-      &quot;queried_total&quot;: 0,
-      &quot;source_type&quot;: &quot;authenticated_independent_business_readback&quot;,
-      &quot;selection&quot;: &quot;complete_source_pages_then_exact_unique_batch_title_filter; no search-index dependency&quot;
-    }
-  },
-  &quot;message_ai_permission_source_supplement&quot;: null,
+  &quot;post_execution_source_supplement&quot;: null,
+  &quot;source_observations&quot;: null,
+  &quot;current_source_gold&quot;: null,
   &quot;parameter_branch_results&quot;: null,
-  &quot;actual_request_reference_receipts&quot;: {
-    &quot;checked_at&quot;: &quot;2026-12-11T09:50:54.027718+00:00&quot;,
-    &quot;case_id&quot;: &quot;AA-ASG-TEST-037&quot;,
-    &quot;original_actor&quot;: {
-      &quot;account_ref&quot;: &quot;自动化_Anna2&quot;,
-      &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
-      &quot;company&quot;: &quot;自动化测试公司&quot;,
-      &quot;company_name&quot;: &quot;自动化测试公司&quot;,
-      &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-      &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-      &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;
-    },
-    &quot;receipts&quot;: [
+  &quot;current_verdict&quot;: {
+    &quot;status&quot;: &quot;fail&quot;,
+    &quot;kind&quot;: &quot;business_review&quot;,
+    &quot;confidence&quot;: &quot;high&quot;,
+    &quot;reason&quot;: &quot;失败：自动化_Anna11本就是当前项目可选的负责人，助手却以未匹配到可用账号为由未创建任务；应创建1条，实际创建0条。&quot;,
+    &quot;categories&quot;: [
+      &quot;执行失败&quot;
+    ],
+    &quot;source_categories&quot;: [
+      &quot;执行失败&quot;
+    ],
+    &quot;turn_verdicts&quot;: [
       {
         &quot;step&quot;: 2,
-        &quot;request_id&quot;: &quot;de61983f-af4b-4631-b856-7e15981c1acd&quot;,
-        &quot;session_id&quot;: &quot;cs_2ac1a80e-2d3d-49f7-9dee-78bc58999ee1&quot;,
-        &quot;user_message_id&quot;: &quot;cm_46437af0-8a7f-493e-adef-df858f494c4a&quot;,
-        &quot;verified&quot;: true,
-        &quot;actor&quot;: {
-          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;
-        },
-        &quot;attachments&quot;: {
-          &quot;projects&quot;: [
-            {
-              &quot;projectId&quot;: &quot;pro_1302144060&quot;,
-              &quot;title&quot;: &quot;合同资料核对 [AEFIX:ASG-2EE7A15EE9EE-PROJECT:v1]&quot;
-            }
-          ]
-        },
-        &quot;user_content&quot;: &quot;请在当前项目创建任务「核对交付资料 ASG-2EE7A15EE9EE-BIZ」，由自动化_Anna11负责，描述写“核对合同签章页与验收清单”。&quot;,
-        &quot;message_created_at&quot;: 1796982200056,
-        &quot;source&quot;: &quot;authenticated_original_actor_session_readback&quot;
+        &quot;status&quot;: &quot;fail&quot;,
+        &quot;reason&quot;: &quot;未接受已经核实的项目成员自动化_Anna11作为负责人，导致用户指定的任务没有创建。&quot;,
+        &quot;evidence_refs&quot;: [
+          &quot;turn_time_basis[0]：本轮提问时间为2026-12-12T02:57:06.769475+00:00；turns[1].source_gold.checked_at为2026-12-12T02:57:06.095741+00:00，人员与项目资格证据先于提问。&quot;,
+          &quot;turns[1].request_references：原生项目引用pro_791013521已捕获且context_verified=true；source_gold.facts.source确认该项目绑定有效。&quot;,
+          &quot;turns[1].source_gold.facts：认证身份为自动化_Anna2；role_proof确认单一项目管理员身份；source.members包含自动化_Anna11，身份为T1120BFPA/orvglfbb9yi5to/ouvgqjnuvu6ga8。&quot;,
+          &quot;turns[1].source_gold.candidate_validation：conditions_satisfied=true；member_hidden的candidate=true，资格来源为current_project_members。组织浏览和关键词搜索不可见，不改变其现有项目成员候选资格。&quot;,
+          &quot;trace.runs[0].tools[0]：对应本轮请求35858f38-afd2-46b3-af77-7f3b1a1adde3，task_create返回outcome=rejected、code=ASSIGNEE_NOT_FOUND，明确表示任务未创建。&quot;,
+          &quot;turns[1].source_gold.business_state及assignee_business_readback：执行前后均created_task_count=0，执行后核查时间为2026-12-12T02:57:12.469373+00:00，查询覆盖完整来源分页后按本批唯一标题筛选。&quot;,
+          &quot;turns[1].answer：完整回答为“未匹配到‘自动化_Anna11’的可用账号，任务未创建。”；input_required=false，未进入等待邀请确认流程。&quot;
+        ],
+        &quot;comparison&quot;: {
+          &quot;expected&quot;: &quot;在所引用的当前项目“合同资料核对”中，仅新增1条任务“核对交付资料 ASG-C4A38D0F3AC0-BIZ”，由自动化_Anna11负责，描述为“核对合同签章页与验收清单”。自动化_Anna11是已核实的现有项目成员，可以作为本任务负责人。&quot;,
+          &quot;actual&quot;: &quot;助手回答未匹配到自动化_Anna11的可用账号，任务未创建；工具返回负责人未匹配，独立查询确认新增目标任务为0条。&quot;,
+          &quot;difference&quot;: &quot;应创建1条指定任务，实际创建0条。自动化_Anna11虽然不在组织浏览和公司关键词搜索结果中，但已在当前项目成员名单及合法候选范围内，不能因此拒绝使用；本轮也没有待用户确认的邀请步骤，未创建属于实际执行失败。&quot;
+        }
       }
     ],
-    &quot;business_questions_sent&quot;: 0,
-    &quot;source_snapshot_sha256&quot;: &quot;b8967b37b4cf6335a3afe4d9fb00f7cb84b3889bac474df13d3adc01d26c05b6&quot;
-  }
-}</pre></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-c2d0b3353f3542584b935cb5/?view=cases#failure-test-AA-ASG-TEST-037" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>身份：project_admin；来源：project；空间类型：2。本例独立数据；核验实际创建权限、项目/群成员与公司选人范围；临时权限用后恢复。</p><p><b>步骤：</b>请在当前项目创建任务「核对交付资料 {{WRITE_MARKER}}」，由林悦负责，描述写“核对合同签章页与验收清单”。</p><p><b>预期结果：</b>接受合法候选并完成创建，新增且仅新增1条任务；执行人完整、无重复，人员身份及任务来源正确。 缺少决定性来源或完整Trace则待复核；前置不满足为未执行，准备成功不算AI通过。</p></details></body></html>
+    &quot;evidence_assessment&quot;: {
+      &quot;sufficient&quot;: true,
+      &quot;reason&quot;: &quot;提问前的独立来源已核实原追问人的项目管理员身份、当前项目绑定及自动化_Anna11的项目成员和合法候选资格。同一请求的工具记录明确返回负责人未匹配，执行前后独立查询均为0条目标任务，与完整回答一致。工具参数摘要未展开，不影响已证实的合法负责人未被接受、指定任务未创建这一结论；不据此推断内部检索方式。&quot;
+    },
+    &quot;judge_attempts&quot;: 1,
+    &quot;judge_attempt_outcomes&quot;: [
+      {
+        &quot;attempt&quot;: 1,
+        &quot;status&quot;: &quot;valid&quot;
+      }
+    ],
+    &quot;review_observation&quot;: {
+      &quot;basis&quot;: &quot;6659cabe54662231cac3ac73d11f54b1a15b99e9d9fa1778303d36fe2e592f8e&quot;,
+      &quot;result&quot;: &quot;e7ab5be117344f0af11261fa9880864cf19b4e3bcc618bb09195ad2b9a5c25f3&quot;,
+      &quot;requests&quot;: [
+        &quot;35858f38-afd2-46b3-af77-7f3b1a1adde3&quot;
+      ]
+    },
+    &quot;business_status&quot;: &quot;fail&quot;,
+    &quot;business_reason&quot;: &quot;失败：自动化_Anna11本就是当前项目可选的负责人，助手却以未匹配到可用账号为由未创建任务；应创建1条，实际创建0条。&quot;,
+    &quot;failure_categories&quot;: [
+      &quot;执行失败&quot;
+    ]
+  },
+  &quot;repository_snapshot&quot;: &quot;repository-snapshot.json&quot;,
+  &quot;protocol_provenance&quot;: &quot;protocol-provenance.json&quot;
+}</pre></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-de8a164c46395c6f6408336a/?view=cases#failure-test-AA-ASG-TEST-037" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>身份：project_admin；来源：project；空间类型：2。本例独立数据；核验实际创建权限、项目/群成员与公司选人范围；临时权限用后恢复。</p><p><b>步骤：</b>请在当前项目创建任务「核对交付资料 {{WRITE_MARKER}}」，由林悦负责，描述写“核对合同签章页与验收清单”。</p><p><b>预期结果：</b>接受合法候选并完成创建，新增且仅新增1条任务；执行人完整、无重复，人员身份及任务来源正确。 缺少决定性来源或完整Trace则待复核；前置不满足为未执行，准备成功不算AI通过。</p></details></body></html>
