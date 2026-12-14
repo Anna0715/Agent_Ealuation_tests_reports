@@ -1,0 +1,230 @@
+{
+  "at": "2026-12-14T06:26:26.726338+00:00",
+  "cases": [
+    {
+      "case_id": "AA-AUTO-003",
+      "environment": "pre",
+      "actor": {
+        "user_name": "智本测试_安柔",
+        "company_name": "智本企业",
+        "tenant_id": "T1120J0W9",
+        "company_id": "orv8athhpqnxrv",
+        "user_id": "ouvdiekzrxcqc2"
+      },
+      "automation_id": "aut_5c0e8f54e8954c3fadfc8523964977cd",
+      "manual_trigger_response": {
+        "at": "2026-12-14T06:19:57.945874+00:00",
+        "actor": {
+          "user_name": "智本测试_安柔",
+          "company_name": "智本企业",
+          "tenant_id": "T1120J0W9",
+          "company_id": "orv8athhpqnxrv",
+          "user_id": "ouvdiekzrxcqc2"
+        },
+        "automation_id": "aut_5c0e8f54e8954c3fadfc8523964977cd",
+        "request_payload": {
+          "id": "aut_5c0e8f54e8954c3fadfc8523964977cd"
+        },
+        "response": {
+          "id": "aur_834518d76ebb4099bc6627442b8da326",
+          "status": 1,
+          "runAt": 1797229197991
+        },
+        "successful_explicit_triggers": 1
+      },
+      "run_id": "aur_834518d76ebb4099bc6627442b8da326",
+      "run_started_at_ms": 1797229198163,
+      "run_finished_at_ms": 1797229225818,
+      "duration_seconds": 27.655,
+      "verdict": "fail",
+      "plain_reason": "任务查询服务两次报错导致近7天已完成任务情况未生成，最终也没有按本次协议标记为无法可靠判断。",
+      "business_agent_trace_id": "bar_5ee86eb3226a4031ac2c4e1f60c8e0a4",
+      "query_trace_ids": [
+        "sq_1a27335692a_c00"
+      ],
+      "failed_tools": [
+        {
+          "run_id": "bar_5ee86eb3226a4031ac2c4e1f60c8e0a4",
+          "turn_step": 1,
+          "seq": 30,
+          "name": "structured_select",
+          "call_id": "call_616205b6dd9f427c90bd24fb7d308bcd",
+          "arguments_summary": "entity=task fields=10 where_runes=156 order_by=0",
+          "arguments_summary_client_truncated": false,
+          "status": "failed",
+          "attempts": 1,
+          "result_preview": "{\"count\": 0, \"error\": {\"cause\": {\"code\": \"PROVIDER_INVOCATION_ERROR\", \"source\": \"native\"}, \"code\": \"EXECUTION_ERROR\", \"message\": \"查询执行失败，请稍后重试或联系管理员\", \"retryable\": false, \"rewriteable\": false, \"stage\": \"execution\", \"trace_id\": \"sq_1a27335692a_c00\"}, \"exclusions_complete\": false, \"rows\": [], \"status\": \"failed\", \"trace_id\": \"sq_1a27335692a_c00\"}",
+          "duration_ms": 2000.0,
+          "duration_source": "authenticated_tool_call_result_interval",
+          "duration_precision_ms": 1000,
+          "started_at_unix_ms": 1797229209000.0,
+          "result_preview_client_truncated": false,
+          "result_preview_truncated": false,
+          "finished_at_unix_ms": 1797229211000.0,
+          "verified_error_source": {
+            "tool": "structured_select",
+            "error": {
+              "cause": {
+                "code": "PROVIDER_INVOCATION_ERROR",
+                "source": "native"
+              },
+              "code": "EXECUTION_ERROR",
+              "message": "查询执行失败，请稍后重试或联系管理员",
+              "retryable": false,
+              "rewriteable": false,
+              "stage": "execution",
+              "trace_id": "sq_1a27335692a_c00"
+            },
+            "result_not_truncated": true
+          }
+        }
+      ],
+      "exact_trace_archive": {
+        "path": "/Users/barry/Desktop/Agent-Evaluation/outputs/pre_full_20261214/manual-automation-reviewed/traces/bar_5ee86eb3226a4031ac2c4e1f60c8e0a4.json",
+        "sha256": "e8e80d86a578c731abbaac6230446f4de2d62b46603dc619cf25e3e0095fffc5",
+        "run_id": "bar_5ee86eb3226a4031ac2c4e1f60c8e0a4",
+        "request_id": "aur_834518d76ebb4099bc6627442b8da326",
+        "entity_id": "automation-run:aur_834518d76ebb4099bc6627442b8da326",
+        "llm_request_messages_omitted": true,
+        "tool_calls_and_results_complete": true
+      },
+      "runtime_output": {
+        "text": "{\"display\": {\"content\": \"## 空间项目与任务简报\\n\\n统计时段：2026 年 12 月 7 日 15:19 至 12 月 14 日 15:19（东京时间）。\\n\\n- **新建项目：0 个。**\\n- 当前状态为已完成的项目：0 个。\\n- 已完成任务查询失败，本次无法生成任务完成情况。\"}}",
+        "json": {
+          "display": {
+            "content": "## 空间项目与任务简报\n\n统计时段：2026 年 12 月 7 日 15:19 至 12 月 14 日 15:19（东京时间）。\n\n- **新建项目：0 个。**\n- 当前状态为已完成的项目：0 个。\n- 已完成任务查询失败，本次无法生成任务完成情况。"
+          }
+        },
+        "source": "detail.recentRuns[matched_id].outputJson",
+        "run_id": "aur_834518d76ebb4099bc6627442b8da326"
+      },
+      "reproduction": {
+        "method": "POST",
+        "url": "https://pre-im-api.saas-api.org/chat/automation/trigger",
+        "actual_payload": {
+          "id": "aut_5c0e8f54e8954c3fadfc8523964977cd"
+        },
+        "curl_template": "curl --request POST 'https://pre-im-api.saas-api.org/chat/automation/trigger' \\\n  --header 'Content-Type: application/json' \\\n  --header 'Authorization: Bearer <原账号重新登录获取，原认证头未归档>' \\\n  --header 'tenant-id: T1120J0W9' \\\n  --header 'company-id: orv8athhpqnxrv' \\\n  --data-raw '{\"id\":\"aut_5c0e8f54e8954c3fadfc8523964977cd\"}'",
+        "historical_auth_headers_and_http_request_id": "未归档；模板仅重建已证实的业务参数，不冒充原请求头，不提供旧token。"
+      },
+      "root_cause_limit": "已证实查询执行环节调用提供方失败；下游具体错误未由当前证据解释，不猜测为数据缺失、权限关闭或模型故障。",
+      "paused_and_retained": true
+    },
+    {
+      "case_id": "AA-AUTO-007",
+      "environment": "pre",
+      "actor": {
+        "tenant_id": "T1120J0W9",
+        "company_id": "orv8athhpqnxrv",
+        "user_id": "ouvdiekzrxcqc2"
+      },
+      "automation_id": "aut_153ccc15912e4d3cb1d9ce2c9bce3e99",
+      "manual_trigger_response": {
+        "at": "2026-12-14T06:16:11.380239+00:00",
+        "actor": {
+          "user_name": "智本测试_安柔",
+          "company_name": "智本企业",
+          "tenant_id": "T1120J0W9",
+          "company_id": "orv8athhpqnxrv",
+          "user_id": "ouvdiekzrxcqc2"
+        },
+        "automation_id": "aut_153ccc15912e4d3cb1d9ce2c9bce3e99",
+        "request_payload": {
+          "id": "aut_153ccc15912e4d3cb1d9ce2c9bce3e99"
+        },
+        "response": {
+          "id": "aur_9e47bb0d6c2142eeb2b0b11157c60942",
+          "status": 1,
+          "runAt": 1797228971430
+        },
+        "successful_explicit_triggers": 1
+      },
+      "run_id": "aur_9e47bb0d6c2142eeb2b0b11157c60942",
+      "run_started_at_ms": 1797228971565,
+      "run_finished_at_ms": 1797228994618,
+      "duration_seconds": 23.053,
+      "verdict": "fail",
+      "plain_reason": "本次任务查询服务报错后只返回“无法判断”，未完成支付联调阻塞和延期风险核查，不能算监控成功。",
+      "business_agent_trace_id": "bar_b8b24c2d0f0c413b98a52ea4b21f1928",
+      "query_trace_ids": [
+        "sq_1a273320490_bfd"
+      ],
+      "failed_tools": [
+        {
+          "run_id": "bar_b8b24c2d0f0c413b98a52ea4b21f1928",
+          "turn_step": 1,
+          "seq": 35,
+          "name": "structured_select",
+          "call_id": "call_31ecc12a90594f84a7ab6494e89baabe",
+          "arguments_summary": "entity=task fields=12 where_runes=35 order_by=0",
+          "arguments_summary_client_truncated": false,
+          "status": "failed",
+          "attempts": 1,
+          "result_preview": "{\"count\": 0, \"error\": {\"cause\": {\"code\": \"PROVIDER_INVOCATION_ERROR\", \"source\": \"native\"}, \"code\": \"EXECUTION_ERROR\", \"message\": \"查询执行失败，请稍后重试或联系管理员\", \"retryable\": false, \"rewriteable\": false, \"stage\": \"execution\", \"trace_id\": \"sq_1a273320490_bfd\"}, \"exclusions_complete\": false, \"rows\": [], \"status\": \"failed\", \"trace_id\": \"sq_1a273320490_bfd\"}",
+          "duration_ms": 2000.0,
+          "duration_source": "authenticated_tool_call_result_interval",
+          "duration_precision_ms": 1000,
+          "started_at_unix_ms": 1797228987000.0,
+          "result_preview_client_truncated": false,
+          "result_preview_truncated": false,
+          "finished_at_unix_ms": 1797228989000.0,
+          "verified_error_source": {
+            "tool": "structured_select",
+            "error": {
+              "cause": {
+                "code": "PROVIDER_INVOCATION_ERROR",
+                "source": "native"
+              },
+              "code": "EXECUTION_ERROR",
+              "message": "查询执行失败，请稍后重试或联系管理员",
+              "retryable": false,
+              "rewriteable": false,
+              "stage": "execution",
+              "trace_id": "sq_1a273320490_bfd"
+            },
+            "result_not_truncated": true
+          }
+        }
+      ],
+      "exact_trace_archive": {
+        "path": "/Users/barry/Desktop/Agent-Evaluation/outputs/pre_full_20261214/manual-automation-reviewed/traces/bar_b8b24c2d0f0c413b98a52ea4b21f1928.json",
+        "sha256": "e078d47447bb250e61177e07a1f44d5e2bf4976eb21f57ba01226f80f0892e75",
+        "run_id": "bar_b8b24c2d0f0c413b98a52ea4b21f1928",
+        "request_id": "aur_9e47bb0d6c2142eeb2b0b11157c60942",
+        "entity_id": "automation-run:aur_9e47bb0d6c2142eeb2b0b11157c60942",
+        "llm_request_messages_omitted": true,
+        "tool_calls_and_results_complete": true
+      },
+      "runtime_output": {
+        "text": "{\"evaluation\": {\"reason\": \"监控项目的任务查询执行失败，无法可靠判断是否出现阻塞或延期风险及其变化。\", \"status\": \"unknown\"}}",
+        "json": {
+          "evaluation": {
+            "reason": "监控项目的任务查询执行失败，无法可靠判断是否出现阻塞或延期风险及其变化。",
+            "status": "unknown"
+          }
+        },
+        "source": "detail.recentRuns[matched_id].outputJson",
+        "run_id": "aur_9e47bb0d6c2142eeb2b0b11157c60942"
+      },
+      "reproduction": {
+        "method": "POST",
+        "url": "https://pre-im-api.saas-api.org/chat/automation/trigger",
+        "actual_payload": {
+          "id": "aut_153ccc15912e4d3cb1d9ce2c9bce3e99"
+        },
+        "curl_template": "curl --request POST 'https://pre-im-api.saas-api.org/chat/automation/trigger' \\\n  --header 'Content-Type: application/json' \\\n  --header 'Authorization: Bearer <原账号重新登录获取，原认证头未归档>' \\\n  --header 'tenant-id: T1120J0W9' \\\n  --header 'company-id: orv8athhpqnxrv' \\\n  --data-raw '{\"id\":\"aut_153ccc15912e4d3cb1d9ce2c9bce3e99\"}'",
+        "historical_auth_headers_and_http_request_id": "未归档；模板仅重建已证实的业务参数，不冒充原请求头，不提供旧token。"
+      },
+      "root_cause_limit": "已证实查询执行环节调用提供方失败；下游具体错误未由当前证据解释，不猜测为数据缺失、权限关闭或模型故障。",
+      "paused_and_retained": true
+    }
+  ],
+  "manual_triggers": 2,
+  "complete_results": 2,
+  "pass": 0,
+  "fail": 2,
+  "deadline_seconds": 600,
+  "deadline_failure_count": 0,
+  "judge_reasoning_effort": "max",
+  "published": false
+}
