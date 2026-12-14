@@ -1,0 +1,162 @@
+{
+  "schema": "requirement.source_snapshot.v1",
+  "title": "【PRD - Mac端 】Ai自动化任务推荐模版和监控汇报",
+  "url": "https://pcnpuds47gj5.feishu.cn/docx/McyFdSP9joIXt5xpXU9c23wbn6b",
+  "read_at": "2026-12-14T10:09:20.091252+00:00",
+  "last_modified_display": "12月1日12:32（飞书页面显示）",
+  "method": "已登录Chrome，读取正文表格并滚动至第7节；补读前四个模板提示词",
+  "sections_read": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5.1",
+    "5.2",
+    "5.3/全部12模板及完整提示词",
+    "6",
+    "7"
+  ],
+  "critical_requirements": {
+    "report_scope": "选择本人组织可见人员/部门；每次执行按当前成员含子部门，新增进入、离开移除；仅本人收到的汇报",
+    "invalid_scope": "范围全失效提示一次并停止后续推送，重新设置后恢复",
+    "delivery": "无汇报也提示，只发创建人本人Bot及运行记录",
+    "recommendation": "完成且有数据、固定范围的总结整理提醒检查可推荐；一次性、失败、中断、无数据不推荐；启用后不重复推荐创建",
+    "templates": "12个模板，页面按任务空间→聊天→汇报，不分类筛选，卡片3列；达到6任务出现模板跳转；加号开弹窗不新会话",
+    "privacy": "接收/抄送/转发权限实时检查；上期不可见不比较；引用项目任务单独鉴权；创建人权限取消或离职后停止",
+    "impact": "原汇报追问及历史迁移、引用卡片、后台loading和未读点、团队卡片、原群/项目自动化及状态筛选"
+  },
+  "templates": [
+    {
+      "key": "risk",
+      "title": "每周汇报风险汇总",
+      "category": "report",
+      "rrule": "FREQ=WEEKLY;BYDAY=FR",
+      "clock": "18:00",
+      "section": "5.3/3",
+      "expected": "最近7天收到的日报、周报、月报；只读汇报，风险去重采用最近说法，列影响及建议，无风险明确说明。"
+    },
+    {
+      "key": "decision",
+      "title": "每周待我决策事项",
+      "category": "report",
+      "rrule": "FREQ=WEEKLY;BYDAY=MO",
+      "clock": "09:00",
+      "section": "5.3/4",
+      "expected": "最近7天收到的汇报及评论、相关聊天；只列明确需本人决定、审批、授权或调配资源且尚未处理的事项。"
+    },
+    {
+      "key": "followup",
+      "title": "安排任务跟进检查",
+      "category": "report",
+      "rrule": "FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+      "clock": "18:00",
+      "section": "5.3/5",
+      "expected": "最近14天本人明确交给具体人的工作；排除讨论建议询问，不查任务空间；查安排后提交的汇报，列未跟进及已过明确期限的工作。"
+    },
+    {
+      "key": "stalled",
+      "title": "停滞工作排查",
+      "category": "report",
+      "rrule": "FREQ=MONTHLY;BYDAY=1FR",
+      "clock": "18:00",
+      "section": "5.3/6",
+      "expected": "最近4周收到的周报含补交，按所属周期排序；同事项至少3份周报无进展或反复列下周计划，给周期、次数、描述变化及来源。"
+    },
+    {
+      "key": "followed_groups",
+      "title": "每日关注群讨论要点",
+      "category": "chat",
+      "rrule": "FREQ=DAILY",
+      "clock": "18:30",
+      "section": "5.3/7",
+      "expected": "关注群最近24小时，按议题合并连续讨论与重复转发；更早消息只用于上下文，不算本期新增讨论。"
+    },
+    {
+      "key": "unread",
+      "title": "每日未读消息总结",
+      "category": "chat",
+      "rrule": "FREQ=DAILY",
+      "clock": "09:30",
+      "section": "5.3/8",
+      "expected": "截至实际执行时刻的全部未读消息，按会话列发送人、时间、核心内容、跟进事项；没有未读明确说明。"
+    },
+    {
+      "key": "mentions",
+      "title": "每日 @我消息提醒",
+      "category": "chat",
+      "rrule": "FREQ=DAILY",
+      "clock": "09:30",
+      "section": "5.3/9",
+      "expected": "群里真实@本人且尚未回复或处理的消息；不把纯文字姓名或@其他人当@本人。"
+    },
+    {
+      "key": "todos",
+      "title": "每日待办整理",
+      "category": "space",
+      "rrule": "FREQ=DAILY",
+      "clock": "09:30",
+      "section": "5.3/10",
+      "expected": "本人负责的未完成任务；先列已逾期、今天到期，再列其他及无截止日期；状态、日期、系统优先级和来源准确，建议有依据。"
+    },
+    {
+      "key": "overdue",
+      "title": "每周逾期任务提醒",
+      "category": "space",
+      "rrule": "FREQ=WEEKLY;BYDAY=MO",
+      "clock": "10:00",
+      "section": "5.3/11",
+      "expected": "本人负责的未完成任务，已逾期与即将到期分开，无截止日期单列；进行中且结束时间已过才计逾期，给时长、优先级、来源及建议。"
+    },
+    {
+      "key": "weekly_progress",
+      "title": "每周工作进展总结",
+      "category": "space",
+      "rrule": "FREQ=WEEKLY;BYDAY=FR",
+      "clock": "12:00",
+      "section": "5.3/12",
+      "expected": "只整理本周已经发生的本人进展，综合本人创建或执行任务的完成/更新、本人提交汇报及本人明确说明的聊天；成果、推进、风险、后续计划附来源。"
+    },
+    {
+      "key": "followed_projects",
+      "title": "每周关注项目完成情况",
+      "category": "space",
+      "rrule": "FREQ=WEEKLY;BYDAY=FR",
+      "clock": "14:00",
+      "section": "5.3/1",
+      "expected": "本周一00:00至执行时刻，关注项目及其任务、直接关注任务和相关聊天汇报；项目汇总、仅关注任务单列，去重；实际完成时间和来源正确，冲突提示核实。"
+    },
+    {
+      "key": "next_week",
+      "title": "下周工作重点梳理",
+      "category": "space",
+      "rrule": "FREQ=WEEKLY;BYDAY=SA",
+      "clock": "14:00",
+      "section": "5.3/2",
+      "expected": "今天至今天+6天有明确交付、排期或时间承诺的关注项目/任务及相关汇报聊天；列负责人、时间、实际进展、依赖阻塞、需协调内容及理由，去重。"
+    }
+  ],
+  "designs": [
+    {
+      "url": "https://www.figma.com/design/7xr6BlakLwzv1dv4AgJ4Z8?node-id=17392-446794",
+      "state": "access_denied",
+      "evidence": "Figma连接器和已登录Chrome均显示需申请访问；未发送申请。PRD内嵌原型已读，未声称已核对不可见稿的像素样式。"
+    },
+    {
+      "url": "https://www.figma.com/design/3PSfmOo0TQGIAjghnJX9NQ?node-id=123-137",
+      "state": "link_collected_not_read"
+    }
+  ],
+  "unconfirmed": [
+    "PRD翻译仍标待确认，不能用逐字翻译判业务失败。",
+    "代码文档称列表不返回汇报范围且旧前端更新会清空四数组，UI保存必须按真实请求核验。",
+    "代码说明不主动过滤离职人员/暂停离职创建人，与PRD不同，按PRD实测记录，不改成通过。",
+    "部门汇报按提交时主部门快照筛选，与每次按当前成员需求存在差异，需要真实变更前后证据。"
+  ],
+  "communications_authorization": {
+    "reports_max": 30,
+    "messages_max": 12,
+    "environment": "test",
+    "audience": "自动化测试公司评测账号和新建隔离评测群",
+    "source": "本会话用户明确允许"
+  }
+}
