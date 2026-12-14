@@ -4,6 +4,7 @@
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const labels={pass:'通过',fail:'失败',skip:'待复核',pending_qa:'待 QA 复核',pending_fix:'待修复',deferred:'延期',reset:'恢复原判'};
   const params=new URLSearchParams(location.search);
+  const controlsUrl=new URL(document.currentScript?.src||'./review-controls.js',location.href);
   const embedded=window.parent!==window&&['login','edit'].includes(params.get('inline_review'));
   const select=(row,{disabled=false,title='选择结果后填写理由并提交复核'}={})=>{
     const values={...labels,skip:row.kind==='not_executed'?'未执行':row.kind==='timeout'?'超时':row.kind==='local_fixture_pass'?'本地回放':labels.skip};
@@ -39,10 +40,16 @@
       if(address.origin!==location.origin||!/^\/Agent_Ealuation_tests_reports\/reports\/(test|pre)\/review-[a-f0-9]{24}\/cloud-review\/current\/$/.test(address.pathname))throw Error('复核页面来源无效');
       address.search='';address.searchParams.set('inline_review',mode);address.searchParams.set('view','reviews');
       if(caseId){address.searchParams.set('review_case',caseId);address.searchParams.set('review_status',status);}
+      let frameAddress=address;
+      if(mode==='login'){
+        frameAddress=new URL('./review-login.html',controlsUrl);frameAddress.search=controlsUrl.search;
+        frameAddress.searchParams.set('report_id',reportId);frameAddress.searchParams.set('source_digest',digest);
+        frameAddress.searchParams.set('assets',address.pathname);
+      }
       const key=reportId+':'+caseId+':'+mode;
       for(const entry of this.frames.values())entry.frame.hidden=true;
       let entry=this.frames.get(key);
-      if(!entry){const frame=document.createElement('iframe');frame.title=mode==='login'?'复核登录':'提交用例复核';frame.className='inline-review-frame';frame.src=address.href;frame.referrerPolicy='no-referrer';entry={frame,reportId,digest,caseId,mode};this.frames.set(key,entry);this.dialog.querySelector('.inline-review-frames').appendChild(frame);}
+      if(!entry){const frame=document.createElement('iframe');frame.title=mode==='login'?'复核登录':'提交用例复核';frame.className='inline-review-frame';frame.src=frameAddress.href;frame.referrerPolicy='no-referrer';entry={frame,reportId,digest,caseId,mode};this.frames.set(key,entry);this.dialog.querySelector('.inline-review-frames').appendChild(frame);}
       this.active=entry;entry.frame.hidden=false;this.saving=false;this.closeButton.disabled=false;
       this.dialog.dataset.mode=mode;this.dialog.style.height=entry.height?entry.height+'px':'';
       this.dialog.querySelector('h2').textContent=mode==='login'?'复核登录与账号':'提交用例复核';
