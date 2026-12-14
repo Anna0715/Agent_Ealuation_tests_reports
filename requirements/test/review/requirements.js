@@ -99,6 +99,7 @@ function mount(){
 }
 function syncEvidence(frame){
  try{const doc=frame.contentDocument,row=currentCase();if(!doc?.body||!row||doc.body.dataset.requirementCase!==row.case_id)return;
+  if(row.current_batch_preparation&&!doc.querySelector('[data-current-batch-preparation]')){const note=doc.createElement('section');note.dataset.currentBatchPreparation='';note.style.cssText='padding:12px;border:1px solid #dccdec;background:#faf7fd;margin:12px 0';note.textContent='本轮复测说明：'+row.current_batch_preparation.reason+' 原执行时间、结果及人工复核保持不变。';doc.body.prepend(note);}
   const p=doc.querySelector('[data-current-business-reason]');if(p&&p.textContent!=='业务判定：'+row.current_reason)p.textContent='业务判定：'+row.current_reason;
   const height=Math.min(12000,Math.max(450,doc.documentElement.scrollHeight+16));if(frame.style.height!==height+'px')frame.style.height=height+'px';
  }catch{}
