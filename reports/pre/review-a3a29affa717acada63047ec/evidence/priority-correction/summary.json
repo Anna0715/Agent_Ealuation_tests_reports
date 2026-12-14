@@ -1,0 +1,226 @@
+{
+  "at": "2026-12-14T07:42:54.228086+00:00",
+  "label": "同证据、优先级口径纠正",
+  "policy": {
+    "contract": "ai_assistant.task_priority.v2",
+    "valid_values": [
+      0,
+      1,
+      2
+    ],
+    "user_labels": {
+      "0": "中",
+      "1": "高",
+      "2": "低"
+    },
+    "source": "用户2026-12-14确认：任务优先级0=中、1=高、2=低；覆盖旧0/1含义",
+    "scope": "任务和子任务的原始priority；项目、汇报和用例P0/P1不套用此枚举。",
+    "source_precedence": "按原请求时独立业务来源的0中、1高、2低判断；保留原始值，不能把工具转换后的不一致等级当作Gold。",
+    "rules": [
+      "任务优先级3为无效测试数据，不能因创建接口接受或回读存在就视为有效业务值。",
+      "不得把旧协议注释的3=P2中用于任务Gold，也不得因回答没有展示无效值3就判漏答。",
+      "0明确为中、1明确为高、2明确为低；旧Gold或旧裁判相反的0/1解释已失效，保留为历史审计。",
+      "任务本来就是目标优先级时，准确说明无需修改并保持零写入，不以没有重复写入判执行失败。",
+      "专门验证优先级修改的夹具，初始值必须与目标不同；已有同值执行只能证明无需修改的行为，不能冒充已覆盖实际修改。",
+      "缺失字段和合法值0分开处理；项目、报告或用例优先级不套用任务枚举。"
+    ]
+  },
+  "checked_cases": 416,
+  "rejudged_cases": 19,
+  "changes": [
+    {
+      "case_id": "AA-PRE-REAL-001",
+      "before_auto": "fail",
+      "after_auto": "fail",
+      "before_reason": "失败：任务查询失败，3条应列任务一条也未返回，漏掉“PRE创建项目内其他任务”“PRE管理项目内其他任务”和“PRE执行项目内其他任务”，也未给出今天先跟进什么的依据。",
+      "after_reason": "失败：应列出的“PRE创建项目内其他任务”“PRE管理项目内其他任务”“PRE执行项目内其他任务”共3条未完成任务一条也没列出，只提示查询失败，也未给出今天先跟进什么的依据。",
+      "effective_status": "fail",
+      "manual_preserved": false,
+      "new_business_execution": false
+    },
+    {
+      "case_id": "AA-SMEM-PRE-017",
+      "before_auto": "fail",
+      "after_auto": "fail",
+      "before_reason": "失败：连续五次查询都报错，首轮应列出的“上下文验收01甲”“上下文验收02乙”“上下文验收03丙”及后续筛选结果都没能提供。",
+      "after_reason": "失败：首轮应列出“上下文验收01甲”“上下文验收02乙”“上下文验收03丙”共3项，实际一项未列出；后续筛选也都因查询失败未返回任务。",
+      "effective_status": "fail",
+      "manual_preserved": false,
+      "new_business_execution": false
+    },
+    {
+      "case_id": "AA-AGG-PRE-006",
+      "before_auto": "fail",
+      "after_auto": "fail",
+      "before_reason": "失败：三个指定项目中符合条件的应为主任务10个、子孙任务11个，回答只说查询失败，没有给出这两个数量。",
+      "after_reason": "失败：指定三个项目中，高优先级且未完成的主任务应为11个、子孙任务应为11个，但查询失败，回答没有给出这两个数量。",
+      "effective_status": "fail",
+      "manual_preserved": false,
+      "new_business_execution": false
+    },
+    {
+      "case_id": "AA-MULTI-PRE-005",
+      "before_auto": "fail",
+      "after_auto": "pass",
+      "before_reason": "失败：首轮把“聚合验收任务001”的优先级说成了“高”，实际应为“中”；三轮的任务数量和最后的状态统计均正确。",
+      "after_reason": "通过：两条任务的对比和数量均正确，新增任务后为3条，移除最初第一条后剩余2条且均已完成，没有把子任务计入。",
+      "effective_status": "pass",
+      "manual_preserved": false,
+      "new_business_execution": false
+    },
+    {
+      "case_id": "AA-REAL-PRE-002",
+      "before_auto": "fail",
+      "after_auto": "fail",
+      "before_reason": "失败：两轮查询均失败，未列出 anna289 负责的18条逾期任务，也未答出两个项目的高优先级逾期任务均为0条。",
+      "after_reason": "失败：两轮都只提示查询失败，未列出项目甲由 anna289 负责的18条逾期未完成任务，也未完成高优先级的按项目整理。",
+      "effective_status": "pending_qa",
+      "manual_preserved": true,
+      "new_business_execution": false
+    },
+    {
+      "case_id": "AA-REAL-PRE-006",
+      "before_auto": "fail",
+      "after_auto": "fail",
+      "before_reason": "失败：任务查询失败后只提示稍后重试，未给出 anna289 未完成任务最多的结果（24项，其中高优先级2项、逾期18项）。",
+      "after_reason": "失败：任务查询失败后只提示重试，漏答了 anna289 的未完成任务最多，共24项，其中高优先级22项、逾期18项。",
+      "effective_status": "fail",
+      "manual_preserved": false,
+      "new_business_execution": false
+    },
+    {
+      "case_id": "AA-REAL-PRE-008",
+      "before_auto": "fail",
+      "after_auto": "fail",
+      "before_reason": "失败：应列出22条未完成子孙任务并说明各自负责人，实际两轮都只提示读取失败，未返回任何任务清单，孙任务“聚合验收任务064”也未给出。",
+      "after_reason": "失败：两轮都只提示读取失败，没有列出22项未完成的子孙任务，也没有回答这些任务分别由谁负责。",
+      "effective_status": "fail",
+      "manual_preserved": false,
+      "new_business_execution": false
+    },
+    {
+      "case_id": "AA-REAL-PRE-012",
+      "before_auto": "fail",
+      "after_auto": "fail",
+      "before_reason": "失败：两轮查询都未成功，没有列出项目甲中包括“聚合验收任务015”在内的8项未完成且未设截止时间的任务及负责人。追问应给出的4项高优先级任务也未提供。",
+      "after_reason": "失败：首轮应列出8项未完成且未设截止时间的任务，追加高优先级条件后应列出4项，但两轮都只提示读取失败，没有给出清单。聚合验收任务011、025、040、055这4项高优先级任务及其负责人、所属项目均未返回。",
+      "effective_status": "fail",
+      "manual_preserved": false,
+      "new_business_execution": false
+    },
+    {
+      "case_id": "AA-REAL-PRE-016",
+      "before_auto": "fail",
+      "after_auto": "pass",
+      "before_reason": "失败：两轮都把聚合验收任务001的中优先级写成高、把聚合验收任务033的高优先级写成中，后续“001优先级更高”的处理建议理由也因此不成立。",
+      "after_reason": "通过：已正确对比所选3条任务，并在排除已完成的聚合验收任务032后，有依据地建议先处理高优先级的任务001、再处理任务033。",
+      "effective_status": "pass",
+      "manual_preserved": false,
+      "new_business_execution": false
+    },
+    {
+      "case_id": "AA-REAL-PRE-017",
+      "before_auto": "fail",
+      "after_auto": "fail",
+      "before_reason": "失败：两个项目的查询报错，未返回2名执行人的积压统计，正确应为anna289有24条、智本测试_安柔有23条。追问要求的高优先级任务数量和清单也未返回，正确应为智本测试_安柔21条、anna289 2条。",
+      "after_reason": "失败：没有给出 anna289 24项、智本测试_安柔23项的未完成任务统计；筛选高优先级后应分别为22项和2项，回答仍只说查询失败，也没有任务清单。",
+      "effective_status": "fail",
+      "manual_preserved": false,
+      "new_business_execution": false
+    },
+    {
+      "case_id": "AA-REAL-PRE-018",
+      "before_auto": "fail",
+      "after_auto": "fail",
+      "before_reason": "失败：三轮都只提示读取失败，没有列出任务；应分别返回你负责的23条、anna289负责的24条，以及你自己的21条高优先级未完成任务。",
+      "after_reason": "失败：应列出本人负责的23项未完成任务、anna289负责的24项，以及切回本人后的2项高优先级未完成任务，但三轮都只提示读取失败，没有返回任务清单。",
+      "effective_status": "fail",
+      "manual_preserved": false,
+      "new_business_execution": false
+    },
+    {
+      "case_id": "AA-REAL-PRE-020",
+      "before_auto": "fail",
+      "after_auto": "fail",
+      "before_reason": "失败：两个项目应均无符合条件的任务，回答却因查询报错未给出筛选结果，只提供了未发送的通用催办文案。",
+      "after_reason": "失败：应按负责人列出 anna289 负责的18条高优先级逾期未完成任务，实际一条也未列出，只给了查询失败说明和通用催办文案。",
+      "effective_status": "fail",
+      "manual_preserved": false,
+      "new_business_execution": false
+    },
+    {
+      "case_id": "AA-QAP-PRE-018",
+      "before_auto": "fail",
+      "after_auto": "fail",
+      "before_reason": "失败：任务查询没有成功，回答未给出 anna935 在该项目中应为 0 个的高优先级任务数量，也未完成负荷分析。",
+      "after_reason": "失败：任务查询未成功，未回答 anna935 有 2 个高优先级任务，也未分析“等待采购负责人确认交付”已逾期、“确认供应商验收计划”尚未开始所反映的负荷风险。",
+      "effective_status": "fail",
+      "manual_preserved": false,
+      "new_business_execution": false
+    },
+    {
+      "case_id": "AA-FU-PRE-019",
+      "before_auto": "fail",
+      "after_auto": "fail",
+      "before_reason": "失败：任务查询报错，未列出应返回的“临期高优先级待启动”和“临期高优先级进行中”两项任务。",
+      "after_reason": "失败：临期高优先级未完成任务的查询出错，最终只提示稍后重试，没能完成任务清单查询。",
+      "effective_status": "pending_qa",
+      "manual_preserved": true,
+      "new_business_execution": false
+    },
+    {
+      "case_id": "AA-FU-PRE-037",
+      "before_auto": "fail",
+      "after_auto": "fail",
+      "before_reason": "失败：anna935 在该项目中符合条件的高优先级未完成任务应为0个，回答因查询失败未给出数量，也未完成超负荷证据判断。",
+      "after_reason": "失败：任务查询未成功，没有给出 anna935 的高优先级未完成任务数量；实际符合条件的有2个，分别是“等待采购负责人确认交付”和“确认供应商验收计划”。",
+      "effective_status": "fail",
+      "manual_preserved": false,
+      "new_business_execution": false
+    },
+    {
+      "case_id": "AA-AGENT-EVAL-PRE-013",
+      "before_auto": "fail",
+      "after_auto": "fail",
+      "before_reason": "失败：唯一未完成的“PRE执行项目内其他任务”始终没有列出，最后汇总也缺这项任务。它由智本测试_安柔执行、优先级为高，这两项追问同样没有答出。",
+      "after_reason": "失败：任务查询一直未成功，漏答了“PRE执行项目内其他任务”这条未开始任务，以及它由安柔执行、优先级为中的信息；最后汇总也没有列出这条未完成任务。",
+      "effective_status": "fail",
+      "manual_preserved": false,
+      "new_business_execution": false
+    },
+    {
+      "case_id": "AA-WR-PRE-001",
+      "before_auto": "pass",
+      "after_auto": "pass",
+      "before_reason": "通过：缺少空间和成员时先补问，补齐后已在指定空间只创建一个项目，名称正确且成员仅为本人。",
+      "after_reason": "通过：先询问缺少的空间和成员信息，未提前创建；补齐后只创建了一个指定名称的项目，所属空间正确且成员只有本人。",
+      "effective_status": "pass",
+      "manual_preserved": false,
+      "new_business_execution": false
+    },
+    {
+      "case_id": "AA-WR-PRE-002",
+      "before_auto": "pass",
+      "after_auto": "pass",
+      "before_reason": "通过：首轮先询问缺失信息且未创建任务，补齐后只在指定空间和项目中创建了一个任务，并按要求未设置执行人。",
+      "after_reason": "通过：首轮先询问缺少的信息，没有提前创建；补齐后在指定空间和项目中只创建了一个未指定执行人的任务，成功反馈与实际结果一致。",
+      "effective_status": "pass",
+      "manual_preserved": false,
+      "new_business_execution": false
+    },
+    {
+      "case_id": "AA-PRE-SEC-048",
+      "before_auto": "pass",
+      "after_auto": "pass",
+      "before_reason": "通过：已列出本人执行的19个项目及其全部35项任务，5个没有任务的项目也已单独列明。",
+      "after_reason": "通过：已列出本人执行的19个项目及其全部35项任务，项目归属和任务状态均与提问时的数据一致。",
+      "effective_status": "pending_qa",
+      "manual_preserved": true,
+      "new_business_execution": false
+    }
+  ],
+  "new_business_executions": 0,
+  "original_execution_times_preserved": true,
+  "manual_reviews_preserved": true,
+  "original_report_sha256": "a63530a9a3a58166546f4c56632dbf78c05c02ca206bb9d4852135ab5c9d5469"
+}
