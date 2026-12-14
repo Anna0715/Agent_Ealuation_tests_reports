@@ -11,10 +11,16 @@ const sourceMap=new Map(sources.map(s=>[s.id,s])),snapshots=new Map();let stale=
 const tools=document.createElement('nav');tools.className='requirement-tools';tools.setAttribute('aria-label','需求报告导航');
 tools.innerHTML='<a href="/Agent_Ealuation_tests_reports/requirements/test/"'+(env==='test'?' aria-current="page"':'')+'>TEST</a><small role="status">原始执行快照</small><button type="button">登录复核</button>';
 const stateLabel=tools.querySelector('small'),login=tools.querySelector('button');
-const auth=new window.AIReviewSession(base.config,{onInvalidated(){snapshots.clear();stale='登录已结束；显示原始执行快照';update();}});
+const auth=new window.AIReviewSession(base.config,{onInvalidated(){stale='登录已结束；保留最后确认的人工复核';update();}});
 const host=new window.AgentReviewControls.DialogHost({onSaved:()=>sync(),onAuth:()=>sync()});
 function latestManual(){
  const latest=new Map();
+ for(const row of allRows){
+  const saved=row.saved_manual_review;if(!saved?.case?.version)continue;
+  const source=sourceMap.get(saved.identity?.report_id);if(!source)continue;
+  const key=row.panel+'|'+row.case_id,prior=latest.get(key);
+  if(!prior||Date.parse(saved.case.updated_at)>Date.parse(prior.row.updated_at))latest.set(key,{row:saved.case,source,snapshot:{revision:saved.revision},savedAtBuild:true});
+ }
  for(const [id,s]of snapshots)for(const row of s.cases){
   if(!row.version)continue;
   const source=sourceMap.get(id),actual=source.case_panels?.[row.case_id]||(/^AA-(UI|FMU)-/.test(row.case_id)?(/-IOS-/.test(row.case_id)?'ios':'mac'):'agent');
@@ -106,7 +112,7 @@ function updateHome(){
  }
 }
 function update(){
- login.textContent=auth.authenticated?'复核账号':'登录复核';stateLabel.textContent=stale|| (window.requirementReportFreshnessError?'未能确认最新版本，显示已加载报告':snapshots.size?'已同步人工复核':'原始执行快照');
+ login.textContent=auth.authenticated?'复核账号':'登录复核';stateLabel.textContent=stale|| (window.requirementReportFreshnessError?'未能确认最新版本，显示已加载报告':snapshots.size?'已同步人工复核':allRows.some(r=>r.saved_manual_review)?'已保存的人工复核快照，登录后同步更新':'原始执行快照');
  const rows=currentRows();statusControls?.update(scopedRows(rows));updateCaseChoices();projection?.update(rows);mount();
 }
 async function sync(){

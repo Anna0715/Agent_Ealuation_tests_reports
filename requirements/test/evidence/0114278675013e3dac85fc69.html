@@ -1,0 +1,2788 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=65104b74506f38c0"><link rel="stylesheet" href="../review/business-view.css?v=65104b74506f38c0"><script src="../review/business-view.js?v=65104b74506f38c0" defer></script></head><body data-requirement-case="AA-ATR-API-TEST-020"><h2>用例：AA-ATR-API-TEST-020｜修改执行时间后，原提醒设置保留</h2><p><b>原执行时间：</b>2026-12-14T06:47:35.042029+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>未采集</p><p data-current-business-reason>业务判定：新时间已执行成功，旧时间没有多跑。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-ATR-API-TEST-020" data-priority="P1" data-module="AI定时任务强提醒" data-categories="[]"><div class="failure-head"><div><h3>AA-ATR-API-TEST-020 · 修改执行时间后，原提醒设置保留</h3><p class="muted"><span class="badge test">test</span> · 模块：AI定时任务强提醒 · 场景：修改执行时间后，原提醒设置保留 · 追问人：自动化_Anna2 · P1 · Harness：-</p></div><span class="status pass">通过</span></div><div class="failure-stats"><span>执行耗时 <b>未采集</b></span><span>执行完成率 <b>未观测</b></span><span>任务完成率 <b class="bad-rate">100%</b></span><span>Trace <b>不适用：纯HTTP业务接口</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">未分类</span></div><div class="business-review"><b>业务复评：</b>新时间已执行成功，旧时间没有多跑。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>按新时间调度，提醒不丢失，旧调度不额外运行。</p><p><b>实际结果：</b>新时间已执行成功，旧时间没有多跑。</p><p><b>缺失或差异：</b>新时间已执行成功，旧时间没有多跑。</p><details class="ui-api-response-evidence"><summary>接口响应与界面归属核验</summary><p><b>核查结论：</b>未核实</p><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/create</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:47:36.255974+00:00</p><p>请求 ID：c13546bc-226e-4c50-86f2-3a327b3d568c；接口耗时：392 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;automation&quot;: {
+      &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+      &quot;status&quot;: 1,
+      &quot;prompt&quot;: &quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,
+      &quot;schedule&quot;: {
+        &quot;icalendar&quot;: &quot;DTSTART:20261214T064835Z&quot;,
+        &quot;summary&quot;: &quot;指定时间 UTC&quot;,
+        &quot;nextRunAt&quot;: 1797230915000
+      },
+      &quot;createdAt&quot;: 1797230856636,
+      &quot;updatedAt&quot;: 1797230856636,
+      &quot;name&quot;: &quot;合同资料核对 edit_schedule 8fa2f9b2&quot;,
+      &quot;mode&quot;: 1,
+      &quot;reminderSettings&quot;: {
+        &quot;channels&quot;: [
+          &quot;APP_POPUP&quot;
+        ]
+      }
+    }
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/create --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;name&quot;:&quot;合同资料核对 edit_schedule 8fa2f9b2&quot;,&quot;prompt&quot;:&quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,&quot;mode&quot;:1,&quot;schedule&quot;:{&quot;icalendar&quot;:&quot;DTSTART:20261214T064835Z&quot;},&quot;reminderSettings&quot;:{&quot;channels&quot;:[&quot;APP_POPUP&quot;]}}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/detail</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:47:36.655971+00:00</p><p>请求 ID：fe6ed104-537c-4322-9290-de98f94e9f8f；接口耗时：338 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;automation&quot;: {
+      &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+      &quot;status&quot;: 1,
+      &quot;prompt&quot;: &quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,
+      &quot;schedule&quot;: {
+        &quot;icalendar&quot;: &quot;DTSTART:20261214T064835Z&quot;,
+        &quot;summary&quot;: &quot;指定时间 UTC&quot;,
+        &quot;nextRunAt&quot;: 1797230915000
+      },
+      &quot;createdAt&quot;: 1797230856636,
+      &quot;updatedAt&quot;: 1797230856636,
+      &quot;name&quot;: &quot;合同资料核对 edit_schedule 8fa2f9b2&quot;,
+      &quot;mode&quot;: 1,
+      &quot;reminderSettings&quot;: {
+        &quot;channels&quot;: [
+          &quot;APP_POPUP&quot;
+        ]
+      }
+    }
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/detail --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/update</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:47:36.998348+00:00</p><p>请求 ID：1381819b-5285-420f-9bff-20869e4e8ac5；接口耗时：504 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;automation&quot;: {
+      &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+      &quot;status&quot;: 1,
+      &quot;prompt&quot;: &quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,
+      &quot;schedule&quot;: {
+        &quot;icalendar&quot;: &quot;DTSTART:20261214T064936Z&quot;,
+        &quot;summary&quot;: &quot;指定时间 UTC&quot;,
+        &quot;nextRunAt&quot;: 1797230976000
+      },
+      &quot;createdAt&quot;: 1797230856636,
+      &quot;updatedAt&quot;: 1797230857462,
+      &quot;name&quot;: &quot;合同资料核对 edit_schedule 8fa2f9b2&quot;,
+      &quot;mode&quot;: 1,
+      &quot;reminderSettings&quot;: {
+        &quot;channels&quot;: [
+          &quot;APP_POPUP&quot;
+        ]
+      }
+    }
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/update --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;prompt&quot;:&quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,&quot;schedule&quot;:{&quot;icalendar&quot;:&quot;DTSTART:20261214T064936Z&quot;},&quot;mode&quot;:1,&quot;conversations&quot;:[],&quot;projects&quot;:[]}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/detail</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:47:37.504936+00:00</p><p>请求 ID：b7c221cc-5686-4c3d-89da-526d58d67761；接口耗时：399 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;automation&quot;: {
+      &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+      &quot;status&quot;: 1,
+      &quot;prompt&quot;: &quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,
+      &quot;schedule&quot;: {
+        &quot;icalendar&quot;: &quot;DTSTART:20261214T064936Z&quot;,
+        &quot;summary&quot;: &quot;指定时间 UTC&quot;,
+        &quot;nextRunAt&quot;: 1797230976000
+      },
+      &quot;createdAt&quot;: 1797230856636,
+      &quot;updatedAt&quot;: 1797230857462,
+      &quot;name&quot;: &quot;合同资料核对 edit_schedule 8fa2f9b2&quot;,
+      &quot;mode&quot;: 1,
+      &quot;reminderSettings&quot;: {
+        &quot;channels&quot;: [
+          &quot;APP_POPUP&quot;
+        ]
+      }
+    }
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/detail --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/detail</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:47:37.909194+00:00</p><p>请求 ID：dcedb551-2812-4d43-8da3-048261ad24a9；接口耗时：363 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;automation&quot;: {
+      &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+      &quot;status&quot;: 1,
+      &quot;prompt&quot;: &quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,
+      &quot;schedule&quot;: {
+        &quot;icalendar&quot;: &quot;DTSTART:20261214T064936Z&quot;,
+        &quot;summary&quot;: &quot;指定时间 UTC&quot;,
+        &quot;nextRunAt&quot;: 1797230976000
+      },
+      &quot;createdAt&quot;: 1797230856636,
+      &quot;updatedAt&quot;: 1797230857462,
+      &quot;name&quot;: &quot;合同资料核对 edit_schedule 8fa2f9b2&quot;,
+      &quot;mode&quot;: 1,
+      &quot;reminderSettings&quot;: {
+        &quot;channels&quot;: [
+          &quot;APP_POPUP&quot;
+        ]
+      }
+    }
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/detail --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:48:05.739736+00:00</p><p>请求 ID：fa76c127-a383-4a0a-b4f7-fc7503271a59；接口耗时：428 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:48:10.043909+00:00</p><p>请求 ID：2acd57ef-3838-4d5c-bf6c-e489b1486c46；接口耗时：370 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:48:14.346761+00:00</p><p>请求 ID：59593b7d-b99a-4b69-960e-7ded21e6f6f7；接口耗时：328 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:48:18.620623+00:00</p><p>请求 ID：20694843-c362-4c25-82d8-3348e406d505；接口耗时：460 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:48:23.200497+00:00</p><p>请求 ID：2692dd01-f313-40fe-90dd-e16fd57cd74d；接口耗时：416 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:48:27.568248+00:00</p><p>请求 ID：8d2ca82a-92a6-4b60-a379-6b139b60d19d；接口耗时：420 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:48:31.798689+00:00</p><p>请求 ID：32597984-6536-4ca2-9e61-4ffda01fe877；接口耗时：381 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:48:36.020047+00:00</p><p>请求 ID：c0c7fd3b-e4a2-4f92-a489-a20bfb509700；接口耗时：354 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:48:40.200867+00:00</p><p>请求 ID：f825ec12-7940-463f-90c2-397669ae02cc；接口耗时：369 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:48:44.476968+00:00</p><p>请求 ID：9fee3726-ac0c-4ace-8c61-2c3a0b19c268；接口耗时：397 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:48:48.696540+00:00</p><p>请求 ID：6e2ee1f0-12bd-413c-9a52-e62166b14765；接口耗时：366 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:48:52.908960+00:00</p><p>请求 ID：fad19302-7c8c-4b4e-875e-d46ddd30c054；接口耗时：429 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:48:57.244190+00:00</p><p>请求 ID：ebbb3ae7-ad54-4bbb-a4eb-b8387f26034d；接口耗时：360 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:49:01.564328+00:00</p><p>请求 ID：879aae38-95df-4a3c-a570-c59a2b61b136；接口耗时：354 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:49:07.304285+00:00</p><p>请求 ID：3ef776e9-9ab3-4707-8551-e12cc7ac5253；接口耗时：336 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:49:11.126357+00:00</p><p>请求 ID：234fa3c6-593c-4125-b150-64aebdf662c0；接口耗时：384 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:49:14.944374+00:00</p><p>请求 ID：7e2d44b6-bf18-4b83-8bd2-9e1200b54a1b；接口耗时：502 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:49:18.933062+00:00</p><p>请求 ID：6251bcaf-2b62-4c28-8b3f-fc771a21d928；接口耗时：433 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:49:22.751043+00:00</p><p>请求 ID：07e4256e-e389-448f-958a-0027531626d8；接口耗时：399 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:49:26.597220+00:00</p><p>请求 ID：3aa81d15-0042-4f63-a54d-b6eabf834fe5；接口耗时：376 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:49:30.463019+00:00</p><p>请求 ID：0ae221d4-5245-4077-b9e0-c8d187a5c67e；接口耗时：331 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:49:34.306789+00:00</p><p>请求 ID：964ce0dd-1399-40af-9bed-14e801da57de；接口耗时：375 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:49:38.171396+00:00</p><p>请求 ID：dc72b85f-403d-44d6-88dc-5b2366a44a37；接口耗时：400 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+        &quot;scheduledAt&quot;: 1797230976000,
+        &quot;status&quot;: 3,
+        &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+        &quot;startedAt&quot;: 1797230976470,
+        &quot;finishedAt&quot;: 1797230978318
+      }
+    ],
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100,
+    &quot;total&quot;: 1
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:49:42.057000+00:00</p><p>请求 ID：5b7d7a01-6274-40bf-af73-934a93e6d4ff；接口耗时：382 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+        &quot;scheduledAt&quot;: 1797230976000,
+        &quot;status&quot;: 3,
+        &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+        &quot;startedAt&quot;: 1797230976470,
+        &quot;finishedAt&quot;: 1797230978318
+      }
+    ],
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100,
+    &quot;total&quot;: 1
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:49:45.875088+00:00</p><p>请求 ID：1b835877-2240-42da-a5bd-b3eadddc5b5d；接口耗时：419 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+        &quot;scheduledAt&quot;: 1797230976000,
+        &quot;status&quot;: 3,
+        &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+        &quot;startedAt&quot;: 1797230976470,
+        &quot;finishedAt&quot;: 1797230978318
+      }
+    ],
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100,
+    &quot;total&quot;: 1
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:49:49.789016+00:00</p><p>请求 ID：0b7fae47-351a-4990-ad90-7d472aee2afa；接口耗时：336 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+        &quot;scheduledAt&quot;: 1797230976000,
+        &quot;status&quot;: 3,
+        &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+        &quot;startedAt&quot;: 1797230976470,
+        &quot;finishedAt&quot;: 1797230978318
+      }
+    ],
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100,
+    &quot;total&quot;: 1
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:49:53.615712+00:00</p><p>请求 ID：a2a15bc9-d254-4b41-822a-a886e74a6e5f；接口耗时：361 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+        &quot;scheduledAt&quot;: 1797230976000,
+        &quot;status&quot;: 3,
+        &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+        &quot;startedAt&quot;: 1797230976470,
+        &quot;finishedAt&quot;: 1797230978318
+      }
+    ],
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100,
+    &quot;total&quot;: 1
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:49:57.437669+00:00</p><p>请求 ID：cebe4102-4509-406c-9b11-106e0ed6659e；接口耗时：483 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+        &quot;scheduledAt&quot;: 1797230976000,
+        &quot;status&quot;: 3,
+        &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+        &quot;startedAt&quot;: 1797230976470,
+        &quot;finishedAt&quot;: 1797230978318
+      }
+    ],
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100,
+    &quot;total&quot;: 1
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:50:01.378251+00:00</p><p>请求 ID：382b6992-5fe7-47dc-8e3f-09048564614c；接口耗时：366 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+        &quot;scheduledAt&quot;: 1797230976000,
+        &quot;status&quot;: 3,
+        &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+        &quot;startedAt&quot;: 1797230976470,
+        &quot;finishedAt&quot;: 1797230978318
+      }
+    ],
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100,
+    &quot;total&quot;: 1
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:50:05.305410+00:00</p><p>请求 ID：ce51d89c-660f-4416-a3fd-8eab57983ef7；接口耗时：421 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+        &quot;scheduledAt&quot;: 1797230976000,
+        &quot;status&quot;: 3,
+        &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+        &quot;startedAt&quot;: 1797230976470,
+        &quot;finishedAt&quot;: 1797230978318
+      }
+    ],
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100,
+    &quot;total&quot;: 1
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:50:09.204119+00:00</p><p>请求 ID：124ad80b-e7e2-4b8f-93db-0da4e17c9944；接口耗时：366 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+        &quot;scheduledAt&quot;: 1797230976000,
+        &quot;status&quot;: 3,
+        &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+        &quot;startedAt&quot;: 1797230976470,
+        &quot;finishedAt&quot;: 1797230978318
+      }
+    ],
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100,
+    &quot;total&quot;: 1
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:50:13.101328+00:00</p><p>请求 ID：6a9283cb-7037-4c68-bfca-76f5ce2cbd09；接口耗时：384 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+        &quot;scheduledAt&quot;: 1797230976000,
+        &quot;status&quot;: 3,
+        &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+        &quot;startedAt&quot;: 1797230976470,
+        &quot;finishedAt&quot;: 1797230978318
+      }
+    ],
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100,
+    &quot;total&quot;: 1
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:50:16.944697+00:00</p><p>请求 ID：b84f3cbc-04fc-4e26-8469-155e890cba68；接口耗时：360 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+        &quot;scheduledAt&quot;: 1797230976000,
+        &quot;status&quot;: 3,
+        &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+        &quot;startedAt&quot;: 1797230976470,
+        &quot;finishedAt&quot;: 1797230978318
+      }
+    ],
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100,
+    &quot;total&quot;: 1
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:50:20.806259+00:00</p><p>请求 ID：22fb62bc-410a-468c-b6fb-c38e8ff3aba6；接口耗时：564 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+        &quot;scheduledAt&quot;: 1797230976000,
+        &quot;status&quot;: 3,
+        &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+        &quot;startedAt&quot;: 1797230976470,
+        &quot;finishedAt&quot;: 1797230978318
+      }
+    ],
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100,
+    &quot;total&quot;: 1
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/run/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:50:24.907083+00:00</p><p>请求 ID：28210986-4304-4f39-b2db-9c34258f0ea3；接口耗时：351 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+        &quot;scheduledAt&quot;: 1797230976000,
+        &quot;status&quot;: 3,
+        &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+        &quot;startedAt&quot;: 1797230976470,
+        &quot;finishedAt&quot;: 1797230978318
+      }
+    ],
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100,
+    &quot;total&quot;: 1
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/run/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/detail</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T06:50:25.284187+00:00</p><p>请求 ID：ee94f8c8-795b-49a6-bbef-017bf005a6db；接口耗时：405 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;automation&quot;: {
+      &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+      &quot;status&quot;: 1,
+      &quot;prompt&quot;: &quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,
+      &quot;schedule&quot;: {
+        &quot;icalendar&quot;: &quot;DTSTART:20261214T064936Z&quot;,
+        &quot;summary&quot;: &quot;指定时间 UTC&quot;
+      },
+      &quot;createdAt&quot;: 1797230856636,
+      &quot;updatedAt&quot;: 1797230857462,
+      &quot;recentRuns&quot;: [
+        {
+          &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+          &quot;scheduledAt&quot;: 1797230976000,
+          &quot;status&quot;: 3,
+          &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+          &quot;startedAt&quot;: 1797230976470,
+          &quot;finishedAt&quot;: 1797230978318
+        }
+      ],
+      &quot;name&quot;: &quot;合同资料核对 edit_schedule 8fa2f9b2&quot;,
+      &quot;mode&quot;: 1,
+      &quot;session_id&quot;: &quot;cs_dfd640ac-bbde-43b3-98ff-befac58568a0&quot;,
+      &quot;reminderSettings&quot;: {
+        &quot;channels&quot;: [
+          &quot;APP_POPUP&quot;
+        ]
+      }
+    }
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/detail --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;}&#x27;</pre></details></section><p><b>尚未证明：</b>同次客户端请求、后台控制及独立读取分别保留；没有HTTP的SDK事件不伪造curl。</p></details></section><p class="tool-judgment"><b>工具链判断：</b>-</p><section class="failure-turn"><h4>执行未进入有效问答步骤</h4><p><b>问题：</b>修改执行时间后，原提醒设置保留</p><div class="answer-box">未取得回答</div></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td colspan="6">内部 Trace 未采集，暂无 Run、Skill 与模型摘要。</td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td colspan="7">内部 Trace 未采集，无法判断是否调用工具。 工具执行耗时未采集。</td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>按新时间调度，提醒不丢失，旧调度不额外运行。</p><p>独立接口响应、检查项与恢复回读已归档，接口过程与耗时见下表。</p><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;case_id&quot;: &quot;AA-ATR-API-TEST-020&quot;,
+  &quot;title&quot;: &quot;修改执行时间后，原提醒设置保留&quot;,
+  &quot;scenario&quot;: &quot;edit_schedule&quot;,
+  &quot;environment&quot;: &quot;test&quot;,
+  &quot;actual_platform&quot;: &quot;agent&quot;,
+  &quot;execution_layer&quot;: &quot;api_business&quot;,
+  &quot;actor&quot;: {
+    &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+    &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+    &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+    &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+    &quot;company_name&quot;: &quot;自动化测试公司&quot;
+  },
+  &quot;started_at&quot;: &quot;2026-12-14T06:47:35.042029+00:00&quot;,
+  &quot;completed_at&quot;: &quot;2026-12-14T06:50:25.727474+00:00&quot;,
+  &quot;status&quot;: &quot;pass&quot;,
+  &quot;reason&quot;: &quot;新时间已执行成功，旧时间没有多跑。&quot;,
+  &quot;expected&quot;: &quot;按新时间调度，提醒不丢失，旧调度不额外运行。&quot;,
+  &quot;requests&quot;: [
+    {
+      &quot;label&quot;: &quot;/chat/automation/create&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;c13546bc-226e-4c50-86f2-3a327b3d568c&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/create&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:47:36.255974+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:47:36.648243+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: true,
+      &quot;payload&quot;: {
+        &quot;name&quot;: &quot;合同资料核对 edit_schedule 8fa2f9b2&quot;,
+        &quot;prompt&quot;: &quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,
+        &quot;mode&quot;: 1,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261214T064835Z&quot;
+        },
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 392,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;automation&quot;: {
+            &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+            &quot;status&quot;: 1,
+            &quot;prompt&quot;: &quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,
+            &quot;schedule&quot;: {
+              &quot;icalendar&quot;: &quot;DTSTART:20261214T064835Z&quot;,
+              &quot;summary&quot;: &quot;指定时间 UTC&quot;,
+              &quot;nextRunAt&quot;: 1797230915000
+            },
+            &quot;createdAt&quot;: 1797230856636,
+            &quot;updatedAt&quot;: 1797230856636,
+            &quot;name&quot;: &quot;合同资料核对 edit_schedule 8fa2f9b2&quot;,
+            &quot;mode&quot;: 1,
+            &quot;reminderSettings&quot;: {
+              &quot;channels&quot;: [
+                &quot;APP_POPUP&quot;
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/detail&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;fe6ed104-537c-4322-9290-de98f94e9f8f&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/detail&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:47:36.655971+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:47:36.994166+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 338,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;automation&quot;: {
+            &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+            &quot;status&quot;: 1,
+            &quot;prompt&quot;: &quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,
+            &quot;schedule&quot;: {
+              &quot;icalendar&quot;: &quot;DTSTART:20261214T064835Z&quot;,
+              &quot;summary&quot;: &quot;指定时间 UTC&quot;,
+              &quot;nextRunAt&quot;: 1797230915000
+            },
+            &quot;createdAt&quot;: 1797230856636,
+            &quot;updatedAt&quot;: 1797230856636,
+            &quot;name&quot;: &quot;合同资料核对 edit_schedule 8fa2f9b2&quot;,
+            &quot;mode&quot;: 1,
+            &quot;reminderSettings&quot;: {
+              &quot;channels&quot;: [
+                &quot;APP_POPUP&quot;
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/update&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;1381819b-5285-420f-9bff-20869e4e8ac5&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/update&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:47:36.998348+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:47:37.502327+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: true,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;prompt&quot;: &quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261214T064936Z&quot;
+        },
+        &quot;mode&quot;: 1,
+        &quot;conversations&quot;: [],
+        &quot;projects&quot;: []
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 504,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;automation&quot;: {
+            &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+            &quot;status&quot;: 1,
+            &quot;prompt&quot;: &quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,
+            &quot;schedule&quot;: {
+              &quot;icalendar&quot;: &quot;DTSTART:20261214T064936Z&quot;,
+              &quot;summary&quot;: &quot;指定时间 UTC&quot;,
+              &quot;nextRunAt&quot;: 1797230976000
+            },
+            &quot;createdAt&quot;: 1797230856636,
+            &quot;updatedAt&quot;: 1797230857462,
+            &quot;name&quot;: &quot;合同资料核对 edit_schedule 8fa2f9b2&quot;,
+            &quot;mode&quot;: 1,
+            &quot;reminderSettings&quot;: {
+              &quot;channels&quot;: [
+                &quot;APP_POPUP&quot;
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/detail&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;b7c221cc-5686-4c3d-89da-526d58d67761&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/detail&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:47:37.504936+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:47:37.904242+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 399,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;automation&quot;: {
+            &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+            &quot;status&quot;: 1,
+            &quot;prompt&quot;: &quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,
+            &quot;schedule&quot;: {
+              &quot;icalendar&quot;: &quot;DTSTART:20261214T064936Z&quot;,
+              &quot;summary&quot;: &quot;指定时间 UTC&quot;,
+              &quot;nextRunAt&quot;: 1797230976000
+            },
+            &quot;createdAt&quot;: 1797230856636,
+            &quot;updatedAt&quot;: 1797230857462,
+            &quot;name&quot;: &quot;合同资料核对 edit_schedule 8fa2f9b2&quot;,
+            &quot;mode&quot;: 1,
+            &quot;reminderSettings&quot;: {
+              &quot;channels&quot;: [
+                &quot;APP_POPUP&quot;
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/detail&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;dcedb551-2812-4d43-8da3-048261ad24a9&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/detail&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:47:37.909194+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:47:38.272091+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 363,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;automation&quot;: {
+            &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+            &quot;status&quot;: 1,
+            &quot;prompt&quot;: &quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,
+            &quot;schedule&quot;: {
+              &quot;icalendar&quot;: &quot;DTSTART:20261214T064936Z&quot;,
+              &quot;summary&quot;: &quot;指定时间 UTC&quot;,
+              &quot;nextRunAt&quot;: 1797230976000
+            },
+            &quot;createdAt&quot;: 1797230856636,
+            &quot;updatedAt&quot;: 1797230857462,
+            &quot;name&quot;: &quot;合同资料核对 edit_schedule 8fa2f9b2&quot;,
+            &quot;mode&quot;: 1,
+            &quot;reminderSettings&quot;: {
+              &quot;channels&quot;: [
+                &quot;APP_POPUP&quot;
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;fa76c127-a383-4a0a-b4f7-fc7503271a59&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:48:05.739736+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:48:06.167849+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 428,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;2acd57ef-3838-4d5c-bf6c-e489b1486c46&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:48:10.043909+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:48:10.414073+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 370,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;59593b7d-b99a-4b69-960e-7ded21e6f6f7&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:48:14.346761+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:48:14.674825+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 328,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;20694843-c362-4c25-82d8-3348e406d505&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:48:18.620623+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:48:19.080821+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 460,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;2692dd01-f313-40fe-90dd-e16fd57cd74d&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:48:23.200497+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:48:23.616063+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 416,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;8d2ca82a-92a6-4b60-a379-6b139b60d19d&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:48:27.568248+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:48:27.987763+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 420,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;32597984-6536-4ca2-9e61-4ffda01fe877&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:48:31.798689+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:48:32.179795+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 381,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;c0c7fd3b-e4a2-4f92-a489-a20bfb509700&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:48:36.020047+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:48:36.373776+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 354,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;f825ec12-7940-463f-90c2-397669ae02cc&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:48:40.200867+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:48:40.569564+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 369,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;9fee3726-ac0c-4ace-8c61-2c3a0b19c268&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:48:44.476968+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:48:44.874119+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 397,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;6e2ee1f0-12bd-413c-9a52-e62166b14765&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:48:48.696540+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:48:49.062258+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 366,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;fad19302-7c8c-4b4e-875e-d46ddd30c054&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:48:52.908960+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:48:53.338370+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 429,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;ebbb3ae7-ad54-4bbb-a4eb-b8387f26034d&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:48:57.244190+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:48:57.603942+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 360,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;879aae38-95df-4a3c-a570-c59a2b61b136&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:49:01.564328+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:49:01.918687+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 354,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;3ef776e9-9ab3-4707-8551-e12cc7ac5253&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:49:07.304285+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:49:07.640108+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 336,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;234fa3c6-593c-4125-b150-64aebdf662c0&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:49:11.126357+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:49:11.510137+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 384,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;7e2d44b6-bf18-4b83-8bd2-9e1200b54a1b&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:49:14.944374+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:49:15.446694+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 502,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;6251bcaf-2b62-4c28-8b3f-fc771a21d928&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:49:18.933062+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:49:19.365572+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 433,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;07e4256e-e389-448f-958a-0027531626d8&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:49:22.751043+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:49:23.149958+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 399,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;3aa81d15-0042-4f63-a54d-b6eabf834fe5&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:49:26.597220+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:49:26.973286+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 376,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;0ae221d4-5245-4077-b9e0-c8d187a5c67e&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:49:30.463019+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:49:30.793652+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 331,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;964ce0dd-1399-40af-9bed-14e801da57de&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:49:34.306789+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:49:34.682143+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 375,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;dc72b85f-403d-44d6-88dc-5b2366a44a37&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:49:38.171396+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:49:38.571725+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 400,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;items&quot;: [
+            {
+              &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+              &quot;scheduledAt&quot;: 1797230976000,
+              &quot;status&quot;: 3,
+              &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+              &quot;startedAt&quot;: 1797230976470,
+              &quot;finishedAt&quot;: 1797230978318
+            }
+          ],
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100,
+          &quot;total&quot;: 1
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;5b7d7a01-6274-40bf-af73-934a93e6d4ff&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:49:42.057000+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:49:42.438560+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 382,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;items&quot;: [
+            {
+              &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+              &quot;scheduledAt&quot;: 1797230976000,
+              &quot;status&quot;: 3,
+              &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+              &quot;startedAt&quot;: 1797230976470,
+              &quot;finishedAt&quot;: 1797230978318
+            }
+          ],
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100,
+          &quot;total&quot;: 1
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;1b835877-2240-42da-a5bd-b3eadddc5b5d&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:49:45.875088+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:49:46.293580+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 419,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;items&quot;: [
+            {
+              &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+              &quot;scheduledAt&quot;: 1797230976000,
+              &quot;status&quot;: 3,
+              &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+              &quot;startedAt&quot;: 1797230976470,
+              &quot;finishedAt&quot;: 1797230978318
+            }
+          ],
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100,
+          &quot;total&quot;: 1
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;0b7fae47-351a-4990-ad90-7d472aee2afa&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:49:49.789016+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:49:50.124929+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 336,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;items&quot;: [
+            {
+              &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+              &quot;scheduledAt&quot;: 1797230976000,
+              &quot;status&quot;: 3,
+              &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+              &quot;startedAt&quot;: 1797230976470,
+              &quot;finishedAt&quot;: 1797230978318
+            }
+          ],
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100,
+          &quot;total&quot;: 1
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;a2a15bc9-d254-4b41-822a-a886e74a6e5f&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:49:53.615712+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:49:53.976268+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 361,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;items&quot;: [
+            {
+              &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+              &quot;scheduledAt&quot;: 1797230976000,
+              &quot;status&quot;: 3,
+              &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+              &quot;startedAt&quot;: 1797230976470,
+              &quot;finishedAt&quot;: 1797230978318
+            }
+          ],
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100,
+          &quot;total&quot;: 1
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;cebe4102-4509-406c-9b11-106e0ed6659e&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:49:57.437669+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:49:57.920253+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 483,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;items&quot;: [
+            {
+              &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+              &quot;scheduledAt&quot;: 1797230976000,
+              &quot;status&quot;: 3,
+              &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+              &quot;startedAt&quot;: 1797230976470,
+              &quot;finishedAt&quot;: 1797230978318
+            }
+          ],
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100,
+          &quot;total&quot;: 1
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;382b6992-5fe7-47dc-8e3f-09048564614c&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:50:01.378251+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:50:01.744599+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 366,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;items&quot;: [
+            {
+              &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+              &quot;scheduledAt&quot;: 1797230976000,
+              &quot;status&quot;: 3,
+              &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+              &quot;startedAt&quot;: 1797230976470,
+              &quot;finishedAt&quot;: 1797230978318
+            }
+          ],
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100,
+          &quot;total&quot;: 1
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;ce51d89c-660f-4416-a3fd-8eab57983ef7&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:50:05.305410+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:50:05.726006+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 421,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;items&quot;: [
+            {
+              &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+              &quot;scheduledAt&quot;: 1797230976000,
+              &quot;status&quot;: 3,
+              &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+              &quot;startedAt&quot;: 1797230976470,
+              &quot;finishedAt&quot;: 1797230978318
+            }
+          ],
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100,
+          &quot;total&quot;: 1
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;124ad80b-e7e2-4b8f-93db-0da4e17c9944&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:50:09.204119+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:50:09.570412+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 366,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;items&quot;: [
+            {
+              &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+              &quot;scheduledAt&quot;: 1797230976000,
+              &quot;status&quot;: 3,
+              &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+              &quot;startedAt&quot;: 1797230976470,
+              &quot;finishedAt&quot;: 1797230978318
+            }
+          ],
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100,
+          &quot;total&quot;: 1
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;6a9283cb-7037-4c68-bfca-76f5ce2cbd09&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:50:13.101328+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:50:13.484823+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 384,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;items&quot;: [
+            {
+              &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+              &quot;scheduledAt&quot;: 1797230976000,
+              &quot;status&quot;: 3,
+              &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+              &quot;startedAt&quot;: 1797230976470,
+              &quot;finishedAt&quot;: 1797230978318
+            }
+          ],
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100,
+          &quot;total&quot;: 1
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;b84f3cbc-04fc-4e26-8469-155e890cba68&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:50:16.944697+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:50:17.304557+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 360,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;items&quot;: [
+            {
+              &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+              &quot;scheduledAt&quot;: 1797230976000,
+              &quot;status&quot;: 3,
+              &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+              &quot;startedAt&quot;: 1797230976470,
+              &quot;finishedAt&quot;: 1797230978318
+            }
+          ],
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100,
+          &quot;total&quot;: 1
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;22fb62bc-410a-468c-b6fb-c38e8ff3aba6&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:50:20.806259+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:50:21.370219+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 564,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;items&quot;: [
+            {
+              &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+              &quot;scheduledAt&quot;: 1797230976000,
+              &quot;status&quot;: 3,
+              &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+              &quot;startedAt&quot;: 1797230976470,
+              &quot;finishedAt&quot;: 1797230978318
+            }
+          ],
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100,
+          &quot;total&quot;: 1
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;28210986-4304-4f39-b2db-9c34258f0ea3&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/run/list&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:50:24.907083+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:50:25.257722+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;page&quot;: 1,
+        &quot;pageSize&quot;: 100
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 351,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;items&quot;: [
+            {
+              &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+              &quot;scheduledAt&quot;: 1797230976000,
+              &quot;status&quot;: 3,
+              &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+              &quot;startedAt&quot;: 1797230976470,
+              &quot;finishedAt&quot;: 1797230978318
+            }
+          ],
+          &quot;page&quot;: 1,
+          &quot;pageSize&quot;: 100,
+          &quot;total&quot;: 1
+        }
+      }
+    },
+    {
+      &quot;label&quot;: &quot;/chat/automation/detail&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;ee94f8c8-795b-49a6-bbef-017bf005a6db&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/detail&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:50:25.284187+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:50:25.689606+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: false,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 405,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;automation&quot;: {
+            &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+            &quot;status&quot;: 1,
+            &quot;prompt&quot;: &quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,
+            &quot;schedule&quot;: {
+              &quot;icalendar&quot;: &quot;DTSTART:20261214T064936Z&quot;,
+              &quot;summary&quot;: &quot;指定时间 UTC&quot;
+            },
+            &quot;createdAt&quot;: 1797230856636,
+            &quot;updatedAt&quot;: 1797230857462,
+            &quot;recentRuns&quot;: [
+              {
+                &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+                &quot;scheduledAt&quot;: 1797230976000,
+                &quot;status&quot;: 3,
+                &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+                &quot;startedAt&quot;: 1797230976470,
+                &quot;finishedAt&quot;: 1797230978318
+              }
+            ],
+            &quot;name&quot;: &quot;合同资料核对 edit_schedule 8fa2f9b2&quot;,
+            &quot;mode&quot;: 1,
+            &quot;session_id&quot;: &quot;cs_dfd640ac-bbde-43b3-98ff-befac58568a0&quot;,
+            &quot;reminderSettings&quot;: {
+              &quot;channels&quot;: [
+                &quot;APP_POPUP&quot;
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  &quot;repository_manifest&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/automation_important_20261214/qualified-repositories/manifest.json&quot;,
+  &quot;before&quot;: {
+    &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+    &quot;status&quot;: 1,
+    &quot;prompt&quot;: &quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,
+    &quot;schedule&quot;: {
+      &quot;icalendar&quot;: &quot;DTSTART:20261214T064835Z&quot;,
+      &quot;summary&quot;: &quot;指定时间 UTC&quot;,
+      &quot;nextRunAt&quot;: 1797230915000
+    },
+    &quot;createdAt&quot;: 1797230856636,
+    &quot;updatedAt&quot;: 1797230856636,
+    &quot;name&quot;: &quot;合同资料核对 edit_schedule 8fa2f9b2&quot;,
+    &quot;mode&quot;: 1,
+    &quot;reminderSettings&quot;: {
+      &quot;channels&quot;: [
+        &quot;APP_POPUP&quot;
+      ]
+    }
+  },
+  &quot;after&quot;: {
+    &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+    &quot;status&quot;: 1,
+    &quot;prompt&quot;: &quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,
+    &quot;schedule&quot;: {
+      &quot;icalendar&quot;: &quot;DTSTART:20261214T064936Z&quot;,
+      &quot;summary&quot;: &quot;指定时间 UTC&quot;
+    },
+    &quot;createdAt&quot;: 1797230856636,
+    &quot;updatedAt&quot;: 1797230857462,
+    &quot;recentRuns&quot;: [
+      {
+        &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+        &quot;scheduledAt&quot;: 1797230976000,
+        &quot;status&quot;: 3,
+        &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+        &quot;startedAt&quot;: 1797230976470,
+        &quot;finishedAt&quot;: 1797230978318
+      }
+    ],
+    &quot;name&quot;: &quot;合同资料核对 edit_schedule 8fa2f9b2&quot;,
+    &quot;mode&quot;: 1,
+    &quot;session_id&quot;: &quot;cs_dfd640ac-bbde-43b3-98ff-befac58568a0&quot;,
+    &quot;reminderSettings&quot;: {
+      &quot;channels&quot;: [
+        &quot;APP_POPUP&quot;
+      ]
+    }
+  },
+  &quot;runtime_observation&quot;: {
+    &quot;automation&quot;: {
+      &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+      &quot;status&quot;: 1,
+      &quot;prompt&quot;: &quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,
+      &quot;schedule&quot;: {
+        &quot;icalendar&quot;: &quot;DTSTART:20261214T064835Z&quot;,
+        &quot;summary&quot;: &quot;指定时间 UTC&quot;,
+        &quot;nextRunAt&quot;: 1797230915000
+      },
+      &quot;createdAt&quot;: 1797230856636,
+      &quot;updatedAt&quot;: 1797230856636,
+      &quot;name&quot;: &quot;合同资料核对 edit_schedule 8fa2f9b2&quot;,
+      &quot;mode&quot;: 1,
+      &quot;reminderSettings&quot;: {
+        &quot;channels&quot;: [
+          &quot;APP_POPUP&quot;
+        ]
+      }
+    },
+    &quot;creation_receipt&quot;: {
+      &quot;label&quot;: &quot;/chat/automation/create&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;c13546bc-226e-4c50-86f2-3a327b3d568c&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/create&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:47:36.255974+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:47:36.648243+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: true,
+      &quot;payload&quot;: {
+        &quot;name&quot;: &quot;合同资料核对 edit_schedule 8fa2f9b2&quot;,
+        &quot;prompt&quot;: &quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,
+        &quot;mode&quot;: 1,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261214T064835Z&quot;
+        },
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 392,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;automation&quot;: {
+            &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+            &quot;status&quot;: 1,
+            &quot;prompt&quot;: &quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,
+            &quot;schedule&quot;: {
+              &quot;icalendar&quot;: &quot;DTSTART:20261214T064835Z&quot;,
+              &quot;summary&quot;: &quot;指定时间 UTC&quot;,
+              &quot;nextRunAt&quot;: 1797230915000
+            },
+            &quot;createdAt&quot;: 1797230856636,
+            &quot;updatedAt&quot;: 1797230856636,
+            &quot;name&quot;: &quot;合同资料核对 edit_schedule 8fa2f9b2&quot;,
+            &quot;mode&quot;: 1,
+            &quot;reminderSettings&quot;: {
+              &quot;channels&quot;: [
+                &quot;APP_POPUP&quot;
+              ]
+            }
+          }
+        }
+      }
+    },
+    &quot;before&quot;: {
+      &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+      &quot;status&quot;: 1,
+      &quot;prompt&quot;: &quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,
+      &quot;schedule&quot;: {
+        &quot;icalendar&quot;: &quot;DTSTART:20261214T064835Z&quot;,
+        &quot;summary&quot;: &quot;指定时间 UTC&quot;,
+        &quot;nextRunAt&quot;: 1797230915000
+      },
+      &quot;createdAt&quot;: 1797230856636,
+      &quot;updatedAt&quot;: 1797230856636,
+      &quot;name&quot;: &quot;合同资料核对 edit_schedule 8fa2f9b2&quot;,
+      &quot;mode&quot;: 1,
+      &quot;reminderSettings&quot;: {
+        &quot;channels&quot;: [
+          &quot;APP_POPUP&quot;
+        ]
+      }
+    },
+    &quot;updated&quot;: {
+      &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+      &quot;status&quot;: 1,
+      &quot;prompt&quot;: &quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,
+      &quot;schedule&quot;: {
+        &quot;icalendar&quot;: &quot;DTSTART:20261214T064936Z&quot;,
+        &quot;summary&quot;: &quot;指定时间 UTC&quot;,
+        &quot;nextRunAt&quot;: 1797230976000
+      },
+      &quot;createdAt&quot;: 1797230856636,
+      &quot;updatedAt&quot;: 1797230857462,
+      &quot;name&quot;: &quot;合同资料核对 edit_schedule 8fa2f9b2&quot;,
+      &quot;mode&quot;: 1,
+      &quot;reminderSettings&quot;: {
+        &quot;channels&quot;: [
+          &quot;APP_POPUP&quot;
+        ]
+      }
+    },
+    &quot;update_receipt&quot;: {
+      &quot;label&quot;: &quot;/chat/automation/update&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;request_id&quot;: &quot;1381819b-5285-420f-9bff-20869e4e8ac5&quot;,
+      &quot;service&quot;: &quot;im&quot;,
+      &quot;path&quot;: &quot;/chat/automation/update&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T06:47:36.998348+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T06:47:37.502327+00:00&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;write&quot;: true,
+      &quot;payload&quot;: {
+        &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+        &quot;prompt&quot;: &quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261214T064936Z&quot;
+        },
+        &quot;mode&quot;: 1,
+        &quot;conversations&quot;: [],
+        &quot;projects&quot;: []
+      },
+      &quot;status_code&quot;: 200,
+      &quot;ok&quot;: true,
+      &quot;duration_ms&quot;: 504,
+      &quot;response&quot;: {
+        &quot;errCode&quot;: 0,
+        &quot;errMsg&quot;: &quot;&quot;,
+        &quot;errDlt&quot;: &quot;&quot;,
+        &quot;data&quot;: {
+          &quot;automation&quot;: {
+            &quot;id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+            &quot;status&quot;: 1,
+            &quot;prompt&quot;: &quot;只回复“合同材料核对已完成”，不要查询或修改其他业务数据。&quot;,
+            &quot;schedule&quot;: {
+              &quot;icalendar&quot;: &quot;DTSTART:20261214T064936Z&quot;,
+              &quot;summary&quot;: &quot;指定时间 UTC&quot;,
+              &quot;nextRunAt&quot;: 1797230976000
+            },
+            &quot;createdAt&quot;: 1797230856636,
+            &quot;updatedAt&quot;: 1797230857462,
+            &quot;name&quot;: &quot;合同资料核对 edit_schedule 8fa2f9b2&quot;,
+            &quot;mode&quot;: 1,
+            &quot;reminderSettings&quot;: {
+              &quot;channels&quot;: [
+                &quot;APP_POPUP&quot;
+              ]
+            }
+          }
+        }
+      }
+    },
+    &quot;old_due_ms&quot;: 1797230915000,
+    &quot;new_due_ms&quot;: 1797230976000,
+    &quot;observations&quot;: [
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:48:06.197143+00:00&quot;,
+        &quot;request_id&quot;: &quot;fa76c127-a383-4a0a-b4f7-fc7503271a59&quot;,
+        &quot;runs&quot;: []
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:48:10.444480+00:00&quot;,
+        &quot;request_id&quot;: &quot;2acd57ef-3838-4d5c-bf6c-e489b1486c46&quot;,
+        &quot;runs&quot;: []
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:48:14.701882+00:00&quot;,
+        &quot;request_id&quot;: &quot;59593b7d-b99a-4b69-960e-7ded21e6f6f7&quot;,
+        &quot;runs&quot;: []
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:48:19.108822+00:00&quot;,
+        &quot;request_id&quot;: &quot;20694843-c362-4c25-82d8-3348e406d505&quot;,
+        &quot;runs&quot;: []
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:48:23.648203+00:00&quot;,
+        &quot;request_id&quot;: &quot;2692dd01-f313-40fe-90dd-e16fd57cd74d&quot;,
+        &quot;runs&quot;: []
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:48:28.022110+00:00&quot;,
+        &quot;request_id&quot;: &quot;8d2ca82a-92a6-4b60-a379-6b139b60d19d&quot;,
+        &quot;runs&quot;: []
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:48:32.212275+00:00&quot;,
+        &quot;request_id&quot;: &quot;32597984-6536-4ca2-9e61-4ffda01fe877&quot;,
+        &quot;runs&quot;: []
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:48:36.391296+00:00&quot;,
+        &quot;request_id&quot;: &quot;c0c7fd3b-e4a2-4f92-a489-a20bfb509700&quot;,
+        &quot;runs&quot;: []
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:48:40.596564+00:00&quot;,
+        &quot;request_id&quot;: &quot;f825ec12-7940-463f-90c2-397669ae02cc&quot;,
+        &quot;runs&quot;: []
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:48:44.912986+00:00&quot;,
+        &quot;request_id&quot;: &quot;9fee3726-ac0c-4ace-8c61-2c3a0b19c268&quot;,
+        &quot;runs&quot;: []
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:48:49.089252+00:00&quot;,
+        &quot;request_id&quot;: &quot;6e2ee1f0-12bd-413c-9a52-e62166b14765&quot;,
+        &quot;runs&quot;: []
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:48:53.360887+00:00&quot;,
+        &quot;request_id&quot;: &quot;fad19302-7c8c-4b4e-875e-d46ddd30c054&quot;,
+        &quot;runs&quot;: []
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:48:57.637212+00:00&quot;,
+        &quot;request_id&quot;: &quot;ebbb3ae7-ad54-4bbb-a4eb-b8387f26034d&quot;,
+        &quot;runs&quot;: []
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:49:01.950910+00:00&quot;,
+        &quot;request_id&quot;: &quot;879aae38-95df-4a3c-a570-c59a2b61b136&quot;,
+        &quot;runs&quot;: []
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:49:07.673333+00:00&quot;,
+        &quot;request_id&quot;: &quot;3ef776e9-9ab3-4707-8551-e12cc7ac5253&quot;,
+        &quot;runs&quot;: []
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:49:11.540978+00:00&quot;,
+        &quot;request_id&quot;: &quot;234fa3c6-593c-4125-b150-64aebdf662c0&quot;,
+        &quot;runs&quot;: []
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:49:15.481370+00:00&quot;,
+        &quot;request_id&quot;: &quot;7e2d44b6-bf18-4b83-8bd2-9e1200b54a1b&quot;,
+        &quot;runs&quot;: []
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:49:19.393178+00:00&quot;,
+        &quot;request_id&quot;: &quot;6251bcaf-2b62-4c28-8b3f-fc771a21d928&quot;,
+        &quot;runs&quot;: []
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:49:23.186241+00:00&quot;,
+        &quot;request_id&quot;: &quot;07e4256e-e389-448f-958a-0027531626d8&quot;,
+        &quot;runs&quot;: []
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:49:27.009676+00:00&quot;,
+        &quot;request_id&quot;: &quot;3aa81d15-0042-4f63-a54d-b6eabf834fe5&quot;,
+        &quot;runs&quot;: []
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:49:30.827404+00:00&quot;,
+        &quot;request_id&quot;: &quot;0ae221d4-5245-4077-b9e0-c8d187a5c67e&quot;,
+        &quot;runs&quot;: []
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:49:34.711679+00:00&quot;,
+        &quot;request_id&quot;: &quot;964ce0dd-1399-40af-9bed-14e801da57de&quot;,
+        &quot;runs&quot;: []
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:49:38.643722+00:00&quot;,
+        &quot;request_id&quot;: &quot;dc72b85f-403d-44d6-88dc-5b2366a44a37&quot;,
+        &quot;runs&quot;: [
+          {
+            &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+            &quot;scheduledAt&quot;: 1797230976000,
+            &quot;status&quot;: 3,
+            &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+            &quot;startedAt&quot;: 1797230976470,
+            &quot;finishedAt&quot;: 1797230978318
+          }
+        ]
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:49:42.473622+00:00&quot;,
+        &quot;request_id&quot;: &quot;5b7d7a01-6274-40bf-af73-934a93e6d4ff&quot;,
+        &quot;runs&quot;: [
+          {
+            &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+            &quot;scheduledAt&quot;: 1797230976000,
+            &quot;status&quot;: 3,
+            &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+            &quot;startedAt&quot;: 1797230976470,
+            &quot;finishedAt&quot;: 1797230978318
+          }
+        ]
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:49:46.327818+00:00&quot;,
+        &quot;request_id&quot;: &quot;1b835877-2240-42da-a5bd-b3eadddc5b5d&quot;,
+        &quot;runs&quot;: [
+          {
+            &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+            &quot;scheduledAt&quot;: 1797230976000,
+            &quot;status&quot;: 3,
+            &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+            &quot;startedAt&quot;: 1797230976470,
+            &quot;finishedAt&quot;: 1797230978318
+          }
+        ]
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:49:50.159441+00:00&quot;,
+        &quot;request_id&quot;: &quot;0b7fae47-351a-4990-ad90-7d472aee2afa&quot;,
+        &quot;runs&quot;: [
+          {
+            &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+            &quot;scheduledAt&quot;: 1797230976000,
+            &quot;status&quot;: 3,
+            &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+            &quot;startedAt&quot;: 1797230976470,
+            &quot;finishedAt&quot;: 1797230978318
+          }
+        ]
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:49:54.005749+00:00&quot;,
+        &quot;request_id&quot;: &quot;a2a15bc9-d254-4b41-822a-a886e74a6e5f&quot;,
+        &quot;runs&quot;: [
+          {
+            &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+            &quot;scheduledAt&quot;: 1797230976000,
+            &quot;status&quot;: 3,
+            &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+            &quot;startedAt&quot;: 1797230976470,
+            &quot;finishedAt&quot;: 1797230978318
+          }
+        ]
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:49:57.958608+00:00&quot;,
+        &quot;request_id&quot;: &quot;cebe4102-4509-406c-9b11-106e0ed6659e&quot;,
+        &quot;runs&quot;: [
+          {
+            &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+            &quot;scheduledAt&quot;: 1797230976000,
+            &quot;status&quot;: 3,
+            &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+            &quot;startedAt&quot;: 1797230976470,
+            &quot;finishedAt&quot;: 1797230978318
+          }
+        ]
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:50:01.766073+00:00&quot;,
+        &quot;request_id&quot;: &quot;382b6992-5fe7-47dc-8e3f-09048564614c&quot;,
+        &quot;runs&quot;: [
+          {
+            &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+            &quot;scheduledAt&quot;: 1797230976000,
+            &quot;status&quot;: 3,
+            &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+            &quot;startedAt&quot;: 1797230976470,
+            &quot;finishedAt&quot;: 1797230978318
+          }
+        ]
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:50:05.765003+00:00&quot;,
+        &quot;request_id&quot;: &quot;ce51d89c-660f-4416-a3fd-8eab57983ef7&quot;,
+        &quot;runs&quot;: [
+          {
+            &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+            &quot;scheduledAt&quot;: 1797230976000,
+            &quot;status&quot;: 3,
+            &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+            &quot;startedAt&quot;: 1797230976470,
+            &quot;finishedAt&quot;: 1797230978318
+          }
+        ]
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:50:09.609593+00:00&quot;,
+        &quot;request_id&quot;: &quot;124ad80b-e7e2-4b8f-93db-0da4e17c9944&quot;,
+        &quot;runs&quot;: [
+          {
+            &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+            &quot;scheduledAt&quot;: 1797230976000,
+            &quot;status&quot;: 3,
+            &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+            &quot;startedAt&quot;: 1797230976470,
+            &quot;finishedAt&quot;: 1797230978318
+          }
+        ]
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:50:13.506506+00:00&quot;,
+        &quot;request_id&quot;: &quot;6a9283cb-7037-4c68-bfca-76f5ce2cbd09&quot;,
+        &quot;runs&quot;: [
+          {
+            &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+            &quot;scheduledAt&quot;: 1797230976000,
+            &quot;status&quot;: 3,
+            &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+            &quot;startedAt&quot;: 1797230976470,
+            &quot;finishedAt&quot;: 1797230978318
+          }
+        ]
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:50:17.338356+00:00&quot;,
+        &quot;request_id&quot;: &quot;b84f3cbc-04fc-4e26-8469-155e890cba68&quot;,
+        &quot;runs&quot;: [
+          {
+            &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+            &quot;scheduledAt&quot;: 1797230976000,
+            &quot;status&quot;: 3,
+            &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+            &quot;startedAt&quot;: 1797230976470,
+            &quot;finishedAt&quot;: 1797230978318
+          }
+        ]
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:50:21.397753+00:00&quot;,
+        &quot;request_id&quot;: &quot;22fb62bc-410a-468c-b6fb-c38e8ff3aba6&quot;,
+        &quot;runs&quot;: [
+          {
+            &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+            &quot;scheduledAt&quot;: 1797230976000,
+            &quot;status&quot;: 3,
+            &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+            &quot;startedAt&quot;: 1797230976470,
+            &quot;finishedAt&quot;: 1797230978318
+          }
+        ]
+      },
+      {
+        &quot;at&quot;: &quot;2026-12-14T06:50:25.281440+00:00&quot;,
+        &quot;request_id&quot;: &quot;28210986-4304-4f39-b2db-9c34258f0ea3&quot;,
+        &quot;runs&quot;: [
+          {
+            &quot;id&quot;: &quot;aur_4f3ac104f62aee8ad0db803e&quot;,
+            &quot;scheduledAt&quot;: 1797230976000,
+            &quot;status&quot;: 3,
+            &quot;outputJson&quot;: &quot;{\&quot;display\&quot;: {\&quot;content\&quot;: \&quot;合同材料核对已完成\&quot;}}&quot;,
+            &quot;startedAt&quot;: 1797230976470,
+            &quot;finishedAt&quot;: 1797230978318
+          }
+        ]
+      }
+    ]
+  },
+  &quot;runtime&quot;: {
+    &quot;old_and_new_schedule_observed&quot;: true,
+    &quot;missed_period_without_backfill_observed&quot;: false
+  },
+  &quot;previous_execution_audit&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/automation_important_20261214/qualified-attempts/AA-ATR-API-TEST-020-prior.json&quot;,
+  &quot;request_evidence_binding&quot;: {
+    &quot;automation_id&quot;: &quot;aut_6b201a1bb89541a4ba78ee08eade7f0c&quot;,
+    &quot;method&quot;: &quot;Only this target id, its authenticated creation receipt, and this null-create branch listing remain in the primary bundle.&quot;,
+    &quot;original_complete_audit&quot;: &quot;api-results-before-target-evidence-filter.json&quot;
+  }
+}</pre></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-6d7cd110c1992b1eabec67ca/?view=cases#failure-test-AA-ATR-API-TEST-020" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>先读取最新远端复核，锁定13仓TEST代码；原账号认证并确认当前环境。仅使用本例新建、唯一标记的定时任务；执行前核对容量，不清理无关任务。</p><p><b>步骤：</b>修改执行时间后，原提醒设置保留</p><p><b>预期结果：</b>按新时间调度，提醒不丢失，旧调度不额外运行。</p></details></body></html>

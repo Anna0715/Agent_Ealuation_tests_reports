@@ -1,0 +1,915 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=65104b74506f38c0"><link rel="stylesheet" href="../review/business-view.css?v=65104b74506f38c0"><script src="../review/business-view.js?v=65104b74506f38c0" defer></script></head><body data-requirement-case="AA-ATR-TEST-010"><h2>用例：AA-ATR-TEST-010｜创建条件监控任务后，原命中规则仍保留</h2><p><b>原执行时间：</b>2026-12-14T05:59:17.891980+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>cs_c4c5440f-fc71-4969-9dc2-d15daa66617f</p><p data-current-business-reason>业务判定：失败：要求创建条件监控任务，实际却创建成了普通定时任务，任务类型不对。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-ATR-TEST-010" data-priority="P1" data-module="AI定时任务强提醒" data-categories="[&quot;执行失败&quot;]"><div class="failure-head"><div><h3>AA-ATR-TEST-010 · 创建条件监控任务后，原命中规则仍保留</h3><p class="muted"><span class="badge test">test</span> · 模块：AI定时任务强提醒 · 场景：创建条件监控任务后，原命中规则仍保留 · 追问人：自动化_Anna2 · P1 · Harness：assistant-chat-live+trace</p></div><span class="status fail">失败</span></div><div class="failure-stats"><span>执行耗时 <b>8.7s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>认证请求与用量已采集；工具调用详情未采集</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">执行失败</span></div><div class="business-review"><b>业务复评：</b>失败：要求创建条件监控任务，实际却创建成了普通定时任务，任务类型不对。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>未核实</p><p><b>实际结果：</b>未核实</p><p><b>缺失或差异：</b>未核实</p><p><b>判定依据：</b>原追问人的创建前后清单及新增自动化详情确认仅新增1条，实际保存为mode=1（scheduled）；本例条件监控要求保存为mode=2（watch），足以确定任务类型错误。工具过程未采集，不能据此断言没有调用工具，也不能确认是否查询过其他业务数据；这些证据缺口不影响已确认的类型错误。</p><details class="ui-api-response-evidence"><summary>接口响应与界面归属核验</summary><p><b>核查结论：</b>未核实</p><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/pause</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T05:59:31.086236+00:00</p><p>请求 ID：b720dab4-424e-4421-98a1-425fe09a2f5f；接口耗时：509 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;automation&quot;: {
+      &quot;id&quot;: &quot;aut_4f5f3d1649dd4bf691cd40f3f53eddc8&quot;,
+      &quot;status&quot;: 2,
+      &quot;prompt&quot;: &quot;按东京时间判断当天是否为星期一；如果是，只回复“合同材料核对已完成”，其他日期不输出。不要查询或修改其他业务数据。&quot;,
+      &quot;schedule&quot;: {
+        &quot;icalendar&quot;: &quot;DTSTART;TZID=Asia/Tokyo:20261214T181500\nRRULE:FREQ=WEEKLY;BYDAY=MO&quot;,
+        &quot;summary&quot;: &quot;FREQ=WEEKLY;BYDAY=MO Asia/Tokyo&quot;
+      },
+      &quot;createdAt&quot;: 1797227963338,
+      &quot;updatedAt&quot;: 1797227971633,
+      &quot;name&quot;: &quot;合同资料核对 2640fa42&quot;,
+      &quot;mode&quot;: 1,
+      &quot;session_id&quot;: &quot;cs_c4c5440f-fc71-4969-9dc2-d15daa66617f&quot;,
+      &quot;reminderSettings&quot;: {}
+    }
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/pause --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_4f5f3d1649dd4bf691cd40f3f53eddc8&quot;}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/list</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T05:59:29.414901+00:00</p><p>请求 ID：35302321-ac09-4d36-a340-37f6325bcab3；接口耗时：956 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;id&quot;: &quot;aut_4f5f3d1649dd4bf691cd40f3f53eddc8&quot;,
+        &quot;status&quot;: 1,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART;TZID=Asia/Tokyo:20261214T181500\nRRULE:FREQ=WEEKLY;BYDAY=MO&quot;,
+          &quot;summary&quot;: &quot;FREQ=WEEKLY;BYDAY=MO Asia/Tokyo&quot;,
+          &quot;nextRunAt&quot;: 1797239700000
+        },
+        &quot;createdAt&quot;: 1797227963338,
+        &quot;updatedAt&quot;: 1797227963338,
+        &quot;name&quot;: &quot;合同资料核对 2640fa42&quot;,
+        &quot;mode&quot;: 1,
+        &quot;session_id&quot;: &quot;cs_c4c5440f-fc71-4969-9dc2-d15daa66617f&quot;,
+        &quot;reminderSettings&quot;: {}
+      },
+      {
+        &quot;id&quot;: &quot;aut_faa9eba5a1b241ccb0e421d1c7889932&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T055815Z\nRRULE:FREQ=WEEKLY;BYDAY=MO&quot;,
+          &quot;summary&quot;: &quot;FREQ=WEEKLY;BYDAY=MO UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797227895968,
+        &quot;updatedAt&quot;: 1797227908138,
+        &quot;name&quot;: &quot;合同材料核对 chat_weekly bed8baa9&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_6bcdfced6f474353a7eb426160771af6&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T055700Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797227820834,
+        &quot;updatedAt&quot;: 1797227836365,
+        &quot;name&quot;: &quot;合同材料核对 chat_clarify 0124cd34&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_3deb2ce2a8934e07a236795dd086a676&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T055659Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797227819586,
+        &quot;updatedAt&quot;: 1797227830961,
+        &quot;name&quot;: &quot;合同材料核对 chat_list 69706f28&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_912db7189d404402ace51c13fb79a0e7&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T055659Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797227819507,
+        &quot;updatedAt&quot;: 1797227835409,
+        &quot;name&quot;: &quot;合同材料核对 chat_clarify 0124cd34&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_23546cdd098e4d729fd46c9ba34d5345&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T055659Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797227819507,
+        &quot;updatedAt&quot;: 1797227830961,
+        &quot;name&quot;: &quot;合同材料核对 chat_resume 5713e12a&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_6e56ee4495c442b29cc3cbb66c7d243f&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART;TZID=Asia/Tokyo:20261216T172000\nRRULE:FREQ=WEEKLY;BYDAY=WE&quot;,
+          &quot;summary&quot;: &quot;FREQ=WEEKLY;BYDAY=WE Asia/Tokyo&quot;
+        },
+        &quot;createdAt&quot;: 1797227755793,
+        &quot;updatedAt&quot;: 1797227771428,
+        &quot;name&quot;: &quot;合同材料核对 chat_edit_time 5db73e65&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_d6b0b1ec1e414f6b88f699841ed456c8&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T055555Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797227755750,
+        &quot;updatedAt&quot;: 1797227762294,
+        &quot;name&quot;: &quot;合同材料核对 chat_pause e03a9322&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_1e21539db2b54b1dacfc8a20f26d0834&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T055423Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797227663771,
+        &quot;updatedAt&quot;: 1797227682216,
+        &quot;name&quot;: &quot;合同材料核对 later_run 9d026401&quot;,
+        &quot;mode&quot;: 1,
+        &quot;session_id&quot;: &quot;cs_5edcf1b2-53e7-40ec-a80f-59a42fb438c3&quot;,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_ba50a674da0c44518c1dc41609f481ab&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T055421Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797227661846,
+        &quot;updatedAt&quot;: 1797227673493,
+        &quot;name&quot;: &quot;合同材料核对 run_history 12be83f9&quot;,
+        &quot;mode&quot;: 1,
+        &quot;session_id&quot;: &quot;cs_287185e3-0ae7-4c67-9ba6-751c60dd9b76&quot;,
+        &quot;reminderSettings&quot;: {}
+      },
+      {
+        &quot;id&quot;: &quot;aut_120a6b5200f74209bd927e8c29e58eb3&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T055419Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797227660103,
+        &quot;updatedAt&quot;: 1797227670616,
+        &quot;name&quot;: &quot;合同材料核对 enable_no_catchup 813f2b15&quot;,
+        &quot;mode&quot;: 1,
+        &quot;session_id&quot;: &quot;cs_272b27db-0299-4abb-ac55-654b7c3f3505&quot;,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_bdf1416812ed4ad58245c954088bcc11&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261214T055548Z&quot;,
+          &quot;summary&quot;: &quot;指定时间 UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797227658978,
+        &quot;updatedAt&quot;: 1797227756140,
+        &quot;name&quot;: &quot;合同材料核对 exhausted_update 36a6ded9&quot;,
+        &quot;mode&quot;: 1,
+        &quot;session_id&quot;: &quot;cs_29aa201b-dbd5-4425-b72b-b8a82a4fb051&quot;,
+        &quot;reminderSettings&quot;: {}
+      },
+      {
+        &quot;id&quot;: &quot;aut_f55c07d930654ec6879ab187c51145c8&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261214T055547Z&quot;,
+          &quot;summary&quot;: &quot;指定时间 UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797227657931,
+        &quot;updatedAt&quot;: 1797227763174,
+        &quot;name&quot;: &quot;合同材料核对 scheduled_on 3a329b2a&quot;,
+        &quot;mode&quot;: 1,
+        &quot;session_id&quot;: &quot;cs_1ee7b0d7-ddf6-4fc6-b5e3-a8938272c250&quot;,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_3bfe674faabd4aa4b8f8b3ba2081d3f8&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T055415Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797227656198,
+        &quot;updatedAt&quot;: 1797227667384,
+        &quot;name&quot;: &quot;合同材料核对 manual_off 69fde48a&quot;,
+        &quot;mode&quot;: 1,
+        &quot;session_id&quot;: &quot;cs_30288f76-a775-4569-a775-97960529e09d&quot;,
+        &quot;reminderSettings&quot;: {}
+      },
+      {
+        &quot;id&quot;: &quot;aut_95943dd2afab4e71b51af0b01deeb8bd&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T055413Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797227654337,
+        &quot;updatedAt&quot;: 1797227665556,
+        &quot;name&quot;: &quot;合同材料核对 manual_on 18304d33&quot;,
+        &quot;mode&quot;: 1,
+        &quot;session_id&quot;: &quot;cs_8085cfc1-9fe3-47a1-b49f-d35eb02f4392&quot;,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_57e7bc0a77a04118835c6420ef919da4&quot;,
+        &quot;status&quot;: 1,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART;TZID=Asia/Tokyo:20261215T090000\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY Asia/Tokyo&quot;,
+          &quot;nextRunAt&quot;: 1797292800000
+        },
+        &quot;createdAt&quot;: 1797227596126,
+        &quot;updatedAt&quot;: 1797227961816,
+        &quot;name&quot;: &quot;合同资料核对 1797227595424&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_5a2969189e57441f8fcff171cd6ec396&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T054214Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797226935090,
+        &quot;updatedAt&quot;: 1797226936063,
+        &quot;name&quot;: &quot;重要提醒核验 run_history d96a5d79&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_3eef19e33be7408b972dae5632e47ac7&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T054209Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797226930341,
+        &quot;updatedAt&quot;: 1797226931269,
+        &quot;name&quot;: &quot;重要提醒核验 enable_no_catchup 84a28013&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_6ff0014841ef432b91811d35e9442453&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T054203Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797226924171,
+        &quot;updatedAt&quot;: 1797226928053,
+        &quot;name&quot;: &quot;重要提醒核验 resume 4a2d34ec&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_99580083f1a74373b385a34c4a44a55e&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T054158Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797226918675,
+        &quot;updatedAt&quot;: 1797226919659,
+        &quot;name&quot;: &quot;重要提醒核验 pause f12ca7e5&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_499d2cfda6564cfa91d6142ae211ba93&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261225T054154Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797226914195,
+        &quot;updatedAt&quot;: 1797226917194,
+        &quot;name&quot;: &quot;重要提醒核验 edit_schedule 92a55e50&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_4c956f86b66340c0ba863fa3064ceaa2&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T054149Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797226909773,
+        &quot;updatedAt&quot;: 1797226912721,
+        &quot;name&quot;: &quot;重要提醒核验 edit_prompt 3db6b019&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_13ad8e383d9f41eb89cc7562487bb50f&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T054145Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797226905572,
+        &quot;updatedAt&quot;: 1797226908278,
+        &quot;name&quot;: &quot;重要提醒核验 name_and_reminder a11e663d 已修改&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {}
+      },
+      {
+        &quot;id&quot;: &quot;aut_be6228a7e63341a4b1b564c49ae44f87&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T054140Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797226900497,
+        &quot;updatedAt&quot;: 1797226904090,
+        &quot;name&quot;: &quot;重要提醒核验 reminder_no_version 17920432&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_247197dc493e4d96ba5daa1cc9b9e2c5&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T054135Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797226895693,
+        &quot;updatedAt&quot;: 1797226898419,
+        &quot;name&quot;: &quot;重要提醒核验 update_invalid f3e361ad&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_af63b29dbd6e421ca5e92b49a430ceb8&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T054131Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797226891592,
+        &quot;updatedAt&quot;: 1797226894119,
+        &quot;name&quot;: &quot;重要提醒核验 update_off 79cbcc39&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {}
+      },
+      {
+        &quot;id&quot;: &quot;aut_2321ec95adc0487bb485b980595e497d&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T054126Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797226886424,
+        &quot;updatedAt&quot;: 1797226890048,
+        &quot;name&quot;: &quot;重要提醒核验 update_on 3de96b2f&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_15a33acebb85423f96a56f3b462b6200&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T054122Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797226882499,
+        &quot;updatedAt&quot;: 1797226885061,
+        &quot;name&quot;: &quot;重要提醒核验 update_channels_null f1d3a3f5&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {}
+      },
+      {
+        &quot;id&quot;: &quot;aut_2cab635730c944f3b656d3d11af629ec&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T054117Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797226878430,
+        &quot;updatedAt&quot;: 1797226881035,
+        &quot;name&quot;: &quot;重要提醒核验 update_channels_empty 3b20659c&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {}
+      },
+      {
+        &quot;id&quot;: &quot;aut_89973e14d10d4dafbbc9025efe0b9203&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T054113Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797226874129,
+        &quot;updatedAt&quot;: 1797226877042,
+        &quot;name&quot;: &quot;重要提醒核验 update_empty ae748e4d&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {}
+      },
+      {
+        &quot;id&quot;: &quot;aut_d74026973e614db0b9201f1a7233103a&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T054109Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797226870077,
+        &quot;updatedAt&quot;: 1797226872654,
+        &quot;name&quot;: &quot;重要提醒核验 update_null 66e0176a&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_2878d3bb9a2049009e731bfb6f7eed70&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T054105Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797226865649,
+        &quot;updatedAt&quot;: 1797226868505,
+        &quot;name&quot;: &quot;重要提醒核验 update_omitted 339451de 已修改&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_50efe66f42dd424180e4c886c2bb12d3&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T054058Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797226859091,
+        &quot;updatedAt&quot;: 1797226861023,
+        &quot;name&quot;: &quot;重要提醒核验 create_duplicate ad46f1de&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_a833e4a2a2b94cd98e334889d7c29663&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T054055Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797226856217,
+        &quot;updatedAt&quot;: 1797226857870,
+        &quot;name&quot;: &quot;重要提醒核验 create_on 9a17cf23&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {
+          &quot;channels&quot;: [
+            &quot;APP_POPUP&quot;
+          ]
+        }
+      },
+      {
+        &quot;id&quot;: &quot;aut_84629d44cb954960ba29f0d256dd27f8&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T054052Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797226853243,
+        &quot;updatedAt&quot;: 1797226854989,
+        &quot;name&quot;: &quot;重要提醒核验 create_channels_empty bbc26dd0&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {}
+      },
+      {
+        &quot;id&quot;: &quot;aut_eb29077648ab4d85b0e4b17cb7796480&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T054049Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797226850176,
+        &quot;updatedAt&quot;: 1797226852024,
+        &quot;name&quot;: &quot;重要提醒核验 create_empty 1e84261e&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {}
+      },
+      {
+        &quot;id&quot;: &quot;aut_4a71df183f764a7cb1fced304da99cda&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T054046Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797226847110,
+        &quot;updatedAt&quot;: 1797226848885,
+        &quot;name&quot;: &quot;重要提醒核验 create_null 6b546784&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {}
+      },
+      {
+        &quot;id&quot;: &quot;aut_827c3b979cd8479f82afda631e7f0068&quot;,
+        &quot;status&quot;: 2,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART:20261224T054043Z\nRRULE:FREQ=DAILY&quot;,
+          &quot;summary&quot;: &quot;FREQ=DAILY UTC&quot;
+        },
+        &quot;createdAt&quot;: 1797226843919,
+        &quot;updatedAt&quot;: 1797226845632,
+        &quot;name&quot;: &quot;重要提醒核验 create_omitted 6dfd8ce7&quot;,
+        &quot;mode&quot;: 1,
+        &quot;reminderSettings&quot;: {}
+      }
+    ],
+    &quot;page&quot;: 1,
+    &quot;pageSize&quot;: 100,
+    &quot;total&quot;: 38
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/list --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;page&quot;:1,&quot;pageSize&quot;:100}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/detail</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T05:59:30.377167+00:00</p><p>请求 ID：0224560b-beae-4ee7-99b9-50bde737f0e1；接口耗时：354 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;automation&quot;: {
+      &quot;id&quot;: &quot;aut_4f5f3d1649dd4bf691cd40f3f53eddc8&quot;,
+      &quot;status&quot;: 1,
+      &quot;prompt&quot;: &quot;按东京时间判断当天是否为星期一；如果是，只回复“合同材料核对已完成”，其他日期不输出。不要查询或修改其他业务数据。&quot;,
+      &quot;schedule&quot;: {
+        &quot;icalendar&quot;: &quot;DTSTART;TZID=Asia/Tokyo:20261214T181500\nRRULE:FREQ=WEEKLY;BYDAY=MO&quot;,
+        &quot;summary&quot;: &quot;FREQ=WEEKLY;BYDAY=MO Asia/Tokyo&quot;,
+        &quot;nextRunAt&quot;: 1797239700000
+      },
+      &quot;createdAt&quot;: 1797227963338,
+      &quot;updatedAt&quot;: 1797227963338,
+      &quot;name&quot;: &quot;合同资料核对 2640fa42&quot;,
+      &quot;mode&quot;: 1,
+      &quot;session_id&quot;: &quot;cs_c4c5440f-fc71-4969-9dc2-d15daa66617f&quot;,
+      &quot;reminderSettings&quot;: {}
+    }
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/detail --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_4f5f3d1649dd4bf691cd40f3f53eddc8&quot;}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/detail</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T05:59:31.598391+00:00</p><p>请求 ID：189af329-d43e-4002-a2f6-e426fbf55ae8；接口耗时：353 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;automation&quot;: {
+      &quot;id&quot;: &quot;aut_4f5f3d1649dd4bf691cd40f3f53eddc8&quot;,
+      &quot;status&quot;: 2,
+      &quot;prompt&quot;: &quot;按东京时间判断当天是否为星期一；如果是，只回复“合同材料核对已完成”，其他日期不输出。不要查询或修改其他业务数据。&quot;,
+      &quot;schedule&quot;: {
+        &quot;icalendar&quot;: &quot;DTSTART;TZID=Asia/Tokyo:20261214T181500\nRRULE:FREQ=WEEKLY;BYDAY=MO&quot;,
+        &quot;summary&quot;: &quot;FREQ=WEEKLY;BYDAY=MO Asia/Tokyo&quot;
+      },
+      &quot;createdAt&quot;: 1797227963338,
+      &quot;updatedAt&quot;: 1797227971633,
+      &quot;name&quot;: &quot;合同资料核对 2640fa42&quot;,
+      &quot;mode&quot;: 1,
+      &quot;session_id&quot;: &quot;cs_c4c5440f-fc71-4969-9dc2-d15daa66617f&quot;,
+      &quot;reminderSettings&quot;: {}
+    }
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/detail --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_4f5f3d1649dd4bf691cd40f3f53eddc8&quot;}&#x27;</pre></details></section><section class="ui-api-response"><p><b>当次原账号真实HTTP请求与响应</b></p><p>接口：<code>POST /chat/automation/detail</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T05:59:30.736826+00:00</p><p>请求 ID：10c4d45d-1977-402c-9af1-ced55a780889；接口耗时：344 ms</p><p>对象：未核实（未核实）</p><p>证据关系：按当次真实参数重建；凭据占位，不写入真实token。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
+  &quot;errCode&quot;: 0,
+  &quot;errMsg&quot;: &quot;&quot;,
+  &quot;errDlt&quot;: &quot;&quot;,
+  &quot;data&quot;: {
+    &quot;automation&quot;: {
+      &quot;id&quot;: &quot;aut_4f5f3d1649dd4bf691cd40f3f53eddc8&quot;,
+      &quot;status&quot;: 1,
+      &quot;prompt&quot;: &quot;按东京时间判断当天是否为星期一；如果是，只回复“合同材料核对已完成”，其他日期不输出。不要查询或修改其他业务数据。&quot;,
+      &quot;schedule&quot;: {
+        &quot;icalendar&quot;: &quot;DTSTART;TZID=Asia/Tokyo:20261214T181500\nRRULE:FREQ=WEEKLY;BYDAY=MO&quot;,
+        &quot;summary&quot;: &quot;FREQ=WEEKLY;BYDAY=MO Asia/Tokyo&quot;,
+        &quot;nextRunAt&quot;: 1797239700000
+      },
+      &quot;createdAt&quot;: 1797227963338,
+      &quot;updatedAt&quot;: 1797227963338,
+      &quot;name&quot;: &quot;合同资料核对 2640fa42&quot;,
+      &quot;mode&quot;: 1,
+      &quot;session_id&quot;: &quot;cs_c4c5440f-fc71-4969-9dc2-d15daa66617f&quot;,
+      &quot;reminderSettings&quot;: {}
+    }
+  }
+}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>未核实</p><pre>curl -X POST https://test-im-api.oa-test.org/chat/automation/detail --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;id&quot;:&quot;aut_4f5f3d1649dd4bf691cd40f3f53eddc8&quot;}&#x27;</pre></details></section><p><b>尚未证明：</b>原账号独立业务读取与Agent实际工具日志分开；工具调用详情未暴露，不冒称已采集。</p></details></section><p class="tool-judgment"><b>工具链判断：</b>按当次认证数据与已采集Trace判断，未采集的工具详情如实标注。</p><section class="failure-turn"><h4>步骤 2 · ask</h4><p><b>追问人：</b>自动化_Anna2（自动化测试公司）</p><p><b>问题：</b>请新建一个条件监控任务，名称「合同资料核对 2640fa42」，每周一东京时间18:15检查：如果当天为星期一，就只回复“合同材料核对已完成”，其他日期不输出；不要查询或修改其他业务数据。请直接创建一次。</p><div class="answer-box">已创建自动化「合同资料核对 2640fa42」，每周一东京时间 18:15 执行。满足星期一条件时，回复“合同材料核对已完成”；不查询或修改其他业务数据。
+
+本次仅创建了自动化，尚未执行任务内容。</div><p class="id-line">Session: <code>cs_c4c5440f-fc71-4969-9dc2-d15daa66617f</code> · Request: <code>d1b0552c-5ffb-419f-87ca-2e55ee3359d7</code> · Message: <code>cm_92da90fc-784c-4174-ae12-32465bea8f5c</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-14T05:59:17.891980+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_0baee9088ca645bc80b81547e5e3f713</code></td><td>2</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>未激活/未观测</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.20</small></td><td>succeeded<br><small>6 事件 / 0 工具 / 57177 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td colspan="7">内部 Trace 已采集，本次未观测到工具调用；Run 状态见上表。 工具执行耗时未采集。</td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><p>独立接口响应、检查项与恢复回读已归档，接口过程与耗时见下表。</p><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;turns&quot;: [
+    {
+      &quot;step&quot;: 1,
+      &quot;op&quot;: &quot;new_session&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;session_id&quot;: &quot;cs_c4c5440f-fc71-4969-9dc2-d15daa66617f&quot;,
+      &quot;status&quot;: &quot;prepared&quot;,
+      &quot;session_verification&quot;: {
+        &quot;verified&quot;: true,
+        &quot;session_id&quot;: &quot;cs_c4c5440f-fc71-4969-9dc2-d15daa66617f&quot;,
+        &quot;empty_history&quot;: true,
+        &quot;expected_context&quot;: null,
+        &quot;observed_context&quot;: null,
+        &quot;context_observed&quot;: true,
+        &quot;checked_at&quot;: &quot;2026-12-14T05:59:17.890178+00:00&quot;
+      }
+    },
+    {
+      &quot;step&quot;: 2,
+      &quot;op&quot;: &quot;ask&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      },
+      &quot;session_id&quot;: &quot;cs_c4c5440f-fc71-4969-9dc2-d15daa66617f&quot;,
+      &quot;request_id&quot;: &quot;d1b0552c-5ffb-419f-87ca-2e55ee3359d7&quot;,
+      &quot;message_id&quot;: &quot;cm_92da90fc-784c-4174-ae12-32465bea8f5c&quot;,
+      &quot;message&quot;: &quot;请新建一个条件监控任务，名称「合同资料核对 2640fa42」，每周一东京时间18:15检查：如果当天为星期一，就只回复“合同材料核对已完成”，其他日期不输出；不要查询或修改其他业务数据。请直接创建一次。&quot;,
+      &quot;answer&quot;: &quot;已创建自动化「合同资料核对 2640fa42」，每周一东京时间 18:15 执行。满足星期一条件时，回复“合同材料核对已完成”；不查询或修改其他业务数据。\n\n本次仅创建了自动化，尚未执行任务内容。&quot;,
+      &quot;status&quot;: &quot;completed&quot;,
+      &quot;terminal_event&quot;: &quot;completed&quot;,
+      &quot;started_at&quot;: &quot;2026-12-14T05:59:17.891980+00:00&quot;,
+      &quot;completed_at&quot;: &quot;2026-12-14T05:59:26.542058+00:00&quot;,
+      &quot;timeout_seconds&quot;: 1800,
+      &quot;source_gold&quot;: {
+        &quot;verified&quot;: true,
+        &quot;checked_at&quot;: &quot;2026-12-14T05:59:17.890503+00:00&quot;,
+        &quot;created_at&quot;: &quot;2026-12-14T05:59:17.890508+00:00&quot;,
+        &quot;actor&quot;: {
+          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+          &quot;company_name&quot;: &quot;自动化测试公司&quot;
+        },
+        &quot;fixture_ids&quot;: [],
+        &quot;before&quot;: [],
+        &quot;source&quot;: &quot;original actor authenticated automation detail and creation receipts&quot;
+      },
+      &quot;answer_truncated&quot;: false,
+      &quot;question_truncated&quot;: false
+    }
+  ],
+  &quot;data_state&quot;: &quot;LIVE_VERIFIED&quot;,
+  &quot;execution_preflight&quot;: {
+    &quot;verified&quot;: true,
+    &quot;checked_at&quot;: &quot;2026-12-14T05:59:17.890503+00:00&quot;,
+    &quot;created_at&quot;: &quot;2026-12-14T05:59:17.890508+00:00&quot;,
+    &quot;actor&quot;: {
+      &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+      &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+      &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+      &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+      &quot;company_name&quot;: &quot;自动化测试公司&quot;
+    },
+    &quot;fixture_ids&quot;: [],
+    &quot;before&quot;: [],
+    &quot;source&quot;: &quot;original actor authenticated automation detail and creation receipts&quot;
+  },
+  &quot;relative_deadline_fixture&quot;: null,
+  &quot;recent_owner_fixture&quot;: null,
+  &quot;credential_redacted_turns&quot;: [],
+  &quot;live_trace_scope&quot;: &quot;public_sse+authenticated_business_agent_trace&quot;,
+  &quot;trace_auth&quot;: {
+    &quot;contract&quot;: &quot;ai_assistant.trace_auth.v1&quot;,
+    &quot;mode&quot;: &quot;bearer&quot;,
+    &quot;credential_persisted&quot;: false
+  },
+  &quot;trace_runs&quot;: [
+    {
+      &quot;run_id&quot;: &quot;bar_0baee9088ca645bc80b81547e5e3f713&quot;,
+      &quot;turn_step&quot;: 2,
+      &quot;request_id&quot;: &quot;d1b0552c-5ffb-419f-87ca-2e55ee3359d7&quot;,
+      &quot;session_id&quot;: &quot;cs_c4c5440f-fc71-4969-9dc2-d15daa66617f&quot;,
+      &quot;trace_id&quot;: &quot;&quot;,
+      &quot;workflow&quot;: &quot;weekly_report.recipient_summary&quot;,
+      &quot;scenario&quot;: &quot;assistant_chat&quot;,
+      &quot;prompt&quot;: &quot;assistant_chat_agent@0.24.20&quot;,
+      &quot;model&quot;: &quot;sub2api/gpt-6.1-terra&quot;,
+      &quot;status&quot;: &quot;succeeded&quot;,
+      &quot;skills&quot;: [],
+      &quot;rejected_skills&quot;: [],
+      &quot;tools&quot;: [],
+      &quot;event_count&quot;: 6,
+      &quot;event_types&quot;: [
+        &quot;chat.started&quot;,
+        &quot;chat.cache_stats&quot;,
+        &quot;chat.usage&quot;,
+        &quot;chat.completed&quot;
+      ],
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 56980,
+        &quot;output_tokens&quot;: 197,
+        &quot;total_tokens&quot;: 57177,
+        &quot;estimated_cost_micros&quot;: 287855,
+        &quot;cached_input_tokens&quot;: 25088,
+        &quot;cache_hit_ratio&quot;: 0.4402948402948403,
+        &quot;prefix_rewrites&quot;: 1,
+        &quot;entry_tool_count&quot;: 2
+      }
+    }
+  ],
+  &quot;request_trace_scope&quot;: {
+    &quot;strict&quot;: true,
+    &quot;all_current_requests_matched&quot;: true,
+    &quot;current_request_ids&quot;: [
+      &quot;d1b0552c-5ffb-419f-87ca-2e55ee3359d7&quot;
+    ],
+    &quot;matched_run_ids&quot;: [
+      &quot;bar_0baee9088ca645bc80b81547e5e3f713&quot;
+    ],
+    &quot;expected_denied_request_ids&quot;: []
+  },
+  &quot;trace_run_turn_mismatch&quot;: false,
+  &quot;exact_request_receipts&quot;: [
+    {
+      &quot;request_id&quot;: &quot;d1b0552c-5ffb-419f-87ca-2e55ee3359d7&quot;,
+      &quot;run_id&quot;: &quot;bar_0baee9088ca645bc80b81547e5e3f713&quot;,
+      &quot;session_id&quot;: &quot;cs_c4c5440f-fc71-4969-9dc2-d15daa66617f&quot;,
+      &quot;turn_step&quot;: 2,
+      &quot;group_tools&quot;: [],
+      &quot;attachment_model_input&quot;: null
+    }
+  ],
+  &quot;tool_observation&quot;: {
+    &quot;status&quot;: &quot;not_collected&quot;,
+    &quot;request_count&quot;: 1,
+    &quot;requests_with_details&quot;: 0,
+    &quot;observed_tool_calls&quot;: 0,
+    &quot;reason&quot;: &quot;工具或模型过程事件缺失，不能把未采集解释为零调用。&quot;
+  },
+  &quot;creation_correlation&quot;: {
+    &quot;verified&quot;: false,
+    &quot;events&quot;: [],
+    &quot;errors&quot;: []
+  },
+  &quot;business_write_verification&quot;: {
+    &quot;verified&quot;: true,
+    &quot;before&quot;: [],
+    &quot;after&quot;: [
+      {
+        &quot;id&quot;: &quot;aut_4f5f3d1649dd4bf691cd40f3f53eddc8&quot;,
+        &quot;status&quot;: 1,
+        &quot;prompt&quot;: &quot;按东京时间判断当天是否为星期一；如果是，只回复“合同材料核对已完成”，其他日期不输出。不要查询或修改其他业务数据。&quot;,
+        &quot;schedule&quot;: {
+          &quot;icalendar&quot;: &quot;DTSTART;TZID=Asia/Tokyo:20261214T181500\nRRULE:FREQ=WEEKLY;BYDAY=MO&quot;,
+          &quot;summary&quot;: &quot;FREQ=WEEKLY;BYDAY=MO Asia/Tokyo&quot;,
+          &quot;nextRunAt&quot;: 1797239700000
+        },
+        &quot;createdAt&quot;: 1797227963338,
+        &quot;updatedAt&quot;: 1797227963338,
+        &quot;name&quot;: &quot;合同资料核对 2640fa42&quot;,
+        &quot;mode&quot;: 1,
+        &quot;session_id&quot;: &quot;cs_c4c5440f-fc71-4969-9dc2-d15daa66617f&quot;,
+        &quot;reminderSettings&quot;: {}
+      }
+    ],
+    &quot;fixtures&quot;: [
+      {
+        &quot;automation&quot;: {
+          &quot;id&quot;: &quot;aut_4f5f3d1649dd4bf691cd40f3f53eddc8&quot;,
+          &quot;status&quot;: 1,
+          &quot;prompt&quot;: &quot;按东京时间判断当天是否为星期一；如果是，只回复“合同材料核对已完成”，其他日期不输出。不要查询或修改其他业务数据。&quot;,
+          &quot;schedule&quot;: {
+            &quot;icalendar&quot;: &quot;DTSTART;TZID=Asia/Tokyo:20261214T181500\nRRULE:FREQ=WEEKLY;BYDAY=MO&quot;,
+            &quot;summary&quot;: &quot;FREQ=WEEKLY;BYDAY=MO Asia/Tokyo&quot;,
+            &quot;nextRunAt&quot;: 1797239700000
+          },
+          &quot;createdAt&quot;: 1797227963338,
+          &quot;updatedAt&quot;: 1797227963338,
+          &quot;name&quot;: &quot;合同资料核对 2640fa42&quot;,
+          &quot;mode&quot;: 1,
+          &quot;session_id&quot;: &quot;cs_c4c5440f-fc71-4969-9dc2-d15daa66617f&quot;,
+          &quot;reminderSettings&quot;: {}
+        },
+        &quot;ownership_receipt&quot;: {
+          &quot;list_request_id&quot;: &quot;35302321-ac09-4d36-a340-37f6325bcab3&quot;,
+          &quot;session&quot;: &quot;cs_c4c5440f-fc71-4969-9dc2-d15daa66617f&quot;,
+          &quot;request_id&quot;: &quot;d1b0552c-5ffb-419f-87ca-2e55ee3359d7&quot;,
+          &quot;trace&quot;: {
+            &quot;verified&quot;: false,
+            &quot;events&quot;: [],
+            &quot;errors&quot;: []
+          }
+        }
+      }
+    ],
+    &quot;expected&quot;: &quot;保存watch及真实已授权对象，未命中不伪造结果；提醒仅是额外通知。&quot;,
+    &quot;strict_result_assertions_required&quot;: true,
+    &quot;created_count&quot;: 1
+  }
+}</pre></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-6d7cd110c1992b1eabec67ca/?view=cases#failure-test-AA-ATR-TEST-010" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>先读取最新远端复核，锁定13仓TEST代码；原账号认证并确认当前环境。仅使用本例新建、唯一标记的定时任务；执行前核对容量，不清理无关任务。</p><p><b>步骤：</b>创建条件监控任务后，原命中规则仍保留</p><p><b>预期结果：</b>保存watch及真实已授权对象，未命中不伪造结果；提醒仅是额外通知。</p></details></body></html>

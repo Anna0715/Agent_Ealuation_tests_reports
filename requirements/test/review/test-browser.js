@@ -37,6 +37,8 @@
   const duration=n=>n==null||!Number.isFinite(Number(n))?'未采集':Number(n)<1000?Number(n)+'ms':(Number(n)/1000).toFixed(1)+'s';
   const time=v=>{if(!v)return'未记录';const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d):String(v);};
   const sessionIds=row=>{
+    const runtime=row.manual_runtime_execution||row.review_explanation?.manual_runtime_execution;
+    if(runtime?.current_runtime_session_id)return [runtime.current_runtime_session_id];
     const turns=Array.isArray(row.turns)?row.turns.filter(t=>!t.op||['ask','continue'].includes(t.op)):[];
     const current=turns.map(t=>t.session_id||t.sessionId).filter(v=>typeof v==='string'&&v.trim());
     const saved=Array.isArray(row.session_ids)?row.session_ids:[row.session_id||row.sessionId];
@@ -46,7 +48,11 @@
     const session=key==='Session ID',values=Array.isArray(value)?value:[value??'未记录'];
     return `<div${session?' class="rb-session-field" data-execution-sessions':['引用项目','引用任务'].includes(key)?' class="rb-reference-field" data-reference-objects':''}><dt>${esc(key)}</dt><dd>${(values.length?values:session?['未采集']:[]).map(x=>`<span class="rb-label${session?' rb-session-id':''}">${esc(x)}</span>`).join('')}</dd></div>`;
   }).join('')}</dl>`;
-  const executionFields=(row,pairs)=>fields([...pairs,['Session ID',sessionIds(row)]]);
+  const executionFields=(row,pairs)=>{
+    const runtime=row.manual_runtime_execution||row.review_explanation?.manual_runtime_execution;
+    if(runtime?.run?.run_at_ms)pairs=pairs.flatMap(([key,value])=>key==='实际提问时间'?[['实际运行时间',time(runtime.run.run_at_ms)],['原AI创建提问时间',value]]:[[key,value]]);
+    return fields([...pairs,['Session ID',sessionIds(row)]]);
+  };
   const referenceSources=new Map();let activeReferenceReport='';
   function referencePairs(row){
     const inline=row.request_references,sidecar=referenceSources.get(row.report?.id||activeReferenceReport)?.cases?.[row.case_id];
@@ -137,7 +143,7 @@
       this.renderTree();this.root.querySelector('.rb-list-caption').textContent=`显示 ${this.visible.length} / ${scoped.total} 条用例`;
       this.showDetail(false);
     }
-    bars(rows){const c=counts(rows);return`<span class="rb-bars" aria-label="通过${c.pass}，失败${c.fail}，待复核${c.pending}，未执行${c.unexecuted}">${['fail','pass','pending','unexecuted'].filter(k=>c[k]).map(k=>`<span class="${k}" style="flex-grow:${c[k]}">${c[k]}</span>`).join('')}</span>`;}
+    bars(rows){const entries=statusEntries(rows);return`<span class="rb-bars" aria-label="${entries.map(([key,label,n])=>esc(label)+n).join('，')}">${entries.map(([key,label,n])=>`<span class="${group({status:key})}" title="${esc(label)} ${n}" data-result-status="${esc(key)}" style="flex-grow:${n}">${n}</span>`).join('')}</span>`;}
     renderTree(){
       const tree=new Map();
       for(const row of this.visible){let map=tree;const path=this.path(row);for(let i=0;i<path.length;i++){if(!map.has(path[i]))map.set(path[i],{label:path[i],key:JSON.stringify(path.slice(0,i+1)),children:new Map(),rows:[]});const node=map.get(path[i]);node.rows.push(row);map=node.children;}}
