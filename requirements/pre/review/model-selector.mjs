@@ -1,5 +1,5 @@
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export function installModelSelector({catalog,getRows,openReview,matchesFailure,env,BusinessFilter}){
+export function installModelSelector({catalog,getRows,openReview,matchesFailure,env,BusinessFilter,sections}){
  if(catalog?.contract!=='agent_evaluation.model_reports.v1'||!catalog.profiles?.length)return null;
  const profiles=catalog.profiles,keys=new Set(profiles.map(p=>p.id)),requested=[...new Set((new URL(location.href).searchParams.get('models')||'').split(',').filter(Boolean))];
  let unavailable=requested.some(k=>!keys.has(k));
@@ -15,7 +15,7 @@ export function installModelSelector({catalog,getRows,openReview,matchesFailure,
  }
  picker.addEventListener('change',e=>{if(e.target.type!=='checkbox')return;
   const next=[...picker.querySelectorAll('input:checked')].map(n=>n.value);if(!next.length){refresh();return;}selected=next;unavailable=false;
-  const u=new URL(location.href);u.searchParams.set('models',selected.join(','));for(const key of ['view','metric','metricFailures','resultStatus','modelCase','requirements','cases','severity','classification','resolution','transition'])u.searchParams.delete(key);u.hash='charts';history.replaceState(history.state,'',u);refresh();if(browser){search.value='';syncFiltersFromUrl();}window.dispatchEvent(new Event('agent-model-selection'));
+  const u=new URL(location.href);u.searchParams.set('models',selected.join(','));for(const key of ['view','metric','metricFailures','resultStatus','modelCase','requirements','cases','severity','classification','resolution','transition'])u.searchParams.delete(key);u.hash=document.body.hasAttribute('data-business-overview')?'':'charts';history.replaceState(history.state,'',u);refresh();if(browser){search.value='';syncFiltersFromUrl();}window.dispatchEvent(new Event('agent-model-selection'));
  });
  document.addEventListener('pointerdown',e=>{if(!picker.contains(e.target))picker.open=false;});picker.addEventListener('keydown',e=>{if(e.key==='Escape'){picker.open=false;picker.querySelector('summary').focus();}});
  const browserRoot=document.createElement('div');browserRoot.id='agent-model-result-browser';let browser=null,renderKey='';
@@ -28,13 +28,15 @@ export function installModelSelector({catalog,getRows,openReview,matchesFailure,
  }
  window.addEventListener('resize',fitReport);
  const controls=document.createElement('div');controls.className='case-filters';
- controls.innerHTML=`<input type="search" data-model-search aria-label="搜索模型测试报告" placeholder="搜索用例编号、场景或判定原因"><div class="agent-report-filter-bar">
+ controls.innerHTML=`<div class="business-scope-note" data-model-section-note hidden><span></span><button type="button" data-clear-section>查看全部业务</button></div><input type="search" data-model-search aria-label="搜索模型测试报告" placeholder="搜索用例编号、场景或判定原因"><div class="agent-report-filter-bar">
   <select data-model-filter="resolution" aria-label="Resolution"><option value="">Resolution：全部</option><option value="unresolved">无解决方案</option><option disabled>Issue（未采集）</option><option disabled>Muted（未采集）</option><option disabled>Accepted（未采集）</option></select>
   <select data-model-filter="transition" aria-label="过渡"><option value="">过渡：全部</option><option disabled>新的（未采集）</option><option value="fixed">已修复</option><option value="regressed">已回归</option><option value="broken">已损坏</option></select>
   <select data-model-filter="severity" aria-label="严重程度"><option value="">严重程度：全部</option><option value="critical">严重（P0）</option><option value="normal">正常（P1/P2）</option></select>
   <select data-model-filter="classification" aria-label="分类"><option value="">分类：全部</option><option value="Product errors">Product errors</option></select>
   <details data-model-business></details><details data-model-case></details><button type="button" data-model-clear>清除筛选</button></div>`;
  const search=controls.querySelector('[data-model-search]');let businessFilter,caseFilter,filterModel='';
+ const sectionId=()=>new URL(location.href).searchParams.get('section')||'';
+ const scopedModelRows=id=>{const rows=getRows(id),section=sectionId();return section?rows.filter(row=>sections?.models?.[id]?.[row.case_id]===section):rows;};
  const filterValues=()=>new URL(location.href).searchParams;
  const saveList=(key,values)=>{const url=new URL(location.href);if(values.length)url.searchParams.set(key,values.join(','));else url.searchParams.delete(key);history.replaceState(history.state,'',url);renderBrowser(true);};
  function syncFiltersFromUrl(){
@@ -43,13 +45,14 @@ export function installModelSelector({catalog,getRows,openReview,matchesFailure,
   if(browser)browser.status=params.get('resultStatus')||'';
  }
  search.oninput=()=>renderBrowser(true);
+ controls.querySelector('[data-clear-section]').onclick=()=>{const url=new URL(location.href);url.searchParams.delete('section');history.replaceState(history.state,'',url);renderBrowser(true);window.dispatchEvent(new Event('agent-model-selection'));};
  controls.addEventListener('change',event=>{const input=event.target.closest('[data-model-filter]');if(!input)return;const url=new URL(location.href);if(input.value)url.searchParams.set(input.dataset.modelFilter,input.value);else url.searchParams.delete(input.dataset.modelFilter);history.replaceState(history.state,'',url);renderBrowser(true);});
  controls.querySelector('[data-model-clear]').onclick=()=>{search.value='';businessFilter?.setSelected([]);caseFilter?.reset();if(browser)browser.status='';const url=new URL(location.href);for(const key of ['metric','metricFailures','resultStatus','requirements','cases','severity','classification','resolution','transition'])url.searchParams.delete(key);history.replaceState(history.state,'',url);syncFiltersFromUrl();renderBrowser(true);};
  function renderBrowser(force=false){
   if(!browser){const api=window.AgentTestBrowser;
-   businessFilter=new BusinessFilter(controls.querySelector('[data-model-business]'),getRows(selected[0]),values=>saveList('requirements',values));
+   businessFilter=new BusinessFilter(controls.querySelector('[data-model-business]'),scopedModelRows(selected[0]),values=>saveList('requirements',values));
    caseFilter=new api.CaseIdFilter(controls.querySelector('[data-model-case]'),values=>saveList('cases',values));
-   caseFilter.setRows(getRows(selected[0]));syncFiltersFromUrl();
+   caseFilter.setRows(scopedModelRows(selected[0]));syncFiltersFromUrl();
    browser=new api.ResultBrowser({root:browserRoot,controls,groupBy:r=>[r.requirement||r.module||'业务用例',r.suite||'用例'],
     detail:(row,tab,slot)=>{
      if(tab==='overview'){
@@ -66,9 +69,11 @@ export function installModelSelector({catalog,getRows,openReview,matchesFailure,
    browserRoot.addEventListener('click',e=>{if(e.target.closest('[data-rb-status]'))decorateSummary();});
    browserRoot.addEventListener('keydown',e=>{if(e.target.closest('.rb-summary .rb-metric,.rb-summary .rb-total')&&['Enter',' '].includes(e.key)){e.preventDefault();selectSummary(e);}});
   }
-  const rows=getRows(selected[0]);
-  if(filterModel!==selected[0]){
-   filterModel=selected[0];businessFilter.setRows(rows);caseFilter.setRows(rows);
+  const rows=scopedModelRows(selected[0]),section=sectionId(),filterScope=selected[0]+'|'+section;
+  const sectionNote=controls.querySelector('[data-model-section-note]');sectionNote.hidden=!section;
+  if(section)sectionNote.querySelector('span').textContent='当前业务模块：'+(sections?.sections?.find(item=>item.id===section)?.name||'未找到');
+  if(filterModel!==filterScope){
+   filterModel=filterScope;businessFilter.setRows(rows);caseFilter.setRows(rows);
    const transition=controls.querySelector('[data-model-filter="transition"]');
    transition.disabled=!rows.some(row=>row.transition?.kind);
    transition.options[0].textContent=transition.disabled?'过渡：未采集':'过渡：全部';
@@ -94,7 +99,9 @@ export function installModelSelector({catalog,getRows,openReview,matchesFailure,
   get isReport(){return selected.length===1&&new URL(location.href).searchParams.get('view')==='cases';},
   get key(){return selected.join(',');},
   syncLocation,
-  rows:id=>getRows(id),
+  rows:id=>scopedModelRows(id),
+  allRows:id=>getRows(id),
+  get sectionLabel(){return sections?.sections?.find(item=>item.id===sectionId())?.name||(sectionId()?'未找到业务模块':'');},
   renderReport(container){if(browserRoot.parentElement!==container)container.append(browserRoot);renderBrowser();fitReport();},
   detachReport(){browserRoot.remove();},
  };

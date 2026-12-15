@@ -5,12 +5,16 @@ const {installStatusControls}=await import(asset('./status-controls.mjs'));
 const {projectNativeHome,projectNativePanel}=await import(asset('./native-home.mjs'));
 const {BusinessFilter}=await import(asset('./business-filter.mjs'));
 const {installEvaluationGraphs}=await import(asset('./evaluation-graphs.mjs'));
-const {failingMetric}=await import(asset('./evaluation-metrics.mjs'));
+const {failingMetric,summarize}=await import(asset('./evaluation-metrics.mjs'));
 const {installModelSelector}=await import(asset('./model-selector.mjs'));
+const {installBusinessOverview}=await import(asset('./business-overview.mjs'));
 const env=document.body.dataset.reportEnvironment||'test',panel=document.body.dataset.requirementPanel||'';
+const businessOverview=document.body.hasAttribute('data-business-overview');
 const data=await Promise.all((panel?[panel]:['agent','mac','ios']).map(name=>fetch(asset('./'+name+'.json'),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('需求报告暂时不可用');return r.json()})));
 const base=data[0],allRows=data.flatMap(d=>d.rows),sources=[...new Map(data.flatMap(d=>d.sources).map(r=>[r.id,r])).values()];
-const modelCatalog=panel==='agent'?await fetch(asset('./model-reports.json'),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null):null;
+const modelCatalog=panel==='agent'||businessOverview?await fetch(asset('./model-reports.json'),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null):null;
+const sections=panel==='agent'||businessOverview?await fetch(asset('./business-sections.json'),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null):null;
+if((businessOverview||new URL(location.href).searchParams.has('section'))&&(!modelCatalog||sections?.contract!=='agent_requirement.business_sections.v1'||sections.environment!==env))throw Error('业务模块报告暂时不可用');
 if(modelCatalog?.contract==='agent_evaluation.model_reports.v1')for(const source of modelCatalog.sources){
  const existing=sources.find(s=>s.id===source.id);if(existing)existing.case_models=source.case_models;else sources.push(source);
 }
@@ -32,16 +36,16 @@ if(environmentSelect){
   environmentSelect.disabled=true;
   document.documentElement.dataset.agentLeaving='true';
   document.documentElement.dataset.agentStartup='pending';
-  if(!panel){location.assign('/Agent_Ealuation_tests_reports/requirements/'+target+'/overview.html');return;}
   try{
    const response=await fetch('/Agent_Ealuation_tests_reports/requirements/'+target+'/review/model-reports.json',{cache:'no-store'});
    if(!response.ok)throw Error('目标环境报告暂时不可用');
    const catalog=await response.json();if(catalog.contract!=='agent_evaluation.model_reports.v1'||catalog.environment!==target)throw Error('目标环境报告信息不完整');
-   const url=new URL('/Agent_Ealuation_tests_reports/requirements/'+target+'/agent/',location.origin),current=new URL(location.href);
-   if(current.searchParams.get('view')==='cases')url.searchParams.set('view','cases');
+   const url=new URL('/Agent_Ealuation_tests_reports/requirements/'+target+'/'+(!panel?'overview.html':'agent/'),location.origin),current=new URL(location.href);
+   if(panel==='agent'&&current.searchParams.get('view')==='cases')url.searchParams.set('view','cases');
+   if(panel==='agent'&&current.searchParams.has('section'))url.searchParams.set('section',current.searchParams.get('section'));
    const models=new Set(modelReports?.profiles.map(p=>p.model)||[]),matches=catalog.profiles.filter(p=>models.has(p.model));
    if(matches.length)url.searchParams.set('models',matches.map(p=>p.id).join(','));
-   url.hash='charts';location.assign(url);
+   if(panel==='agent')url.hash='charts';location.assign(url);
   }catch(error){delete document.documentElement.dataset.agentLeaving;document.documentElement.dataset.agentStartup='ready';environmentSelect.value=env;environmentSelect.disabled=false;stale=error.message;update();}
  };
 }
@@ -88,8 +92,9 @@ function combinedFilter(){
  const status=statusControls?.selection,ids=caseFilter?.selected,names=businessFilter?.selected;
  return status||ids?.size||names?.size||metricScope()?{key:JSON.stringify([status?.key,[...(ids||[])].sort(),[...(names||[])].sort(),metricScope()]),predicate:row=>(!status||status.predicate(row))&&(!ids?.size||ids.has(row.case_id))&&matchesBusiness(row)&&matchesMetric(row)}:null;
 }
-const modelReports=panel==='agent'?installModelSelector({catalog:modelCatalog,env,BusinessFilter,matchesFailure:failingMetric,openReview,getRows:id=>effectiveRows(modelCatalog.profiles.find(p=>p.id===id)?.rows||[],id)}):null;
+const modelReports=panel==='agent'||businessOverview?installModelSelector({catalog:modelCatalog,env,BusinessFilter,sections,matchesFailure:failingMetric,openReview,getRows:id=>effectiveRows(modelCatalog.profiles.find(p=>p.id===id)?.rows||[],id)}):null;
 const graphs=panel==='agent'?installEvaluationGraphs({getRows:()=>currentRows().filter(matchesBusiness).filter(r=>!caseFilter?.selected.size||caseFilter.selected.has(r.case_id)),env,modelReports}):null;
+const businessView=businessOverview?installBusinessOverview({environment:env,sections,modelReports,currentRows,summarize,api:window.AgentTestBrowser}):null;
 if(panel){
  businessFilterRoot=document.createElement('details');businessFilterRoot.id='requirement-business-filter';
  businessFilter=new BusinessFilter(businessFilterRoot,allRows,names=>{const url=new URL(location.href);if(names.length)url.searchParams.set('requirements',names.join(','));else url.searchParams.delete('requirements');history.replaceState(history.state,'',url);filterChanged();});
@@ -117,7 +122,7 @@ function mount(){
  const overviewLink=panel&&document.querySelector('[data-testid="overview-link"]');
  if(overviewLink){
   const url=new URL('../overview.html',location.href),models=new URL(location.href).searchParams.get('models');
-  if(panel==='agent'&&models)url.searchParams.set('models',models);
+  if(models)url.searchParams.set('models',models);
   if(overviewLink.href!==url.href)overviewLink.href=url.href;
   if(!overviewLink.hasAttribute('data-requirement-overview')){overviewLink.dataset.requirementOverview='';overviewLink.addEventListener('click',event=>{if(panel==='agent'&&event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){document.documentElement.dataset.agentLeaving='true';document.documentElement.dataset.agentStartup='pending';}});}
  }
@@ -143,7 +148,8 @@ function mount(){
   }
   syncEvidence(frame);
  }
- if(!panel)updateHome();
+ if(businessView){modelReports?.mount(document.getElementById('business-model-anchor'));businessView.mount();}
+ else if(!panel)updateHome();
  graphs?.mount();
  if(panel==='agent'){
   let banner=document.getElementById('agent-metric-filter-note');
@@ -197,5 +203,5 @@ let frame=0;const schedule=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame
 const observer=new MutationObserver(schedule);observer.observe(document.body,{childList:true,subtree:true});
 window.addEventListener('hashchange',schedule);window.addEventListener('agent-model-selection',mount);window.addEventListener('focus',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(sync,5000);
 window.addEventListener('pageshow',event=>{if(event.persisted&&document.documentElement.dataset.agentLeaving){delete document.documentElement.dataset.agentLeaving;document.documentElement.dataset.agentStartup='ready';mount();}});
-window.AgentRequirementReport={currentRows,base,sources,sync,modelReports,get ready(){return ready},get evaluationSummary(){return graphs?.summary}};
+window.AgentRequirementReport={currentRows,base,sources,sync,modelReports,sections,get ready(){return ready},get evaluationSummary(){return graphs?.summary}};
 update();sync();
