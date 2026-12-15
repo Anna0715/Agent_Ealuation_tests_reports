@@ -42,7 +42,7 @@ export const METRIC_HELP={
 };
 export function metricLabel(key,label){
  if(!METRIC_HELP[key])throw Error('Missing metric explanation: '+key);
- return `<span class="eg-metric-label">${esc(label)}<button type="button" class="eg-info" data-metric-help="${esc(key)}" aria-label="${esc(label)}的说明">?</button></span>`;
+ return `<span class="eg-metric-label">${esc(label)}<button type="button" class="eg-info" data-metric-help="${esc(key)}" aria-label="${esc(label)}的说明">!</button></span>`;
 }
 export function describeMetricLabels(html){
  for(const [key,label]of [['overall','评测通过率'],['included','计入统计'],['passed','通过'],['failed','失败 / 待修复'],['latency_mean','平均完整耗时'],['latency_p50','P50 完整耗时'],['latency_p95','P95 完整耗时'],['ttft','平均首字延迟'],['timeout','超时率'],['input_tokens','输入 Token 总计'],['output_tokens','输出 Token 总计'],['average_cost','平均单次用例成本'],['success_cost','每成功任务成本']]){
