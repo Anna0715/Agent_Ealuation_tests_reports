@@ -8,10 +8,12 @@ const {installEvaluationGraphs}=await import(asset('./evaluation-graphs.mjs'));
 const {failingMetric,summarize,attachMetricEvidence}=await import(asset('./evaluation-metrics.mjs'));
 const {installModelSelector}=await import(asset('./model-selector.mjs'));
 const {installBusinessOverview}=await import(asset('./business-overview.mjs'));
+const {installReportHeading}=await import(asset('./report-heading.mjs'));
 const env=document.body.dataset.reportEnvironment||'test',panel=document.body.dataset.requirementPanel||'';
 const businessOverview=document.body.hasAttribute('data-business-overview');
 const data=await Promise.all((panel?[panel]:['agent','mac','ios']).map(async name=>{let r=await fetch(asset('./'+(name==='agent'?'agent-index':name)+'.json'),{cache:'no-store'});if(!r.ok&&name==='agent')r=await fetch(asset('./agent.json'),{cache:'no-store'});if(!r.ok)throw Error('需求报告暂时不可用');return r.json();}));
 const base=data[0],allRows=data.flatMap(d=>d.rows),sources=[...new Map(data.flatMap(d=>d.sources).map(r=>[r.id,r])).values()];
+const reportHeading=installReportHeading({metadata:base,panel});
 const modelCatalog=panel==='agent'||businessOverview?await fetch(asset('./model-reports.json'),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null):null;
 const sections=panel==='agent'||businessOverview?await fetch(asset('./business-sections.json'),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null):null;
 if((businessOverview||new URL(location.href).searchParams.has('section'))&&(!modelCatalog||sections?.contract!=='agent_requirement.business_sections.v1'||sections.environment!==env))throw Error('业务模块报告暂时不可用');
@@ -158,6 +160,7 @@ function mount(){
  if(businessView){modelReports?.mount(document.getElementById('business-model-anchor'));businessView.mount();}
  else if(!panel)updateHome();
  graphs?.mount();
+ reportHeading.mount();
  if(panel==='agent'){
   let banner=document.getElementById('agent-metric-filter-note');
   if(metricScope()&&location.hash!=='#charts'){
