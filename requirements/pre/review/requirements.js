@@ -22,8 +22,26 @@ if(metricEvidence?.contract==='agent_evaluation.metric_evidence.v1')for(const ro
 }
 const sourceMap=new Map(sources.map(s=>[s.id,s])),snapshots=new Map();let stale='',syncing=false,ready=false;
 const tools=document.createElement('nav');tools.className='requirement-tools';tools.setAttribute('aria-label','需求报告导航');
-tools.innerHTML='<a href="/Agent_Ealuation_tests_reports/requirements/test/"'+(env==='test'?' aria-current="page"':'')+'>TEST</a><small role="status">原始执行快照</small><button type="button">登录复核</button>';
+tools.innerHTML=(panel==='agent'?'<label class="requirement-environment"><select aria-label="选择测试环境"><option value="test">TEST</option><option value="pre">PRE</option></select></label>':'<a href="/Agent_Ealuation_tests_reports/requirements/test/"'+(env==='test'?' aria-current="page"':'')+'>TEST</a>')+'<small role="status">原始执行快照</small><button type="button">登录复核</button>';
 const stateLabel=tools.querySelector('small'),login=tools.querySelector('button');
+const environmentSelect=tools.querySelector('.requirement-environment select');
+if(environmentSelect){
+ environmentSelect.value=env;
+ environmentSelect.onchange=async()=>{
+  const target=environmentSelect.value;if(!['test','pre'].includes(target)||target===env)return;
+  environmentSelect.disabled=true;
+  try{
+   const response=await fetch('/Agent_Ealuation_tests_reports/requirements/'+target+'/review/model-reports.json',{cache:'no-store'});
+   if(!response.ok)throw Error('目标环境报告暂时不可用');
+   const catalog=await response.json();if(catalog.contract!=='agent_evaluation.model_reports.v1'||catalog.environment!==target)throw Error('目标环境报告信息不完整');
+   const url=new URL('/Agent_Ealuation_tests_reports/requirements/'+target+'/agent/',location.origin),current=new URL(location.href);
+   if(current.searchParams.get('view')==='cases')url.searchParams.set('view','cases');
+   const models=new Set(modelReports?.profiles.map(p=>p.model)||[]),matches=catalog.profiles.filter(p=>models.has(p.model));
+   if(matches.length)url.searchParams.set('models',matches.map(p=>p.id).join(','));
+   url.hash='charts';location.assign(url);
+  }catch(error){environmentSelect.value=env;environmentSelect.disabled=false;stale=error.message;update();}
+ };
+}
 const auth=new window.AIReviewSession(base.config,{onInvalidated(){stale='登录已结束；保留最后确认的人工复核';update();}});
 const host=new window.AgentReviewControls.DialogHost({onSaved:()=>sync(),onAuth:()=>sync()});
 function latestManual(model=''){

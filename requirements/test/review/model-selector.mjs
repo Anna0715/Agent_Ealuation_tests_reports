@@ -13,6 +13,14 @@ export function installModelSelector({catalog,getRows,openReview,matchesFailure,
  });
  document.addEventListener('pointerdown',e=>{if(!picker.contains(e.target))picker.open=false;});picker.addEventListener('keydown',e=>{if(e.key==='Escape'){picker.open=false;picker.querySelector('summary').focus();}});
  const browserRoot=document.createElement('div');browserRoot.id='agent-model-result-browser';let browser=null,renderKey='';
+ function fitReport(){
+  if(!browserRoot.isConnected)return;
+  let bottom=innerHeight-16,bar=document.querySelector('a[href*="allurereport.org"]')?.parentElement;
+  for(let i=0;bar&&i<3;i++,bar=bar.parentElement){const box=bar.getBoundingClientRect();if(box.top>innerHeight/2&&box.width>innerWidth*.6)bottom=Math.min(bottom,box.top-16);}
+  const height=Math.max(200,Math.floor(bottom-browserRoot.getBoundingClientRect().top)),value=height+'px';
+  if(browserRoot.style.getPropertyValue('--agent-model-browser-height')!==value)browserRoot.style.setProperty('--agent-model-browser-height',value);
+ }
+ window.addEventListener('resize',fitReport);
  const controls=document.createElement('div');controls.className='case-filters';controls.innerHTML='<input type="search" aria-label="搜索模型测试报告" placeholder="搜索用例编号、场景或判定原因"><button type="button">清除筛选</button>';
  controls.querySelector('input').oninput=()=>renderBrowser(true);controls.querySelector('button').onclick=()=>{controls.querySelector('input').value='';if(browser)browser.status='';const u=new URL(location.href);u.searchParams.delete('metric');u.searchParams.delete('metricFailures');history.replaceState(history.state,'',u);renderBrowser(true);};
  function renderBrowser(force=false){
@@ -44,7 +52,7 @@ export function installModelSelector({catalog,getRows,openReview,matchesFailure,
   get isReport(){return selected.length===1&&new URL(location.href).searchParams.get('view')==='cases';},
   get key(){return selected.join(',');},
   rows:id=>getRows(id),
-  renderReport(container){if(browserRoot.parentElement!==container)container.append(browserRoot);renderBrowser();},
+  renderReport(container){if(browserRoot.parentElement!==container)container.append(browserRoot);renderBrowser();fitReport();},
   detachReport(){browserRoot.remove();},
  };
 }
