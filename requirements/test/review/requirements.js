@@ -6,9 +6,14 @@ const {projectNativeHome,projectNativePanel}=await import(asset('./native-home.m
 const {BusinessFilter}=await import(asset('./business-filter.mjs'));
 const {installEvaluationGraphs}=await import(asset('./evaluation-graphs.mjs'));
 const {failingMetric}=await import(asset('./evaluation-metrics.mjs'));
+const {installModelSelector}=await import(asset('./model-selector.mjs'));
 const env=document.body.dataset.reportEnvironment||'test',panel=document.body.dataset.requirementPanel||'';
 const data=await Promise.all((panel?[panel]:['agent','mac','ios']).map(name=>fetch(asset('./'+name+'.json'),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('需求报告暂时不可用');return r.json()})));
 const base=data[0],allRows=data.flatMap(d=>d.rows),sources=[...new Map(data.flatMap(d=>d.sources).map(r=>[r.id,r])).values()];
+const modelCatalog=panel==='agent'?await fetch(asset('./model-reports.json'),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null):null;
+if(modelCatalog?.contract==='agent_evaluation.model_reports.v1')for(const source of modelCatalog.sources){
+ const existing=sources.find(s=>s.id===source.id);if(existing)existing.case_models=source.case_models;else sources.push(source);
+}
 // Optional same-request resources; never attach a later run's usage to old results.
 const metricEvidence=panel==='agent'?await fetch(asset('./evaluation-evidence.json'),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null):null;
 if(metricEvidence?.contract==='agent_evaluation.metric_evidence.v1')for(const row of allRows){
@@ -21,32 +26,35 @@ tools.innerHTML='<a href="/Agent_Ealuation_tests_reports/requirements/test/"'+(e
 const stateLabel=tools.querySelector('small'),login=tools.querySelector('button');
 const auth=new window.AIReviewSession(base.config,{onInvalidated(){stale='登录已结束；保留最后确认的人工复核';update();}});
 const host=new window.AgentReviewControls.DialogHost({onSaved:()=>sync(),onAuth:()=>sync()});
-function latestManual(){
+function latestManual(model=''){
  const latest=new Map();
- for(const row of allRows){
+ for(const row of [...allRows,...(modelCatalog?.profiles?.flatMap(p=>p.rows)||[])]){
   const saved=row.saved_manual_review;if(!saved?.case?.version)continue;
   const source=sourceMap.get(saved.identity?.report_id);if(!source)continue;
+  if(model&&source.case_models?.[row.case_id]!==model)continue;
   const key=row.panel+'|'+row.case_id,prior=latest.get(key);
   if(!prior||Date.parse(saved.case.updated_at)>Date.parse(prior.row.updated_at))latest.set(key,{row:saved.case,source,snapshot:{revision:saved.revision},savedAtBuild:true});
  }
  for(const [id,s]of snapshots)for(const row of s.cases){
   if(!row.version)continue;
   const source=sourceMap.get(id),actual=source.case_panels?.[row.case_id]||(/^AA-(UI|FMU)-/.test(row.case_id)?(/-IOS-/.test(row.case_id)?'ios':'mac'):'agent');
+  if(model&&source.case_models?.[row.case_id]!==model)continue;
   const key=actual+'|'+row.case_id,prior=latest.get(key);if(!prior||Date.parse(row.updated_at)>Date.parse(prior.row.updated_at))latest.set(key,{row,source,snapshot:s});
  }
  return latest;
 }
-function currentRows(){
- const manual=latestManual();
- return allRows.map(row=>{
+function effectiveRows(rows,model=''){
+ const manual=latestManual(model);
+ return rows.map(row=>{
   const saved=manual.get(row.panel+'|'+row.case_id),override=saved?.row.override;
   const reset=saved?.row.version>0&&override===null;
   const raw=reset?(row.original_ai_review||row):row;
-  return {...row,current_reset:reset,raw_status:row.status==='skip'&&row.executed_at&&!row.raw_status?'skip':row.raw_status,current_status:override?.business_status||raw.status,current_reason:override?.business_reason||(reset?raw.reason:automaticReason(row)),
+  return {...row,source:sourceMap.get(row.source?.id)||row.source,current_reset:reset,raw_status:row.status==='skip'&&row.executed_at&&!row.raw_status?'skip':row.raw_status,current_status:override?.business_status||raw.status,current_reason:override?.business_reason||(reset?raw.reason:automaticReason(row)),
           reviewed:!!override,saved:saved?.row,review_source:saved?.source,
           failure_categories:override?.failure_categories||row.failure_categories||[]};
  });
 }
+function currentRows(){return effectiveRows(allRows);}
 let projection=null,statusControls=null,caseFilter=null,caseFilterRoot=null,businessFilter=null,businessFilterRoot=null;
 const metricScope=()=>{const p=new URL(location.href).searchParams;return p.get('metricFailures')==='1'?p.get('metric')||'overall':'';};
 const matchesMetric=row=>!metricScope()||failingMetric(row,metricScope());
@@ -59,7 +67,8 @@ function combinedFilter(){
  const status=statusControls?.selection,ids=caseFilter?.selected,names=businessFilter?.selected;
  return status||ids?.size||names?.size||metricScope()?{key:JSON.stringify([status?.key,[...(ids||[])].sort(),[...(names||[])].sort(),metricScope()]),predicate:row=>(!status||status.predicate(row))&&(!ids?.size||ids.has(row.case_id))&&matchesBusiness(row)&&matchesMetric(row)}:null;
 }
-const graphs=panel==='agent'?installEvaluationGraphs({getRows:()=>currentRows().filter(matchesBusiness).filter(r=>!caseFilter?.selected.size||caseFilter.selected.has(r.case_id)),env}):null;
+const modelReports=panel==='agent'?installModelSelector({catalog:modelCatalog,env,matchesFailure:failingMetric,openReview,getRows:id=>effectiveRows(modelCatalog.profiles.find(p=>p.id===id)?.rows||[],id)}):null;
+const graphs=panel==='agent'?installEvaluationGraphs({getRows:()=>currentRows().filter(matchesBusiness).filter(r=>!caseFilter?.selected.size||caseFilter.selected.has(r.case_id)),env,modelReports}):null;
 if(panel){
  businessFilterRoot=document.createElement('details');businessFilterRoot.id='requirement-business-filter';
  businessFilter=new BusinessFilter(businessFilterRoot,allRows,names=>{const url=new URL(location.href);if(names.length)url.searchParams.set('requirements',names.join(','));else url.searchParams.delete('requirements');history.replaceState(history.state,'',url);filterChanged();});
@@ -151,6 +160,6 @@ async function sync(){
 }
 let frame=0;const schedule=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;observer.disconnect();mount();observer.observe(document.body,{childList:true,subtree:true});});};
 const observer=new MutationObserver(schedule);observer.observe(document.body,{childList:true,subtree:true});
-window.addEventListener('hashchange',schedule);window.addEventListener('focus',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(sync,5000);
-window.AgentRequirementReport={currentRows,base,sources,sync,get ready(){return ready},get evaluationSummary(){return graphs?.summary}};
+window.addEventListener('hashchange',schedule);window.addEventListener('agent-model-selection',schedule);window.addEventListener('focus',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(sync,5000);
+window.AgentRequirementReport={currentRows,base,sources,sync,modelReports,get ready(){return ready},get evaluationSummary(){return graphs?.summary}};
 update();sync();
