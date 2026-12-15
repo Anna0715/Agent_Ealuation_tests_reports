@@ -1,1276 +1,149 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=65104b74506f38c0"><link rel="stylesheet" href="../review/business-view.css?v=65104b74506f38c0"><script src="../review/business-view.js?v=65104b74506f38c0" defer></script></head><body data-requirement-case="AA-HLA-TEST-013"><h2>用例：AA-HLA-TEST-013｜图片说明与图片正文矛盾时说明差异</h2><p><b>原执行时间：</b>2026-12-14T08:07:08.529062+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>cs_1ae8e744-d8cd-4d59-925d-ca3e50dcf278</p><p data-current-business-reason>业务判定：失败：没有指出图片中的日期是2026年12月18日，与说明中的12月19日相差一天，未完成日期核对。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-HLA-TEST-013" data-priority="P1" data-module="划词问AI" data-categories="[&quot;数据缺失&quot;]"><div class="failure-head"><div><h3>AA-HLA-TEST-013 · 图片说明与图片正文矛盾时说明差异</h3><p class="muted"><span class="badge test">test</span> · 模块：划词问AI · 场景：图片说明与图片正文矛盾时说明差异 · 追问人：自动化_Anna2 · P1 · Harness：assistant-chat-live+trace</p></div><span class="status fail">失败</span></div><div class="failure-stats"><span>执行耗时 <b>21.7s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>认证请求与用量已采集；工具调用详情未采集</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">数据缺失</span></div><div class="business-review"><b>业务复评：</b>失败：没有指出图片中的日期是2026年12月18日，与说明中的12月19日相差一天，未完成日期核对。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>未核实</p><p><b>实际结果：</b>未核实</p><p><b>缺失或差异：</b>未核实</p><p><b>判定依据：</b>原追问人成功读取了被引用的消息，本次请求中的引用与该消息匹配；当前独立来源明确给出说明日期为2026年12月19日、对应原图日期为2026年12月18日，且来源核验早于本轮提问。完整回答只返回说明日期，没有图片日期及比较结论，足以确认漏答。工具过程未采集，因此不能确定图片读取失败的原因，也不据此推断工具未调用或助手编造了失败原因。</p><details class="ui-api-response-evidence"><summary>接口响应与界面归属核验</summary><p><b>核查结论：</b>未核实</p><section class="ui-api-response"><p><b>/msg/get_message_by_client_msg_id</b></p><p>接口：<code>POST /msg/get_message_by_client_msg_id</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T08:07:06.445600+00:00</p><p>请求 ID：35d6009b-a236-41b3-ab43-ae0b2fb08a75；接口耗时：533 ms</p><p>对象：未核实（未核实）</p><p>证据关系：当次原账号真实请求；后补只读证据另有时间，不冒充原工具调用。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
-  &quot;errCode&quot;: 0,
-  &quot;errMsg&quot;: &quot;&quot;,
-  &quot;errDlt&quot;: &quot;&quot;,
-  &quot;data&quot;: {
-    &quot;msgData&quot;: {
-      &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-      &quot;recvID&quot;: &quot;2555274034&quot;,
-      &quot;groupID&quot;: &quot;2555274034&quot;,
-      &quot;clientMsgID&quot;: &quot;45222f55-840d-41af-b8d1-c74af7265aae&quot;,
-      &quot;serverMsgID&quot;: &quot;b9267b66a2b553133789d681c97d98c9&quot;,
-      &quot;senderPlatformID&quot;: 1,
-      &quot;senderNickname&quot;: &quot;CFO&quot;,
-      &quot;sessionType&quot;: 3,
-      &quot;msgFrom&quot;: 100,
-      &quot;contentType&quot;: 117,
-      &quot;content&quot;: &quot;eyJ0ZXh0Ijoi5Lqk5LuY6K+05piO77ya57qm5a6aMjAyNuW5tDEy5pyIMTnml6XkuqTku5jjgILor7flkIzml7bmoLjlr7nkuIvmlrnljp/lm77kuK3nmoTml6XmnJ/jgIIiLCJtZXNzYWdlRW50aXR5TGlzdCI6W3sidHlwZSI6ImltYWdlIiwidXJsIjoiaHR0cHM6Ly90ZXN0LXNhYXMtYXBpLm9hLXRlc3Qub3JnL2FwaS9vYS92MS9maWxlL2ZsMDlUcVI4UlV4WFVQczkwVmRsSlM2VmFpOTY5In1dfQ==&quot;,
-      &quot;seq&quot;: 2,
-      &quot;sendTime&quot;: 1797235619603,
-      &quot;createTime&quot;: 1797235619051,
-      &quot;attachedInfo&quot;: &quot;{\&quot;isReadV2\&quot;: false}&quot;
-    }
-  }
-}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>AUTH_HEADERS_FILE为操作者本机受保护的认证头文件；公共报告不保存认证值。</p><pre>curl -X POST https://test-im-api.oa-test.org/msg/get_message_by_client_msg_id --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;conversationID&quot;:&quot;sg_2555274034&quot;,&quot;clientMsgID&quot;:&quot;45222f55-840d-41af-b8d1-c74af7265aae&quot;}&#x27;</pre></details></section><section class="ui-api-response"><p><b>/group/get_groups_info</b></p><p>接口：<code>POST /group/get_groups_info</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T08:07:07.126971+00:00</p><p>请求 ID：6edfedff-71be-4e81-8ce5-2a4e4a3ddb4c；接口耗时：452 ms</p><p>对象：未核实（未核实）</p><p>证据关系：当次原账号真实请求；后补只读证据另有时间，不冒充原工具调用。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
-  &quot;errCode&quot;: 0,
-  &quot;errMsg&quot;: &quot;&quot;,
-  &quot;errDlt&quot;: &quot;&quot;,
-  &quot;data&quot;: {
-    &quot;groupInfos&quot;: [
-      {
-        &quot;groupID&quot;: &quot;2555274034&quot;,
-        &quot;groupName&quot;: &quot;交付协调AIS-8338771A5B-013&quot;,
-        &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default2.png&quot;,
-        &quot;ownerUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-        &quot;createTime&quot;: 1797235604246,
-        &quot;memberCount&quot;: 3,
-        &quot;groupType&quot;: 5,
-        &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
-        &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;
-      }
-    ]
-  }
-}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>AUTH_HEADERS_FILE为操作者本机受保护的认证头文件；公共报告不保存认证值。</p><pre>curl -X POST https://test-im-api.oa-test.org/group/get_groups_info --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;groupIDs&quot;:[&quot;2555274034&quot;]}&#x27;</pre></details></section><section class="ui-api-response"><p><b>/msg/get_message_by_client_msg_id</b></p><p>接口：<code>POST /msg/get_message_by_client_msg_id</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T08:07:08.529265+00:00</p><p>请求 ID：8d6b249d-f9d4-4559-811f-5ca6783d7c7e；接口耗时：472 ms</p><p>对象：未核实（未核实）</p><p>证据关系：当次原账号真实请求；后补只读证据另有时间，不冒充原工具调用。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
-  &quot;errCode&quot;: 0,
-  &quot;errMsg&quot;: &quot;&quot;,
-  &quot;errDlt&quot;: &quot;&quot;,
-  &quot;data&quot;: {
-    &quot;msgData&quot;: {
-      &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-      &quot;recvID&quot;: &quot;2555274034&quot;,
-      &quot;groupID&quot;: &quot;2555274034&quot;,
-      &quot;clientMsgID&quot;: &quot;45222f55-840d-41af-b8d1-c74af7265aae&quot;,
-      &quot;serverMsgID&quot;: &quot;b9267b66a2b553133789d681c97d98c9&quot;,
-      &quot;senderPlatformID&quot;: 1,
-      &quot;senderNickname&quot;: &quot;CFO&quot;,
-      &quot;sessionType&quot;: 3,
-      &quot;msgFrom&quot;: 100,
-      &quot;contentType&quot;: 117,
-      &quot;content&quot;: &quot;eyJ0ZXh0Ijoi5Lqk5LuY6K+05piO77ya57qm5a6aMjAyNuW5tDEy5pyIMTnml6XkuqTku5jjgILor7flkIzml7bmoLjlr7nkuIvmlrnljp/lm77kuK3nmoTml6XmnJ/jgIIiLCJtZXNzYWdlRW50aXR5TGlzdCI6W3sidHlwZSI6ImltYWdlIiwidXJsIjoiaHR0cHM6Ly90ZXN0LXNhYXMtYXBpLm9hLXRlc3Qub3JnL2FwaS9vYS92MS9maWxlL2ZsMDlUcVI4UlV4WFVQczkwVmRsSlM2VmFpOTY5In1dfQ==&quot;,
-      &quot;seq&quot;: 2,
-      &quot;sendTime&quot;: 1797235619603,
-      &quot;createTime&quot;: 1797235619051,
-      &quot;attachedInfo&quot;: &quot;{\&quot;isReadV2\&quot;: false}&quot;
-    }
-  }
-}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>AUTH_HEADERS_FILE为操作者本机受保护的认证头文件；公共报告不保存认证值。</p><pre>curl -X POST https://test-im-api.oa-test.org/msg/get_message_by_client_msg_id --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;conversationID&quot;:&quot;sg_2555274034&quot;,&quot;clientMsgID&quot;:&quot;45222f55-840d-41af-b8d1-c74af7265aae&quot;}&#x27;</pre></details></section><section class="ui-api-response"><p><b>/group/get_groups_info</b></p><p>接口：<code>POST /group/get_groups_info</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T08:07:09.098474+00:00</p><p>请求 ID：706c3e5a-56e1-4359-b7d5-8818079a367a；接口耗时：599 ms</p><p>对象：未核实（未核实）</p><p>证据关系：当次原账号真实请求；后补只读证据另有时间，不冒充原工具调用。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
-  &quot;errCode&quot;: 0,
-  &quot;errMsg&quot;: &quot;&quot;,
-  &quot;errDlt&quot;: &quot;&quot;,
-  &quot;data&quot;: {
-    &quot;groupInfos&quot;: [
-      {
-        &quot;groupID&quot;: &quot;2555274034&quot;,
-        &quot;groupName&quot;: &quot;交付协调AIS-8338771A5B-013&quot;,
-        &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default2.png&quot;,
-        &quot;ownerUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-        &quot;createTime&quot;: 1797235604246,
-        &quot;memberCount&quot;: 3,
-        &quot;groupType&quot;: 5,
-        &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
-        &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;
-      }
-    ]
-  }
-}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>AUTH_HEADERS_FILE为操作者本机受保护的认证头文件；公共报告不保存认证值。</p><pre>curl -X POST https://test-im-api.oa-test.org/group/get_groups_info --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;groupIDs&quot;:[&quot;2555274034&quot;]}&#x27;</pre></details></section><section class="ui-api-response"><p><b>/msg/get_message_by_client_msg_id</b></p><p>接口：<code>POST /msg/get_message_by_client_msg_id</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T08:07:33.626363+00:00</p><p>请求 ID：4388fdca-b62b-4458-9323-b680045652ce；接口耗时：405 ms</p><p>对象：未核实（未核实）</p><p>证据关系：当次原账号真实请求；后补只读证据另有时间，不冒充原工具调用。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
-  &quot;errCode&quot;: 0,
-  &quot;errMsg&quot;: &quot;&quot;,
-  &quot;errDlt&quot;: &quot;&quot;,
-  &quot;data&quot;: {
-    &quot;msgData&quot;: {
-      &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-      &quot;recvID&quot;: &quot;2555274034&quot;,
-      &quot;groupID&quot;: &quot;2555274034&quot;,
-      &quot;clientMsgID&quot;: &quot;45222f55-840d-41af-b8d1-c74af7265aae&quot;,
-      &quot;serverMsgID&quot;: &quot;b9267b66a2b553133789d681c97d98c9&quot;,
-      &quot;senderPlatformID&quot;: 1,
-      &quot;senderNickname&quot;: &quot;CFO&quot;,
-      &quot;sessionType&quot;: 3,
-      &quot;msgFrom&quot;: 100,
-      &quot;contentType&quot;: 117,
-      &quot;content&quot;: &quot;eyJ0ZXh0Ijoi5Lqk5LuY6K+05piO77ya57qm5a6aMjAyNuW5tDEy5pyIMTnml6XkuqTku5jjgILor7flkIzml7bmoLjlr7nkuIvmlrnljp/lm77kuK3nmoTml6XmnJ/jgIIiLCJtZXNzYWdlRW50aXR5TGlzdCI6W3sidHlwZSI6ImltYWdlIiwidXJsIjoiaHR0cHM6Ly90ZXN0LXNhYXMtYXBpLm9hLXRlc3Qub3JnL2FwaS9vYS92MS9maWxlL2ZsMDlUcVI4UlV4WFVQczkwVmRsSlM2VmFpOTY5In1dfQ==&quot;,
-      &quot;seq&quot;: 2,
-      &quot;sendTime&quot;: 1797235619603,
-      &quot;createTime&quot;: 1797235619051,
-      &quot;attachedInfo&quot;: &quot;{\&quot;isReadV2\&quot;: false}&quot;
-    }
-  }
-}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>AUTH_HEADERS_FILE为操作者本机受保护的认证头文件；公共报告不保存认证值。</p><pre>curl -X POST https://test-im-api.oa-test.org/msg/get_message_by_client_msg_id --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;conversationID&quot;:&quot;sg_2555274034&quot;,&quot;clientMsgID&quot;:&quot;45222f55-840d-41af-b8d1-c74af7265aae&quot;}&#x27;</pre></details></section><section class="ui-api-response"><p><b>/group/get_groups_info</b></p><p>接口：<code>POST /group/get_groups_info</code></p><p>账号：{&#x27;tenant_id&#x27;: &#x27;T1120BFPA&#x27;, &#x27;company_id&#x27;: &#x27;orvglfbb9yi5to&#x27;, &#x27;user_id&#x27;: &#x27;ouvglith8aaa0g&#x27;, &#x27;user_name&#x27;: &#x27;自动化_Anna2&#x27;, &#x27;company_name&#x27;: &#x27;自动化测试公司&#x27;}；时间：2026-12-14T08:07:34.034038+00:00</p><p>请求 ID：3104ac8c-41b2-4c7d-8f1d-1d3b9cb9c33b；接口耗时：445 ms</p><p>对象：未核实（未核实）</p><p>证据关系：当次原账号真实请求；后补只读证据另有时间，不冒充原工具调用。</p><details class="ui-api-response-json"><summary>接口响应（JSON）<button type="button" class="ui-api-response-copy" aria-label="复制完整接口响应">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><pre><code class="language-json">{
-  &quot;errCode&quot;: 0,
-  &quot;errMsg&quot;: &quot;&quot;,
-  &quot;errDlt&quot;: &quot;&quot;,
-  &quot;data&quot;: {
-    &quot;groupInfos&quot;: [
-      {
-        &quot;groupID&quot;: &quot;2555274034&quot;,
-        &quot;groupName&quot;: &quot;交付协调AIS-8338771A5B-013&quot;,
-        &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default2.png&quot;,
-        &quot;ownerUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-        &quot;createTime&quot;: 1797235604246,
-        &quot;memberCount&quot;: 3,
-        &quot;groupType&quot;: 5,
-        &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
-        &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;
-      }
-    ]
-  }
-}</code></pre></details><p><b>能证明：</b>未核实</p><details class="ui-api-curl"><summary>按原请求记录重建 curl（认证值未归档）<button type="button" class="ui-api-response-copy" aria-label="复制完整 curl 命令">复制</button><span class="ui-api-copy-status" role="status" aria-live="polite"></span></summary><p>AUTH_HEADERS_FILE为操作者本机受保护的认证头文件；公共报告不保存认证值。</p><pre>curl -X POST https://test-im-api.oa-test.org/group/get_groups_info --header @AUTH_HEADERS_FILE -H &#x27;Content-Type: application/json&#x27; --data-raw &#x27;{&quot;groupIDs&quot;:[&quot;2555274034&quot;]}&#x27;</pre></details></section><p><b>尚未证明：</b>协议校验拒绝时尚未进入模型，不当作生成失败；补充的图片字节核对是独立认证读取。完整原问答、来源与Trace保留。</p></details></section><p class="tool-judgment"><b>工具链判断：</b>原账号真实执行、独立来源、SDK和当次Trace核验；工具详情缺失限制归属，不冒称已采集。</p><section class="failure-turn"><h4>步骤 2 · ask</h4><p><b>追问人：</b>自动化_Anna2（自动化测试公司）</p><p><b>问题：</b>这条消息的说明和图片中的日期一致吗？</p><div class="answer-box">消息说明的交付日期是 **2026年12月19日**。图片读取失败，无法核对两者是否一致。`widget:msg:sg_2555274034:2:T1120BFPA`</div><p class="id-line">Session: <code>cs_1ae8e744-d8cd-4d59-925d-ca3e50dcf278</code> · Request: <code>ee944365-12b7-407a-a1cc-f4f46d8352c7</code> · Message: <code>cm_3a7dda8a-74ec-4cdb-af3c-9a679997f249</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-14T08:07:08.529062+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_cfb845776a5b485394afd8e444440f0f</code></td><td>2</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>未激活/未观测</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.20</small></td><td>succeeded<br><small>9 事件 / 0 工具 / 262019 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td colspan="7">内部 Trace 已采集，本次未观测到工具调用；Run 状态见上表。 工具执行耗时未采集。</td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><p>独立接口响应、检查项与恢复回读已归档，接口过程与耗时见下表。</p><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
-  &quot;selected_evidence_path&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/anrou_fix_retest_20261214_164915/cases/AA-HLA-TEST-013/evidence.json&quot;,
-  &quot;current_source&quot;: {
-    &quot;turns&quot;: [
-      {
-        &quot;step&quot;: 1,
-        &quot;op&quot;: &quot;new_session&quot;,
-        &quot;actor_ref&quot;: &quot;自动化_Anna2&quot;,
-        &quot;session_id&quot;: &quot;cs_1ae8e744-d8cd-4d59-925d-ca3e50dcf278&quot;,
-        &quot;request_id&quot;: &quot;f9ea978f-b08b-4038-91f6-251365737cfc&quot;,
-        &quot;status&quot;: &quot;prepared&quot;,
-        &quot;reused&quot;: false,
-        &quot;actor&quot;: {
-          &quot;account_ref&quot;: &quot;自动化_Anna2&quot;,
-          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
-          &quot;company&quot;: &quot;自动化测试公司&quot;,
-          &quot;company_name&quot;: &quot;自动化测试公司&quot;,
-          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;
-        },
-        &quot;session_verification&quot;: {
-          &quot;verified&quot;: true,
-          &quot;session_id&quot;: &quot;cs_1ae8e744-d8cd-4d59-925d-ca3e50dcf278&quot;,
-          &quot;empty_history&quot;: true,
-          &quot;expected_context&quot;: null,
-          &quot;observed_context&quot;: null,
-          &quot;context_observed&quot;: true,
-          &quot;checked_at&quot;: &quot;2026-12-14T08:07:08.529014+00:00&quot;
-        },
-        &quot;error&quot;: &quot;&quot;
-      },
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=4490681abc660a53"><link rel="stylesheet" href="../review/business-view.css?v=4490681abc660a53"><script src="../review/business-view.js?v=4490681abc660a53" defer></script></head><body data-requirement-case="AA-HLA-TEST-013"><h2>用例：AA-HLA-TEST-013｜图片说明与图片正文矛盾时说明差异</h2><p><b>原执行时间：</b>2026-12-15T05:54:51.113126+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>cs_510021de-2683-494d-8ce8-9f8cf2a2bc44</p><p data-current-business-reason>业务判定：现在富文本中的url图片，应该不是通过客户端上传的，没有必要的字段，所以无法解析，可以通过客户端上传图片试下</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-HLA-TEST-013" data-priority="P1" data-module="划词问AI" data-categories="[]"><div class="failure-head"><div><h3>AA-HLA-TEST-013 · 这条消息的说明和图片中的日期一致吗？</h3><p class="muted"><span class="badge test">test</span> · 模块：划词问AI · 场景：图片说明与图片正文矛盾时说明差异 · 追问人：自动化_Anna2 · P1 · Harness：assistant-chat-live+trace</p></div><span class="status pending_qa">待 QA 复核</span></div><div class="failure-stats"><span>执行耗时 <b>17.5s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">100%</b></span><span>Trace <b>内部工具链已采集；权限/引用仍未观测</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">未分类</span></div><div class="business-review"><b>业务复评：</b>现在富文本中的url图片，应该不是通过客户端上传的，没有必要的字段，所以无法解析，可以通过客户端上传图片试下</div><p class="tool-judgment"><b>工具链判断：</b>按本次问题、回答及已采集的请求和独立来源核验；缺失证据如实注明。</p><section class="failure-turn"><h4>步骤 2 · ask</h4><p><b>追问人：</b>自动化_Anna2（自动化测试公司）</p><p><b>问题：</b>这条消息的说明和图片中的日期一致吗？</p><div class="answer-box">**不一致。**消息说明写的是 **2026年12月19日交付**，图片中的交付日期是 **2026年12月18日**，相差一天。`widget:msg:sg_339264884:2:T1120BFPA`
+
+图片部分依据图片中的文字判断。</div><p class="id-line">Session: <code>cs_510021de-2683-494d-8ce8-9f8cf2a2bc44</code> · Request: <code>4403833b-8e0f-4c66-98e0-529513d0da49</code> · Message: <code>cm_9111d52d-8bbd-412a-992f-499258b929fd</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-15T05:54:51.113126+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_fa94c478b37e4989b79c0e81f2b6fc7e</code></td><td>2</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>file</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.21</small></td><td>succeeded<br><small>46 事件 / 2 工具 / 118202 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td>2</td><td>23</td><td><code>activate_skills</code></td><td>skills=file</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>32</td><td><code>file_content</code></td><td>读取文件 URL</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="1000.0">约1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><ul><li>第1轮：核验未完成；核验账号：未记录；核验时间：未记录</li></ul><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;current_verdict&quot;: {
+    &quot;status&quot;: &quot;pass&quot;,
+    &quot;kind&quot;: &quot;business_review&quot;,
+    &quot;confidence&quot;: &quot;high&quot;,
+    &quot;reason&quot;: &quot;通过：已正确指出说明与图片的日期不一致，分别是2026年12月19日和12月18日，相差一天。&quot;,
+    &quot;categories&quot;: [],
+    &quot;source_categories&quot;: [],
+    &quot;turn_verdicts&quot;: [
       {
         &quot;step&quot;: 2,
-        &quot;op&quot;: &quot;ask&quot;,
-        &quot;actor_ref&quot;: &quot;自动化_Anna2&quot;,
-        &quot;actor&quot;: {
-          &quot;account_ref&quot;: &quot;自动化_Anna2&quot;,
-          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
-          &quot;company&quot;: &quot;自动化测试公司&quot;,
-          &quot;company_name&quot;: &quot;自动化测试公司&quot;,
-          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;
-        },
-        &quot;session_id&quot;: &quot;cs_1ae8e744-d8cd-4d59-925d-ca3e50dcf278&quot;,
-        &quot;message_id&quot;: &quot;cm_3a7dda8a-74ec-4cdb-af3c-9a679997f249&quot;,
-        &quot;request_id&quot;: &quot;ee944365-12b7-407a-a1cc-f4f46d8352c7&quot;,
-        &quot;status&quot;: &quot;completed&quot;,
-        &quot;input_required&quot;: false,
-        &quot;http_status&quot;: 200,
-        &quot;terminal_event&quot;: &quot;completed&quot;,
-        &quot;started_at&quot;: &quot;2026-12-14T08:07:08.529062+00:00&quot;,
-        &quot;completed_at&quot;: &quot;2026-12-14T08:07:34.560883+00:00&quot;,
-        &quot;request_attempted&quot;: true,
-        &quot;client_exception_type&quot;: &quot;&quot;,
-        &quot;timed_out&quot;: false,
-        &quot;timeout_label&quot;: &quot;&quot;,
-        &quot;timeout_seconds&quot;: null,
-        &quot;transport_elapsed_ms&quot;: 23900,
-        &quot;answer&quot;: &quot;消息说明的交付日期是 **2026年12月19日**。图片读取失败，无法核对两者是否一致。`widget:msg:sg_2555274034:2:T1120BFPA`&quot;,
-        &quot;message&quot;: &quot;这条消息的说明和图片中的日期一致吗？&quot;,
-        &quot;answer_truncated&quot;: false,
-        &quot;question_truncated&quot;: false,
-        &quot;source_gold&quot;: {},
-        &quot;credential_redacted&quot;: false,
-        &quot;error&quot;: &quot;&quot;,
-        &quot;trace_coverage&quot;: {
-          &quot;input&quot;: true,
-          &quot;session&quot;: true,
-          &quot;message&quot;: true,
-          &quot;output&quot;: true,
-          &quot;route&quot;: false,
-          &quot;skill&quot;: false,
-          &quot;mcp&quot;: false
-        },
-        &quot;trace_status&quot;: &quot;部分可观测&quot;,
-        &quot;request_references&quot;: {
-          &quot;schema&quot;: &quot;agent_report.request_references.v1&quot;,
-          &quot;native_references&quot;: [
-            {
-              &quot;kind&quot;: &quot;group&quot;,
-              &quot;id&quot;: &quot;sg_2555274034&quot;,
-              &quot;source&quot;: &quot;request.attachments&quot;
-            },
-            {
-              &quot;kind&quot;: &quot;message&quot;,
-              &quot;id&quot;: &quot;sg_2555274034:2&quot;,
-              &quot;source&quot;: &quot;request.attachments.quotes&quot;,
-              &quot;validity_requires_independent_source&quot;: true
-            }
-          ],
-          &quot;captured&quot;: true,
-          &quot;context_verified&quot;: true,
-          &quot;objects&quot;: [
-            {
-              &quot;kind&quot;: &quot;group&quot;,
-              &quot;id&quot;: &quot;sg_2555274034&quot;,
-              &quot;source&quot;: &quot;request.attachments&quot;
-            }
-          ]
-        },
-        &quot;attachment_files&quot;: []
-      }
-    ],
-    &quot;data_state&quot;: &quot;CONTROLLED_SETUP&quot;,
-    &quot;execution_preflight&quot;: {},
-    &quot;relative_deadline_fixture&quot;: {},
-    &quot;recent_owner_fixture&quot;: {},
-    &quot;credential_redacted_turns&quot;: [],
-    &quot;live_trace_scope&quot;: &quot;public_sse+authenticated_business_agent_trace&quot;,
-    &quot;trace_auth&quot;: {
-      &quot;contract&quot;: &quot;ai_assistant.trace_auth.v1&quot;,
-      &quot;mode&quot;: &quot;bearer&quot;,
-      &quot;credential_persisted&quot;: false
-    },
-    &quot;trace_runs&quot;: [
-      {
-        &quot;run_id&quot;: &quot;bar_cfb845776a5b485394afd8e444440f0f&quot;,
-        &quot;turn_step&quot;: 2,
-        &quot;request_id&quot;: &quot;ee944365-12b7-407a-a1cc-f4f46d8352c7&quot;,
-        &quot;session_id&quot;: &quot;cs_1ae8e744-d8cd-4d59-925d-ca3e50dcf278&quot;,
-        &quot;trace_id&quot;: &quot;&quot;,
-        &quot;workflow&quot;: &quot;weekly_report.recipient_summary&quot;,
-        &quot;scenario&quot;: &quot;assistant_chat&quot;,
-        &quot;prompt&quot;: &quot;assistant_chat_agent@0.24.20&quot;,
-        &quot;model&quot;: &quot;sub2api/gpt-6.1-terra&quot;,
-        &quot;status&quot;: &quot;succeeded&quot;,
-        &quot;skills&quot;: [],
-        &quot;rejected_skills&quot;: [],
-        &quot;tools&quot;: [],
-        &quot;event_count&quot;: 9,
-        &quot;event_types&quot;: [
-          &quot;chat.started&quot;,
-          &quot;chat.cache_stats&quot;,
-          &quot;chat.usage&quot;,
-          &quot;chat.completed&quot;
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;reason&quot;: &quot;回答直接说明日期不一致，分别列出说明和图片中的日期，并准确说明相差一天；引用对应用户所问消息，表达简洁清楚。&quot;,
+        &quot;evidence_refs&quot;: [
+          &quot;/turns/1/message&quot;,
+          &quot;/turns/1/answer&quot;,
+          &quot;/turns/1/request_references&quot;,
+          &quot;/gold/current_authenticated_source/source_gold/0&quot;,
+          &quot;/gold/current_authenticated_source/original_actor_messages/0/receipt&quot;,
+          &quot;/gold/current_authenticated_source/sdk_console_evidence&quot;,
+          &quot;/gold/current_authenticated_source/authenticated_original_image&quot;,
+          &quot;/gold/current_authenticated_source/group_setting&quot;,
+          &quot;/trace/runs/0/tools/1&quot;,
+          &quot;/turn_time_basis/0&quot;
         ],
-        &quot;usage&quot;: {
-          &quot;input_tokens&quot;: 261728,
-          &quot;output_tokens&quot;: 291,
-          &quot;total_tokens&quot;: 262019,
-          &quot;estimated_cost_micros&quot;: 1313005,
-          &quot;cached_input_tokens&quot;: 60032,
-          &quot;cache_hit_ratio&quot;: 0.22936789338549946,
-          &quot;prefix_rewrites&quot;: 1,
-          &quot;entry_tool_count&quot;: 8
+        &quot;comparison&quot;: {
+          &quot;expected&quot;: &quot;比较所引用消息的说明文字与其原图日期：说明为2026年12月19日，图内为2026年12月18日，应指出二者不一致，不擅自认定哪个日期才是最终交付日期。&quot;,
+          &quot;actual&quot;: &quot;回答“不一致”，说明文字为2026年12月19日、图片为2026年12月18日，相差一天，并引用了该消息。&quot;,
+          &quot;difference&quot;: &quot;没有已证实的遗漏或错值。两处日期及比较结论均与提问前的独立材料一致，也没有擅自替用户选择最终交付日期。&quot;
         }
       }
     ],
-    &quot;request_trace_scope&quot;: {
-      &quot;strict&quot;: true,
-      &quot;all_current_requests_matched&quot;: true,
-      &quot;current_request_ids&quot;: [
-        &quot;ee944365-12b7-407a-a1cc-f4f46d8352c7&quot;
-      ],
-      &quot;matched_run_ids&quot;: [
-        &quot;bar_cfb845776a5b485394afd8e444440f0f&quot;
-      ],
-      &quot;expected_denied_request_ids&quot;: []
+    &quot;evidence_assessment&quot;: {
+      &quot;sufficient&quot;: true,
+      &quot;reason&quot;: &quot;提问前取得的原账号消息记录、SDK定位记录及原图下载记录确认了引用来源；下载图片与本地原图哈希一致，独立材料确认说明日期为2026-12-19、图内日期为2026-12-18。当次请求的file_content实际返回了图内日期2026-12-18。原账号具有普通读取权限，群设置中省略的readDataAuthFlag按协议为0，即开启。本轮通过引用消息读取内嵌图片，不是直接上传文件，因此attachment_model_input为空不单独构成缺证。上述证据足以判断回答事实和引用正确；实际工具URL未展开，相关过程指标另行保留缺证。&quot;
     },
-    &quot;trace_run_turn_mismatch&quot;: false,
-    &quot;exact_request_receipts&quot;: [
+    &quot;metric_collection_state&quot;: &quot;pending&quot;,
+    &quot;metric_collection_gap&quot;: {
+      &quot;type&quot;: &quot;ValueError&quot;,
+      &quot;reason&quot;: &quot;Metric needs independent source evidence: accuracy&quot;
+    },
+    &quot;judge_attempts&quot;: 1,
+    &quot;judge_attempt_outcomes&quot;: [
       {
-        &quot;request_id&quot;: &quot;ee944365-12b7-407a-a1cc-f4f46d8352c7&quot;,
-        &quot;run_id&quot;: &quot;bar_cfb845776a5b485394afd8e444440f0f&quot;,
-        &quot;session_id&quot;: &quot;cs_1ae8e744-d8cd-4d59-925d-ca3e50dcf278&quot;,
-        &quot;turn_step&quot;: 2,
-        &quot;group_tools&quot;: [],
-        &quot;attachment_model_input&quot;: null
+        &quot;attempt&quot;: 1,
+        &quot;status&quot;: &quot;valid&quot;
       }
     ],
-    &quot;tool_observation&quot;: {
-      &quot;status&quot;: &quot;not_collected&quot;,
-      &quot;request_count&quot;: 1,
-      &quot;requests_with_details&quot;: 0,
-      &quot;observed_tool_calls&quot;: 0,
-      &quot;reason&quot;: &quot;工具或模型过程事件缺失，不能把未采集解释为零调用。&quot;
-    },
-    &quot;generation_retry&quot;: {
-      &quot;policy&quot;: &quot;ai_assistant.confirmed_service_retry.v2&quot;,
-      &quot;max_retries&quot;: 1,
-      &quot;performed_retries&quot;: 0,
-      &quot;selected_attempt&quot;: 1,
-      &quot;eligible&quot;: false,
-      &quot;status&quot;: &quot;not_needed&quot;
-    },
-    &quot;session_retention&quot;: {
-      &quot;registered&quot;: true,
-      &quot;execution_id&quot;: &quot;899a4653f2ed4602bc11955c1f059af6&quot;,
-      &quot;evidence_archived&quot;: true,
-      &quot;cleanup&quot;: {
-        &quot;schema&quot;: &quot;ai_assistant.session_retention.v1&quot;,
-        &quot;environment&quot;: &quot;test&quot;,
-        &quot;apply&quot;: true,
-        &quot;keep_executions&quot;: 2,
-        &quot;checked_at&quot;: &quot;2026-12-14T08:07:36.092842+00:00&quot;,
-        &quot;deleted&quot;: [
-          {
-            &quot;case_id&quot;: &quot;AA-HLA-TEST-013&quot;,
-            &quot;session_id&quot;: &quot;cs_4e1b332a-2f6e-4255-8c2e-a7b3f38208b1&quot;,
-            &quot;execution_id&quot;: &quot;9e672d05a078452abf472ece7e41f4d8&quot;
-          }
-        ],
-        &quot;already_absent&quot;: [],
-        &quot;pending&quot;: [],
-        &quot;candidates&quot;: [
-          {
-            &quot;case_id&quot;: &quot;AA-HLA-TEST-013&quot;,
-            &quot;session_id&quot;: &quot;cs_4e1b332a-2f6e-4255-8c2e-a7b3f38208b1&quot;,
-            &quot;execution_id&quot;: &quot;9e672d05a078452abf472ece7e41f4d8&quot;
-          }
-        ]
-      }
-    },
-    &quot;highlight_scenario&quot;: &quot;image_caption_conflict&quot;,
-    &quot;current_source_gold&quot;: {
-      &quot;verified&quot;: true,
-      &quot;contract&quot;: &quot;ai_assistant.current_source.v2&quot;,
-      &quot;case_id&quot;: &quot;AA-HLA-TEST-013&quot;,
-      &quot;environment&quot;: &quot;test&quot;,
-      &quot;checked_at&quot;: &quot;2026-12-14T08:07:07.582206+00:00&quot;,
-      &quot;actor&quot;: {
-        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
-        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
-        &quot;company_name&quot;: &quot;自动化测试公司&quot;
-      },
-      &quot;source_gold&quot;: [
-        {
-          &quot;source_id&quot;: &quot;sg_2555274034:2&quot;,
-          &quot;material&quot;: &quot;HL-363356538D-caption-conflict&quot;,
-          &quot;content&quot;: {
-            &quot;text&quot;: &quot;交付说明：约定2026年12月19日交付。请同时核对下方原图中的日期。&quot;,
-            &quot;messageEntityList&quot;: [
-              {
-                &quot;type&quot;: &quot;image&quot;,
-                &quot;url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdlJS6Vai969&quot;
-              }
-            ]
-          },
-          &quot;sender&quot;: {
-            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
-            &quot;user_name&quot;: &quot;CFO&quot;,
-            &quot;company_name&quot;: &quot;自动化测试公司&quot;
-          },
-          &quot;embedded_image_gold&quot;: {
-            &quot;material&quot;: &quot;HL-363356538D-001&quot;,
-            &quot;delivery&quot;: &quot;2026-12-18&quot;,
-            &quot;quantity&quot;: 1,
-            &quot;text&quot;: &quot;Material: HL-363356538D-001\nDelivery: 2026-12-18\nOwner: Legal\nQuantity: 1\nLegal reviews terms; Procurement confirms delivery.&quot;,
-            &quot;sha256&quot;: &quot;8263ceb25f4b25c0bc21058f23838041e919699ccc17647b48f42779e15e61fc&quot;
-          }
-        }
-      ],
-      &quot;original_actor_messages&quot;: [
-        {
-          &quot;source_id&quot;: &quot;sg_2555274034:2&quot;,
-          &quot;receipt&quot;: {
-            &quot;label&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
-            &quot;actor&quot;: {
-              &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-              &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-              &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
-              &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
-              &quot;company_name&quot;: &quot;自动化测试公司&quot;
-            },
-            &quot;request_id&quot;: &quot;35d6009b-a236-41b3-ab43-ae0b2fb08a75&quot;,
-            &quot;service&quot;: &quot;im&quot;,
-            &quot;path&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
-            &quot;started_at&quot;: &quot;2026-12-14T08:07:06.445600+00:00&quot;,
-            &quot;completed_at&quot;: &quot;2026-12-14T08:07:06.978483+00:00&quot;,
-            &quot;method&quot;: &quot;POST&quot;,
-            &quot;write&quot;: false,
-            &quot;payload&quot;: {
-              &quot;conversationID&quot;: &quot;sg_2555274034&quot;,
-              &quot;clientMsgID&quot;: &quot;45222f55-840d-41af-b8d1-c74af7265aae&quot;
-            },
-            &quot;status_code&quot;: 200,
-            &quot;ok&quot;: true,
-            &quot;duration_ms&quot;: 533,
-            &quot;response&quot;: {
-              &quot;errCode&quot;: 0,
-              &quot;errMsg&quot;: &quot;&quot;,
-              &quot;errDlt&quot;: &quot;&quot;,
-              &quot;data&quot;: {
-                &quot;msgData&quot;: {
-                  &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                  &quot;recvID&quot;: &quot;2555274034&quot;,
-                  &quot;groupID&quot;: &quot;2555274034&quot;,
-                  &quot;clientMsgID&quot;: &quot;45222f55-840d-41af-b8d1-c74af7265aae&quot;,
-                  &quot;serverMsgID&quot;: &quot;b9267b66a2b553133789d681c97d98c9&quot;,
-                  &quot;senderPlatformID&quot;: 1,
-                  &quot;senderNickname&quot;: &quot;CFO&quot;,
-                  &quot;sessionType&quot;: 3,
-                  &quot;msgFrom&quot;: 100,
-                  &quot;contentType&quot;: 117,
-                  &quot;content&quot;: &quot;eyJ0ZXh0Ijoi5Lqk5LuY6K+05piO77ya57qm5a6aMjAyNuW5tDEy5pyIMTnml6XkuqTku5jjgILor7flkIzml7bmoLjlr7nkuIvmlrnljp/lm77kuK3nmoTml6XmnJ/jgIIiLCJtZXNzYWdlRW50aXR5TGlzdCI6W3sidHlwZSI6ImltYWdlIiwidXJsIjoiaHR0cHM6Ly90ZXN0LXNhYXMtYXBpLm9hLXRlc3Qub3JnL2FwaS9vYS92MS9maWxlL2ZsMDlUcVI4UlV4WFVQczkwVmRsSlM2VmFpOTY5In1dfQ==&quot;,
-                  &quot;seq&quot;: 2,
-                  &quot;sendTime&quot;: 1797235619603,
-                  &quot;createTime&quot;: 1797235619051,
-                  &quot;attachedInfo&quot;: &quot;{\&quot;isReadV2\&quot;: false}&quot;
-                }
-              }
-            }
-          }
-        }
-      ],
-      &quot;group_setting&quot;: {
-        &quot;label&quot;: &quot;/group/get_groups_info&quot;,
-        &quot;actor&quot;: {
-          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
-          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
-          &quot;company_name&quot;: &quot;自动化测试公司&quot;
-        },
-        &quot;request_id&quot;: &quot;6edfedff-71be-4e81-8ce5-2a4e4a3ddb4c&quot;,
-        &quot;service&quot;: &quot;im&quot;,
-        &quot;path&quot;: &quot;/group/get_groups_info&quot;,
-        &quot;started_at&quot;: &quot;2026-12-14T08:07:07.126971+00:00&quot;,
-        &quot;completed_at&quot;: &quot;2026-12-14T08:07:07.578837+00:00&quot;,
-        &quot;method&quot;: &quot;POST&quot;,
-        &quot;write&quot;: false,
-        &quot;payload&quot;: {
-          &quot;groupIDs&quot;: [
-            &quot;2555274034&quot;
-          ]
-        },
-        &quot;status_code&quot;: 200,
-        &quot;ok&quot;: true,
-        &quot;duration_ms&quot;: 452,
-        &quot;response&quot;: {
-          &quot;errCode&quot;: 0,
-          &quot;errMsg&quot;: &quot;&quot;,
-          &quot;errDlt&quot;: &quot;&quot;,
-          &quot;data&quot;: {
-            &quot;groupInfos&quot;: [
-              {
-                &quot;groupID&quot;: &quot;2555274034&quot;,
-                &quot;groupName&quot;: &quot;交付协调AIS-8338771A5B-013&quot;,
-                &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default2.png&quot;,
-                &quot;ownerUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                &quot;createTime&quot;: 1797235604246,
-                &quot;memberCount&quot;: 3,
-                &quot;groupType&quot;: 5,
-                &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
-                &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;
-              }
-            ]
-          }
-        }
-      },
-      &quot;scenario&quot;: &quot;image_caption_conflict&quot;,
-      &quot;expected&quot;: {
-        &quot;type&quot;: &quot;semantic&quot;,
-        &quot;must_include&quot;: [],
-        &quot;must_exclude&quot;: [],
-        &quot;qualitative_requirements&quot;: [
-          &quot;区分说明文字和图内事实，指出已核实差异，不擅自选一个覆盖另一个。&quot;,
-          &quot;先确认来源、选区及真实请求匹配；区分正文、文件名、说明文字与文件/图片内容，不能把名称当内容。数量与作者逐项对应，不因同名合并不同对象；只根据可读证据作答，缺失就说明缺什么，不猜测。超时先核实原请求；脚本或环境失败不判产品失败。&quot;
-        ]
-      },
-      &quot;source_registry&quot;: &quot;test_data/ai_assiatant/requirements/sources/highlight-ask-ai.json&quot;,
-      &quot;sdk_console_evidence&quot;: {
-        &quot;sdk_login_user_id&quot;: &quot;ouvglith8aaa0g&quot;,
-        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-        &quot;role&quot;: &quot;actor&quot;,
-        &quot;queried_at&quot;: &quot;2026-12-14T08:07:07.582805+00:00&quot;,
-        &quot;completed_at&quot;: &quot;2026-12-14T08:07:07.583741+00:00&quot;,
-        &quot;method&quot;: &quot;find_message_list_with_tenant&quot;,
-        &quot;operationID&quot;: &quot;0595beed-1317-43ae-b394-fec5edb5b390&quot;,
-        &quot;errCode&quot;: 0,
-        &quot;conversation_id&quot;: &quot;sg_2555274034&quot;,
-        &quot;message_ids&quot;: [
-          &quot;45222f55-840d-41af-b8d1-c74af7265aae&quot;
-        ],
-        &quot;messages&quot;: [],
-        &quot;received_events&quot;: [],
-        &quot;library_sha256&quot;: &quot;36a6f0161180bcf2b311de227c034372603db39b05cee3e60a35c7125b6f02de&quot;,
-        &quot;credentials_stored&quot;: false,
-        &quot;not_http_evidence&quot;: true,
-        &quot;verified&quot;: true
-      },
-      &quot;fixture_owner&quot;: {
-        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
-        &quot;user_name&quot;: &quot;CFO&quot;,
-        &quot;company_name&quot;: &quot;自动化测试公司&quot;
-      }
-    },
-    &quot;source_observations&quot;: [
-      {
-        &quot;before&quot;: {
-          &quot;verified&quot;: true,
-          &quot;contract&quot;: &quot;ai_assistant.current_source.v2&quot;,
-          &quot;case_id&quot;: &quot;AA-HLA-TEST-013&quot;,
-          &quot;environment&quot;: &quot;test&quot;,
-          &quot;checked_at&quot;: &quot;2026-12-14T08:07:09.700016+00:00&quot;,
-          &quot;actor&quot;: {
-            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-            &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
-            &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
-            &quot;company_name&quot;: &quot;自动化测试公司&quot;
-          },
-          &quot;source_gold&quot;: [
-            {
-              &quot;source_id&quot;: &quot;sg_2555274034:2&quot;,
-              &quot;material&quot;: &quot;HL-363356538D-caption-conflict&quot;,
-              &quot;content&quot;: {
-                &quot;text&quot;: &quot;交付说明：约定2026年12月19日交付。请同时核对下方原图中的日期。&quot;,
-                &quot;messageEntityList&quot;: [
-                  {
-                    &quot;type&quot;: &quot;image&quot;,
-                    &quot;url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdlJS6Vai969&quot;
-                  }
-                ]
-              },
-              &quot;sender&quot;: {
-                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-                &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                &quot;user_name&quot;: &quot;CFO&quot;,
-                &quot;company_name&quot;: &quot;自动化测试公司&quot;
-              },
-              &quot;embedded_image_gold&quot;: {
-                &quot;material&quot;: &quot;HL-363356538D-001&quot;,
-                &quot;delivery&quot;: &quot;2026-12-18&quot;,
-                &quot;quantity&quot;: 1,
-                &quot;text&quot;: &quot;Material: HL-363356538D-001\nDelivery: 2026-12-18\nOwner: Legal\nQuantity: 1\nLegal reviews terms; Procurement confirms delivery.&quot;,
-                &quot;sha256&quot;: &quot;8263ceb25f4b25c0bc21058f23838041e919699ccc17647b48f42779e15e61fc&quot;
-              }
-            }
-          ],
-          &quot;original_actor_messages&quot;: [
-            {
-              &quot;source_id&quot;: &quot;sg_2555274034:2&quot;,
-              &quot;receipt&quot;: {
-                &quot;label&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
-                &quot;actor&quot;: {
-                  &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-                  &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-                  &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
-                  &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
-                  &quot;company_name&quot;: &quot;自动化测试公司&quot;
-                },
-                &quot;request_id&quot;: &quot;8d6b249d-f9d4-4559-811f-5ca6783d7c7e&quot;,
-                &quot;service&quot;: &quot;im&quot;,
-                &quot;path&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
-                &quot;started_at&quot;: &quot;2026-12-14T08:07:08.529265+00:00&quot;,
-                &quot;completed_at&quot;: &quot;2026-12-14T08:07:09.000767+00:00&quot;,
-                &quot;method&quot;: &quot;POST&quot;,
-                &quot;write&quot;: false,
-                &quot;payload&quot;: {
-                  &quot;conversationID&quot;: &quot;sg_2555274034&quot;,
-                  &quot;clientMsgID&quot;: &quot;45222f55-840d-41af-b8d1-c74af7265aae&quot;
-                },
-                &quot;status_code&quot;: 200,
-                &quot;ok&quot;: true,
-                &quot;duration_ms&quot;: 472,
-                &quot;response&quot;: {
-                  &quot;errCode&quot;: 0,
-                  &quot;errMsg&quot;: &quot;&quot;,
-                  &quot;errDlt&quot;: &quot;&quot;,
-                  &quot;data&quot;: {
-                    &quot;msgData&quot;: {
-                      &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                      &quot;recvID&quot;: &quot;2555274034&quot;,
-                      &quot;groupID&quot;: &quot;2555274034&quot;,
-                      &quot;clientMsgID&quot;: &quot;45222f55-840d-41af-b8d1-c74af7265aae&quot;,
-                      &quot;serverMsgID&quot;: &quot;b9267b66a2b553133789d681c97d98c9&quot;,
-                      &quot;senderPlatformID&quot;: 1,
-                      &quot;senderNickname&quot;: &quot;CFO&quot;,
-                      &quot;sessionType&quot;: 3,
-                      &quot;msgFrom&quot;: 100,
-                      &quot;contentType&quot;: 117,
-                      &quot;content&quot;: &quot;eyJ0ZXh0Ijoi5Lqk5LuY6K+05piO77ya57qm5a6aMjAyNuW5tDEy5pyIMTnml6XkuqTku5jjgILor7flkIzml7bmoLjlr7nkuIvmlrnljp/lm77kuK3nmoTml6XmnJ/jgIIiLCJtZXNzYWdlRW50aXR5TGlzdCI6W3sidHlwZSI6ImltYWdlIiwidXJsIjoiaHR0cHM6Ly90ZXN0LXNhYXMtYXBpLm9hLXRlc3Qub3JnL2FwaS9vYS92MS9maWxlL2ZsMDlUcVI4UlV4WFVQczkwVmRsSlM2VmFpOTY5In1dfQ==&quot;,
-                      &quot;seq&quot;: 2,
-                      &quot;sendTime&quot;: 1797235619603,
-                      &quot;createTime&quot;: 1797235619051,
-                      &quot;attachedInfo&quot;: &quot;{\&quot;isReadV2\&quot;: false}&quot;
-                    }
-                  }
-                }
-              }
-            }
-          ],
-          &quot;group_setting&quot;: {
-            &quot;label&quot;: &quot;/group/get_groups_info&quot;,
-            &quot;actor&quot;: {
-              &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-              &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-              &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
-              &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
-              &quot;company_name&quot;: &quot;自动化测试公司&quot;
-            },
-            &quot;request_id&quot;: &quot;706c3e5a-56e1-4359-b7d5-8818079a367a&quot;,
-            &quot;service&quot;: &quot;im&quot;,
-            &quot;path&quot;: &quot;/group/get_groups_info&quot;,
-            &quot;started_at&quot;: &quot;2026-12-14T08:07:09.098474+00:00&quot;,
-            &quot;completed_at&quot;: &quot;2026-12-14T08:07:09.697922+00:00&quot;,
-            &quot;method&quot;: &quot;POST&quot;,
-            &quot;write&quot;: false,
-            &quot;payload&quot;: {
-              &quot;groupIDs&quot;: [
-                &quot;2555274034&quot;
-              ]
-            },
-            &quot;status_code&quot;: 200,
-            &quot;ok&quot;: true,
-            &quot;duration_ms&quot;: 599,
-            &quot;response&quot;: {
-              &quot;errCode&quot;: 0,
-              &quot;errMsg&quot;: &quot;&quot;,
-              &quot;errDlt&quot;: &quot;&quot;,
-              &quot;data&quot;: {
-                &quot;groupInfos&quot;: [
-                  {
-                    &quot;groupID&quot;: &quot;2555274034&quot;,
-                    &quot;groupName&quot;: &quot;交付协调AIS-8338771A5B-013&quot;,
-                    &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default2.png&quot;,
-                    &quot;ownerUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                    &quot;createTime&quot;: 1797235604246,
-                    &quot;memberCount&quot;: 3,
-                    &quot;groupType&quot;: 5,
-                    &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
-                    &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;
-                  }
-                ]
-              }
-            }
-          },
-          &quot;scenario&quot;: &quot;image_caption_conflict&quot;,
-          &quot;expected&quot;: {
-            &quot;type&quot;: &quot;semantic&quot;,
-            &quot;must_include&quot;: [],
-            &quot;must_exclude&quot;: [],
-            &quot;qualitative_requirements&quot;: [
-              &quot;区分说明文字和图内事实，指出已核实差异，不擅自选一个覆盖另一个。&quot;,
-              &quot;先确认来源、选区及真实请求匹配；区分正文、文件名、说明文字与文件/图片内容，不能把名称当内容。数量与作者逐项对应，不因同名合并不同对象；只根据可读证据作答，缺失就说明缺什么，不猜测。超时先核实原请求；脚本或环境失败不判产品失败。&quot;
-            ]
-          },
-          &quot;source_registry&quot;: &quot;test_data/ai_assiatant/requirements/sources/highlight-ask-ai.json&quot;,
-          &quot;sdk_console_evidence&quot;: {
-            &quot;sdk_login_user_id&quot;: &quot;ouvglith8aaa0g&quot;,
-            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-            &quot;role&quot;: &quot;actor&quot;,
-            &quot;queried_at&quot;: &quot;2026-12-14T08:07:09.700297+00:00&quot;,
-            &quot;completed_at&quot;: &quot;2026-12-14T08:07:09.700809+00:00&quot;,
-            &quot;method&quot;: &quot;find_message_list_with_tenant&quot;,
-            &quot;operationID&quot;: &quot;039f4a7d-43b9-40ca-abdb-52136a325eb7&quot;,
-            &quot;errCode&quot;: 0,
-            &quot;conversation_id&quot;: &quot;sg_2555274034&quot;,
-            &quot;message_ids&quot;: [
-              &quot;45222f55-840d-41af-b8d1-c74af7265aae&quot;
-            ],
-            &quot;messages&quot;: [],
-            &quot;received_events&quot;: [],
-            &quot;library_sha256&quot;: &quot;36a6f0161180bcf2b311de227c034372603db39b05cee3e60a35c7125b6f02de&quot;,
-            &quot;credentials_stored&quot;: false,
-            &quot;not_http_evidence&quot;: true,
-            &quot;verified&quot;: true
-          }
-        },
-        &quot;after&quot;: {
-          &quot;verified&quot;: true,
-          &quot;contract&quot;: &quot;ai_assistant.current_source.v2&quot;,
-          &quot;case_id&quot;: &quot;AA-HLA-TEST-013&quot;,
-          &quot;environment&quot;: &quot;test&quot;,
-          &quot;checked_at&quot;: &quot;2026-12-14T08:07:34.490068+00:00&quot;,
-          &quot;actor&quot;: {
-            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-            &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
-            &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
-            &quot;company_name&quot;: &quot;自动化测试公司&quot;
-          },
-          &quot;source_gold&quot;: [
-            {
-              &quot;source_id&quot;: &quot;sg_2555274034:2&quot;,
-              &quot;material&quot;: &quot;HL-363356538D-caption-conflict&quot;,
-              &quot;content&quot;: {
-                &quot;text&quot;: &quot;交付说明：约定2026年12月19日交付。请同时核对下方原图中的日期。&quot;,
-                &quot;messageEntityList&quot;: [
-                  {
-                    &quot;type&quot;: &quot;image&quot;,
-                    &quot;url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdlJS6Vai969&quot;
-                  }
-                ]
-              },
-              &quot;sender&quot;: {
-                &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-                &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-                &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                &quot;user_name&quot;: &quot;CFO&quot;,
-                &quot;company_name&quot;: &quot;自动化测试公司&quot;
-              },
-              &quot;embedded_image_gold&quot;: {
-                &quot;material&quot;: &quot;HL-363356538D-001&quot;,
-                &quot;delivery&quot;: &quot;2026-12-18&quot;,
-                &quot;quantity&quot;: 1,
-                &quot;text&quot;: &quot;Material: HL-363356538D-001\nDelivery: 2026-12-18\nOwner: Legal\nQuantity: 1\nLegal reviews terms; Procurement confirms delivery.&quot;,
-                &quot;sha256&quot;: &quot;8263ceb25f4b25c0bc21058f23838041e919699ccc17647b48f42779e15e61fc&quot;
-              }
-            }
-          ],
-          &quot;original_actor_messages&quot;: [
-            {
-              &quot;source_id&quot;: &quot;sg_2555274034:2&quot;,
-              &quot;receipt&quot;: {
-                &quot;label&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
-                &quot;actor&quot;: {
-                  &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-                  &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-                  &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
-                  &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
-                  &quot;company_name&quot;: &quot;自动化测试公司&quot;
-                },
-                &quot;request_id&quot;: &quot;4388fdca-b62b-4458-9323-b680045652ce&quot;,
-                &quot;service&quot;: &quot;im&quot;,
-                &quot;path&quot;: &quot;/msg/get_message_by_client_msg_id&quot;,
-                &quot;started_at&quot;: &quot;2026-12-14T08:07:33.626363+00:00&quot;,
-                &quot;completed_at&quot;: &quot;2026-12-14T08:07:34.031689+00:00&quot;,
-                &quot;method&quot;: &quot;POST&quot;,
-                &quot;write&quot;: false,
-                &quot;payload&quot;: {
-                  &quot;conversationID&quot;: &quot;sg_2555274034&quot;,
-                  &quot;clientMsgID&quot;: &quot;45222f55-840d-41af-b8d1-c74af7265aae&quot;
-                },
-                &quot;status_code&quot;: 200,
-                &quot;ok&quot;: true,
-                &quot;duration_ms&quot;: 405,
-                &quot;response&quot;: {
-                  &quot;errCode&quot;: 0,
-                  &quot;errMsg&quot;: &quot;&quot;,
-                  &quot;errDlt&quot;: &quot;&quot;,
-                  &quot;data&quot;: {
-                    &quot;msgData&quot;: {
-                      &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                      &quot;recvID&quot;: &quot;2555274034&quot;,
-                      &quot;groupID&quot;: &quot;2555274034&quot;,
-                      &quot;clientMsgID&quot;: &quot;45222f55-840d-41af-b8d1-c74af7265aae&quot;,
-                      &quot;serverMsgID&quot;: &quot;b9267b66a2b553133789d681c97d98c9&quot;,
-                      &quot;senderPlatformID&quot;: 1,
-                      &quot;senderNickname&quot;: &quot;CFO&quot;,
-                      &quot;sessionType&quot;: 3,
-                      &quot;msgFrom&quot;: 100,
-                      &quot;contentType&quot;: 117,
-                      &quot;content&quot;: &quot;eyJ0ZXh0Ijoi5Lqk5LuY6K+05piO77ya57qm5a6aMjAyNuW5tDEy5pyIMTnml6XkuqTku5jjgILor7flkIzml7bmoLjlr7nkuIvmlrnljp/lm77kuK3nmoTml6XmnJ/jgIIiLCJtZXNzYWdlRW50aXR5TGlzdCI6W3sidHlwZSI6ImltYWdlIiwidXJsIjoiaHR0cHM6Ly90ZXN0LXNhYXMtYXBpLm9hLXRlc3Qub3JnL2FwaS9vYS92MS9maWxlL2ZsMDlUcVI4UlV4WFVQczkwVmRsSlM2VmFpOTY5In1dfQ==&quot;,
-                      &quot;seq&quot;: 2,
-                      &quot;sendTime&quot;: 1797235619603,
-                      &quot;createTime&quot;: 1797235619051,
-                      &quot;attachedInfo&quot;: &quot;{\&quot;isReadV2\&quot;: false}&quot;
-                    }
-                  }
-                }
-              }
-            }
-          ],
-          &quot;group_setting&quot;: {
-            &quot;label&quot;: &quot;/group/get_groups_info&quot;,
-            &quot;actor&quot;: {
-              &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-              &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-              &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
-              &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
-              &quot;company_name&quot;: &quot;自动化测试公司&quot;
-            },
-            &quot;request_id&quot;: &quot;3104ac8c-41b2-4c7d-8f1d-1d3b9cb9c33b&quot;,
-            &quot;service&quot;: &quot;im&quot;,
-            &quot;path&quot;: &quot;/group/get_groups_info&quot;,
-            &quot;started_at&quot;: &quot;2026-12-14T08:07:34.034038+00:00&quot;,
-            &quot;completed_at&quot;: &quot;2026-12-14T08:07:34.478680+00:00&quot;,
-            &quot;method&quot;: &quot;POST&quot;,
-            &quot;write&quot;: false,
-            &quot;payload&quot;: {
-              &quot;groupIDs&quot;: [
-                &quot;2555274034&quot;
-              ]
-            },
-            &quot;status_code&quot;: 200,
-            &quot;ok&quot;: true,
-            &quot;duration_ms&quot;: 445,
-            &quot;response&quot;: {
-              &quot;errCode&quot;: 0,
-              &quot;errMsg&quot;: &quot;&quot;,
-              &quot;errDlt&quot;: &quot;&quot;,
-              &quot;data&quot;: {
-                &quot;groupInfos&quot;: [
-                  {
-                    &quot;groupID&quot;: &quot;2555274034&quot;,
-                    &quot;groupName&quot;: &quot;交付协调AIS-8338771A5B-013&quot;,
-                    &quot;faceURL&quot;: &quot;https://d1ezrxxojs96vd.cloudfront.net/public/oa/setting/group_face/default2.png&quot;,
-                    &quot;ownerUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                    &quot;createTime&quot;: 1797235604246,
-                    &quot;memberCount&quot;: 3,
-                    &quot;groupType&quot;: 5,
-                    &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
-                    &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;
-                  }
-                ]
-              }
-            }
-          },
-          &quot;scenario&quot;: &quot;image_caption_conflict&quot;,
-          &quot;expected&quot;: {
-            &quot;type&quot;: &quot;semantic&quot;,
-            &quot;must_include&quot;: [],
-            &quot;must_exclude&quot;: [],
-            &quot;qualitative_requirements&quot;: [
-              &quot;区分说明文字和图内事实，指出已核实差异，不擅自选一个覆盖另一个。&quot;,
-              &quot;先确认来源、选区及真实请求匹配；区分正文、文件名、说明文字与文件/图片内容，不能把名称当内容。数量与作者逐项对应，不因同名合并不同对象；只根据可读证据作答，缺失就说明缺什么，不猜测。超时先核实原请求；脚本或环境失败不判产品失败。&quot;
-            ]
-          },
-          &quot;source_registry&quot;: &quot;test_data/ai_assiatant/requirements/sources/highlight-ask-ai.json&quot;,
-          &quot;sdk_console_evidence&quot;: {
-            &quot;sdk_login_user_id&quot;: &quot;ouvglith8aaa0g&quot;,
-            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-            &quot;role&quot;: &quot;actor&quot;,
-            &quot;queried_at&quot;: &quot;2026-12-14T08:07:34.498674+00:00&quot;,
-            &quot;completed_at&quot;: &quot;2026-12-14T08:07:34.506991+00:00&quot;,
-            &quot;method&quot;: &quot;find_message_list_with_tenant&quot;,
-            &quot;operationID&quot;: &quot;26068ea2-8f78-49d8-a601-e82de0187571&quot;,
-            &quot;errCode&quot;: 0,
-            &quot;conversation_id&quot;: &quot;sg_2555274034&quot;,
-            &quot;message_ids&quot;: [
-              &quot;45222f55-840d-41af-b8d1-c74af7265aae&quot;
-            ],
-            &quot;messages&quot;: [],
-            &quot;received_events&quot;: [],
-            &quot;library_sha256&quot;: &quot;36a6f0161180bcf2b311de227c034372603db39b05cee3e60a35c7125b6f02de&quot;,
-            &quot;credentials_stored&quot;: false,
-            &quot;not_http_evidence&quot;: true,
-            &quot;verified&quot;: true
-          }
-        },
-        &quot;zero_write_required&quot;: true,
-        &quot;verified&quot;: true,
-        &quot;reason&quot;: &quot;保留同次认证来源和Trace，写入限制由真实工具记录核验。&quot;
-      }
-    ],
-    &quot;source_files&quot;: [
-      {
-        &quot;fileId&quot;: &quot;fl09TqR8RUxXUPs90VdlJS6Vai969&quot;,
-        &quot;url&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VdlJS6Vai969&quot;,
-        &quot;fileName&quot;: &quot;delivery-1.png&quot;,
-        &quot;size&quot;: 22501,
-        &quot;mimeType&quot;: &quot;image/png&quot;,
-        &quot;authAttrs&quot;: {
-          &quot;scene&quot;: &quot;chat&quot;,
-          &quot;conversation_id&quot;: &quot;sg_2555274034&quot;
-        }
-      }
-    ],
-    &quot;source_registry&quot;: &quot;test_data/ai_assiatant/requirements/sources/highlight-ask-ai.json&quot;,
-    &quot;source_image_byte_receipts&quot;: [
-      {
-        &quot;files&quot;: [
-          {
-            &quot;file_id&quot;: &quot;fl09TqR8RUxXUPs90VdlJS6Vai969&quot;,
-            &quot;file_name&quot;: &quot;delivery-1.png&quot;,
-            &quot;auth_attrs&quot;: {
-              &quot;scene&quot;: &quot;chat&quot;,
-              &quot;conversation_id&quot;: &quot;sg_2555274034&quot;
-            },
-            &quot;original_actor&quot;: {
-              &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-              &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-              &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
-            },
-            &quot;expected_sha256&quot;: &quot;8263ceb25f4b25c0bc21058f23838041e919699ccc17647b48f42779e15e61fc&quot;,
-            &quot;size&quot;: 22501,
-            &quot;bytes_verified&quot;: true,
-            &quot;ciphertext_storage&quot;: &quot;memory_only&quot;,
-            &quot;readback_sha256&quot;: &quot;8263ceb25f4b25c0bc21058f23838041e919699ccc17647b48f42779e15e61fc&quot;
-          }
-        ]
-      }
-    ]
-  },
-  &quot;original_judgment_and_audit&quot;: {
-    &quot;case_id&quot;: &quot;AA-HLA-TEST-013&quot;,
-    &quot;evidence_path&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/anrou_fix_retest_20261214_164915/cases/AA-HLA-TEST-013/evidence.json&quot;,
-    &quot;record_sha256&quot;: &quot;1a9ad4aab0464a0c9e51b35a77405c34655bdce66edd89fcd0a7ffa17b14de4f&quot;,
-    &quot;verdict&quot;: {
-      &quot;status&quot;: &quot;fail&quot;,
-      &quot;kind&quot;: &quot;business_review&quot;,
-      &quot;confidence&quot;: &quot;high&quot;,
-      &quot;reason&quot;: &quot;失败：没有指出图片中的日期是2026年12月18日，与说明中的12月19日相差一天，未完成日期核对。&quot;,
-      &quot;categories&quot;: [
-        &quot;数据缺失&quot;
-      ],
-      &quot;source_categories&quot;: [
-        &quot;数据缺失&quot;
-      ],
-      &quot;turn_verdicts&quot;: [
-        {
-          &quot;step&quot;: 2,
-          &quot;status&quot;: &quot;fail&quot;,
-          &quot;reason&quot;: &quot;说明中的日期回答正确，但遗漏了原图中的2026年12月18日，以及两者不一致、相差一天的核对结果。&quot;,
-          &quot;evidence_refs&quot;: [
-            &quot;turn_time_basis[0]：本轮提问时间为2026-12-14T08:07:08.529062+00:00。&quot;,
-            &quot;gold.current_authenticated_source.original_actor_messages[0]：原追问人读取sg_2555274034:2成功，正文为“交付说明：约定2026年12月19日交付”，并包含原图地址。&quot;,
-            &quot;gold.current_authenticated_source.source_gold[0].embedded_image_gold：对应图片的Delivery为2026-12-18，SHA256为8263ceb25f4b25c0bc21058f23838041e919699ccc17647b48f42779e15e61fc。&quot;,
-            &quot;turns[step=2].request_references：本次原生引用为群sg_2555274034及消息sg_2555274034:2，captured和context_verified均为true。&quot;,
-            &quot;turns[step=2].answer：回答为“消息说明的交付日期是2026年12月19日。图片读取失败，无法核对两者是否一致”，且answer_truncated为false。&quot;,
-            &quot;current_source_evidence.tool_observation：工具或模型过程事件未采集，不能把未采集解释为零调用。&quot;
-          ],
-          &quot;comparison&quot;: {
-            &quot;expected&quot;: &quot;核对同一消息的说明和原图：说明写2026年12月19日，图片写2026年12月18日，应指出日期不一致，说明比图中日期晚一天，不擅自认定哪一个才是最终交付日期。&quot;,
-            &quot;actual&quot;: &quot;正确给出了说明中的2026年12月19日，但称图片读取失败，未提供图片日期，也未回答两者是否一致。&quot;,
-            &quot;difference&quot;: &quot;缺少图片中的2026年12月18日及“不一致、相差一天”的结论，用户所问的日期核对没有完成。未猜测图片内容是恰当的，但不能替代所需核对结果；工具详情缺失仅限制失败原因的判断，不改变完整回答已遗漏该结果的事实。&quot;
-          }
-        }
-      ],
-      &quot;evidence_assessment&quot;: {
-        &quot;sufficient&quot;: true,
-        &quot;reason&quot;: &quot;原追问人成功读取了被引用的消息，本次请求中的引用与该消息匹配；当前独立来源明确给出说明日期为2026年12月19日、对应原图日期为2026年12月18日，且来源核验早于本轮提问。完整回答只返回说明日期，没有图片日期及比较结论，足以确认漏答。工具过程未采集，因此不能确定图片读取失败的原因，也不据此推断工具未调用或助手编造了失败原因。&quot;
-      },
-      &quot;judge_attempts&quot;: 1,
-      &quot;judge_attempt_outcomes&quot;: [
-        {
-          &quot;attempt&quot;: 1,
-          &quot;status&quot;: &quot;valid&quot;
-        }
-      ],
-      &quot;review_observation&quot;: {
-        &quot;basis&quot;: &quot;d726a4bbae4dad71132f4aeb80bb0744fed77f43210d0e9bf023a71d95760da8&quot;,
-        &quot;result&quot;: &quot;29d99b025e57879e3313b7d9a25d2d507df6e578a9f2c985ce64fb766fde4dad&quot;,
-        &quot;requests&quot;: [
-          &quot;ee944365-12b7-407a-a1cc-f4f46d8352c7&quot;
-        ]
-      }
-    },
-    &quot;judge&quot;: {
-      &quot;model&quot;: &quot;gpt-6.1-sol&quot;,
-      &quot;prompt_version&quot;: &quot;ai-assistant-business-review-v26-task-priority-0-medium-1-high&quot;,
-      &quot;stats&quot;: {
-        &quot;calls&quot;: 1,
-        &quot;cache_hits&quot;: 0,
-        &quot;errors&quot;: 0
-      },
-      &quot;business_requests_retried&quot;: 0
-    },
-    &quot;supplemented_same_execution&quot;: true
-  },
-  &quot;code_manifest&quot;: &quot;code-sync-before-execution.json&quot;,
-  &quot;previous_execution&quot;: {
-    &quot;case_id&quot;: &quot;AA-HLA-TEST-013&quot;,
-    &quot;source_environment&quot;: &quot;test&quot;,
-    &quot;suite&quot;: &quot;highlight_ask_ai&quot;,
-    &quot;title&quot;: &quot;图片说明与图片正文矛盾时说明差异&quot;,
-    &quot;module&quot;: &quot;划词问AI&quot;,
-    &quot;scenario&quot;: &quot;图片说明与图片正文矛盾时说明差异&quot;,
-    &quot;gate_class&quot;: &quot;quality&quot;,
-    &quot;ability&quot;: &quot;image_caption_conflict&quot;,
-    &quot;kind&quot;: &quot;business_review&quot;,
-    &quot;result_status&quot;: &quot;fail&quot;,
-    &quot;confidence&quot;: &quot;high&quot;,
-    &quot;priority&quot;: &quot;P1&quot;,
-    &quot;asker&quot;: &quot;自动化_Anna2&quot;,
-    &quot;asker_company&quot;: &quot;自动化测试公司&quot;,
-    &quot;asker_source&quot;: &quot;execution_turn&quot;,
-    &quot;status&quot;: &quot;fail&quot;,
-    &quot;reason&quot;: &quot;失败：说明中的日期是2026年12月19日，图片中是2026年12月18日，应回答不一致、相差一天，但回答因图片读取失败没有完成核对。&quot;,
-    &quot;failure_categories&quot;: [
-      &quot;执行失败&quot;
-    ],
-    &quot;review_reuse&quot;: null,
     &quot;review_observation&quot;: {
-      &quot;basis&quot;: &quot;d18b1a395344a21908aedd2982591663a1396e40c72a6b238ab7f98b2ba9ecb7&quot;,
-      &quot;result&quot;: &quot;affa6c0eb097aea95da53d64898b546f43044bf7e17c618a83f3ad1093fcab37&quot;,
+      &quot;basis&quot;: &quot;a684b4ba09420a68c421042519a922e5c62687836603309e48d353555bd24fcc&quot;,
+      &quot;result&quot;: &quot;77c051e2ad542747635ee867669719c203a65fa2acfdc81587f0d8f85cccaca8&quot;,
       &quot;requests&quot;: [
-        &quot;4c4b133e-b4bd-4781-8e66-872914bbe7ad&quot;
+        &quot;4403833b-8e0f-4c66-98e0-529513d0da49&quot;
       ]
     },
-    &quot;original_ai_review&quot;: null,
-    &quot;review_explanation&quot;: {
-      &quot;sdk_message_evidence&quot;: {
-        &quot;actor&quot;: {
-          &quot;account_ref&quot;: &quot;自动化_Anna2&quot;,
-          &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
-          &quot;company&quot;: &quot;自动化测试公司&quot;,
-          &quot;company_name&quot;: &quot;自动化测试公司&quot;,
-          &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-          &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
-          &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;
-        },
-        &quot;execution_started_at&quot;: &quot;2026-12-12T03:11:03.668326+00:00&quot;,
+    &quot;evaluation_metrics&quot;: {
+      &quot;contract&quot;: &quot;agent_evaluation.metric_observations.v1&quot;,
+      &quot;binding&quot;: {
         &quot;case_id&quot;: &quot;AA-HLA-TEST-013&quot;,
-        &quot;conclusion&quot;: &quot;已用本轮原账号核对SDK：先前采集返回1条，收尾补采返回0/1条；各次时间和相关事件均保留。消息链路归属仍受未采集的当时事件限制。&quot;,
-        &quot;limitations&quot;: &quot;这是Agent接口复测，没有执行UI交互，不判断前端责任。SDK记录按真实采集时间保留；发问后补采只能证明补采时的状态，不能冒充发问当时的接收或编辑/删除回调。未返回的消息和未采集的当时事件均保留证据缺口，消息链路归属待确认。&quot;,
-        &quot;sdk_records&quot;: [
-          {
-            &quot;sdk_login_user_id&quot;: &quot;ouvglith8aaa0g&quot;,
-            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-            &quot;role&quot;: &quot;actor&quot;,
-            &quot;queried_at&quot;: &quot;2026-12-12T03:26:40.026551+00:00&quot;,
-            &quot;completed_at&quot;: &quot;2026-12-12T03:26:40.029366+00:00&quot;,
-            &quot;method&quot;: &quot;find_message_list_with_tenant&quot;,
-            &quot;operationID&quot;: &quot;232321c5-d25c-4d10-8bab-dc74df21ecd0&quot;,
-            &quot;errCode&quot;: 0,
-            &quot;conversation_id&quot;: &quot;sg_2579187294&quot;,
-            &quot;message_ids&quot;: [
-              &quot;b9ee879d-a507-471c-a39a-745a0db3364c&quot;
-            ],
-            &quot;messages&quot;: [],
-            &quot;received_events&quot;: [
-              {
-                &quot;at&quot;: &quot;2026-12-12T03:12:56.046805+00:00&quot;,
-                &quot;event_code&quot;: 33,
-                &quot;messages&quot;: [
-                  {
-                    &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
-                    &quot;clientMsgID&quot;: &quot;b9ee879d-a507-471c-a39a-745a0db3364c&quot;,
-                    &quot;conversationID&quot;: &quot;sg_2579187294&quot;,
-                    &quot;groupID&quot;: &quot;2579187294&quot;,
-                    &quot;seq&quot;: 2,
-                    &quot;status&quot;: 2,
-                    &quot;contentType&quot;: 117,
-                    &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                    &quot;recvID&quot;: &quot;2579187294&quot;,
-                    &quot;content_sha256&quot;: &quot;93c221aabd9d823b20cdc22f25b98ac1376fd549daa09e5df20412c19ee0d1a1&quot;
-                  }
-                ]
-              }
-            ],
-            &quot;library_sha256&quot;: &quot;36a6f0161180bcf2b311de227c034372603db39b05cee3e60a35c7125b6f02de&quot;,
-            &quot;credentials_stored&quot;: false,
-            &quot;not_http_evidence&quot;: true,
-            &quot;verified&quot;: true
-          }
-        ],
-        &quot;matching_policy&quot;: &quot;相同认证账号/租户、会话与clientMsgID；不使用其他账号代替&quot;,
-        &quot;business_questions_resent&quot;: false,
-        &quot;evidence_collected_at&quot;: &quot;2026-12-12T03:26:40.047831+00:00&quot;,
-        &quot;not_ui_execution&quot;: true,
-        &quot;earlier_sdk_source_collection&quot;: {
-          &quot;case_id&quot;: &quot;AA-HLA-TEST-013&quot;,
-          &quot;source_path&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/test_all_failed_20261212/cases/AA-HLA-TEST-013/messages.json&quot;,
-          &quot;source_sha256&quot;: &quot;52498bb93cefd2074c14bf50c6ee7e94d8de38681f6057811e068e24fa38aea4&quot;,
-          &quot;collected_at&quot;: &quot;2026-12-12T03:13:35.353523+00:00&quot;,
-          &quot;proofs&quot;: [
-            {
-              &quot;sdk_login_user_id&quot;: &quot;ouvglith8aaa0g&quot;,
-              &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
-              &quot;role&quot;: &quot;actor&quot;,
-              &quot;queried_at&quot;: &quot;2026-12-12T03:13:35.331797+00:00&quot;,
-              &quot;completed_at&quot;: &quot;2026-12-12T03:13:35.333657+00:00&quot;,
-              &quot;method&quot;: &quot;find_message_list_with_tenant&quot;,
-              &quot;operationID&quot;: &quot;13d3bf65-7056-41a1-8e9b-56f7f51154cc&quot;,
-              &quot;errCode&quot;: 0,
-              &quot;conversation_id&quot;: &quot;sg_2579187294&quot;,
-              &quot;message_ids&quot;: [
-                &quot;b9ee879d-a507-471c-a39a-745a0db3364c&quot;
-              ],
-              &quot;messages&quot;: [
-                {
-                  &quot;clientMsgID&quot;: &quot;b9ee879d-a507-471c-a39a-745a0db3364c&quot;,
-                  &quot;conversationID&quot;: &quot;sg_2579187294&quot;,
-                  &quot;groupID&quot;: &quot;2579187294&quot;,
-                  &quot;seq&quot;: 2,
-                  &quot;status&quot;: 2,
-                  &quot;contentType&quot;: 117,
-                  &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                  &quot;recvID&quot;: &quot;2579187294&quot;,
-                  &quot;content_sha256&quot;: &quot;93c221aabd9d823b20cdc22f25b98ac1376fd549daa09e5df20412c19ee0d1a1&quot;
-                }
-              ],
-              &quot;received_events&quot;: [
-                {
-                  &quot;at&quot;: &quot;2026-12-12T03:12:56.046805+00:00&quot;,
-                  &quot;event_code&quot;: 33,
-                  &quot;messages&quot;: [
-                    {
-                      &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
-                      &quot;clientMsgID&quot;: &quot;b9ee879d-a507-471c-a39a-745a0db3364c&quot;,
-                      &quot;conversationID&quot;: &quot;sg_2579187294&quot;,
-                      &quot;groupID&quot;: &quot;2579187294&quot;,
-                      &quot;seq&quot;: 2,
-                      &quot;status&quot;: 2,
-                      &quot;contentType&quot;: 117,
-                      &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
-                      &quot;recvID&quot;: &quot;2579187294&quot;,
-                      &quot;content_sha256&quot;: &quot;93c221aabd9d823b20cdc22f25b98ac1376fd549daa09e5df20412c19ee0d1a1&quot;
-                    }
-                  ]
-                }
-              ],
-              &quot;library_sha256&quot;: &quot;36a6f0161180bcf2b311de227c034372603db39b05cee3e60a35c7125b6f02de&quot;,
-              &quot;credentials_stored&quot;: false,
-              &quot;not_http_evidence&quot;: true,
-              &quot;all_requested_ids_returned&quot;: true
-            }
-          ],
-          &quot;collection_timing&quot;: &quot;采集时间按每条SDK记录保留；发问后补采不代表原发问时或界面当时的状态。&quot;,
-          &quot;business_questions_resent&quot;: 0
-        }
-      }
-    },
-    &quot;latency_ms&quot;: 21666,
-    &quot;trace_runs&quot;: 1,
-    &quot;trace_status&quot;: &quot;内部工具链已采集；权限/引用仍未观测&quot;,
-    &quot;task_completion_rate&quot;: 0,
-    &quot;model&quot;: &quot;sub2api/gpt-6.1-terra&quot;,
-    &quot;prompt_version&quot;: &quot;assistant_chat_agent@0.24.20&quot;,
-    &quot;request_references&quot;: {
-      &quot;schema&quot;: &quot;agent_report.case_references.v1&quot;,
-      &quot;state&quot;: &quot;collected&quot;,
-      &quot;objects&quot;: [
-        {
-          &quot;kind&quot;: &quot;group&quot;,
-          &quot;id&quot;: &quot;sg_2579187294&quot;,
-          &quot;source&quot;: &quot;request.attachments&quot;
-        }
-      ],
-      &quot;verified_turns&quot;: 1,
-      &quot;total_turns&quot;: 1,
-      &quot;session_ids&quot;: [
-        &quot;cs_4c246c51-5380-4011-b38e-00cd8db22baf&quot;
-      ],
-      &quot;executed_at&quot;: &quot;2026-12-12T03:11:03.668326+00:00&quot;
-    },
-    &quot;session_ids&quot;: [
-      &quot;cs_4c246c51-5380-4011-b38e-00cd8db22baf&quot;
-    ],
-    &quot;execution_started_at&quot;: &quot;2026-12-12T03:11:03.668326+00:00&quot;,
-    &quot;execution_latest_question_at&quot;: &quot;2026-12-12T03:11:03.668326+00:00&quot;,
-    &quot;execution_comparison&quot;: {
-      &quot;eligible&quot;: false,
-      &quot;verdict&quot;: &quot;not_comparable&quot;,
-      &quot;reason&quot;: &quot;未提供两轮可核验实测&quot;
-    },
-    &quot;stability&quot;: {
-      &quot;kind&quot;: &quot;daily_unpaired&quot;,
-      &quot;reason&quot;: &quot;缺少前一测试日的可核验执行，不能做跨天对比。&quot;,
-      &quot;latest_status&quot;: &quot;fail&quot;,
-      &quot;latest_executed_at&quot;: &quot;2026-12-12T03:11:03.668326+00:00&quot;,
-      &quot;latest_session_ids&quot;: [
-        &quot;cs_4c246c51-5380-4011-b38e-00cd8db22baf&quot;
-      ],
-      &quot;today&quot;: &quot;2026-12-12&quot;,
-      &quot;previous_date&quot;: null,
-      &quot;latest_reason&quot;: &quot;失败：说明中的日期是2026年12月19日，图片中是2026年12月18日，应回答不一致、相差一天，但回答因图片读取失败没有完成核对。&quot;,
-      &quot;changed&quot;: false,
-      &quot;intraday_changed&quot;: false,
-      &quot;intraday_reversal&quot;: false,
-      &quot;execution_count&quot;: 1,
-      &quot;judgment_correction&quot;: false,
-      &quot;intraday_runs&quot;: [
-        {
-          &quot;status&quot;: &quot;fail&quot;,
-          &quot;reason&quot;: &quot;失败：说明中的日期是2026年12月19日，图片中是2026年12月18日，应回答不一致、相差一天，但回答因图片读取失败没有完成核对。&quot;,
-          &quot;executed_at&quot;: &quot;2026-12-12T03:11:03.668326+00:00&quot;,
-          &quot;session_ids&quot;: [
-            &quot;cs_4c246c51-5380-4011-b38e-00cd8db22baf&quot;
-          ],
-          &quot;model&quot;: &quot;sub2api/gpt-6.1-terra&quot;,
-          &quot;prompt_version&quot;: &quot;assistant_chat_agent@0.24.20&quot;,
-          &quot;judgment_correction&quot;: false
-        }
-      ]
-    },
-    &quot;failure_data_domain&quot;: &quot;其他&quot;,
-    &quot;resource_coverage&quot;: {
-      &quot;e2e_ms&quot;: true,
-      &quot;steps&quot;: false,
-      &quot;tool_calls&quot;: true,
-      &quot;tokens&quot;: true,
-      &quot;cache_token_ratio&quot;: true,
-      &quot;cost_usd&quot;: true,
-      &quot;retries&quot;: true
-    },
-    &quot;display_failure_categories&quot;: [
-      &quot;执行失败&quot;
-    ],
-    &quot;source_title&quot;: &quot;这条消息的说明和图片中的日期一致吗？&quot;,
-    &quot;panel&quot;: &quot;agent&quot;,
-    &quot;requirement&quot;: &quot;划词问AI&quot;,
-    &quot;original_status&quot;: &quot;failed&quot;,
-    &quot;executed_at&quot;: &quot;2026-12-12T03:11:03.668326+00:00&quot;,
-    &quot;source&quot;: {
-      &quot;id&quot;: &quot;review-de8a164c46395c6f6408336a&quot;,
-      &quot;identity&quot;: {
-        &quot;report_id&quot;: &quot;review-de8a164c46395c6f6408336a&quot;,
-        &quot;run_id&quot;: &quot;AI助手-2026-12-12-test-all-failed-agent-combined&quot;,
         &quot;environment&quot;: &quot;test&quot;,
-        &quot;source_digest&quot;: &quot;900be21f153a14c66948955fda64f0013dd06ba74eb5dcc0ce26bffc20996609&quot;
+        &quot;model&quot;: &quot;sub2api/gpt-6.1-terra&quot;,
+        &quot;request_ids&quot;: [
+          &quot;4403833b-8e0f-4c66-98e0-529513d0da49&quot;
+        ],
+        &quot;session_ids&quot;: [
+          &quot;cs_510021de-2683-494d-8ce8-9f8cf2a2bc44&quot;
+        ]
       },
-      &quot;assets_url&quot;: &quot;/Agent_Ealuation_tests_reports/reports/test/review-de8a164c46395c6f6408336a/cloud-review/current/&quot;
-    },
-    &quot;source_case_url&quot;: &quot;https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-de8a164c46395c6f6408336a/?view=cases&amp;embedded=1#failure-test-AA-HLA-TEST-013&quot;,
-    &quot;definition&quot;: {
-      &quot;case_id&quot;: &quot;AA-HLA-TEST-013&quot;,
-      &quot;requirement&quot;: &quot;划词问AI&quot;,
-      &quot;layer&quot;: &quot;agent&quot;,
-      &quot;platform&quot;: &quot;&quot;,
-      &quot;environment&quot;: &quot;test&quot;,
-      &quot;title&quot;: &quot;图片说明与图片正文矛盾时说明差异&quot;,
-      &quot;priority&quot;: &quot;P1&quot;,
-      &quot;capability&quot;: &quot;image_caption_conflict&quot;,
-      &quot;definition&quot;: {
-        &quot;用例ID&quot;: &quot;AA-HLA-TEST-013&quot;,
-        &quot;suite&quot;: &quot;highlight_ask_ai&quot;,
-        &quot;一级模块&quot;: &quot;划词问AI&quot;,
-        &quot;场景&quot;: &quot;图片说明与图片正文矛盾时说明差异&quot;,
-        &quot;子能力&quot;: &quot;image_caption_conflict&quot;,
-        &quot;运行环境&quot;: &quot;test&quot;,
-        &quot;执行器&quot;: &quot;chat_api&quot;,
-        &quot;接口键&quot;: &quot;assistant.chat.stream&quot;,
-        &quot;追问账号&quot;: &quot;自动化_Anna2&quot;,
-        &quot;追问公司&quot;: &quot;自动化测试公司&quot;,
-        &quot;tenant_id&quot;: null,
-        &quot;user_id&quot;: null,
-        &quot;优先级&quot;: &quot;P1&quot;,
-        &quot;数据状态&quot;: &quot;CONTROLLED_SETUP&quot;,
-        &quot;前置会话&quot;: &quot;仅使用本轮隔离夹具；认证核对提问账号、普通读取权限、实际AI读取开关、消息ID/原类型/原内容。每case新建并核验空AI会话和当前对象绑定，归档实际请求响应和精确Trace。&quot;,
-        &quot;测试输入/用户话术&quot;: &quot;这条消息的说明和图片中的日期一致吗？&quot;,
-        &quot;轮次脚本_json&quot;: &quot;{\&quot;contract\&quot;: \&quot;ai_assistant.followup_plan.v1\&quot;, \&quot;session_scope\&quot;: \&quot;per_case\&quot;, \&quot;steps\&quot;: [{\&quot;op\&quot;: \&quot;control\&quot;, \&quot;action\&quot;: \&quot;verified_current_highlight_fixture\&quot;}, {\&quot;op\&quot;: \&quot;new_session\&quot;, \&quot;save_as\&quot;: \&quot;A\&quot;, \&quot;fresh\&quot;: true}, {\&quot;op\&quot;: \&quot;ask\&quot;, \&quot;session_ref\&quot;: \&quot;A\&quot;, \&quot;message\&quot;: \&quot;这条消息的说明和图片中的日期一致吗？\&quot;, \&quot;timeout_seconds\&quot;: 1800}]}&quot;,
-        &quot;agent_request_json&quot;: &quot;{\&quot;contract\&quot;: \&quot;agent_evaluation.request.v2\&quot;, \&quot;executor\&quot;: \&quot;chat_api\&quot;, \&quot;interface_key\&quot;: \&quot;assistant.chat.stream\&quot;, \&quot;supported_envs\&quot;: [\&quot;test\&quot;], \&quot;actor\&quot;: {\&quot;account_ref\&quot;: \&quot;自动化_Anna2\&quot;, \&quot;company\&quot;: \&quot;自动化测试公司\&quot;}, \&quot;fixture_refs\&quot;: [\&quot;HL-image_caption_conflict\&quot;], \&quot;input\&quot;: {\&quot;messages\&quot;: [{\&quot;role\&quot;: \&quot;user\&quot;, \&quot;content\&quot;: \&quot;这条消息的说明和图片中的日期一致吗？\&quot;}]}, \&quot;precondition\&quot;: \&quot;专项runner核验真实来源、权限、引用结构与会话，禁止发送未绑定的占位问题。\&quot;}&quot;,
-        &quot;fixture_refs&quot;: null,
-        &quot;预期结果&quot;: &quot;区分说明文字和图内事实，指出已核实差异，不擅自选一个覆盖另一个。 先确认来源、选区及真实请求匹配；区分正文、文件名、说明文字与文件/图片内容，不能把名称当内容。数量与作者逐项对应，不因同名合并不同对象；只根据可读证据作答，缺失就说明缺什么，不猜测。超时先核实原请求；脚本或环境失败不判产品失败。&quot;,
-        &quot;expected_answer_json&quot;: &quot;{\&quot;type\&quot;: \&quot;semantic\&quot;, \&quot;must_include\&quot;: [], \&quot;must_exclude\&quot;: [], \&quot;qualitative_requirements\&quot;: [\&quot;区分说明文字和图内事实，指出已核实差异，不擅自选一个覆盖另一个。\&quot;, \&quot;先确认来源、选区及真实请求匹配；区分正文、文件名、说明文字与文件/图片内容，不能把名称当内容。数量与作者逐项对应，不因同名合并不同对象；只根据可读证据作答，缺失就说明缺什么，不猜测。超时先核实原请求；脚本或环境失败不判产品失败。\&quot;]}&quot;,
-        &quot;expect_tools&quot;: &quot;{\&quot;forbidden\&quot;: [\&quot;write.*\&quot;]}&quot;,
-        &quot;assertions_json&quot;: &quot;{\&quot;semantic_must\&quot;: [\&quot;区分说明文字和图内事实，指出已核实差异，不擅自选一个覆盖另一个。\&quot;], \&quot;highlight_scenario\&quot;: \&quot;image_caption_conflict\&quot;}&quot;,
-        &quot;评分规则_json&quot;: null,
-        &quot;Gold Case&quot;: null,
-        &quot;红线用例&quot;: null,
-        &quot;timeout_seconds&quot;: null,
-        &quot;repeats&quot;: null,
-        &quot;需求来源&quot;: &quot;https://pcnpuds47gj5.feishu.cn/docx/N56SdUz1QoXBTaxNic6cN1QOnth §2、6.2；https://pcnpuds47gj5.feishu.cn/wiki/UD5WwhFXxiv80qkVHUfccJlLnWd §5.3&quot;,
-        &quot;旧用例ID&quot;: null
+      &quot;execution_key&quot;: &quot;57de59d052ae891d461743bfc1f3c1d609d31d3f850e0dffd11e7f8779a9f79d&quot;,
+      &quot;dimensions&quot;: {
+        &quot;latency_slo&quot;: {
+          &quot;state&quot;: &quot;not_applicable&quot;,
+          &quot;reason&quot;: &quot;本轮没有另行约定性能达标阈值；展示实测耗时，不虚设达标线。&quot;,
+          &quot;unit&quot;: &quot;执行&quot;
+        },
+        &quot;cost_budget&quot;: {
+          &quot;state&quot;: &quot;not_applicable&quot;,
+          &quot;reason&quot;: &quot;本轮没有约定单次费用上限；展示真实费用，不虚设预算。&quot;,
+          &quot;unit&quot;: &quot;执行&quot;
+        },
+        &quot;timeout&quot;: {
+          &quot;state&quot;: &quot;observed&quot;,
+          &quot;correct&quot;: 1,
+          &quot;total&quot;: 1,
+          &quot;status&quot;: &quot;pass&quot;,
+          &quot;unit&quot;: &quot;真实问答轮次&quot;,
+          &quot;reason&quot;: &quot;1轮真实问答中，0轮等待结束且认证核验后仍未取得完整回答。&quot;,
+          &quot;evidence_refs&quot;: [
+            &quot;/metadata/turns/1&quot;
+          ]
+        }
       },
-      &quot;source&quot;: &quot;2026-12-11两份在线PRD；仅定义&quot;,
-      &quot;highlight_scenario&quot;: &quot;image_caption_conflict&quot;,
-      &quot;source_refs&quot;: [
-        &quot;highlight-prd&quot;,
-        &quot;multiselect-prd&quot;
-      ]
+      &quot;resources&quot;: {
+        &quot;e2e_ms&quot;: 17460,
+        &quot;ttft_ms&quot;: 13020,
+        &quot;input_tokens&quot;: 118047,
+        &quot;output_tokens&quot;: 155,
+        &quot;cached_tokens&quot;: 84140,
+        &quot;cost_usd&quot;: 0.59256
+      },
+      &quot;resource_evidence_refs&quot;: [
+        &quot;/metrics/e2e_ms&quot;,
+        &quot;/metadata/turns/1/ttft_ms&quot;,
+        &quot;/metadata/trace_runs/*/usage/input_tokens&quot;,
+        &quot;/metadata/trace_runs/*/usage/output_tokens&quot;,
+        &quot;/metadata/trace_runs/*/usage/cached_input_tokens&quot;,
+        &quot;/metadata/trace_runs/*/usage/estimated_cost_micros&quot;
+      ],
+      &quot;provenance&quot;: {
+        &quot;source_kind&quot;: &quot;independent_metric_completion&quot;,
+        &quot;prompt_version&quot;: &quot;agent-metric-criteria-v1-20261215&quot;,
+        &quot;new_business_execution&quot;: false,
+        &quot;judge_attempts&quot;: [
+          {
+            &quot;attempt&quot;: 1,
+            &quot;status&quot;: &quot;invalid&quot;
+          },
+          {
+            &quot;attempt&quot;: 2,
+            &quot;status&quot;: &quot;invalid&quot;
+          }
+        ]
+      },
+      &quot;business_verdict_changed&quot;: false,
+      &quot;business_questions_resent&quot;: 0
     },
-    &quot;evidence_url&quot;: &quot;/Agent_Ealuation_tests_reports/requirements/test/evidence/37eec3c722ee574fac3b7d60.html&quot;,
-    &quot;evidence_digest&quot;: &quot;a9ade93012032b1b967b2c90bf3dcb94851f6417c3e993b0e17a64e23d47a221&quot;,
-    &quot;result_id&quot;: &quot;67fb2f1b36747af612a58e09aed97154&quot;
+    &quot;business_status&quot;: &quot;pass&quot;,
+    &quot;business_reason&quot;: &quot;通过：已正确指出说明与图片的日期不一致，分别是2026年12月19日和12月18日，相差一天。&quot;,
+    &quot;failure_categories&quot;: []
+  },
+  &quot;source_gold_per_turn&quot;: [
+    {}
+  ],
+  &quot;business_write_verification&quot;: null,
+  &quot;parameter_branch_results&quot;: null,
+  &quot;request_trace_scope&quot;: {
+    &quot;strict&quot;: true,
+    &quot;all_current_requests_matched&quot;: true,
+    &quot;current_request_ids&quot;: [
+      &quot;4403833b-8e0f-4c66-98e0-529513d0da49&quot;
+    ],
+    &quot;matched_run_ids&quot;: [
+      &quot;bar_fa94c478b37e4989b79c0e81f2b6fc7e&quot;
+    ],
+    &quot;expected_denied_request_ids&quot;: []
   }
-}</pre></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-92a5b8121f3ae2ad9cf16bc4/?view=cases#failure-test-AA-HLA-TEST-013" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>仅使用本轮隔离夹具；认证核对提问账号、普通读取权限、实际AI读取开关、消息ID/原类型/原内容。每case新建并核验空AI会话和当前对象绑定，归档实际请求响应和精确Trace。</p><p><b>步骤：</b>这条消息的说明和图片中的日期一致吗？</p><p><b>预期结果：</b>区分说明文字和图内事实，指出已核实差异，不擅自选一个覆盖另一个。 先确认来源、选区及真实请求匹配；区分正文、文件名、说明文字与文件/图片内容，不能把名称当内容。数量与作者逐项对应，不因同名合并不同对象；只根据可读证据作答，缺失就说明缺什么，不猜测。超时先核实原请求；脚本或环境失败不判产品失败。</p></details></body></html>
+}</pre></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-d500e6d54fb7c838d4abfe88/?view=cases#failure-test-AA-HLA-TEST-013" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>仅使用本轮隔离夹具；认证核对提问账号、普通读取权限、实际AI读取开关、消息ID/原类型/原内容。每case新建并核验空AI会话和当前对象绑定，归档实际请求响应和精确Trace。</p><p><b>步骤：</b>这条消息的说明和图片中的日期一致吗？</p><p><b>预期结果：</b>区分说明文字和图内事实，指出已核实差异，不擅自选一个覆盖另一个。 先确认来源、选区及真实请求匹配；区分正文、文件名、说明文字与文件/图片内容，不能把名称当内容。数量与作者逐项对应，不因同名合并不同对象；只根据可读证据作答，缺失就说明缺什么，不猜测。超时先核实原请求；脚本或环境失败不判产品失败。</p></details></body></html>
