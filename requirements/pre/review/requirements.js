@@ -13,6 +13,12 @@ const env=document.body.dataset.reportEnvironment||'test',panel=document.body.da
 const businessOverview=document.body.hasAttribute('data-business-overview');
 const data=await Promise.all((panel?[panel]:['agent','mac','ios']).map(async name=>{let r=await fetch(asset('./'+(name==='agent'?'agent-index':name)+'.json'),{cache:'no-store'});if(!r.ok&&name==='agent')r=await fetch(asset('./agent.json'),{cache:'no-store'});if(!r.ok)throw Error('需求报告暂时不可用');return r.json();}));
 const base=data[0],allRows=data.flatMap(d=>d.rows),sources=[...new Map(data.flatMap(d=>d.sources).map(r=>[r.id,r])).values()];
+// A report may explicitly limit its current view to one executed batch. The
+// native Allure tree still contains its archived leaves, so keep an active
+// projection even when the user has not selected an additional filter.
+const executionScoped=panel==='agent'&&base.execution_scope?.mode==='executed_batch';
+const executionScopeNote=executionScoped?document.createElement('p'):null;
+if(executionScopeNote){executionScopeNote.className='report-execution-scope';executionScopeNote.textContent='本报告仅展示本轮实际执行或已发起的用例；未完成和待复核保留真实状态。';}
 const reportHeading=installReportHeading({metadata:base,panel});
 const modelCatalog=panel==='agent'||businessOverview?await fetch(asset('./model-reports.json'),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null):null;
 const sections=panel==='agent'||businessOverview?await fetch(asset('./business-sections.json'),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null):null;
@@ -63,14 +69,14 @@ function latestManual(model=''){
  for(const row of [...allRows,...(modelCatalog?.profiles?.flatMap(p=>p.rows)||[])]){
   const saved=row.saved_manual_review;if(!saved?.case?.version)continue;
   const source=sourceMap.get(saved.identity?.report_id);if(!source)continue;
-  if(model&&source.case_models?.[row.case_id]!==model)continue;
+  if(model&&model!=='model-unobserved'&&source.case_models?.[row.case_id]!==model)continue;
   const key=row.panel+'|'+row.case_id,prior=latest.get(key);
   if(!prior||Date.parse(saved.case.updated_at)>Date.parse(prior.row.updated_at))latest.set(key,{row:saved.case,source,snapshot:{revision:saved.revision},savedAtBuild:true});
  }
  for(const [id,s]of snapshots)for(const row of s.cases){
   if(!row.version)continue;
   const source=sourceMap.get(id),actual=source.case_panels?.[row.case_id]||(/^AA-(UI|FMU)-/.test(row.case_id)?(/-IOS-/.test(row.case_id)?'ios':'mac'):'agent');
-  if(model&&source.case_models?.[row.case_id]!==model)continue;
+  if(model&&model!=='model-unobserved'&&source.case_models?.[row.case_id]!==model)continue;
   const key=actual+'|'+row.case_id,prior=latest.get(key);if(!prior||Date.parse(row.updated_at)>Date.parse(prior.row.updated_at))latest.set(key,{row,source,snapshot:s});
  }
  manualCache.set(model,latest);return latest;
@@ -93,13 +99,13 @@ let projection=null,statusControls=null,caseFilter=null,caseFilterRoot=null,busi
 const metricScope=()=>{const p=new URL(location.href).searchParams;return p.get('metricFailures')==='1'?p.get('metric')||'overall':'';};
 const matchesMetric=row=>!metricScope()||failingMetric(row,metricScope());
 function matchesBusiness(row){return !businessFilter?.selected.size||businessFilter.selected.has(row.requirement);}
-function scopeFilter(){const ids=caseFilter?.selected,names=businessFilter?.selected,m=metricScope();return ids?.size||names?.size||m?{key:JSON.stringify([[...(ids||[])].sort(),[...(names||[])].sort(),m]),predicate:row=>(!ids?.size||ids.has(row.case_id))&&matchesBusiness(row)&&matchesMetric(row)}:null;}
+function scopeFilter(){const ids=caseFilter?.selected,names=businessFilter?.selected,m=metricScope();return executionScoped||ids?.size||names?.size||m?{key:JSON.stringify([executionScoped,[...(ids||[])].sort(),[...(names||[])].sort(),m]),predicate:row=>(!ids?.size||ids.has(row.case_id))&&matchesBusiness(row)&&matchesMetric(row)}:null;}
 function scopedRows(rows=currentRows()){const scope=scopeFilter();return scope?rows.filter(scope.predicate):rows;}
 function filterChanged(){statusControls?.update(scopedRows());updateCaseChoices();projection?.update(currentRows());mount();}
 function updateCaseChoices(){caseFilter?.setRows(currentRows().filter(r=>(!statusControls?.selection||statusControls.selection.predicate(r))&&matchesBusiness(r)));}
 function combinedFilter(){
  const status=statusControls?.selection,ids=caseFilter?.selected,names=businessFilter?.selected;
- return status||ids?.size||names?.size||metricScope()?{key:JSON.stringify([status?.key,[...(ids||[])].sort(),[...(names||[])].sort(),metricScope()]),predicate:row=>(!status||status.predicate(row))&&(!ids?.size||ids.has(row.case_id))&&matchesBusiness(row)&&matchesMetric(row)}:null;
+ return executionScoped||status||ids?.size||names?.size||metricScope()?{key:JSON.stringify([executionScoped,status?.key,[...(ids||[])].sort(),[...(names||[])].sort(),metricScope()]),predicate:row=>(!status||status.predicate(row))&&(!ids?.size||ids.has(row.case_id))&&matchesBusiness(row)&&matchesMetric(row)}:null;
 }
 const modelReports=panel==='agent'||businessOverview?installModelSelector({catalog:modelCatalog,env,BusinessFilter,sections,matchesFailure:failingMetric,openReview,getRows:id=>effectiveRows(modelCatalog.profiles.find(p=>p.id===id)?.rows||[],id)}):null;
 const graphs=panel==='agent'?installEvaluationGraphs({getRows:()=>currentRows().filter(matchesBusiness).filter(r=>!caseFilter?.selected.size||caseFilter.selected.has(r.case_id)),env,modelReports}):null;
@@ -161,6 +167,8 @@ function mount(){
  else if(!panel)updateHome();
  graphs?.mount();
  reportHeading.mount();
+ const familyHeading=executionScopeNote&&document.querySelector('.report-family-heading');
+ if(familyHeading&&executionScopeNote.previousElementSibling!==familyHeading)familyHeading.after(executionScopeNote);
  if(panel==='agent'){
   let banner=document.getElementById('agent-metric-filter-note');
   if(metricScope()&&location.hash!=='#charts'){

@@ -44,3 +44,16 @@ body.agent-evaluation-charts [data-agent-native-charts]{display:none!important}
 @media(max-width:650px){body[data-requirement-panel=""] main>div:has(>[data-testid="summary-report-card"]){grid-template-columns:minmax(0,1fr)!important}}
 .business-scope-note{order:-6;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;color:#6e5aa7;font-size:13px}
 .business-scope-note[hidden]{display:none!important}
+
+/* Allow the toolbar and metric content to shrink and wrap at smaller effective widths. */
+[data-model-nav-bar]{flex-wrap:wrap!important;min-width:0!important;max-width:100%;height:auto!important}
+[data-model-nav-bar]>div,[data-model-nav-host],[data-model-nav-actions]{min-width:0;max-width:100%;flex-wrap:wrap!important}
+[data-model-nav-host]{display:flex;align-items:center}
+#agent-evaluation-navigation{flex-wrap:wrap;min-width:0;max-width:100%}
+#agent-model-selector{min-width:0;max-width:min(430px,100%)}
+#agent-evaluation-graphs,.eg-model-column,.eg-model-chartset{box-sizing:border-box;min-width:0;max-width:100%}
+.eg-overall{grid-template-columns:repeat(2,minmax(0,1fr))}
+.eg-metric,.eg-counts{min-width:0}
+.eg-metric>span{min-width:0;overflow-wrap:anywhere}
+.report-execution-scope{margin:-8px 0 14px;color:var(--color-text-secondary,#79879a);font:12px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+@media(max-width:720px){#agent-model-selector{max-width:100%}}

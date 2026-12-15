@@ -24,6 +24,20 @@ export function installEvaluationGraphs({getRows,env,modelReports=null}){
  navigation.addEventListener('click',navigate);root.addEventListener('click',navigate);
  window.addEventListener('popstate',()=>{modelReports?.syncLocation();mount();});
  let signature='',lastSummary=null,renderingModel='';
+ // The Allure locale is stored per browser, so labels such as “图形” and
+ // “Graphs” cannot identify the toolbar button reliably. Find the view
+ // trigger next to the stable overview control and never match menu items.
+ function nativeViewTrigger(){
+  const overview=document.querySelector('[data-testid="overview-link"]');
+  for(let anchor=overview;anchor?.parentElement&&anchor.parentElement!==document.body;anchor=anchor.parentElement){
+   for(const sibling of anchor.parentElement.children){
+    if(sibling===anchor||sibling.contains(overview))continue;
+    const button=sibling.matches('button')?sibling:sibling.querySelector(':scope > button');
+    if(button&&!button.hasAttribute('data-interactive-menu-item')&&button.querySelector('[class*="styles_dropdownIcon__"]'))return button;
+   }
+  }
+  return null;
+ }
  const link=(key,rows)=>{const n=rows.filter(r=>failingMetric(r,key)).length;
   const u=new URL(location.href);u.hash='';u.searchParams.delete('view');u.searchParams.delete('resultStatus');u.searchParams.set('metric',key);u.searchParams.set('metricFailures','1');
   if(modelReports){u.hash='charts';u.searchParams.set('view','cases');u.searchParams.set('models',renderingModel||modelReports.profiles[0]?.id||'');}
@@ -53,7 +67,7 @@ export function installEvaluationGraphs({getRows,env,modelReports=null}){
  }
  function mount(){
   // Retire the native view dropdown while keeping the surrounding Allure toolbar.
-  const nativeMenu=[...document.querySelectorAll('button')].find(b=>['Report','图形','时间轴'].includes(b.textContent.trim())&&!b.closest('#agent-evaluation-navigation'));
+  const nativeMenu=nativeViewTrigger();
   if(nativeMenu){
    nativeMenu.dataset.agentNativeViewMenu='';
    nativeMenu.hidden=true;
