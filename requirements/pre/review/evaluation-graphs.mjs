@@ -38,6 +38,8 @@ export function installEvaluationGraphs({getRows,env}){
   const nativeMenu=[...document.querySelectorAll('button')].find(b=>['Report','图形','时间轴'].includes(b.textContent.trim())&&!b.closest('#agent-evaluation-navigation'));
   if(nativeMenu){
    nativeMenu.dataset.agentNativeViewMenu='';
+   nativeMenu.hidden=true;
+   nativeMenu.style.setProperty('display','none','important');
    if(navigation.nextElementSibling!==nativeMenu)nativeMenu.before(navigation);
   }
   if(location.hash==='#timeline'){location.replace(location.pathname+location.search+'#charts');return;}
