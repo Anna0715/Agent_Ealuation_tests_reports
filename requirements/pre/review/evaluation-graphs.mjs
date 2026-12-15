@@ -8,7 +8,16 @@ const usd=n=>n===null?'未采集':'$'+n.toFixed(4);
 export function installEvaluationGraphs({getRows,env,modelReports=null}){
  const root=document.createElement('section');root.id='agent-evaluation-graphs';root.setAttribute('aria-label','Agent评测指标');
  const navigation=document.createElement('nav');navigation.id='agent-evaluation-navigation';navigation.setAttribute('aria-label','测试报告视图');
- const css=document.createElement('link');css.rel='stylesheet';const cssURL=new URL('./evaluation-graphs.css',import.meta.url);cssURL.search=new URL(import.meta.url).search;css.href=cssURL;document.head.append(css);
+ const reveal=()=>{if(['pending','failed'].includes(document.documentElement.dataset.agentStartup))document.documentElement.dataset.agentStartup='ready';};
+ const navigate=event=>{
+  const link=event.target.closest('a');
+  if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target||link.hasAttribute('download'))return;
+  const target=new URL(link.href,location.href);
+  if(target.origin!==location.origin||target.pathname!==location.pathname||target.hash!=='#charts'||location.hash!=='#charts')return;
+  event.preventDefault();history.pushState(history.state,'',target);modelReports?.syncLocation();mount();
+ };
+ navigation.addEventListener('click',navigate);root.addEventListener('click',navigate);
+ window.addEventListener('popstate',()=>{modelReports?.syncLocation();mount();});
  let signature='',lastSummary=null,renderingModel='';
  const link=(key,rows)=>{const n=rows.filter(r=>failingMetric(r,key)).length;
   const u=new URL(location.href);u.hash='';u.searchParams.delete('view');u.searchParams.delete('resultStatus');u.searchParams.set('metric',key);u.searchParams.set('metricFailures','1');
@@ -60,8 +69,8 @@ export function installEvaluationGraphs({getRows,env,modelReports=null}){
   native.dataset.agentNativeCharts='';
   const container=native.parentElement;
   document.body.classList.toggle('agent-model-report',!!modelReports?.isReport);
-  if(modelReports?.unavailable){root.innerHTML='<p class="eg-note">当前环境没有所选模型的真实评测报告，请在顶部选择已有报告的模型。</p>';if(root.parentElement!==container)native.before(root);return;}
-  if(modelReports?.isReport){root.remove();modelReports.renderReport(container);return;}
+  if(modelReports?.unavailable){root.innerHTML='<p class="eg-note">当前环境没有所选模型的真实评测报告，请在顶部选择已有报告的模型。</p>';if(root.parentElement!==container)native.before(root);reveal();return;}
+  if(modelReports?.isReport){root.remove();modelReports.renderReport(container);reveal();return;}
   modelReports?.detachReport();
   if(modelReports){
    const profiles=modelReports.profiles;
@@ -77,11 +86,11 @@ export function installEvaluationGraphs({getRows,env,modelReports=null}){
     }
     lastSummary={models:summaries};renderingModel='';
    }
-   if(root.parentElement!==container)native.before(root);return;
+   if(root.parentElement!==container)native.before(root);reveal();return;
   }
   const rows=getRows(),next=JSON.stringify(rows.map(r=>[r.case_id,r.current_status||r.status,r.latency_ms,r.evaluation_metrics]));
   if(next!==signature){signature=next;render(rows);}
-  if(root.parentElement!==container)native.before(root);
+  if(root.parentElement!==container)native.before(root);reveal();
  }
  return {mount,get summary(){return lastSummary},root};
 }
