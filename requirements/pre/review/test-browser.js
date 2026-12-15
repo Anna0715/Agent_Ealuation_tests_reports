@@ -127,11 +127,11 @@
     update(rows,all=rows){window.AgentBusinessView?.registerRows(all);this.rows=rows;this.all=all;this.revision++;this.renderList();}
     path(row){const path=(this.options.groupBy?.(row)||[row.module||'用例']).filter(Boolean).map(value=>window.AgentBusinessView?.readable(value)||value).filter(value=>/[\u3400-\u9fff]/.test(value));return path.length?path:['业务用例'];}
     isOpen(key,depth){return this.open.has(key)||!this.closed.has(key)&&(depth===0||this.rows.length<12);}
-    expandFor(row){const p=this.path(row);for(let i=0;i<p.length;i++){const key=JSON.stringify(p.slice(0,i+1));this.closed.delete(key);this.open.add(key);}}
+    expandFor(row){let changed=false;const p=this.path(row);for(let i=0;i<p.length;i++){const key=JSON.stringify(p.slice(0,i+1));if(!this.isOpen(key,i))changed=true;this.closed.delete(key);this.open.add(key);}return changed;}
     select(id,notify=true){
       if(id&&!this.rows.some(r=>r.case_id===id))return;
-      this.options.release?.();this.selected=id;this.tab='overview';if(id){this.expandFor(this.rows.find(r=>r.case_id===id));this.root.classList.add('rb-mobile-detail');}else this.root.classList.remove('rb-mobile-detail');
-      this.renderTree();this.showDetail(true);if(notify)this.options.onSelect?.(id);
+      this.options.release?.();this.selected=id;this.tab='overview';let expanded=false;if(id){expanded=this.expandFor(this.rows.find(r=>r.case_id===id));this.root.classList.add('rb-mobile-detail');}else this.root.classList.remove('rb-mobile-detail');
+      if(expanded||!this.treeMarkup)this.renderTree();else this.markSelection();this.showDetail(true);if(notify)this.options.onSelect?.(id);
     }
     renderList(){
       const scoped=counts(this.all),matched=counts(this.rows);
@@ -144,14 +144,15 @@
       this.showDetail(false);
     }
     bars(rows){const entries=statusEntries(rows);return`<span class="rb-bars" aria-label="${entries.map(([key,label,n])=>esc(label)+n).join('，')}">${entries.map(([key,label,n])=>`<span class="${group({status:key})}" title="${esc(label)} ${n}" data-result-status="${esc(key)}" style="flex-grow:${n}">${n}</span>`).join('')}</span>`;}
+    markSelection(){const tree=this.root.querySelector('.rb-tree');for(const node of tree.querySelectorAll('[data-rb-case][aria-current="true"]'))if(node.dataset.rbCase!==this.selected)node.setAttribute('aria-current','false');if(this.selected)tree.querySelector(`[data-rb-case="${CSS.escape(this.selected)}"]`)?.setAttribute('aria-current','true');}
     renderTree(){
       const tree=new Map();
       for(const row of this.visible){let map=tree;const path=this.path(row);for(let i=0;i<path.length;i++){if(!map.has(path[i]))map.set(path[i],{label:path[i],key:JSON.stringify(path.slice(0,i+1)),children:new Map(),rows:[],directRows:[]});const node=map.get(path[i]);node.rows.push(row);if(i===path.length-1)node.directRows.push(row);map=node.children;}}
-      const branch=(map,depth)=>[...map.values()].map(node=>{const open=this.isOpen(node.key,depth);return`<div class="rb-branch"><button type="button" class="rb-group" data-rb-group="${esc(node.key)}" data-depth="${depth}" aria-expanded="${open}" style="--depth:${depth}"><span class="rb-chevron">${open?'⌄':'›'}</span><strong>${esc(node.label)}</strong>${this.bars(node.rows)}</button><div ${open?'':'hidden'}>${node.children.size?branch(node.children,depth+1):''}${node.directRows.map(r=>`<button type="button" class="rb-case ${group(r)}" data-rb-case="${esc(r.case_id)}" aria-current="${r.case_id===this.selected}" style="--depth:${depth+1}"><span class="rb-status-dot"></span><span class="rb-case-text"><small class="rb-case-id">${esc(r.case_id)}</small><strong>${esc(r.scenario||r.title)}</strong></span><time>${duration(r.latency_ms)}</time></button>`).join('')}</div></div>`;}).join('');
+      const branch=(map,depth)=>[...map.values()].map(node=>{const open=this.isOpen(node.key,depth);return`<div class="rb-branch"><button type="button" class="rb-group" data-rb-group="${esc(node.key)}" data-depth="${depth}" aria-expanded="${open}" style="--depth:${depth}"><span class="rb-chevron">${open?'⌄':'›'}</span><strong>${esc(node.label)}</strong>${this.bars(node.rows)}</button><div ${open?'':'hidden'}>${node.children.size?branch(node.children,depth+1):''}${node.directRows.map(r=>`<button type="button" class="rb-case ${group(r)}" data-rb-case="${esc(r.case_id)}" aria-current="false" style="--depth:${depth+1}"><span class="rb-status-dot"></span><span class="rb-case-text"><small class="rb-case-id">${esc(r.case_id)}</small><strong>${esc(r.scenario||r.title)}</strong></span><time>${duration(r.latency_ms)}</time></button>`).join('')}</div></div>`;}).join('');
       const markup=branch(tree,0)||'<p class="rb-note">没有匹配的用例</p>';
       // A filter blur or cloud refresh can render again between pointerdown and
       // pointerup. Keep unchanged nodes so a real click and keyboard focus survive.
-      if(markup!==this.treeMarkup){this.root.querySelector('.rb-tree').innerHTML=markup;this.treeMarkup=markup;}
+      if(markup!==this.treeMarkup){this.root.querySelector('.rb-tree').innerHTML=markup;this.treeMarkup=markup;}this.markSelection();
     }
     showDetail(force){
       const row=this.rows.find(r=>r.case_id===this.selected),right=this.root.querySelector('.rb-right'),article=this.root.querySelector('.rb-detail');

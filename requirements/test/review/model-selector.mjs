@@ -18,7 +18,7 @@ export function installModelSelector({catalog,getRows,openReview,matchesFailure,
   const u=new URL(location.href);u.searchParams.set('models',selected.join(','));for(const key of ['view','metric','metricFailures','resultStatus','modelCase','requirements','cases','severity','classification','resolution','transition'])u.searchParams.delete(key);u.hash=document.body.hasAttribute('data-business-overview')?'':'charts';history.replaceState(history.state,'',u);refresh();if(browser){search.value='';syncFiltersFromUrl();}window.dispatchEvent(new Event('agent-model-selection'));
  });
  document.addEventListener('pointerdown',e=>{if(!picker.contains(e.target))picker.open=false;});picker.addEventListener('keydown',e=>{if(e.key==='Escape'){picker.open=false;picker.querySelector('summary').focus();}});
- const browserRoot=document.createElement('div');browserRoot.id='agent-model-result-browser';let browser=null,renderKey='';
+ const browserRoot=document.createElement('div');browserRoot.id='agent-model-result-browser';let browser=null,renderKey='',renderRows=null;
  function fitReport(){
   if(!browserRoot.isConnected)return;
   let bottom=innerHeight-16,bar=document.querySelector('a[href*="allurereport.org"]')?.parentElement;
@@ -36,7 +36,8 @@ export function installModelSelector({catalog,getRows,openReview,matchesFailure,
   <details data-model-business></details><details data-model-case></details><button type="button" data-model-clear>清除筛选</button></div>`;
  const search=controls.querySelector('[data-model-search]');let businessFilter,caseFilter,filterModel='';
  const sectionId=()=>new URL(location.href).searchParams.get('section')||'';
- const scopedModelRows=id=>{const rows=getRows(id),section=sectionId();return section?rows.filter(row=>sections?.models?.[id]?.[row.case_id]===section):rows;};
+ const scopedCache=new Map();
+ const scopedModelRows=id=>{const rows=getRows(id),section=sectionId(),cached=scopedCache.get(id);if(cached?.rows===rows&&cached.section===section)return cached.result;const result=section?rows.filter(row=>sections?.models?.[id]?.[row.case_id]===section):rows;scopedCache.set(id,{rows,section,result});return result;};
  const filterValues=()=>new URL(location.href).searchParams;
  const saveList=(key,values)=>{const url=new URL(location.href);if(values.length)url.searchParams.set(key,values.join(','));else url.searchParams.delete(key);history.replaceState(history.state,'',url);renderBrowser(true);};
  function syncFiltersFromUrl(){
@@ -57,7 +58,7 @@ export function installModelSelector({catalog,getRows,openReview,matchesFailure,
     detail:(row,tab,slot)=>{
      if(tab==='overview'){
       slot.innerHTML=`<section class="rb-meta-block"><h3>执行信息</h3>${api.executionFields(row,[['模型',row.model],['版本',row.prompt_version||'未采集'],['实际执行时间',api.time(row.executed_at)],['来源报告',row.source.id]])}</section><section class="rb-description"><h3>当前结论</h3><p>${esc(row.current_reason||row.reason)}</p></section>`;
-      const f=document.createElement('iframe');f.className='rb-evidence-frame';f.title=row.case_id+' 完整执行证据';f.src=row.evidence_url;f.referrerPolicy='no-referrer';slot.append(f);
+      const f=document.createElement('iframe');f.className='rb-evidence-frame';f.title=row.case_id+' 完整执行证据';const evidenceURL=new URL(row.evidence_url,location.href);if(row.evidence_digest)evidenceURL.searchParams.set('evidence',row.evidence_digest);f.src=evidenceURL.href;f.referrerPolicy='no-referrer';slot.append(f);
      }else if(tab==='history')slot.innerHTML='<p class="rb-note">原执行和人工审计保留在本次来源报告，模型切换不创建新执行。</p><a href="'+esc(row.source_case_url)+'">查看原报告与复核审计</a>';
      else slot.innerHTML='<p class="rb-note">完整回答、请求响应、Trace和附件保留在概览中的原始执行证据。</p>';
     },
@@ -81,8 +82,9 @@ export function installModelSelector({catalog,getRows,openReview,matchesFailure,
    syncFiltersFromUrl();
   }
   const q=search.value.trim().toLowerCase(),params=filterValues(),metric=params.get('metricFailures')==='1'?params.get('metric')||'overall':'';
-  const signature=JSON.stringify([selected,params.toString(),q,rows.map(r=>[r.case_id,r.current_status||r.status,r.current_reason,r.failure_categories])]);
-  if(!force&&signature===renderKey)return;renderKey=signature;
+  const listParams=new URLSearchParams(params);listParams.delete('modelCase');
+  const signature=JSON.stringify([selected,listParams.toString(),q]);
+  if(!force&&signature===renderKey&&renderRows===rows)return;renderKey=signature;renderRows=rows;
   const status=r=>r.current_status||r.status;
   const failed=r=>['fail','broken','pending_fix'].includes(status(r));
   const scoped=rows.filter(r=>(!businessFilter.selected.size||businessFilter.selected.has(r.requirement))&&(!caseFilter.selected.size||caseFilter.selected.has(r.case_id))&&(!params.get('severity')||(r.priority==='P0'?'critical':'normal')===params.get('severity'))&&(!params.get('classification')||params.get('classification')==='Product errors'&&failed(r))&&(!params.get('resolution')||params.get('resolution')==='unresolved'&&failed(r))&&(!params.get('transition')||(r.transition?.kind===params.get('transition')&&r.transition.latest_status===status(r)))&&(!metric||matchesFailure(r,metric)));
@@ -90,7 +92,7 @@ export function installModelSelector({catalog,getRows,openReview,matchesFailure,
   browser.update(matches,scoped);decorateSummary();const id=params.get('modelCase');if(id&&!browser.selected)browser.select(id,false);
  }
  function decorateSummary(){for(const item of browserRoot.querySelectorAll('.rb-summary .rb-metric,.rb-summary .rb-total')){const status=item.classList.contains('rb-total')?'':[...item.classList].find(name=>name!=='rb-metric');item.dataset.summaryStatus=status;item.setAttribute('role','button');item.setAttribute('tabindex','0');item.setAttribute('aria-pressed',String(browser.status===status));}}
- window.addEventListener('message',e=>{if(e.origin!==location.origin||e.data?.type!=='agent-report:height'||!Number.isFinite(e.data.height))return;const f=browserRoot.querySelector('iframe');if(f&&e.source===f.contentWindow)f.style.height=Math.min(150000,Math.max(350,e.data.height+16))+'px';});
+ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.data?.type!=='agent-report:height'||!Number.isFinite(e.data.height))return;const f=browserRoot.querySelector('iframe');if(f&&e.source===f.contentWindow){const height=Math.min(150000,Math.max(350,e.data.height+16))+'px';if(f.style.height!==height)f.style.height=height;}});
  return {
   mount(nav){if(nav.parentElement){nav.parentElement.dataset.modelNavHost='';const tools=document.querySelector('.requirement-tools');let bar=nav.parentElement;while(bar&&tools&&!bar.contains(tools))bar=bar.parentElement;if(bar&&bar!==document.body&&bar.id!=='app')bar.dataset.modelNavBar='';if(tools?.parentElement)tools.parentElement.dataset.modelNavActions='';}if(picker.parentElement!==nav.parentElement)nav.after(picker);refresh();},
   get profiles(){return unavailable?[]:selected.map(id=>profiles.find(p=>p.id===id));},

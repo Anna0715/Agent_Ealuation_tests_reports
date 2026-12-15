@@ -1,5 +1,9 @@
 const dependency=new URL('./evaluation-metrics.mjs',import.meta.url);dependency.search=new URL(import.meta.url).search;
 const {summarize,failingMetric,eligible,observation,GROUPS}=await import(dependency);
+const versionModule=new URL('./report-version.mjs',import.meta.url);versionModule.search=new URL(import.meta.url).search;
+const {mountVersionSwitch}=await import(versionModule);
+const helpModule=new URL('./metric-help.mjs',import.meta.url);helpModule.search=new URL(import.meta.url).search;
+const {metricLabel,installMetricHelp,describeMetricLabels}=await import(helpModule);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=n=>n===null?'未采集':(n*100).toFixed(1)+'%';
 const sec=n=>n===null?'未采集':(n/1000).toFixed(1)+' 秒';
@@ -7,6 +11,7 @@ const count=n=>n===null?'未采集':n.toLocaleString('zh-CN',{maximumFractionDig
 const usd=n=>n===null?'未采集':'$'+n.toFixed(4);
 export function installEvaluationGraphs({getRows,env,modelReports=null}){
  const root=document.createElement('section');root.id='agent-evaluation-graphs';root.setAttribute('aria-label','Agent评测指标');
+ installMetricHelp(root);
  const navigation=document.createElement('nav');navigation.id='agent-evaluation-navigation';navigation.setAttribute('aria-label','测试报告视图');
  const reveal=()=>{if(!document.documentElement.dataset.agentLeaving&&['pending','failed'].includes(document.documentElement.dataset.agentStartup))document.documentElement.dataset.agentStartup='ready';};
  const navigate=event=>{
@@ -29,11 +34,13 @@ export function installEvaluationGraphs({getRows,env,modelReports=null}){
  const foot=(key,rows,note)=>`<div class="eg-foot"><span>${esc(note)}</span>${link(key,rows)}</div>`;
  function render(rows,target=root){
   const s=summarize(rows);lastSummary=s;
-  const metric=m=>`<div class="eg-metric"><span>${esc(m.label)}</span><b class="${m.rate===null?'eg-missing':''}" title="${m.total?'有效样本 '+m.total+'；覆盖用例 '+m.covered:'未采集独立指标证据'}">${pct(m.rate)}</b></div>`;
+  const metric=m=>`<div class="eg-metric"><span>${metricLabel(m.id,m.label)}<small class="eg-coverage">已核实 ${m.covered}${m.notApplicable?' · 不适用 '+m.notApplicable:''}${m.unavailable?' · 待补证 '+m.unavailable:''}</small></span><b class="${m.rate===null?'eg-missing':''}" data-metric-id="${esc(m.id)}" title="${esc('已核实 '+m.covered+' 条用例，计分单位 '+m.total+'；不适用 '+m.notApplicable+' 条；待补证 '+m.unavailable+' 条')}">${m.notApplicableOnly?'不适用':pct(m.rate)}</b></div>`;
   const excluded=Object.entries(s.excludedStatuses).map(([key,n])=>(window.AgentTestBrowser?.statusLabel(key)||key)+' '+n).join(' · ');
   let html=`<article class="eg-panel eg-main"><h2>Agent评测结果</h2><p class="eg-sub">${env.toUpperCase()} · ${esc(modelReports?.sectionLabel||'全部业务模块')} · 仅统计已有明确结果的用例</p><div class="eg-overall"><div class="eg-donut" style="--eg-rate:${s.rate===null?0:100*s.rate}%;${s.rate===null?'background:var(--eg-line)':''}" role="img" aria-label="评测通过率 ${s.rate===null?'未采集':pct(s.rate)}"><div><strong>${s.rate===null?'—':pct(s.rate)}</strong><span>评测通过率</span></div></div><div class="eg-counts"><div><span>计入统计</span><b data-metric-total>${s.valid}</b></div><div><span>通过</span><b data-metric-pass>${s.passed}</b></div><div><span>失败 / 待修复</span><b data-metric-fail>${s.failed}</b></div></div></div>${foot('overall',rows,'已排除 '+s.excluded+' 条'+(excluded?'：'+excluded:''))}</article>`;
   for(const group of s.groups){const covered=group.metrics.filter(m=>m.rate!==null).length;
-   html+=`<article class="eg-panel" data-metric-group="${group.key}"><h2>${group.title}<span class="eg-badge">${covered?'已采集 '+covered+'/'+group.metrics.length:'未采集'}</span></h2><div class="eg-values ${group.key==='quality'?'eg-quality':''}">${group.metrics.map(metric).join('')}</div>${foot(group.key,rows,'仅使用独立证据；总通过率不代替子指标')}</article>`;
+   const complete=s.valid>0&&group.metrics.every(m=>m.unavailable===0),allNA=group.metrics.every(m=>m.notApplicableOnly);
+   const badge=allNA?'均不适用':complete?'采集完整':covered?'部分采集 '+covered+'/'+group.metrics.length:'未采集';
+   html+=`<article class="eg-panel" data-metric-group="${group.key}"><h2>${group.title}<span class="eg-badge">${badge}</span></h2><div class="eg-values ${group.key==='quality'?'eg-quality':''}">${group.metrics.map(metric).join('')}</div>${foot(group.key,rows,'仅使用独立证据；总通过率不代替子指标')}</article>`;
   }
   const timeoutRows=rows.filter(eligible).filter(r=>observation(r,'timeout'));
   const timeout=timeoutRows.length?timeoutRows.filter(r=>observation(r,'timeout').status==='fail').length/timeoutRows.length:null;
@@ -42,7 +49,7 @@ export function installEvaluationGraphs({getRows,env,modelReports=null}){
   const listURL=new URL(location.href);listURL.hash='';listURL.searchParams.set('view','cases');for(const k of ['metric','metricFailures','resultStatus'])listURL.searchParams.delete(k);
   if(modelReports){listURL.hash='charts';listURL.searchParams.set('models',renderingModel||modelReports.profiles[0]?.id||'');}
   html+=`<p class="eg-note">通过率＝通过÷（通过＋失败，含待修复）。待复核、未执行、延期等不计入指标分母及圆环。无独立证据的指标显示“未采集”，不补为 0% 或 100%。<a href="${esc(listURL.pathname+listURL.search+listURL.hash)}">查看全部用例 ↗</a></p>`;
-  target.innerHTML=html;
+  target.innerHTML=describeMetricLabels(html);
  }
  function mount(){
   // Retire the native view dropdown while keeping the surrounding Allure toolbar.
@@ -63,6 +70,7 @@ export function installEvaluationGraphs({getRows,env,modelReports=null}){
   const showingReport=modelReports?modelReports.isReport:!active;
   const links=(modelReports?.multi||modelReports?.unavailable?'':`<a data-evaluation-view="report" href="${esc(reportURL.pathname+reportURL.search+reportURL.hash)}"${showingReport?' aria-current="page"':''}>测试报告</a>`)+`<a data-evaluation-view="metrics" href="${esc(metricsURL.pathname+metricsURL.search+metricsURL.hash)}"${!showingReport?' aria-current="page"':''}>评测指标</a>`;
   if(navigation.dataset.markup!==links){navigation.innerHTML=links;navigation.dataset.markup=links;}
+  mountVersionSwitch(navigation);
   if(!active){root.remove();modelReports?.detachReport();document.body.classList.remove('agent-model-report');return;}
   const native=document.querySelector('[class*="styles_grid__"]');
   if(!native)return;

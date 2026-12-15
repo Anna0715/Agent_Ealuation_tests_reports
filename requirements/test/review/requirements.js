@@ -1,16 +1,16 @@
-const asset=name=>{const url=new URL(name,import.meta.url);url.search=new URL(import.meta.url).search;return url};
+const asset=name=>{const url=new URL(name,import.meta.url);if(document.body.dataset.reportVersion==='previous'&&['./agent-index.json','./model-reports.json','./evaluation-evidence.json','./business-sections.json'].includes(name))url.pathname=`/Agent_Ealuation_tests_reports/requirements/${document.body.dataset.reportEnvironment}/previous/review/${name.slice(2)}`;url.search=new URL(import.meta.url).search;return url};
 const {validateSnapshot,automaticReason}=await import(asset('./review-core.mjs'));
 const {installProjection}=await import(asset('./review-projection.mjs'));
 const {installStatusControls}=await import(asset('./status-controls.mjs'));
 const {projectNativeHome,projectNativePanel}=await import(asset('./native-home.mjs'));
 const {BusinessFilter}=await import(asset('./business-filter.mjs'));
 const {installEvaluationGraphs}=await import(asset('./evaluation-graphs.mjs'));
-const {failingMetric,summarize}=await import(asset('./evaluation-metrics.mjs'));
+const {failingMetric,summarize,attachMetricEvidence}=await import(asset('./evaluation-metrics.mjs'));
 const {installModelSelector}=await import(asset('./model-selector.mjs'));
 const {installBusinessOverview}=await import(asset('./business-overview.mjs'));
 const env=document.body.dataset.reportEnvironment||'test',panel=document.body.dataset.requirementPanel||'';
 const businessOverview=document.body.hasAttribute('data-business-overview');
-const data=await Promise.all((panel?[panel]:['agent','mac','ios']).map(name=>fetch(asset('./'+name+'.json'),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('需求报告暂时不可用');return r.json()})));
+const data=await Promise.all((panel?[panel]:['agent','mac','ios']).map(async name=>{let r=await fetch(asset('./'+(name==='agent'?'agent-index':name)+'.json'),{cache:'no-store'});if(!r.ok&&name==='agent')r=await fetch(asset('./agent.json'),{cache:'no-store'});if(!r.ok)throw Error('需求报告暂时不可用');return r.json();}));
 const base=data[0],allRows=data.flatMap(d=>d.rows),sources=[...new Map(data.flatMap(d=>d.sources).map(r=>[r.id,r])).values()];
 const modelCatalog=panel==='agent'||businessOverview?await fetch(asset('./model-reports.json'),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null):null;
 const sections=panel==='agent'||businessOverview?await fetch(asset('./business-sections.json'),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null):null;
@@ -20,11 +20,15 @@ if(modelCatalog?.contract==='agent_evaluation.model_reports.v1')for(const source
 }
 // Optional same-request resources; never attach a later run's usage to old results.
 const metricEvidence=panel==='agent'?await fetch(asset('./evaluation-evidence.json'),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null):null;
-if(metricEvidence?.contract==='agent_evaluation.metric_evidence.v1')for(const row of allRows){
- const item=metricEvidence.cases?.[row.case_id],requests=row.review_observation?.requests;
- if(item&&requests?.length&&JSON.stringify(requests)===JSON.stringify(item.request_ids))row.evaluation_metrics=item.metrics;
+if(metricEvidence?.contract==='agent_evaluation.metric_evidence.v2')for(const row of allRows){
+ const metrics=attachMetricEvidence(row,metricEvidence,env);
+ if(metrics)row.evaluation_metrics=metrics;
+}
+if(metricEvidence?.contract==='agent_evaluation.metric_evidence.v2')for(const profile of modelCatalog?.profiles||[]){
+ for(const row of profile.rows){const metrics=attachMetricEvidence(row,metricEvidence,env);if(metrics)row.evaluation_metrics=metrics;}
 }
 const sourceMap=new Map(sources.map(s=>[s.id,s])),snapshots=new Map();let stale='',syncing=false,ready=false;
+let reviewEpoch=0;const effectiveCache=new WeakMap(),manualCache=new Map();
 const tools=document.createElement('nav');tools.className='requirement-tools';tools.setAttribute('aria-label','需求报告导航');
 tools.innerHTML=((panel==='agent'||!panel)?'<label class="requirement-environment"><select aria-label="选择测试环境"><option value="test">TEST</option><option value="pre">PRE</option></select></label>':'<a href="/Agent_Ealuation_tests_reports/requirements/test/"'+(env==='test'?' aria-current="page"':'')+'>TEST</a>')+'<small role="status">原始执行快照</small><button type="button">登录复核</button>';
 const stateLabel=tools.querySelector('small'),login=tools.querySelector('button');
@@ -52,6 +56,7 @@ if(environmentSelect){
 const auth=new window.AIReviewSession(base.config,{onInvalidated(){stale='登录已结束；保留最后确认的人工复核';update();}});
 const host=new window.AgentReviewControls.DialogHost({onSaved:()=>sync(),onAuth:()=>sync()});
 function latestManual(model=''){
+ if(manualCache.has(model))return manualCache.get(model);
  const latest=new Map();
  for(const row of [...allRows,...(modelCatalog?.profiles?.flatMap(p=>p.rows)||[])]){
   const saved=row.saved_manual_review;if(!saved?.case?.version)continue;
@@ -66,11 +71,12 @@ function latestManual(model=''){
   if(model&&source.case_models?.[row.case_id]!==model)continue;
   const key=actual+'|'+row.case_id,prior=latest.get(key);if(!prior||Date.parse(row.updated_at)>Date.parse(prior.row.updated_at))latest.set(key,{row,source,snapshot:s});
  }
- return latest;
+ manualCache.set(model,latest);return latest;
 }
 function effectiveRows(rows,model=''){
+ const cached=effectiveCache.get(rows);if(cached?.epoch===reviewEpoch&&cached.model===model)return cached.rows;
  const manual=latestManual(model);
- return rows.map(row=>{
+ const result=rows.map(row=>{
   const saved=manual.get(row.panel+'|'+row.case_id),override=saved?.row.override;
   const reset=saved?.row.version>0&&override===null;
   const raw=reset?(row.original_ai_review||row):row;
@@ -78,6 +84,7 @@ function effectiveRows(rows,model=''){
           reviewed:!!override,saved:saved?.row,review_source:saved?.source,
           failure_categories:override?.failure_categories||row.failure_categories||[]};
  });
+ effectiveCache.set(rows,{epoch:reviewEpoch,model,rows:result});return result;
 }
 function currentRows(){return effectiveRows(allRows);}
 let projection=null,statusControls=null,caseFilter=null,caseFilterRoot=null,businessFilter=null,businessFilterRoot=null;
@@ -121,13 +128,13 @@ function mount(){
  const header=nativeTools||document.querySelector('header');if(header&&tools.parentElement!==header){header.dataset.requirementTools='';header.append(tools);}
  const overviewLink=panel&&document.querySelector('[data-testid="overview-link"]');
  if(overviewLink){
-  const url=new URL('../overview.html',location.href),models=new URL(location.href).searchParams.get('models');
+  const url=new URL(`/Agent_Ealuation_tests_reports/requirements/${env}/overview.html`,location.origin),models=new URL(location.href).searchParams.get('models');
   if(models)url.searchParams.set('models',models);
   if(overviewLink.href!==url.href)overviewLink.href=url.href;
   if(!overviewLink.hasAttribute('data-requirement-overview')){overviewLink.dataset.requirementOverview='';overviewLink.addEventListener('click',event=>{if(panel==='agent'&&event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){document.documentElement.dataset.agentLeaving='true';document.documentElement.dataset.agentStartup='pending';}});}
  }
  statusControls?.mount();
- if(panel)projectNativePanel(document,scopedRows(),window.AgentTestBrowser);
+ if(panel&&!(panel==='agent'&&modelReports&&location.hash==='#charts'))projectNativePanel(document,scopedRows(),window.AgentTestBrowser);
  const severity=document.querySelector('[data-testid="severity-filter"]'),filterBar=severity?.parentElement?.parentElement;
  if(filterBar&&businessFilterRoot&&businessFilterRoot.parentElement!==filterBar){filterBar.dataset.requirementFilterBar='';filterBar.append(businessFilterRoot);}
  if(businessFilterRoot?.open)businessFilter.fit();
@@ -194,7 +201,7 @@ async function sync(){
   for(let i=0;i<sources.length;i+=4)await Promise.all(sources.slice(i,i+4).map(async source=>{
    try{const value=await auth.request('/rest/v1/rpc/ai_review_snapshot',{p_report_id:source.id,p_source_digest:source.identity.source_digest});
     const checked=validateSnapshot(value,{identity:source.identity,rows:source.case_ids.map(case_id=>({case_id}))},auth.userId);
-    if(snapshots.get(source.id)?.revision>checked.revision)throw Error('复核返回旧版本，已拒绝回退');snapshots.set(source.id,checked);
+    if(snapshots.get(source.id)?.revision>checked.revision)throw Error('复核返回旧版本，已拒绝回退');if(!snapshots.has(source.id)||snapshots.get(source.id).revision!==checked.revision){snapshots.set(source.id,checked);reviewEpoch++;manualCache.clear();}
    }catch(error){stale=error.status===403?'部分来源未授权，保留最后确认的结果':error.message;}
   }));ready=true;update();
  }catch(error){stale=error.message;update();}finally{syncing=false;}
