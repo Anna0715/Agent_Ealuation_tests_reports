@@ -1,3 +1,4 @@
+const reportSiteBase=new URL('../../../',import.meta.url).pathname;
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
 }[char]));
@@ -10,7 +11,7 @@ export function installBusinessOverview({environment, sections, modelReports, cu
 
   function reportLink(section, profiles) {
     if (!profiles.length) return '';
-    const url = new URL(`/Agent_Ealuation_tests_reports/requirements/${environment}/agent/`, location.origin);
+    const url = new URL(`${reportSiteBase}requirements/${environment}/agent/`, location.origin);
     url.searchParams.set('models', profiles.map(profile => profile.id).join(','));
     url.searchParams.set('section', section.id);
     if (profiles.length === 1) url.searchParams.set('view', 'cases');
@@ -20,7 +21,7 @@ export function installBusinessOverview({environment, sections, modelReports, cu
 
   function uiLink(panel, rows, profiles) {
     if (!rows.length) return '';
-    const url = new URL(`/Agent_Ealuation_tests_reports/requirements/${environment}/${panel}/`, location.origin);
+    const url = new URL(`${reportSiteBase}requirements/${environment}/${panel}/`, location.origin);
     url.searchParams.set('cases', rows.map(row => row.case_id).join(','));
     if (profiles.length) url.searchParams.set('models', profiles.map(profile => profile.id).join(','));
     return `<a href="${escapeHtml(url.pathname + url.search)}">${panel === 'mac' ? 'Mac' : 'iOS'} UI（${rows.length}）</a>`;
@@ -69,7 +70,7 @@ export function installBusinessOverview({environment, sections, modelReports, cu
     mount() {
       const profiles = modelReports?.profiles || [];
       const brand = document.querySelector('.portal-brand');
-      const brandUrl = new URL(`/Agent_Ealuation_tests_reports/requirements/${environment}/agent/`,location.origin);
+      const brandUrl = new URL(`${reportSiteBase}requirements/${environment}/agent/`,location.origin);
       if (profiles.length) brandUrl.searchParams.set('models',profiles.map(profile => profile.id).join(','));
       brandUrl.hash='charts';
       if (brand && brand.href !== brandUrl.href) brand.href=brandUrl.href;

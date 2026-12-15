@@ -1,5 +1,7 @@
 export function resolveReportHeading(metadata={},documentTitle='',panel='',pathname=''){
  const identity=metadata.report_identity;
+ if(identity?.family==='product_evaluation')return {family:'product_evaluation',title:'AI助手产品评测报告'};
+ if(!identity&&pathname.startsWith('/Agent_Ealuation_product_reports/'))return {family:'product_evaluation',title:'AI助手产品评测报告'};
  if(['requirements','regression'].includes(identity?.family))return {
   family:identity.family,
   title:`${identity.test_version||''}${identity.product_name||'AI助手'}${identity.family==='regression'?'回归':'需求'}测试报告`

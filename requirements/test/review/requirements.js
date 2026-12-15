@@ -1,4 +1,6 @@
-const asset=name=>{const url=new URL(name,import.meta.url);if(document.body.dataset.reportVersion==='previous'&&['./agent-index.json','./model-reports.json','./evaluation-evidence.json','./business-sections.json'].includes(name))url.pathname=`/Agent_Ealuation_tests_reports/requirements/${document.body.dataset.reportEnvironment}/previous/review/${name.slice(2)}`;url.search=new URL(import.meta.url).search;return url};
+const reportSiteBase=new URL('../../../',import.meta.url).pathname;
+const productReport=reportSiteBase==='/Agent_Ealuation_product_reports/';
+const asset=name=>{const url=new URL(name,import.meta.url);if(document.body.dataset.reportVersion==='previous'&&['./agent-index.json','./model-reports.json','./evaluation-evidence.json','./business-sections.json'].includes(name))url.pathname=`${reportSiteBase}requirements/${document.body.dataset.reportEnvironment}/previous/review/${name.slice(2)}`;url.search=new URL(import.meta.url).search;return url};
 const {validateSnapshot,automaticReason}=await import(asset('./review-core.mjs'));
 const {installProjection}=await import(asset('./review-projection.mjs'));
 const {installStatusControls}=await import(asset('./status-controls.mjs'));
@@ -38,7 +40,7 @@ if(metricEvidence?.contract==='agent_evaluation.metric_evidence.v2')for(const pr
 const sourceMap=new Map(sources.map(s=>[s.id,s])),snapshots=new Map();let stale='',syncing=false,ready=false;
 let reviewEpoch=0;const effectiveCache=new WeakMap(),manualCache=new Map();
 const tools=document.createElement('nav');tools.className='requirement-tools';tools.setAttribute('aria-label','需求报告导航');
-tools.innerHTML=((panel==='agent'||!panel)?'<label class="requirement-environment"><select aria-label="选择测试环境"><option value="test">TEST</option><option value="pre">PRE</option></select></label>':'<a href="/Agent_Ealuation_tests_reports/requirements/test/"'+(env==='test'?' aria-current="page"':'')+'>TEST</a>')+'<small role="status">原始执行快照</small><button type="button">登录复核</button>';
+tools.innerHTML=(productReport?'<span class="requirement-environment">TEST</span>':(panel==='agent'||!panel)?'<label class="requirement-environment"><select aria-label="选择测试环境"><option value="test">TEST</option><option value="pre">PRE</option></select></label>':'<a href="'+reportSiteBase+'requirements/test/"'+(env==='test'?' aria-current="page"':'')+'>TEST</a>')+'<small role="status">原始执行快照</small><button type="button">登录复核</button>';
 const stateLabel=tools.querySelector('small'),login=tools.querySelector('button');
 const environmentSelect=tools.querySelector('.requirement-environment select');
 if(environmentSelect){
@@ -49,10 +51,10 @@ if(environmentSelect){
   document.documentElement.dataset.agentLeaving='true';
   document.documentElement.dataset.agentStartup='pending';
   try{
-   const response=await fetch('/Agent_Ealuation_tests_reports/requirements/'+target+'/review/model-reports.json',{cache:'no-store'});
+   const response=await fetch(reportSiteBase+'requirements/'+target+'/review/model-reports.json',{cache:'no-store'});
    if(!response.ok)throw Error('目标环境报告暂时不可用');
    const catalog=await response.json();if(catalog.contract!=='agent_evaluation.model_reports.v1'||catalog.environment!==target)throw Error('目标环境报告信息不完整');
-   const url=new URL('/Agent_Ealuation_tests_reports/requirements/'+target+'/'+(!panel?'overview.html':'agent/'),location.origin),current=new URL(location.href);
+   const url=new URL(reportSiteBase+'requirements/'+target+'/'+(!panel?'overview.html':'agent/'),location.origin),current=new URL(location.href);
    if(panel==='agent'&&current.searchParams.get('view')==='cases')url.searchParams.set('view','cases');
    if(panel==='agent'&&current.searchParams.has('section'))url.searchParams.set('section',current.searchParams.get('section'));
    const models=new Set(modelReports?.profiles.map(p=>p.model)||[]),matches=catalog.profiles.filter(p=>models.has(p.model));
@@ -136,7 +138,7 @@ function mount(){
  const header=nativeTools||document.querySelector('header');if(header&&tools.parentElement!==header){header.dataset.requirementTools='';header.append(tools);}
  const overviewLink=panel&&document.querySelector('[data-testid="overview-link"]');
  if(overviewLink){
-  const url=new URL(`/Agent_Ealuation_tests_reports/requirements/${env}/overview.html`,location.origin),models=new URL(location.href).searchParams.get('models');
+  const url=new URL(`${reportSiteBase}requirements/${env}/overview.html`,location.origin),models=new URL(location.href).searchParams.get('models');
   if(models)url.searchParams.set('models',models);
   if(overviewLink.href!==url.href)overviewLink.href=url.href;
   if(!overviewLink.hasAttribute('data-requirement-overview')){overviewLink.dataset.requirementOverview='';overviewLink.addEventListener('click',event=>{if(panel==='agent'&&event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){document.documentElement.dataset.agentLeaving='true';document.documentElement.dataset.agentStartup='pending';}});}
