@@ -22,7 +22,7 @@ if(metricEvidence?.contract==='agent_evaluation.metric_evidence.v1')for(const ro
 }
 const sourceMap=new Map(sources.map(s=>[s.id,s])),snapshots=new Map();let stale='',syncing=false,ready=false;
 const tools=document.createElement('nav');tools.className='requirement-tools';tools.setAttribute('aria-label','需求报告导航');
-tools.innerHTML=(panel==='agent'?'<label class="requirement-environment"><select aria-label="选择测试环境"><option value="test">TEST</option><option value="pre">PRE</option></select></label>':'<a href="/Agent_Ealuation_tests_reports/requirements/test/"'+(env==='test'?' aria-current="page"':'')+'>TEST</a>')+'<small role="status">原始执行快照</small><button type="button">登录复核</button>';
+tools.innerHTML=((panel==='agent'||!panel)?'<label class="requirement-environment"><select aria-label="选择测试环境"><option value="test">TEST</option><option value="pre">PRE</option></select></label>':'<a href="/Agent_Ealuation_tests_reports/requirements/test/"'+(env==='test'?' aria-current="page"':'')+'>TEST</a>')+'<small role="status">原始执行快照</small><button type="button">登录复核</button>';
 const stateLabel=tools.querySelector('small'),login=tools.querySelector('button');
 const environmentSelect=tools.querySelector('.requirement-environment select');
 if(environmentSelect){
@@ -30,7 +30,9 @@ if(environmentSelect){
  environmentSelect.onchange=async()=>{
   const target=environmentSelect.value;if(!['test','pre'].includes(target)||target===env)return;
   environmentSelect.disabled=true;
+  document.documentElement.dataset.agentLeaving='true';
   document.documentElement.dataset.agentStartup='pending';
+  if(!panel){location.assign('/Agent_Ealuation_tests_reports/requirements/'+target+'/overview.html');return;}
   try{
    const response=await fetch('/Agent_Ealuation_tests_reports/requirements/'+target+'/review/model-reports.json',{cache:'no-store'});
    if(!response.ok)throw Error('目标环境报告暂时不可用');
@@ -40,7 +42,7 @@ if(environmentSelect){
    const models=new Set(modelReports?.profiles.map(p=>p.model)||[]),matches=catalog.profiles.filter(p=>models.has(p.model));
    if(matches.length)url.searchParams.set('models',matches.map(p=>p.id).join(','));
    url.hash='charts';location.assign(url);
-  }catch(error){document.documentElement.dataset.agentStartup='ready';environmentSelect.value=env;environmentSelect.disabled=false;stale=error.message;update();}
+  }catch(error){delete document.documentElement.dataset.agentLeaving;document.documentElement.dataset.agentStartup='ready';environmentSelect.value=env;environmentSelect.disabled=false;stale=error.message;update();}
  };
 }
 const auth=new window.AIReviewSession(base.config,{onInvalidated(){stale='登录已结束；保留最后确认的人工复核';update();}});
@@ -112,6 +114,13 @@ inline.addEventListener('change',event=>{const row=currentCase();if(!row)return;
 function mount(){
  const nativeTools=document.querySelector('[data-testid="toggle-layout-button"]')?.parentElement;
  const header=nativeTools||document.querySelector('header');if(header&&tools.parentElement!==header){header.dataset.requirementTools='';header.append(tools);}
+ const overviewLink=panel&&document.querySelector('[data-testid="overview-link"]');
+ if(overviewLink){
+  const url=new URL('../overview.html',location.href),models=new URL(location.href).searchParams.get('models');
+  if(panel==='agent'&&models)url.searchParams.set('models',models);
+  if(overviewLink.href!==url.href)overviewLink.href=url.href;
+  if(!overviewLink.hasAttribute('data-requirement-overview')){overviewLink.dataset.requirementOverview='';overviewLink.addEventListener('click',event=>{if(panel==='agent'&&event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){document.documentElement.dataset.agentLeaving='true';document.documentElement.dataset.agentStartup='pending';}});}
+ }
  statusControls?.mount();
  if(panel)projectNativePanel(document,scopedRows(),window.AgentTestBrowser);
  const severity=document.querySelector('[data-testid="severity-filter"]'),filterBar=severity?.parentElement?.parentElement;
@@ -154,11 +163,18 @@ function syncEvidence(frame){
 }
 function updateHome(){
  const api=window.AgentTestBrowser,rows=currentRows();
- for(const card of document.querySelectorAll('[data-testid="summary-report-card"]')){
+ const cards=[...document.querySelectorAll('[data-testid="summary-report-card"]')];
+ for(const card of cards){
   const name=['agent','mac','ios'].find(k=>new URL(card.href,location.href).pathname.includes('/'+k+'/'));if(!name)continue;
   card.dataset.requirementPanel=name;card.removeAttribute('target');
+  if(name==='agent'){
+   const url=new URL(card.href,location.href),models=new URL(location.href).searchParams.get('models');
+   if(models)url.searchParams.set('models',models);else url.searchParams.delete('models');url.hash='charts';
+   if(card.href!==url.href)card.href=url.href;
+  }
   projectNativeHome(card,rows.filter(r=>r.panel===name),api);
  }
+ if(!document.documentElement.dataset.agentLeaving&&cards.length===3&&cards.every(card=>card.querySelector('[data-native-home-count]'))&&['pending','failed'].includes(document.documentElement.dataset.agentStartup))document.documentElement.dataset.agentStartup='ready';
 }
 function update(){
  login.textContent=auth.authenticated?'复核账号':'登录复核';stateLabel.textContent=stale|| (window.requirementReportFreshnessError?'未能确认最新版本，显示已加载报告':snapshots.size?'已同步人工复核':allRows.some(r=>r.saved_manual_review)?'已保存的人工复核快照，登录后同步更新':'原始执行快照');
@@ -180,5 +196,6 @@ async function sync(){
 let frame=0;const schedule=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;observer.disconnect();mount();observer.observe(document.body,{childList:true,subtree:true});});};
 const observer=new MutationObserver(schedule);observer.observe(document.body,{childList:true,subtree:true});
 window.addEventListener('hashchange',schedule);window.addEventListener('agent-model-selection',mount);window.addEventListener('focus',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(sync,5000);
+window.addEventListener('pageshow',event=>{if(event.persisted&&document.documentElement.dataset.agentLeaving){delete document.documentElement.dataset.agentLeaving;document.documentElement.dataset.agentStartup='ready';mount();}});
 window.AgentRequirementReport={currentRows,base,sources,sync,modelReports,get ready(){return ready},get evaluationSummary(){return graphs?.summary}};
 update();sync();

@@ -8,7 +8,7 @@ const usd=n=>n===null?'未采集':'$'+n.toFixed(4);
 export function installEvaluationGraphs({getRows,env,modelReports=null}){
  const root=document.createElement('section');root.id='agent-evaluation-graphs';root.setAttribute('aria-label','Agent评测指标');
  const navigation=document.createElement('nav');navigation.id='agent-evaluation-navigation';navigation.setAttribute('aria-label','测试报告视图');
- const reveal=()=>{if(['pending','failed'].includes(document.documentElement.dataset.agentStartup))document.documentElement.dataset.agentStartup='ready';};
+ const reveal=()=>{if(!document.documentElement.dataset.agentLeaving&&['pending','failed'].includes(document.documentElement.dataset.agentStartup))document.documentElement.dataset.agentStartup='ready';};
  const navigate=event=>{
   const link=event.target.closest('a');
   if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target||link.hasAttribute('download'))return;
