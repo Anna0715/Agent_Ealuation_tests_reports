@@ -1,0 +1,53 @@
+const dependency=new URL('./evaluation-metrics.mjs',import.meta.url);dependency.search=new URL(import.meta.url).search;
+const {summarize,failingMetric,eligible,observation,GROUPS}=await import(dependency);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=n=>n===null?'未采集':(n*100).toFixed(1)+'%';
+const sec=n=>n===null?'未采集':(n/1000).toFixed(1)+' 秒';
+const count=n=>n===null?'未采集':n.toLocaleString('zh-CN',{maximumFractionDigits:0});
+const usd=n=>n===null?'未采集':'$'+n.toFixed(4);
+export function installEvaluationGraphs({getRows,env}){
+ const root=document.createElement('section');root.id='agent-evaluation-graphs';root.setAttribute('aria-label','Agent评测指标');
+ const css=document.createElement('link');css.rel='stylesheet';const cssURL=new URL('./evaluation-graphs.css',import.meta.url);cssURL.search=new URL(import.meta.url).search;css.href=cssURL;document.head.append(css);
+ let signature='',lastSummary=null;
+ const link=(key,rows)=>{const n=rows.filter(r=>failingMetric(r,key)).length;
+  const u=new URL(location.href);u.hash='';u.searchParams.delete('view');u.searchParams.delete('resultStatus');u.searchParams.set('metric',key);u.searchParams.set('metricFailures','1');
+  const keys=key==='performance'?['latency_slo','timeout']:key==='cost'?['cost_budget']:GROUPS.find(g=>g[0]===key)?.[2].map(m=>m[0])||[];
+  const observed=key==='overall'||rows.some(r=>eligible(r)&&keys.some(k=>observation(r,k)));
+  return n?`<a data-metric-failures="${key}" href="${esc(u.pathname+u.search)}">查看失败用例 (${n}) ↗</a>`:`<span class="eg-disabled" title="没有已验证属于此指标的失败；不根据失败原因猜测归属">${observed?'查看失败用例 (0)':'失败用例 · 未采集'}</span>`;
+ };
+ const foot=(key,rows,note)=>`<div class="eg-foot"><span>${esc(note)}</span>${link(key,rows)}</div>`;
+ function render(rows){
+  const s=summarize(rows);lastSummary=s;
+  const metric=m=>`<div class="eg-metric"><span>${esc(m.label)}</span><b class="${m.rate===null?'eg-missing':''}" title="${m.total?'有效样本 '+m.total+'；覆盖用例 '+m.covered:'未采集独立指标证据'}">${pct(m.rate)}</b></div>`;
+  const excluded=Object.entries(s.excludedStatuses).map(([key,n])=>(window.AgentTestBrowser?.statusLabel(key)||key)+' '+n).join(' · ');
+  let html=`<article class="eg-panel eg-main"><h2>Agent评测结果</h2><p class="eg-sub">${env.toUpperCase()} · 全部业务模块 · 仅统计已有明确结果的用例</p><div class="eg-overall"><div class="eg-donut" style="--eg-rate:${s.rate===null?0:100*s.rate}%;${s.rate===null?'background:var(--eg-line)':''}" role="img" aria-label="评测通过率 ${s.rate===null?'未采集':pct(s.rate)}"><div><strong>${s.rate===null?'—':pct(s.rate)}</strong><span>评测通过率</span></div></div><div class="eg-counts"><div><span>计入统计</span><b data-metric-total>${s.valid}</b></div><div><span>通过</span><b data-metric-pass>${s.passed}</b></div><div><span>失败 / 待修复</span><b data-metric-fail>${s.failed}</b></div></div></div>${foot('overall',rows,'已排除 '+s.excluded+' 条'+(excluded?'：'+excluded:''))}</article>`;
+  for(const group of s.groups){const covered=group.metrics.filter(m=>m.rate!==null).length;
+   html+=`<article class="eg-panel" data-metric-group="${group.key}"><h2>${group.title}<span class="eg-badge">${covered?'已采集 '+covered+'/'+group.metrics.length:'未采集'}</span></h2><div class="eg-values ${group.key==='quality'?'eg-quality':''}">${group.metrics.map(metric).join('')}</div>${foot(group.key,rows,'仅使用独立证据；总通过率不代替子指标')}</article>`;
+  }
+  const timeoutRows=rows.filter(eligible).filter(r=>observation(r,'timeout'));
+  const timeout=timeoutRows.length?timeoutRows.filter(r=>observation(r,'timeout').status==='fail').length/timeoutRows.length:null;
+  html+=`<article class="eg-panel"><h2>响应性能<span class="eg-badge">${s.latency.covered?'部分已采集':'未采集'}</span></h2><div class="eg-kpis"><span>平均完整耗时<b>${sec(s.latency.mean)}</b></span><span>P50 完整耗时<b>${sec(s.latency.p50)}</b></span><span>P95 完整耗时<b>${sec(s.latency.p95)}</b></span></div>${histogram(s.latency.bins)}<div class="eg-values">${value('平均首字延迟',sec(s.resources.ttft_ms.mean))}${value('超时率',pct(timeout))}</div>${foot('performance',rows,'耗时样本 '+s.latency.covered+'；P50/P95 按最近秩计算')}</article>`;
+  html+=`<article class="eg-panel"><h2>调用成本<span class="eg-badge">${s.resources.cost_usd.covered?'部分已采集':'未采集'}</span></h2><div class="eg-values">${value('输入 Token 总计',count(s.resources.input_tokens.total))}${value('输出 Token 总计',count(s.resources.output_tokens.total))}${value('平均单次用例成本',usd(s.resources.cost_usd.mean))}${value('每成功任务成本',usd(s.resources.per_success_usd))}</div>${foot('cost',rows,'费用样本 '+s.resources.cost_usd.covered+'；完整费用覆盖才计算每成功任务成本')}</article>`;
+  const listURL=new URL(location.href);listURL.hash='';listURL.searchParams.set('view','cases');for(const k of ['metric','metricFailures','resultStatus'])listURL.searchParams.delete(k);
+  html+=`<p class="eg-note">通过率＝通过÷（通过＋失败，含待修复）。待复核、未执行、延期等不计入指标分母及圆环。无独立证据的指标显示“未采集”，不补为 0% 或 100%。<a href="${esc(listURL.pathname+listURL.search)}">查看全部用例 ↗</a></p>`;
+  root.innerHTML=html;
+ }
+ function mount(){
+  const active=location.hash==='#charts';document.body.classList.toggle('agent-evaluation-charts',active);
+  if(!active){root.remove();return;}
+  const native=document.querySelector('[class*="styles_grid__"]');
+  if(!native)return;
+  native.dataset.agentNativeCharts='';
+  const container=native.parentElement;
+  const rows=getRows(),next=JSON.stringify(rows.map(r=>[r.case_id,r.current_status||r.status,r.latency_ms,r.evaluation_metrics]));
+  if(next!==signature){signature=next;render(rows);}
+  if(root.parentElement!==container)native.before(root);
+ }
+ return {mount,get summary(){return lastSummary},root};
+}
+function value(label,text){return `<div class="eg-metric"><span>${label}</span><b class="${text==='未采集'?'eg-missing':''}">${text}</b></div>`;}
+function histogram(counts){
+ const max=Math.max(1,...counts),labels=['<30','30–60','60–120','120–300','≥300'];
+ if(!counts.some(Boolean))return '<p class="eg-sub">没有可核验的完整耗时记录。</p>';
+ return `<svg class="eg-histogram" viewBox="0 0 580 180" role="img" aria-label="完整回答耗时分布；横轴耗时秒，纵轴用例数"><text x="4" y="13">用例数</text>${[0,.5,1].map(f=>`<line x1="45" x2="565" y1="${140-f*105}" y2="${140-f*105}"/><text x="37" y="${144-f*105}" text-anchor="end">${Math.round(max*f)}</text>`).join('')}${counts.map((n,i)=>{const x=67+i*102,h=n/max*105;return `<rect x="${x}" y="${140-h}" width="46" height="${h}" rx="5"/><text x="${x+23}" y="${133-h}" text-anchor="middle">${n}</text><text x="${x+23}" y="158" text-anchor="middle">${labels[i]}</text>`;}).join('')}<text x="565" y="177" text-anchor="end">完整耗时（秒）</text></svg>`;
+}

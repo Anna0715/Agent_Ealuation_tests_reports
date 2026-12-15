@@ -4,9 +4,17 @@ const {installProjection}=await import(asset('./review-projection.mjs'));
 const {installStatusControls}=await import(asset('./status-controls.mjs'));
 const {projectNativeHome,projectNativePanel}=await import(asset('./native-home.mjs'));
 const {BusinessFilter}=await import(asset('./business-filter.mjs'));
+const {installEvaluationGraphs}=await import(asset('./evaluation-graphs.mjs'));
+const {failingMetric}=await import(asset('./evaluation-metrics.mjs'));
 const env=document.body.dataset.reportEnvironment||'test',panel=document.body.dataset.requirementPanel||'';
 const data=await Promise.all((panel?[panel]:['agent','mac','ios']).map(name=>fetch(asset('./'+name+'.json'),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('需求报告暂时不可用');return r.json()})));
 const base=data[0],allRows=data.flatMap(d=>d.rows),sources=[...new Map(data.flatMap(d=>d.sources).map(r=>[r.id,r])).values()];
+// Optional same-request resources; never attach a later run's usage to old results.
+const metricEvidence=panel==='agent'?await fetch(asset('./evaluation-evidence.json'),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null):null;
+if(metricEvidence?.contract==='agent_evaluation.metric_evidence.v1')for(const row of allRows){
+ const item=metricEvidence.cases?.[row.case_id],requests=row.review_observation?.requests;
+ if(item&&requests?.length&&JSON.stringify(requests)===JSON.stringify(item.request_ids))row.evaluation_metrics=item.metrics;
+}
 const sourceMap=new Map(sources.map(s=>[s.id,s])),snapshots=new Map();let stale='',syncing=false,ready=false;
 const tools=document.createElement('nav');tools.className='requirement-tools';tools.setAttribute('aria-label','需求报告导航');
 tools.innerHTML='<a href="/Agent_Ealuation_tests_reports/requirements/test/"'+(env==='test'?' aria-current="page"':'')+'>TEST</a><small role="status">原始执行快照</small><button type="button">登录复核</button>';
@@ -40,15 +48,18 @@ function currentRows(){
  });
 }
 let projection=null,statusControls=null,caseFilter=null,caseFilterRoot=null,businessFilter=null,businessFilterRoot=null;
+const metricScope=()=>{const p=new URL(location.href).searchParams;return p.get('metricFailures')==='1'?p.get('metric')||'overall':'';};
+const matchesMetric=row=>!metricScope()||failingMetric(row,metricScope());
 function matchesBusiness(row){return !businessFilter?.selected.size||businessFilter.selected.has(row.requirement);}
-function scopeFilter(){const ids=caseFilter?.selected,names=businessFilter?.selected;return ids?.size||names?.size?{key:JSON.stringify([[...(ids||[])].sort(),[...(names||[])].sort()]),predicate:row=>(!ids?.size||ids.has(row.case_id))&&matchesBusiness(row)}:null;}
+function scopeFilter(){const ids=caseFilter?.selected,names=businessFilter?.selected,m=metricScope();return ids?.size||names?.size||m?{key:JSON.stringify([[...(ids||[])].sort(),[...(names||[])].sort(),m]),predicate:row=>(!ids?.size||ids.has(row.case_id))&&matchesBusiness(row)&&matchesMetric(row)}:null;}
 function scopedRows(rows=currentRows()){const scope=scopeFilter();return scope?rows.filter(scope.predicate):rows;}
 function filterChanged(){statusControls?.update(scopedRows());updateCaseChoices();projection?.update(currentRows());mount();}
 function updateCaseChoices(){caseFilter?.setRows(currentRows().filter(r=>(!statusControls?.selection||statusControls.selection.predicate(r))&&matchesBusiness(r)));}
 function combinedFilter(){
  const status=statusControls?.selection,ids=caseFilter?.selected,names=businessFilter?.selected;
- return status||ids?.size||names?.size?{key:JSON.stringify([status?.key,[...(ids||[])].sort(),[...(names||[])].sort()]),predicate:row=>(!status||status.predicate(row))&&(!ids?.size||ids.has(row.case_id))&&matchesBusiness(row)}:null;
+ return status||ids?.size||names?.size||metricScope()?{key:JSON.stringify([status?.key,[...(ids||[])].sort(),[...(names||[])].sort(),metricScope()]),predicate:row=>(!status||status.predicate(row))&&(!ids?.size||ids.has(row.case_id))&&matchesBusiness(row)&&matchesMetric(row)}:null;
 }
+const graphs=panel==='agent'?installEvaluationGraphs({getRows:()=>currentRows().filter(matchesBusiness).filter(r=>!caseFilter?.selected.size||caseFilter.selected.has(r.case_id)),env}):null;
 if(panel){
  businessFilterRoot=document.createElement('details');businessFilterRoot.id='requirement-business-filter';
  businessFilter=new BusinessFilter(businessFilterRoot,allRows,names=>{const url=new URL(location.href);if(names.length)url.searchParams.set('requirements',names.join(','));else url.searchParams.delete('requirements');history.replaceState(history.state,'',url);filterChanged();});
@@ -96,6 +107,15 @@ function mount(){
   syncEvidence(frame);
  }
  if(!panel)updateHome();
+ graphs?.mount();
+ if(panel==='agent'){
+  let banner=document.getElementById('agent-metric-filter-note');
+  if(metricScope()&&location.hash!=='#charts'){
+   if(!banner){banner=document.createElement('div');banner.id='agent-metric-filter-note';document.body.prepend(banner);}
+   const text='当前只显示'+(metricScope()==='overall'?'全部评测':'对应指标')+'的失败用例（含待修复）';
+   if(banner.dataset.scope!==metricScope()){banner.replaceChildren(document.createTextNode(text+'　'));const link=document.createElement('a');const u=new URL(location.href);u.searchParams.delete('metric');u.searchParams.delete('metricFailures');u.hash='';u.searchParams.set('view','cases');link.href=u.pathname+u.search;link.textContent='清除指标筛选';banner.append(link);banner.dataset.scope=metricScope();}
+  }else banner?.remove();
+ }
 }
 function syncEvidence(frame){
  try{const doc=frame.contentDocument,row=currentCase();if(!doc?.body||!row||doc.body.dataset.requirementCase!==row.case_id)return;
@@ -132,5 +152,5 @@ async function sync(){
 let frame=0;const schedule=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;observer.disconnect();mount();observer.observe(document.body,{childList:true,subtree:true});});};
 const observer=new MutationObserver(schedule);observer.observe(document.body,{childList:true,subtree:true});
 window.addEventListener('hashchange',schedule);window.addEventListener('focus',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(sync,5000);
-window.AgentRequirementReport={currentRows,base,sources,sync,get ready(){return ready}};
+window.AgentRequirementReport={currentRows,base,sources,sync,get ready(){return ready},get evaluationSummary(){return graphs?.summary}};
 update();sync();
