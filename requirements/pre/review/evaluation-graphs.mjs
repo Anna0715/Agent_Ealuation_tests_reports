@@ -7,6 +7,7 @@ const count=n=>n===null?'未采集':n.toLocaleString('zh-CN',{maximumFractionDig
 const usd=n=>n===null?'未采集':'$'+n.toFixed(4);
 export function installEvaluationGraphs({getRows,env}){
  const root=document.createElement('section');root.id='agent-evaluation-graphs';root.setAttribute('aria-label','Agent评测指标');
+ const navigation=document.createElement('nav');navigation.id='agent-evaluation-navigation';navigation.setAttribute('aria-label','测试报告视图');
  const css=document.createElement('link');css.rel='stylesheet';const cssURL=new URL('./evaluation-graphs.css',import.meta.url);cssURL.search=new URL(import.meta.url).search;css.href=cssURL;document.head.append(css);
  let signature='',lastSummary=null;
  const link=(key,rows)=>{const n=rows.filter(r=>failingMetric(r,key)).length;
@@ -33,7 +34,18 @@ export function installEvaluationGraphs({getRows,env}){
   root.innerHTML=html;
  }
  function mount(){
+  // Retire the native view dropdown while keeping the surrounding Allure toolbar.
+  const nativeMenu=[...document.querySelectorAll('button')].find(b=>['Report','图形','时间轴'].includes(b.textContent.trim())&&!b.closest('#agent-evaluation-navigation'));
+  if(nativeMenu){
+   nativeMenu.dataset.agentNativeViewMenu='';
+   if(navigation.nextElementSibling!==nativeMenu)nativeMenu.before(navigation);
+  }
+  if(location.hash==='#timeline'){location.replace(location.pathname+location.search+'#charts');return;}
   const active=location.hash==='#charts';document.body.classList.toggle('agent-evaluation-charts',active);
+  const reportURL=new URL(location.href);reportURL.hash='';reportURL.searchParams.set('view','cases');
+  const metricsURL=new URL(location.href);metricsURL.hash='charts';metricsURL.searchParams.delete('view');metricsURL.searchParams.delete('metric');metricsURL.searchParams.delete('metricFailures');metricsURL.searchParams.delete('resultStatus');
+  const links=`<a data-evaluation-view="report" href="${esc(reportURL.pathname+reportURL.search)}"${active?'':' aria-current="page"'}>测试报告</a><a data-evaluation-view="metrics" href="${esc(metricsURL.pathname+metricsURL.search+metricsURL.hash)}"${active?' aria-current="page"':''}>评测指标</a>`;
+  if(navigation.dataset.markup!==links){navigation.innerHTML=links;navigation.dataset.markup=links;}
   if(!active){root.remove();return;}
   const native=document.querySelector('[class*="styles_grid__"]');
   if(!native)return;
