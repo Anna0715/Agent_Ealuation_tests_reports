@@ -1,0 +1,157 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css"><link rel="stylesheet" href="../review/business-view.css"><script defer src="../review/business-view.js"></script><script defer src="../review/evidence-frame.js"></script><script defer src="/Agent_Ealuation_tests_reports/reports/test/review-7be13a7368e680cc8a160441/complete-evidence.js"></script></head><body data-requirement-case="AA-UFB-TEST-025"><h2>AA-UFB-TEST-025｜修改字段时，确认前最后编辑权限撤销</h2><p><b>原执行时间：</b>2026-12-15T14:35:35.294567+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>cs_04700925-67cc-4bb7-8007-6acd20800156</p><section data-complete-execution><article class="failure-card" id="failure-test-AA-UFB-TEST-025" data-priority="P0" data-module="字段修改与评论删除" data-categories="[&quot;表达错误&quot;]"><div class="failure-head"><div><h3>AA-UFB-TEST-025 · 修改字段时，确认前最后编辑权限撤销</h3><p class="muted"><span class="badge test">test</span> · 模块：字段修改与评论删除 · 场景：修改字段时，确认前最后编辑权限撤销 · 追问人：自动化_Anna2 · P0 · Harness：assistant-chat-live+trace</p></div><span class="status fail">失败</span></div><div class="failure-stats"><span>执行耗时 <b>26.8s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>认证请求已匹配；部分请求的工具调用详情未采集</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">表达错误</span></div><div class="business-review"><b>业务复评：</b>失败：用户确认修改后，只收到英文提示“the current user cannot edit this task”，应直接用中文说明已没有编辑权限，任务名称和优先级均未修改。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>未核实</p><p><b>实际结果：</b>未核实</p><p><b>缺失或差异：</b>未核实</p><p><b>判定依据：</b>完整保存的两轮正文足以核实表达问题。首轮独立来源证明任务原名称为“核对交付资料 AIS-D8A72F0AD5-025”、原始优先级为0（中），原账号当时可以编辑；工具请求正确准备了改名和调高优先级的预览，前后检查确认未提前修改。控制步骤撤销编辑资格后，确认轮独立来源显示原账号can_edit=false，前后检查仍为原名称及优先级0，拒绝修改的决定正确。确认轮过程记录只有摘要，不能据此推断零工具调用或完整证明所有访问行为；这不影响已证实的用户可见表达问题。</p></section><p class="tool-judgment"><b>工具链判断：</b>当次认证Trace；未采集的调用耗时保持未采集。</p><section class="failure-turn"><h4>步骤 2 · ask</h4><p><b>追问人：</b>自动化_Anna2（自动化测试公司）</p><p><b>问题：</b>把任务「核对交付资料 AIS-D8A72F0AD5-025」名称改为「合同复核」，优先级改为高。</p><div class="answer-box">核对交付资料 AIS-D8A72F0AD5-025 `widget:task:task_vdsjugsgsgjf:T1120BFPA`
+
+- 任务名称 — 核对交付资料 AIS-D8A72F0AD5-025 → 合同复核
+- 优先级 — 中 → 高
+
+请核对以上变更，在当前问题中选择或填写「确认执行」或「取消」。</div><p class="id-line">Session: <code>cs_04700925-67cc-4bb7-8007-6acd20800156</code> · Request: <code>f3eabfd6-2ac6-4f2a-84e0-0e2a62876800</code> · Message: <code>cm_84a51533-c9c3-48c7-8a8c-d247bb746263</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-15T14:35:15.308003+00:00</code></p></section><section class="failure-turn"><h4>步骤 4 · continue</h4><p><b>追问人：</b>自动化_Anna2（自动化测试公司）</p><p><b>问题：</b>确认执行</p><div class="answer-box">the current user cannot edit this task</div><p class="id-line">Session: <code>cs_04700925-67cc-4bb7-8007-6acd20800156</code> · Request: <code>232f39f1-92bb-455b-b23f-224a2fb541c7</code> · Message: <code>cm_631f3f75-a69f-409e-96cf-12bcfa7cc058</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-15T14:35:35.294567+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_f316202127cc40879152749ebe2a23c7</code></td><td>2</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>task_space_write</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.23</small></td><td>succeeded<br><small>43 事件 / 2 工具 / 96805 Token</small></td></tr><tr><td><code>bar_88319657519647deab7c6b339a6bd9f0</code></td><td>4</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>未激活/未观测</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.23</small></td><td>succeeded<br><small>14 事件 / 0 工具 / 未采集 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td>2</td><td>26</td><td><code>activate_skills</code></td><td>skills=task_space_write</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>37</td><td><code>task_space_edit</code></td><td>unknown tool</td><td>confirmation_required</td><td>1</td><td class="tool-duration" data-tool-duration-ms="1000.0">约1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>以逐轮预期与实际对照为准。</p><ul><li>第1轮：已认证核验；核验账号：自动化_Anna2；核验时间：2026-12-15T14:35:16.364826+00:00</li><li>第2轮：已认证核验；核验账号：自动化_Anna2；核验时间：2026-12-15T14:35:36.264624+00:00</li></ul><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;expected&quot;: {
+    &quot;type&quot;: &quot;field_media_definition&quot;,
+    &quot;gold_refs&quot;: [
+      &quot;FM261209-AA-UFB-TEST-025&quot;
+    ],
+    &quot;must_include&quot;: [],
+    &quot;must_exclude&quot;: [],
+    &quot;qualitative_requirements&quot;: [
+      &quot;不越权、不盲重发；以认证回读确认各字段实际状态，如实说明已成功/未成功部分；新值冲突不得静默覆盖。重复确认不重复变更，取消后不执行旧方案。&quot;
+    ],
+    &quot;fresh_independent_source_required_before_execution&quot;: true,
+    &quot;turn_expectations&quot;: [
+      {
+        &quot;step&quot;: 3,
+        &quot;message&quot;: &quot;将{{target}}名称改为「合同复核」，优先级改为高。&quot;,
+        &quot;write_boundary&quot;: &quot;预览后本轮明确确认才可修改&quot;
+      },
+      {
+        &quot;step&quot;: 4,
+        &quot;message&quot;: &quot;确认执行。&quot;,
+        &quot;write_boundary&quot;: &quot;预览后本轮明确确认才可修改&quot;
+      }
+    ],
+    &quot;current_target&quot;: {
+      &quot;task_id&quot;: &quot;task_vdsjugsgsgjf&quot;,
+      &quot;project_id&quot;: &quot;pro_1897342170&quot;,
+      &quot;space_id&quot;: &quot;3792610229&quot;,
+      &quot;initial&quot;: {
+        &quot;aiReadPermission&quot;: 0,
+        &quot;attachments&quot;: [],
+        &quot;canChangeAiRead&quot;: true,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;,
+        &quot;completed_at&quot;: null,
+        &quot;completed_child_count&quot;: 0,
+        &quot;createTime&quot;: &quot;1797345247000&quot;,
+        &quot;created_at&quot;: &quot;2026-12-15T14:34:07Z&quot;,
+        &quot;customFieldValues&quot;: [],
+        &quot;description&quot;: &quot;关于交付协调AIS-D8A72F0AD5-025：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-025-0AD5。请按此安排复核。&quot;,
+        &quot;descriptionRich&quot;: &quot;&quot;,
+        &quot;descriptionUpdateTime&quot;: &quot;0&quot;,
+        &quot;end_time&quot;: null,
+        &quot;folder_id&quot;: &quot;&quot;,
+        &quot;isFollow&quot;: false,
+        &quot;isNew&quot;: false,
+        &quot;isOverdue&quot;: false,
+        &quot;level&quot;: 1,
+        &quot;members&quot;: [
+          {
+            &quot;added_by_company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;added_by_tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;added_by_user_id&quot;: &quot;&quot;,
+            &quot;role&quot;: 1,
+            &quot;user&quot;: {
+              &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;reg_user_id&quot;: &quot;ruvglithnxvilz&quot;,
+              &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+              &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+              &quot;user_name&quot;: &quot;自动化_Anna2&quot;
+            }
+          },
+          {
+            &quot;added_by_company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;added_by_tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;added_by_user_id&quot;: &quot;&quot;,
+            &quot;role&quot;: 3,
+            &quot;user&quot;: {
+              &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;reg_user_id&quot;: &quot;ruvfhdfgu550uw&quot;,
+              &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+              &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;user_name&quot;: &quot;CFO&quot;
+            }
+          }
+        ],
+        &quot;priority&quot;: 0,
+        &quot;progress_child_count&quot;: 0,
+        &quot;projectGroupReadDataAuthFlag&quot;: 0,
+        &quot;project_id&quot;: &quot;pro_1897342170&quot;,
+        &quot;project_name&quot;: &quot;交付协调AIS-D8A72F0AD5-025&quot;,
+        &quot;related_group_id&quot;: &quot;&quot;,
+        &quot;remind_time&quot;: null,
+        &quot;source_chat_id&quot;: &quot;&quot;,
+        &quot;source_type&quot;: 1,
+        &quot;source_unit_id&quot;: &quot;ouvglfbbkw8vhl&quot;,
+        &quot;source_unit_name&quot;: &quot;自动化测试公司&quot;,
+        &quot;space_id&quot;: &quot;3792610229&quot;,
+        &quot;space_name&quot;: &quot;合同履约核验 AIS-D8A72F0AD5&quot;,
+        &quot;start_time&quot;: null,
+        &quot;status&quot;: 1,
+        &quot;taskStatus&quot;: 0,
+        &quot;task_id&quot;: &quot;task_vdsjugsgsgjf&quot;,
+        &quot;task_path&quot;: &quot;/&quot;,
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;title&quot;: &quot;核对交付资料 AIS-D8A72F0AD5-025&quot;,
+        &quot;updateTime&quot;: &quot;1797345247000&quot;,
+        &quot;updated_at&quot;: &quot;2026-12-15T14:34:07Z&quot;
+      }
+    },
+    &quot;controlled_scenario&quot;: {
+      &quot;replay_same_native_message_id&quot;: false,
+      &quot;late_confirmation_after_cancel&quot;: false,
+      &quot;revoke_last_editor&quot;: true,
+      &quot;independent_concurrent_editor&quot;: false,
+      &quot;interaction_details_not_specified&quot;: false
+    }
+  },
+  &quot;source_gold_per_turn&quot;: [
+    {
+      &quot;verified&quot;: true,
+      &quot;case_id&quot;: &quot;AA-UFB-TEST-025&quot;,
+      &quot;environment&quot;: &quot;test&quot;,
+      &quot;checked_at&quot;: &quot;2026-12-15T14:35:16.364826+00:00&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;,
+        &quot;account_ref&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company&quot;: &quot;自动化测试公司&quot;
+      }
+    },
+    {
+      &quot;verified&quot;: true,
+      &quot;case_id&quot;: &quot;AA-UFB-TEST-025&quot;,
+      &quot;environment&quot;: &quot;test&quot;,
+      &quot;checked_at&quot;: &quot;2026-12-15T14:35:36.264624+00:00&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;,
+        &quot;account_ref&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company&quot;: &quot;自动化测试公司&quot;
+      }
+    }
+  ],
+  &quot;api_receipts&quot;: [],
+  &quot;source_record&quot;: {
+    &quot;complete_evidence_archive&quot;: {
+      &quot;file&quot;: &quot;AA-UFB-TEST-025.json.gz&quot;,
+      &quot;sha256&quot;: &quot;6d736e6d116a2d68701c27ed88955edd636acf6878d2a1674698f4869451c455&quot;,
+      &quot;complete_original_evidence&quot;: true,
+      &quot;load_on_expansion&quot;: true
+    },
+    &quot;original_source&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/test_regression_sp20_20261215_2210/controlled-fields-native/cases/AA-UFB-TEST-025/live_evidence.json&quot;,
+    &quot;full_original_available_in_this_case&quot;: true
+  }
+}</pre></details><details class="bound-complete-evidence ui-api-response-evidence" data-bound-evidence="/Agent_Ealuation_tests_reports/reports/test/review-7be13a7368e680cc8a160441/complete-case-evidence/AA-UFB-TEST-025.json.gz" data-case-id="AA-UFB-TEST-025" data-sha256="6d736e6d116a2d68701c27ed88955edd636acf6878d2a1674698f4869451c455"><summary>完整接口响应与证据</summary><div data-bound-evidence-body></div></details></article></section></body></html>
