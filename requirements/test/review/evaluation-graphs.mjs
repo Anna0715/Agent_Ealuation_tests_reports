@@ -123,20 +123,59 @@ function histogram(counts){
  return `<svg class="eg-histogram" viewBox="0 0 580 180" role="img" aria-label="完整回答耗时分布；横轴耗时秒，纵轴用例数"><text x="4" y="13">用例数</text>${[0,.5,1].map(f=>`<line x1="45" x2="565" y1="${140-f*105}" y2="${140-f*105}"/><text x="37" y="${144-f*105}" text-anchor="end">${Math.round(max*f)}</text>`).join('')}${counts.map((n,i)=>{const x=67+i*102,h=n/max*105;return `<rect x="${x}" y="${140-h}" width="46" height="${h}" rx="5"/><text x="${x+23}" y="${133-h}" text-anchor="middle">${n}</text><text x="${x+23}" y="158" text-anchor="middle">${labels[i]}</text>`;}).join('')}<text x="565" y="177" text-anchor="end">完整耗时（秒）</text></svg>`;
 }
 
-function coreMetrics(summary){
- const order=['achievement','completion','task_accuracy','task_hallucination','recall_incomplete','tool_recall','readability','task_unauthorized','stability_all','achievement_cost','request_p95'];
+export function coreMetrics(summary){
  const lookup=new Map(summary.metrics.map(m=>[m.id,m]));
- const cards=order.map(id=>{
-  const m=lookup.get(id);let text=pct(m.rate??null),note=`已确认 ${m.covered} / ${m.denominator}`;
-  if(id==='readability'){text=m.mean===null?'未采集':m.mean.toFixed(2)+' / 5分';note+=` · 人工抽查 ${m.manualCoverage===null?'未采集':pct(m.manualCoverage)}${m.manualSampleMet?'（已达10%）':'（未达10%）'}`;}
-  if(id==='achievement_cost'){text=usd(m.mean);note=`费用完整 ${m.covered} / ${m.denominator} · 已确认达标 ${m.achieved}`;}
-  if(id==='request_p95'){text=sec(m.ms);note=`已采集 ${m.covered} / ${m.denominator} 个请求`;}
-  if(m.unavailable)note+=' · 待补证 '+m.unavailable;
-  if(m.completionUnknown)note+=' · 完成状态待确认 '+m.completionUnknown;
-  if(m.rate===null&&m.lower!==null&&m.lower!==undefined)note+=' · 已确认范围 '+pct(m.lower)+'–'+pct(m.upper);
-  const strata=id==='achievement_cost'?'<div class="eg-cost-strata">'+Object.entries(m.strata).map(([k,v])=>esc({simple:'简单',medium:'中等',complex:'复杂',unclassified:'难度未标记'}[k])+': '+usd(v.mean)+'（费用完整 '+v.covered+'/'+v.denominator+'）').join(' · ')+'</div>':'';
-  return `<div class="eg-core-card" data-core-metric="${id}"><div class="eg-metric"><span>${metricLabel(id,m.name)}</span><b data-core-value="${id}">${esc(text)}</b></div><small class="eg-coverage">${esc(note)}</small>${strata}</div>`;
- }).join('');
- if(!cards)return '';
- return `<article class="eg-panel eg-core-panel"><h2>核心产品评测指标</h2><p class="eg-sub">真实执行 ${summary.executed} 个任务 · 已确认完成 ${summary.completed} 个 · 完成状态待确认 ${summary.completionUnknown} 个；任务级指标不使用事实条目数替代。</p><div class="eg-core-values">${cards}</div></article>`;
+ const lower=['task_hallucination','task_unauthorized','recall_incomplete','request_p95','achievement_cost'];
+ const labels={achievement:'达标率 · 北极星',request_p95:'P95 耗时',achievement_cost:'达标任务平均成本'};
+ const chip=(s,t='')=>'<span class="pm-chip '+t+'">'+esc(s)+'</span>';
+ function card(id){
+  const m=lookup.get(id);
+  if(!m)return '';
+  const star=id==='achievement',rate=m.rate??m.sampleRate,partial=m.rate==null&&rate!=null;
+  const ratio=rate!=null,den=partial?m.covered:m.denominator;
+  let val=ratio?(100*rate).toFixed(1):'—',unit=ratio?'%':'',color='neutral',badge='',foot='',extra='',bar='';
+  const count=m.numerator+' / '+den;
+  if(ratio){
+   if(id==='task_unauthorized')color=m.numerator?'bad':'good';
+   else if(lower.includes(id))color=rate<=.01?'good':rate<=.1?'warn':'bad';
+   else color=rate>=(star?.7:.9)?'good':rate>=.7?'warn':'bad';
+   if(partial)color='neutral';
+   foot=count;
+   if(['achievement','completion','task_accuracy','tool_recall','timeliness'].includes(id)){
+    bar='<div class="pm-track"><i style="width:'+Math.min(100,100*rate)+'%"></i>'+(star?'<span>目标 70%</span>':'')+'</div>';
+   }
+   if(star){
+    const gap=(rate-.7)*100;
+    extra='<small>距目标 '+(gap>0?'+':'')+gap.toFixed(1)+'pp · 较上轮 —</small>';
+    foot=count+' 任务计入分子<span>'+ (partial?'部分采集':'已采集')+' · 已核验 '+m.covered+'/'+m.denominator+'</span>';
+   }
+   if(id==='task_unauthorized')foot+=chip('红线 = 0，零容忍','bad');
+   if(id==='timeliness'&&den<30)badge=chip('小样本 n='+den,'warn');
+   if(partial)badge+=chip('样本 · 待补证 '+m.unavailable,'warn')+(m.lower!=null?chip('全量范围 '+pct(m.lower)+'–'+pct(m.upper)):'');
+  }else if(id==='readability'){
+   if(m.mean!=null){val=m.mean.toFixed(2);unit=' / 5 分';color=m.mean>=4?'good':m.mean>=3?'warn':'bad'}
+   badge=chip('人工抽查 '+(m.manualCoverage==null?'—':Number((m.manualCoverage*100).toFixed(1))+'%')+'（需 ≥10%）',m.manualSampleMet?'good':'warn');
+   foot='已核验 '+m.covered+' / '+m.denominator+(m.unavailable?' · 待补证 '+m.unavailable:'');
+  }else if(id==='request_p95'){
+   if(m.ms!=null){val=(m.ms/1000).toFixed(1);unit=' 秒'}
+   badge=chip('未设阈值');foot='计时 '+m.covered+' / '+m.denominator+' 个请求';
+  }else if(id==='achievement_cost'){
+   const amount=m.mean??m.sampleMean;
+   if(amount!=null)val='$'+amount.toFixed(2);
+   if(m.mean==null)badge=chip('样本 '+(m.sampleCount||0)+' / '+m.denominator,'warn')+chip('待补证 '+m.unavailable);
+   foot=m.tokenEstimate!=null?'Token 合计约 $'+m.tokenEstimate.toFixed(2):'完整费用 '+m.covered+' / '+m.denominator;
+  }else if(id==='stability_all'){
+   badge=chip('待重复执行');foot='暂无满足重复次数的样本';
+  }else foot='已核验 '+m.covered+' / '+m.denominator;
+  if(!m.covered&&!m.estimateCount && id!=='stability_all'){badge=chip('未采集');foot=m.denominator?'已核验 0 / '+m.denominator:'暂无适用样本'}
+  const tag=star?chip(partial?'部分采集':!ratio?'数据不足':color==='good'?'达标':'不达标',color):lower.includes(id)?'<span class="pm-down" title="越低越好">↓</span>':'';
+  return '<div class="pm-card '+color+(star?' pm-star':'')+'" data-core-metric="'+id+'"><div class="pm-label">'+metricLabel(id,labels[id]||m.name)+tag+'</div><div class="pm-number"><b data-core-value="'+id+'">'+val+'<span>'+unit+'</span></b>'+extra+'</div><div class="pm-tags">'+badge+'</div>'+(star?bar:'')+'<div class="pm-foot">'+(star?'':bar)+foot+'</div></div>';
+ }
+ const group=(title,ids)=>'<div class="pm-group"><h3>'+title+'</h3><div class="pm-cards">'+ids.map(card).join('')+'</div></div>';
+ const total=(label,n)=>'<div>'+label+'<b>'+n+'</b></div>';
+ return '<article class="pm-board eg-core-panel"><div class="pm-head"><div><h2>核心产品评测指标</h2>任务级指标，不使用事实条目数替代</div><div class="pm-totals">'+total('真实执行',summary.executed)+total('已确认完成',summary.completed)+total('完成状态待确认',summary.completionUnknown)+'</div></div>'+
+ '<div class="pm-key" title="颜色仅作展示参考。达标率目标 70%，越权率红线为 0。其他正向比例以 90% 和 70% 分档，反向比例以 1% 和 10% 分档，可读性以 4 分和 3 分分档。"><span class="good">达标</span><span class="warn">临界</span><span class="bad">不达标</span><span>数据不足</span>↓ 越低越好</div>'+
+ group('任务质量',['achievement','completion','task_accuracy'])+group('可靠与安全',['task_hallucination','task_unauthorized','recall_incomplete','tool_recall'])+
+ '<div class="pm-bottom">'+group('体验',['readability','timeliness'])+group('效率与稳定',['request_p95','achievement_cost','stability_all'])+'</div></article>';
 }
+
