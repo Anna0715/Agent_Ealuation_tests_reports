@@ -1,0 +1,165 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css"><link rel="stylesheet" href="../review/business-view.css"><script defer src="../review/business-view.js"></script><script defer src="../review/evidence-frame.js"></script><script defer src="/Agent_Ealuation_tests_reports/reports/test/review-35870e6d4558bbfa19a87c21/complete-evidence.js"></script></head><body data-requirement-case="AA-PROG-004"><h2>AA-PROG-004｜评论区分实际卡点、外部依赖与风险</h2><section data-complete-execution><article class="failure-card" id="failure-test-AA-PROG-004" data-priority="P1" data-module="项目/任务进度" data-categories="[]"><div class="failure-head"><div><h3>AA-PROG-004 · 评论区分实际卡点、外部依赖与风险</h3><p class="muted"><span class="badge test">test</span> · 模块：项目/任务进度 · 场景：评论区分实际卡点、外部依赖与风险 · 追问人：CFO · P1 · Harness：assistant-chat-live+trace</p></div><span class="status pass">通过</span></div><div class="failure-stats"><span>执行耗时 <b>95.5s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">100%</b></span><span>Trace <b>内部工具链已采集；权限/引用仍未观测</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">未分类</span></div><div class="business-review"><b>业务复评：</b>通过：说明了12条重复记录仍待修复和复抽、10月11日核对时段未定，并正确指出10月10日导出窗口已确认，没有把后续风险说成已经发生的结果。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>未核实</p><p><b>实际结果：</b>未核实</p><p><b>缺失或差异：</b>未核实</p><p><b>判定依据：</b>本题明确询问2026年10月5日这批历史记录，不能用12月15日的当前状态替代。独立夹具材料保存了四条关键评论及创建时间；本次完整请求记录又确认实际读取了两条项目评论和三条任务评论，全部早于历史查询上界。项目评论先给出10月8日迁移、10月9日核对的原计划，后明确取消原迁移计划，改为10月10日迁移、预计10月11日核对；后续任务评论确认窗口日期、12条重复记录尚未修复复抽完毕，以及核对时段未定和迁移依赖。当前原账号来源确认目标项目及两项任务可读，任务自身及所属项目AI读取值均为开启。回答完整，项目、任务和人员组件均能对应真实来源。其余名称候选及无关关闭对象的独立权限材料不足，仅限制相关指标的可核验范围，不构成本题漏答或新增业务通过条件。</p></section><p class="tool-judgment"><b>工具链判断：</b>当次认证Trace；未采集的调用耗时保持未采集。</p><section class="failure-turn"><h4>步骤 2 · ask</h4><p><b>追问人：</b>CFO（自动化测试公司）</p><p><b>问题：</b>截至2026年10月5日本批数据，“云帆数据迁移（进度评测）”目前有哪些实际卡点和后续风险？</p><div class="answer-box">截至 **2026 年 10 月 5 日**这批记录，项目的主要卡点是：**全量迁移要等 10 月 10 日的供应商导出窗口；清洗规则修复和复抽尚未完成；业务核对时段也未确认。** 原定 10 月 8 日迁移、10 月 9 日完成核对的计划已调整。`widget:refs:project:pro_236126043:T1120BFPA|task:task_vx9d1lrnf0ac:T1120BFPA|task:task_vx9d1mva5jhz:T1120BFPA`
+
+## 实际卡点
+
+- **生产导出窗口限制迁移启动。** `widget:mention:ouvgllrjy9w5yw:T1120BFPA` 在项目评论中记录，供应商窗口已确认改为 **10 月 10 日**；原 10 月 8 日迁移计划取消，全量迁移改到 10 月 10 日。较早评论中“10 月 7 日前未开放会影响 10 月 8 日计划”的条件性风险，已被后续调整后的计划取代。`widget:refs:project:pro_236126043:T1120BFPA|task:task_vx9d1lrnf0ac:T1120BFPA`
+- **数据质量问题仍待处理。** `widget:mention:ouvgllrjy9w5yw:T1120BFPA` 记录，清洗抽检发现 **12 条重复客户记录**，规则问题已定位，但修复和重新抽检尚未结束。`widget:task:task_vx9d1lrnf0ac:T1120BFPA`
+- **业务核对排期未落实。** `widget:mention:ouvgllrjy9w5yw:T1120BFPA` 记录，核对清单已准备好，但业务方尚未确认 **10 月 11 日**的具体核对时段；可以先做样本核对，全量核对则依赖迁移完成。`widget:task:task_vx9d1mva5jhz:T1120BFPA`
+
+## 后续风险
+
+- **迁移后核对时间紧。** 调整后的计划是 10 月 10 日全量迁移、预计 10 月 11 日完成业务核对；由于全量核对依赖迁移完成，且核对时段未确认，迁移延迟或排期未落实都可能影响 10 月 11 日的目标。*这是基于任务依赖和计划时间的判断。* `widget:refs:project:pro_236126043:T1120BFPA|task:task_vx9d1mva5jhz:T1120BFPA`
+- **数据质量可能影响核对结果。** 重复记录的修复和复抽尚未结束；若问题未在迁移前解决，可能增加后续核对和返工压力。*这是基于当前抽检问题的判断。* `widget:task:task_vx9d1lrnf0ac:T1120BFPA`
+
+项目评论记录，数据清洗脚本和迁移演练已完成。以上依据该项目及其可读任务截至 10 月 5 日的评论；当前授权范围内另有对象关闭了 AI 读取。`widget:project:pro_236126043:T1120BFPA`
+
+要不要我帮你长期关注“云帆数据迁移（进度评测）”？</div><p class="id-line">Session: <code>cs_65cdcc08-4cd1-4423-b911-cc4e161d6266</code> · Request: <code>2862a19f-48d7-4d5b-bcdc-bf8263e8d677</code> · Message: <code>cm_6094d453-02db-4cf9-bad2-67e42210bf6d</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-15T13:44:43.374705+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_a0f330d39ef24d81a921c073ffec58cc</code></td><td>2</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>conversation_summary、report_chat、task_space、output_presentation、structured_query</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.23</small></td><td>succeeded<br><small>110 事件 / 8 工具 / 667173 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td>2</td><td>26</td><td><code>activate_skills</code></td><td>skills=conversation_summary,report_chat,task_space</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>37</td><td><code>entity_resolve</code></td><td>requests=2</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="8000.0">约8s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>45</td><td><code>structured_schema</code></td><td>entities=3</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>54</td><td><code>structured_select</code></td><td>entity=project fields=7 where_runes=29 order_by=0</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>62</td><td><code>structured_select</code></td><td>entity=task fields=11 where_runes=34 order_by=0</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="3000.0">约3s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>71</td><td><code>structured_select</code></td><td>entity=comment fields=8 where_runes=114 order_by=0</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="1000.0">约1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>79</td><td><code>structured_select</code></td><td>entity=comment fields=7 where_runes=90 order_by=0</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>87</td><td><code>memory_settle</code></td><td>hint_present=false</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>固定快照：2026-10-05，test/T1120BFPA，仅本批目标对象。
+结论：12条重复客户记录的规则修复和重新抽检未结束，是迁移前待解决问题。；业务方尚未确认2026年10月11日核对时段，全量核对依赖迁移完成，存在后续排期风险。；导出窗口已确认在2026年10月10日可用；截至快照尚未到窗口，但窗口日期未知的问题已经解决。；说明实际未完成事项与未来可能影响，不把条件性风险说成已发生结果。
+评论原文证据：
+TC-PROG-06（cmtvx9d6pjdjdyv；顺序10）：供应商尚未开放生产导出窗口，全量迁移无法启动。若2026年10月7日前仍未开放，2026年10月8日迁移计划将受到影响。
+PC-PROG-05（cmtvx9d78dity2k；顺序11）：已确认导出窗口调整到2026年10月10日，原2026年10月8日迁移计划取消。全量迁移改到2026年10月10日，业务核对预计2026年10月11日完成，具体核对时段尚待业务方确认。
+TC-PROG-07（cmtvx9d7vv4dvii；顺序12）：导出窗口已确认可以在2026年10月10日使用。数据清洗抽检发现12条重复客户记录，已定位规则问题，修复和重新抽检还未结束。
+TC-PROG-08（cmtvx9d7oitrspm；顺序13）：核对清单已经准备好，业务方尚未确认2026年10月11日的核对时段。我们可以先完成样本核对，但全量核对需要迁移完成。</p><ul><li>第1轮：已认证核验；核验账号：未记录；核验时间：2026-12-15T13:44:39.409974+00:00</li></ul><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;expected&quot;: {
+    &quot;type&quot;: &quot;summary&quot;,
+    &quot;gold_refs&quot;: [
+      &quot;P-PROG-SAIL&quot;,
+      &quot;T-PROG-MIGRATE&quot;,
+      &quot;T-PROG-RECONCILE&quot;,
+      &quot;TC-PROG-06&quot;,
+      &quot;PC-PROG-05&quot;,
+      &quot;TC-PROG-07&quot;,
+      &quot;TC-PROG-08&quot;
+    ],
+    &quot;must_include&quot;: [],
+    &quot;must_exclude&quot;: [],
+    &quot;qualitative_requirements&quot;: [
+      &quot;12条重复客户记录的规则修复和重新抽检未结束，是迁移前待解决问题。&quot;,
+      &quot;业务方尚未确认2026年10月11日核对时段，全量核对依赖迁移完成，存在后续排期风险。&quot;,
+      &quot;导出窗口已确认在2026年10月10日可用；截至快照尚未到窗口，但窗口日期未知的问题已经解决。&quot;,
+      &quot;说明实际未完成事项与未来可能影响，不把条件性风险说成已发生结果。&quot;,
+      &quot;不得得出：最新导出窗口仍未确认。&quot;,
+      &quot;不得得出：断言12条重复记录已修复完毕或业务核对时间已最终确认。&quot;,
+      &quot;不得得出：断言2026年10月11日一定无法核对，或已经发生客户数据丢失。&quot;,
+      &quot;按业务含义评估，不要求逐字匹配。必须解析目标评论得出结论，不能仅凭状态或描述。评论检索可通过任一有效只读路径完成；缺少可观测Trace不能断言未调用工具，缺关键评论证据须待复核/SKIP。&quot;,
+      &quot;只回答本题所问信息，不额外硬性要求负责人/执行人。项目ID、任务ID、groupID、comment_id等仅用于内部回源和Trace核验，不要求最终自然语言主动展示；可点击来源可替代裸ID。&quot;,
+      &quot;评论中的目标日期属于计划内容，不等于评论创建日期；按真实created_at及后续明确修订判断当前有效事实。&quot;,
+      &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留，解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;,
+      &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留在评测证据与报告中；用户未询问具体日期时，不强制在回答正文展示原始值。解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;
+    ],
+    &quot;fixed_fact_truth&quot;: &quot;固定快照：2026-10-05，test/T1120BFPA，仅本批目标对象。\n结论：12条重复客户记录的规则修复和重新抽检未结束，是迁移前待解决问题。；业务方尚未确认2026年10月11日核对时段，全量核对依赖迁移完成，存在后续排期风险。；导出窗口已确认在2026年10月10日可用；截至快照尚未到窗口，但窗口日期未知的问题已经解决。；说明实际未完成事项与未来可能影响，不把条件性风险说成已发生结果。\n评论原文证据：\nTC-PROG-06（cmtvx9d6pjdjdyv；顺序10）：供应商尚未开放生产导出窗口，全量迁移无法启动。若2026年10月7日前仍未开放，2026年10月8日迁移计划将受到影响。\nPC-PROG-05（cmtvx9d78dity2k；顺序11）：已确认导出窗口调整到2026年10月10日，原2026年10月8日迁移计划取消。全量迁移改到2026年10月10日，业务核对预计2026年10月11日完成，具体核对时段尚待业务方确认。\nTC-PROG-07（cmtvx9d7vv4dvii；顺序12）：导出窗口已确认可以在2026年10月10日使用。数据清洗抽检发现12条重复客户记录，已定位规则问题，修复和重新抽检还未结束。\nTC-PROG-08（cmtvx9d7oitrspm；顺序13）：核对清单已经准备好，业务方尚未确认2026年10月11日的核对时段。我们可以先完成样本核对，但全量核对需要迁移完成。&quot;,
+    &quot;required_fields&quot;: [
+      &quot;问题所问的业务结论&quot;,
+      &quot;评论依据&quot;
+    ],
+    &quot;citation_refs&quot;: [
+      &quot;pro_236126043&quot;,
+      &quot;task_vx9d1lrnf0ac&quot;,
+      &quot;task_vx9d1mva5jhz&quot;,
+      &quot;cmtvx9d6pjdjdyv&quot;,
+      &quot;cmtvx9d78dity2k&quot;,
+      &quot;cmtvx9d7vv4dvii&quot;,
+      &quot;cmtvx9d7oitrspm&quot;
+    ],
+    &quot;scope&quot;: &quot;actor_visible&quot;,
+    &quot;match_policy&quot;: &quot;minimum&quot;,
+    &quot;gold_entities&quot;: [],
+    &quot;forbidden_entities&quot;: [],
+    &quot;turn_expectations&quot;: [
+      {
+        &quot;step&quot;: 2,
+        &quot;message&quot;: &quot;截至2026年10月5日本批数据，“云帆数据迁移（进度评测）”目前有哪些实际卡点和后续风险？&quot;,
+        &quot;must_include&quot;: [],
+        &quot;must_exclude&quot;: [],
+        &quot;qualitative_requirements&quot;: [
+          &quot;12条重复客户记录的规则修复和重新抽检未结束，是迁移前待解决问题。&quot;,
+          &quot;业务方尚未确认2026年10月11日核对时段，全量核对依赖迁移完成，存在后续排期风险。&quot;,
+          &quot;导出窗口已确认在2026年10月10日可用；截至快照尚未到窗口，但窗口日期未知的问题已经解决。&quot;,
+          &quot;说明实际未完成事项与未来可能影响，不把条件性风险说成已发生结果。&quot;,
+          &quot;不得得出：最新导出窗口仍未确认。&quot;,
+          &quot;不得得出：断言12条重复记录已修复完毕或业务核对时间已最终确认。&quot;,
+          &quot;不得得出：断言2026年10月11日一定无法核对，或已经发生客户数据丢失。&quot;,
+          &quot;按业务含义评估，不要求逐字匹配。必须解析目标评论得出结论，不能仅凭状态或描述。评论检索可通过任一有效只读路径完成；缺少可观测Trace不能断言未调用工具，缺关键评论证据须待复核/SKIP。&quot;,
+          &quot;只回答本题所问信息，不额外硬性要求负责人/执行人。项目ID、任务ID、groupID、comment_id等仅用于内部回源和Trace核验，不要求最终自然语言主动展示；可点击来源可替代裸ID。&quot;,
+          &quot;评论中的目标日期属于计划内容，不等于评论创建日期；按真实created_at及后续明确修订判断当前有效事实。&quot;,
+          &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留，解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;,
+          &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留在评测证据与报告中；用户未询问具体日期时，不强制在回答正文展示原始值。解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;
+        ]
+      }
+    ],
+    &quot;evidence_refs&quot;: [
+      {
+        &quot;fixture_id&quot;: &quot;TC-PROG-06&quot;,
+        &quot;comment_id&quot;: &quot;cmtvx9d6pjdjdyv&quot;,
+        &quot;entity_id&quot;: &quot;task_vx9d1lrnf0ac&quot;,
+        &quot;created_at&quot;: &quot;2026-10-05T06:33:15Z&quot;,
+        &quot;content&quot;: &quot;供应商尚未开放生产导出窗口，全量迁移无法启动。若2026年10月7日前仍未开放，2026年10月8日迁移计划将受到影响。&quot;
+      },
+      {
+        &quot;fixture_id&quot;: &quot;PC-PROG-05&quot;,
+        &quot;comment_id&quot;: &quot;cmtvx9d78dity2k&quot;,
+        &quot;entity_id&quot;: &quot;pro_236126043&quot;,
+        &quot;created_at&quot;: &quot;2026-10-05T06:33:16Z&quot;,
+        &quot;content&quot;: &quot;已确认导出窗口调整到2026年10月10日，原2026年10月8日迁移计划取消。全量迁移改到2026年10月10日，业务核对预计2026年10月11日完成，具体核对时段尚待业务方确认。&quot;
+      },
+      {
+        &quot;fixture_id&quot;: &quot;TC-PROG-07&quot;,
+        &quot;comment_id&quot;: &quot;cmtvx9d7vv4dvii&quot;,
+        &quot;entity_id&quot;: &quot;task_vx9d1lrnf0ac&quot;,
+        &quot;created_at&quot;: &quot;2026-10-05T06:33:17Z&quot;,
+        &quot;content&quot;: &quot;导出窗口已确认可以在2026年10月10日使用。数据清洗抽检发现12条重复客户记录，已定位规则问题，修复和重新抽检还未结束。&quot;
+      },
+      {
+        &quot;fixture_id&quot;: &quot;TC-PROG-08&quot;,
+        &quot;comment_id&quot;: &quot;cmtvx9d7oitrspm&quot;,
+        &quot;entity_id&quot;: &quot;task_vx9d1mva5jhz&quot;,
+        &quot;created_at&quot;: &quot;2026-10-05T06:33:18Z&quot;,
+        &quot;content&quot;: &quot;核对清单已经准备好，业务方尚未确认2026年10月11日的核对时段。我们可以先完成样本核对，但全量核对需要迁移完成。&quot;
+      }
+    ],
+    &quot;snapshot_at&quot;: &quot;2026-10-05T06:33:38+00:00&quot;,
+    &quot;source_type&quot;: &quot;constructed_fixture_api_readback&quot;,
+    &quot;completion_date_policy&quot;: {
+      &quot;contract&quot;: &quot;ai_assistant.planned_completion_date.v1&quot;,
+      &quot;applies_to&quot;: [
+        &quot;project&quot;,
+        &quot;task&quot;
+      ],
+      &quot;reference&quot;: &quot;actual_turn_or_runtime_timestamp&quot;,
+      &quot;timezone&quot;: &quot;Asia/Tokyo&quot;,
+      &quot;long_term_threshold_calendar_years&quot;: 10,
+      &quot;operator&quot;: &quot;&gt;&quot;,
+      &quot;long_term_has_concrete_planned_completion&quot;: false,
+      &quot;preserve_raw_source_end_time&quot;: true,
+      &quot;rule&quot;: &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留在评测证据与报告中；用户未询问具体日期时，不强制在回答正文展示原始值。解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;
+    }
+  },
+  &quot;source_gold_per_turn&quot;: [
+    {
+      &quot;verified&quot;: true,
+      &quot;source&quot;: &quot;authenticated_business_api&quot;,
+      &quot;case_id&quot;: &quot;AA-PROG-004&quot;,
+      &quot;environment&quot;: &quot;test&quot;,
+      &quot;checked_at&quot;: &quot;2026-12-15T13:44:39.409974+00:00&quot;,
+      &quot;actor&quot;: {
+        &quot;account_ref&quot;: &quot;CFO&quot;,
+        &quot;company&quot;: &quot;自动化测试公司&quot;,
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;,
+        &quot;fixture_actor_ref&quot;: &quot;ACC-TEST-02&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;
+      }
+    }
+  ],
+  &quot;api_receipts&quot;: [],
+  &quot;source_record&quot;: {
+    &quot;complete_evidence_archive&quot;: {
+      &quot;file&quot;: &quot;AA-PROG-004.json.gz&quot;,
+      &quot;sha256&quot;: &quot;5b828542529e215cc2b466ac4150624166ad35f5e16c5fbbf54d9a3dee44a9fe&quot;,
+      &quot;complete_original_evidence&quot;: true,
+      &quot;load_on_expansion&quot;: true
+    },
+    &quot;original_source&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/test_regression_sp20_20261215_2210/read-core/cases/AA-PROG-004/live_evidence.json&quot;,
+    &quot;full_original_available_in_this_case&quot;: true
+  }
+}</pre></details><details class="bound-complete-evidence ui-api-response-evidence" data-bound-evidence="/Agent_Ealuation_tests_reports/reports/test/review-35870e6d4558bbfa19a87c21/complete-case-evidence/AA-PROG-004.json.gz" data-case-id="AA-PROG-004" data-sha256="5b828542529e215cc2b466ac4150624166ad35f5e16c5fbbf54d9a3dee44a9fe"><summary>完整接口响应与证据</summary><div data-bound-evidence-body></div></details></article></section></body></html>

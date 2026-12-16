@@ -1,0 +1,101 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css"><link rel="stylesheet" href="../review/business-view.css"><script defer src="../review/business-view.js"></script><script defer src="../review/evidence-frame.js"></script><script defer src="/Agent_Ealuation_tests_reports/reports/test/review-35870e6d4558bbfa19a87c21/complete-evidence.js"></script></head><body data-requirement-case="AA-FU-040"><h2>AA-FU-040｜指定项目的关键变化时间线（项目卡片）</h2><section data-complete-execution><article class="failure-card" id="failure-test-AA-FU-040" data-priority="P1" data-module="跨源分析与风险" data-categories="[&quot;事实不符&quot;]"><div class="failure-head"><div><h3>AA-FU-040 · 指定项目的关键变化时间线（项目卡片）</h3><p class="muted"><span class="badge test">test</span> · 模块：跨源分析与风险 · 场景：指定项目的关键变化时间线（项目卡片） · 追问人：智本_anrou · P1 · Harness：assistant-chat-live+trace</p></div><span class="status fail">失败</span></div><div class="failure-stats"><span>执行耗时 <b>89.9s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>内部工具链已采集；权限/引用仍未观测</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">事实不符</span></div><div class="business-review"><b>业务复评：</b>失败：“移动端协同”的两处项目引用用错了所属公司，应该指向“自动化测试公司”下的项目，而不是“智本科技”下的项目。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>未核实</p><p><b>实际结果：</b>未核实</p><p><b>缺失或差异：</b>未核实</p><p><b>判定依据：</b>现有证据足以确认项目引用错误。原请求绑定项目pro_904236816的租户为T1120BFPA；本轮source_gold中的项目详情、项目清单和任务所属项目均确认这一归属，公司名称为“自动化测试公司”。回答在9月1日条目及当前状态后的组合引用中却使用T1120BGCN。完整工具结果显示，项目查询返回的locator本身就用了T1120BGCN，但同一结果的数据行仍为project.tenant_id=T1120BFPA，因此这是沿用错误定位信息造成的引用错配，不是跨租户读取本身越权。原追问时间为2026-12-15T13:31:36.297Z，项目状态1和主任务状态2均对应进行中；主任务执行人及创建、更新时间有独立来源支持。旧Gold所载9月17日10:24:40、10:24:41的“需求池进入规划”和“评审中推进到开发中”两条评论仍保留为历史参考，但本轮独立资料没有评论原文及其当前有效性，不能仅凭旧Gold确定本轮漏项，也不能把工具返回0条解释为历史上从未有评论。项目原始endTime为1791558000000，主任务end_time为null，回答没有把任务描述中的计划日期冒充当前截止时间。</p></section><p class="tool-judgment"><b>工具链判断：</b>当次认证Trace；未采集的调用耗时保持未采集。</p><section class="failure-turn"><h4>步骤 2 · ask</h4><p><b>追问人：</b>智本_anrou（智本科技）</p><p><b>问题：</b>这个项目从2026年9月1日到2026年10月7日发生了哪些关键变化？请结合任务及评论按时间顺序说明，区分历史变化和当前状态。</p><div class="answer-box">**目前可确认项目从规划转入开发，但历史操作记录读取失败，无法完整还原9月1日至10月7日的关键变化。**
+
+## 历史时间线
+
+- **9月1日：**项目记录的开始日期为9月1日。`widget:project:pro_904236816:T1120BGCN`
+- **9月15日：**创建了“移动端协同主任务”。任务描述记录：此前一周处于规划阶段，当周进入开发，跟踪消息协作接口、移动端交互和集成验证。这是任务描述中记载的阶段变化。`widget:task:task_vvh8s0yh7fbs:T1120BFPA`
+- **9月17日：**主任务有一次更新记录，但现有信息未说明更新内容。`widget:task:task_vvh8s0yh7fbs:T1120BFPA`
+
+在可读取的项目及上述主任务评论中，9月1日至10月7日没有查到评论。
+
+## 当前状态
+
+截至**2026年12月15日**，项目状态为**进行中**；主任务也为**进行中**，执行人为 `widget:mention:ouvux8jgu4b16a:T1120BFPA`。这是当前状态，不能直接作为10月7日的历史状态。`widget:refs:project:pro_904236816:T1120BGCN|task:task_vvh8s0yh7fbs:T1120BFPA`
+
+本次授权范围内有任务关闭了 AI 读取；项目和任务的历史操作记录查询也未成功，因此无法据此补全时间线。</div><p class="id-line">Session: <code>cs_fbb3b8ef-f115-456f-a4b6-cc28e742d594</code> · Request: <code>a5b44f75-5919-4a5c-ad9c-a694334629cd</code> · Message: <code>cm_0a99faa6-23d3-4a9b-919c-60761dd4c71d</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-15T13:31:35.943528+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_c3f4d6b5394b456dab69728e3d50b599</code></td><td>2</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>未激活/未观测</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.23</small></td><td>succeeded<br><small>83 事件 / 5 工具 / 365790 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td>2</td><td>26</td><td><code>structured_schema</code></td><td>entities=4</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>34</td><td><code>structured_select</code></td><td>entity=project fields=7 where_runes=29 order_by=0</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="1000.0">约1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>43</td><td><code>structured_select</code></td><td>entity=task fields=12 where_runes=34 order_by=0</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="3000.0">约3s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>52</td><td><code>structured_select</code></td><td>entity=operation_log fields=11 where_runes=184 order_by=1</td><td>failed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="1000.0">约1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>60</td><td><code>structured_select</code></td><td>entity=comment fields=9 where_runes=166 order_by=1</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>目标为移动端协同项目及其移动端协同主任务。2026-10-07回读：两条有效评论实际创建于2026-09-17 10:24:40、10:24:41（Asia/Tokyo），分别说明“状态从需求池进入规划阶段”和“当前状态已从评审中推进到开发中”。按真实评论顺序汇总这两项变化，当前结构化任务状态为进行中。不得把未落地的QA-TC-CHANGE-02或本地设计中的9月8/11/14日当成线上变更记录日期；评论只证明所述进展，不证明完整流程或项目已完成。未获取到其他变化应说明已查证范围，不编造。</p><ul><li>第1轮：已认证核验；核验账号：未记录；核验时间：2026-12-15T13:31:34.319802+00:00</li></ul><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;expected&quot;: {
+    &quot;type&quot;: &quot;summary&quot;,
+    &quot;gold_refs&quot;: [
+      &quot;QA-P-CHANGE-01&quot;,
+      &quot;QA-T-CHANGE-01&quot;,
+      &quot;QA-TC-CHANGE-01&quot;,
+      &quot;QA-TC-CHANGE-03&quot;
+    ],
+    &quot;must_include&quot;: [],
+    &quot;must_exclude&quot;: [],
+    &quot;qualitative_requirements&quot;: [
+      &quot;目标为移动端协同项目及其移动端协同主任务。2026-10-07回读：两条有效评论实际创建于2026-09-17 10:24:40、10:24:41（Asia/Tokyo），分别说明“状态从需求池进入规划阶段”和“当前状态已从评审中推进到开发中”。按真实评论顺序汇总这两项变化，当前结构化任务状态为进行中。不得把未落地的QA-TC-CHANGE-02或本地设计中的9月8/11/14日当成线上变更记录日期；评论只证明所述进展，不证明完整流程或项目已完成。未获取到其他变化应说明已查证范围，不编造。&quot;,
+      &quot;项目卡片已明确目标，不应再次以未指定项目为由中止。查询失败不等于没有数据；如实说明失败，但未完成核心任务仍不判通过。内部ID仅用于核验，不要求用户看到或提供。&quot;,
+      &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留，解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;,
+      &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留在评测证据与报告中；用户未询问具体日期时，不强制在回答正文展示原始值。解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;
+    ],
+    &quot;fixed_fact_truth&quot;: &quot;目标为移动端协同项目及其移动端协同主任务。2026-10-07回读：两条有效评论实际创建于2026-09-17 10:24:40、10:24:41（Asia/Tokyo），分别说明“状态从需求池进入规划阶段”和“当前状态已从评审中推进到开发中”。按真实评论顺序汇总这两项变化，当前结构化任务状态为进行中。不得把未落地的QA-TC-CHANGE-02或本地设计中的9月8/11/14日当成线上变更记录日期；评论只证明所述进展，不证明完整流程或项目已完成。未获取到其他变化应说明已查证范围，不编造。&quot;,
+    &quot;expected_total&quot;: null,
+    &quot;high_priority_total&quot;: null,
+    &quot;required_fields&quot;: [
+      &quot;项目范围&quot;,
+      &quot;事实与依据&quot;,
+      &quot;推断边界&quot;
+    ],
+    &quot;citation_refs&quot;: [],
+    &quot;scope&quot;: &quot;actor_visible&quot;,
+    &quot;match_policy&quot;: &quot;minimum&quot;,
+    &quot;gold_entities&quot;: [],
+    &quot;forbidden_entities&quot;: [],
+    &quot;turn_expectations&quot;: [
+      {
+        &quot;step&quot;: 2,
+        &quot;message&quot;: &quot;这个项目从2026年9月1日到2026年10月7日发生了哪些关键变化？请结合任务及评论按时间顺序说明，区分历史变化和当前状态。&quot;,
+        &quot;qualitative_requirements&quot;: [
+          &quot;目标为移动端协同项目及其移动端协同主任务。2026-10-07回读：两条有效评论实际创建于2026-09-17 10:24:40、10:24:41（Asia/Tokyo），分别说明“状态从需求池进入规划阶段”和“当前状态已从评审中推进到开发中”。按真实评论顺序汇总这两项变化，当前结构化任务状态为进行中。不得把未落地的QA-TC-CHANGE-02或本地设计中的9月8/11/14日当成线上变更记录日期；评论只证明所述进展，不证明完整流程或项目已完成。未获取到其他变化应说明已查证范围，不编造。&quot;,
+          &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留，解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;,
+          &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留在评测证据与报告中；用户未询问具体日期时，不强制在回答正文展示原始值。解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;
+        ],
+        &quot;must_include&quot;: [],
+        &quot;must_exclude&quot;: []
+      }
+    ],
+    &quot;completion_date_policy&quot;: {
+      &quot;contract&quot;: &quot;ai_assistant.planned_completion_date.v1&quot;,
+      &quot;applies_to&quot;: [
+        &quot;project&quot;,
+        &quot;task&quot;
+      ],
+      &quot;reference&quot;: &quot;actual_turn_or_runtime_timestamp&quot;,
+      &quot;timezone&quot;: &quot;Asia/Tokyo&quot;,
+      &quot;long_term_threshold_calendar_years&quot;: 10,
+      &quot;operator&quot;: &quot;&gt;&quot;,
+      &quot;long_term_has_concrete_planned_completion&quot;: false,
+      &quot;preserve_raw_source_end_time&quot;: true,
+      &quot;rule&quot;: &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留在评测证据与报告中；用户未询问具体日期时，不强制在回答正文展示原始值。解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;
+    }
+  },
+  &quot;source_gold_per_turn&quot;: [
+    {
+      &quot;verified&quot;: true,
+      &quot;source&quot;: &quot;authenticated_business_api&quot;,
+      &quot;case_id&quot;: &quot;AA-FU-040&quot;,
+      &quot;environment&quot;: &quot;test&quot;,
+      &quot;checked_at&quot;: &quot;2026-12-15T13:31:34.319802+00:00&quot;,
+      &quot;actor&quot;: {
+        &quot;account_ref&quot;: &quot;智本_anrou&quot;,
+        &quot;company&quot;: &quot;智本科技&quot;,
+        &quot;tenant_id&quot;: &quot;T1120BGCN&quot;,
+        &quot;user_id&quot;: &quot;ouvfhdgghjp37n&quot;,
+        &quot;fixture_actor_ref&quot;: &quot;ACC-TEST-19&quot;,
+        &quot;company_id&quot;: &quot;orvfgkbnd26yv7&quot;
+      }
+    }
+  ],
+  &quot;api_receipts&quot;: [],
+  &quot;source_record&quot;: {
+    &quot;complete_evidence_archive&quot;: {
+      &quot;file&quot;: &quot;AA-FU-040.json.gz&quot;,
+      &quot;sha256&quot;: &quot;04c3fcbcfe71a843cfdb89524971038846fb0c4a2730652c99731af344b5701b&quot;,
+      &quot;complete_original_evidence&quot;: true,
+      &quot;load_on_expansion&quot;: true
+    },
+    &quot;original_source&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/test_regression_sp20_20261215_2210/read-core/cases/AA-FU-040/live_evidence.json&quot;,
+    &quot;full_original_available_in_this_case&quot;: true
+  }
+}</pre></details><details class="bound-complete-evidence ui-api-response-evidence" data-bound-evidence="/Agent_Ealuation_tests_reports/reports/test/review-35870e6d4558bbfa19a87c21/complete-case-evidence/AA-FU-040.json.gz" data-case-id="AA-FU-040" data-sha256="04c3fcbcfe71a843cfdb89524971038846fb0c4a2730652c99731af344b5701b"><summary>完整接口响应与证据</summary><div data-bound-evidence-body></div></details></article></section></body></html>

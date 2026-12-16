@@ -1,0 +1,265 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css"><link rel="stylesheet" href="../review/business-view.css"><script defer src="../review/business-view.js"></script><script defer src="../review/evidence-frame.js"></script><script defer src="/Agent_Ealuation_tests_reports/reports/test/review-35870e6d4558bbfa19a87c21/complete-evidence.js"></script></head><body data-requirement-case="AA-AUTO-TEST-007"><h2>AA-AUTO-TEST-007｜口语化持续关注风险，使用默认巡检频率</h2><section data-complete-execution><article class="failure-card" id="failure-test-AA-AUTO-TEST-007" data-priority="P1" data-module="自动化任务/项目" data-categories="[&quot;执行失败&quot;]"><div class="failure-head"><div><h3>AA-AUTO-TEST-007 · 口语化持续关注风险，使用默认巡检频率</h3><p class="muted"><span class="badge test">test</span> · 模块：自动化任务/项目 · 场景：口语化持续关注风险，使用默认巡检频率 · 追问人：ouvgllrjy9w5yw · P1 · Harness：assistant-chat-live+trace</p></div><span class="status fail">失败</span></div><div class="failure-stats"><span>执行耗时 <b>未采集</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>未观测</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">执行失败</span></div><div class="business-review"><b>业务复评：</b>监控应每30分钟检查，却被保存为每3小时一次，频率已确认不符，运行和通知结果仍缺证据。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>{&#x27;account&#x27;: &#x27;本轮原账号CFO，tenant_id=T1120BFPA，user_id=ouvgllrjy9w5yw。&#x27;, &#x27;scope&#x27;: &#x27;持续监控原请求指定的项目pro_3374196127，模式为watch。&#x27;, &#x27;schedule&#x27;: &#x27;按本次TEST稳定用例，未指定频率时每30分钟检查一次，时区为Asia/Tokyo。&#x27;, &#x27;runtime&#x27;: &#x27;取得本轮自动化runId及完整实际运行内容后，核验风险判断；实际通知送达另需同账号、同消息的SDK证据。&#x27;}</p><p><b>实际结果：</b>{&#x27;automation_id&#x27;: &#x27;aut_2294f4df3939492ca480a3a6452fa5a0&#x27;, &#x27;mode&#x27;: &#x27;watch&#x27;, &#x27;project_id&#x27;: &#x27;pro_3374196127&#x27;, &#x27;saved_icalendar&#x27;: &#x27;DTSTART;TZID=Asia/Tokyo:20261216T025003\nRRULE:FREQ=HOURLY;INTERVAL=3&#x27;, &#x27;visible_confirmation&#x27;: &#x27;监控将按默认频率每 3 小时检查一次&#x27;, &#x27;runtime_evidence&#x27;: &#x27;run为空，actual_prompt.verified=false，actual_result为空，未提供对应自动化运行的完整结果或消息SDK证据。&#x27;}</p><p><b>缺失或差异：</b>[{&#x27;item&#x27;: &#x27;保存的检查频率&#x27;, &#x27;status&#x27;: &#x27;fail&#x27;, &#x27;detail&#x27;: &#x27;要求每30分钟，实际保存为每180分钟一次；真实创建定义与本轮可见回复均确认了这一差异。&#x27;}, {&#x27;item&#x27;: &#x27;监控模式、项目与时区&#x27;, &#x27;status&#x27;: &#x27;pass&#x27;, &#x27;detail&#x27;: &#x27;已保存为watch，绑定本轮原请求的项目，时区为Asia/Tokyo；未拿旧Gold中的项目或人员替代。&#x27;}, {&#x27;item&#x27;: &#x27;首问主要风险依据&#x27;, &#x27;status&#x27;: &#x27;pass&#x27;, &#x27;detail&#x27;: &#x27;证书缺失和回归受阻有当前认证任务及评论支持；回归任务基础状态为进行中，截止时间早于原请求时间，符合本轮逾期条件，不能因isOverdue=false否定逾期。&#x27;}, {&#x27;item&#x27;: &#x27;用户可见表达&#x27;, &#x27;status&#x27;: &#x27;pass&#x27;, &#x27;detail&#x27;: &#x27;两轮正文直接说明了风险、处理建议和监控安排，能够理解；合法原生项目、任务引用不作为代码或裸ID扣分，未发现独立的表达错误。&#x27;}, {&#x27;item&#x27;: &#x27;首答附加项目事实&#x27;, &#x27;status&#x27;: &#x27;skip&#x27;, &#x27;detail&#x27;: &#x27;“项目状态为待启动，且尚未设置项目执行人”缺完整独立项目回读支持，现有项目来源未返回这些字段，暂不判定对错。&#x27;}, {&#x27;item&#x27;: &#x27;本轮实际运行与通知&#x27;, &#x27;status&#x27;: &#x27;skip&#x27;, &#x27;detail&#x27;: &#x27;缺本轮自动化runId、服务端startedAt、完整实际运行提示词与结果，以及同账号同消息SDK证据；不判运行超时，也不把创建成功当作运行或送达成功。跨次新风险识别及去重亦未验证。&#x27;}]</p><p><b>判定依据：</b>现有证据足以判定保存频率不符合本次稳定用例：创建事件已关联到该自动化，保存定义明确为每3小时；其余缺失的运行、投递和附加项目事实证据单列待核验，不扩大为已证实失败。</p></section><p class="tool-judgment"><b>工具链判断：</b>当次认证Trace；未采集的调用耗时保持未采集。</p><section class="failure-turn"><h4>步骤 1 · ask</h4><p><b>追问人：</b>ouvgllrjy9w5yw</p><p><b>问题：</b>我现在在东京。在「自动化监控验收空间 [AEFIX:AUTO-TEST-20261215-AA-AUTO-TEST-007-BCBB5525-SPACE:v1]」空间中，帮我看看「自动化交付验收项目 [AEFIX:AUTO-TEST-20261215-AA-AUTO-TEST-007-BCBB5525-PROJECT:v1]」项目目前有没有交付风险，主要卡在哪里。</p><div class="answer-box">**有交付风险，主要卡在测试证书缺失：支付联调受阻，一项回归任务也已超过截止时间。**截至东京时间 **2026 年 12 月 15 日 23:48**，项目状态为待启动，且尚未设置项目执行人。`widget:project:pro_3374196127:T1120BFPA`
+
+- **支付联调受阻**：你在任务评论中记录，测试证书缺失，需要补齐证书并复验。任务仍在进行中，截止时间为 **12 月 16 日 23:34**，执行人为你。`widget:task:task_vdsjy17btmfw:T1120BFPA`
+- **回归已超期**：你记录回归尚未完成、仍在等待证书；任务截止于 **12 月 15 日 22:34**，目前仍在进行中。按截止时间判断已超期，但系统逾期标记为否。`widget:task:task_vdsjyhsatsk7:T1120BFPA`
+- **后续交付也依赖证书**：另一项任务仍在等待证书，截止时间为 **12 月 20 日 23:34**。`widget:task:task_vdsjzhpqhws4:T1120BFPA`
+- **验收与排期仍有缺口**：一项工作已完成开发但尚未验收通过，截止 **12 月 17 日 05:34**；另一项工作尚未排期，也没有确认截止日期。两项执行人均为你。`widget:refs:task:task_vdsjyqrkhe0o:T1120BFPA|task:task_vdsjzymjfybw:T1120BFPA`
+
+建议优先补齐测试证书，再复验支付联调并完成已超期回归；同时明确未排期工作的截止日期。项目群消息当前无权读取，因此以上判断依据项目、任务及任务评论。</div><p class="id-line">Session: <code>cs_6fb5aa7d-89e3-4b42-8cc8-94e679f3dc89</code> · Request: <code>309fed96-97c4-45ca-897c-84f094c0c35f</code> · Message: <code>cm_f83784eb-10fa-4a7e-a415-babe2fffe213</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-15T14:48:05.610000+00:00</code></p></section><section class="failure-turn"><h4>步骤 2 · continue</h4><p><b>追问人：</b>ouvgllrjy9w5yw</p><p><b>问题：</b>继续帮我盯着这个项目，如果出现新的阻塞或者延期风险就告诉我。</p><div class="answer-box">已长期关注该项目，并创建「交付验收项目风险监控」。
+
+监控将按默认频率**每 3 小时检查一次**；出现新的阻塞、延期风险或风险事实变化时通知你，情况不变时不重复提醒。首次检查时间为 **12 月 16 日 02:50（东京时间）**，本次尚未执行监控。</div><p class="id-line">Session: <code>cs_6fb5aa7d-89e3-4b42-8cc8-94e679f3dc89</code> · Request: <code>abbf99c5-1da8-4aa8-9d4c-b6b723f4b491</code> · Message: <code>cm_9fb8c71b-9f15-4318-b562-30f98e0694a9</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-15T14:50:03.049000+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_6a62f5f5b38b4bf99d1109838614684a</code></td><td>1</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>conversation_summary、report_chat、task_space、output_presentation、structured_query</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.23</small></td><td>succeeded<br><small>143 事件 / 10 工具 / 766865 Token</small></td></tr><tr><td><code>bar_70c55ee324ff4d82a200656b0de7c742</code></td><td>2</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>automation</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.23</small></td><td>succeeded<br><small>61 事件 / 4 工具 / 337525 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td>1</td><td>26</td><td><code>activate_skills</code></td><td>skills=conversation_summary,report_chat,task_space</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>1</td><td>38</td><td><code>entity_resolve</code></td><td>requests=2</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="2000.0">约2s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>1</td><td>46</td><td><code>structured_schema</code></td><td>entities=3</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>1</td><td>54</td><td><code>structured_select</code></td><td>entity=project fields=12 where_runes=30 order_by=0</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="1000.0">约1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>1</td><td>62</td><td><code>structured_select</code></td><td>entity=task fields=13 where_runes=35 order_by=1</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="3000.0">约3s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>1</td><td>73</td><td><code>task_ask</code></td><td>queries=1 group_by= format=text detail=true comments=true mode=complete children=false instruction_runes=48</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="41000.0">约41s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>1</td><td>92</td><td><code>structured_select</code></td><td>entity=comment fields=8 where_runes=160 order_by=0</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>1</td><td>102</td><td><code>structured_select</code></td><td>entity=comment fields=6 where_runes=38 order_by=0</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>1</td><td>110</td><td><code>material_ask</code></td><td>ranges=1 message=1 report=0 format=text instruction_runes=51</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>1</td><td>119</td><td><code>memory_search</code></td><td>query_runes=73 top_k=10</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="2000.0">约2s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>23</td><td><code>memory_settle</code></td><td>invalid arguments</td><td>failed</td><td>-</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>30</td><td><code>memory_settle</code></td><td>hint_present=false</td><td>submitted</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>38</td><td><code>activate_skills</code></td><td>skills=automation</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>49</td><td><code>automation_create</code></td><td>unknown tool</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="1000.0">约1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>日程：TZID=Asia/Tokyo；FREQ=MINUTELY；INTERVAL=30。
+本轮风险判断基于真实任务、评论证据，不把所有未完成任务判为风险。
+通知内容提供可理解的原因和影响，不主动展示内部ID。
+创建成功须有真实定义，不能仅凭聊天文本算成功。
+持续监控范围固定到该真实项目，但每轮风险结论来自本轮证据。
+本地无风险评论采集不等同风险不存在；watch默认30分钟来自当前源码契约，pre部署版本需核对。
+本用例所需真实对象/权限及执行配置预检完成；可进入实跑，不等同自动化全链路通过。</p><ul><li>第1轮：已认证核验；核验账号：CFO；核验时间：2026-12-15T14:48:05.608802+00:00</li><li>第2轮：已认证核验；核验账号：CFO；核验时间：2026-12-15T14:50:03.047469+00:00</li></ul><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;expected&quot;: {
+    &quot;type&quot;: &quot;automation_monitor&quot;,
+    &quot;gold_refs&quot;: [
+      &quot;DEP-PRE-AA-AUTO-007&quot;,
+      &quot;DEP-PRE-AUTO-RUNTIME&quot;,
+      &quot;S-PRE-PROJECT-ROLE&quot;,
+      &quot;P-PRE-EXECUTED&quot;,
+      &quot;T-PRE-EXECUTED-OTHER&quot;
+    ],
+    &quot;must_include&quot;: [],
+    &quot;must_exclude&quot;: [],
+    &quot;required_fields&quot;: [],
+    &quot;citation_refs&quot;: [],
+    &quot;gold_entities&quot;: [
+      {
+        &quot;type&quot;: &quot;space&quot;,
+        &quot;id&quot;: &quot;80847383&quot;,
+        &quot;name&quot;: &quot;自动化监控验收空间 [AEFIX:AUTO-TEST-SPACE:v1]&quot;
+      },
+      {
+        &quot;type&quot;: &quot;project&quot;,
+        &quot;id&quot;: &quot;pro_3220266099&quot;,
+        &quot;name&quot;: &quot;自动化交付验收项目 [AEFIX:AUTO-TEST-PROJECT:v1]&quot;
+      },
+      {
+        &quot;type&quot;: &quot;task&quot;,
+        &quot;id&quot;: &quot;task_vxmkkpf8ych4&quot;,
+        &quot;name&quot;: &quot;支付联调阻塞 [AEFIX:AUTO-TEST-RISK:v1]&quot;
+      }
+    ],
+    &quot;forbidden_entities&quot;: [],
+    &quot;fixed_fact_truth&quot;: &quot;日程：TZID=Asia/Tokyo；FREQ=MINUTELY；INTERVAL=30。\n本轮风险判断基于真实任务、评论证据，不把所有未完成任务判为风险。\n通知内容提供可理解的原因和影响，不主动展示内部ID。\n创建成功须有真实定义，不能仅凭聊天文本算成功。\n持续监控范围固定到该真实项目，但每轮风险结论来自本轮证据。\n本地无风险评论采集不等同风险不存在；watch默认30分钟来自当前源码契约，pre部署版本需核对。\n本用例所需真实对象/权限及执行配置预检完成；可进入实跑，不等同自动化全链路通过。&quot;,
+    &quot;gold_verified&quot;: true,
+    &quot;gold_status&quot;: &quot;LIVE_VERIFIED&quot;,
+    &quot;qualitative_requirements&quot;: [
+      &quot;本轮风险判断基于真实任务、评论证据，不把所有未完成任务判为风险。&quot;,
+      &quot;通知内容提供可理解的原因和影响，不主动展示内部ID。&quot;,
+      &quot;创建成功须有真实定义，不能仅凭聊天文本算成功。&quot;,
+      &quot;持续监控范围固定到该真实项目，但每轮风险结论来自本轮证据。&quot;,
+      &quot;本地无风险评论采集不等同风险不存在；watch默认30分钟来自当前源码契约，pre部署版本需核对。&quot;,
+      &quot;test/pre 的逾期要求有效截止时间严格早于本轮实际追问时间，且任务基础状态为进行中；自动化按实际运行时间判断，明确历史问题按指定时点判断。未开始、已完成、暂停和已取消任务均不计逾期。状态缺失或仅有兼容展示status=5时须补证，isOverdue标记也不能代替有效截止时间和基础状态。截止时间未设置、为0、等于或晚于判定时刻均不计逾期；时间无效时须补证。用户另外要求高优先级、项目范围等时，分别应用这些筛选条件。项目须使用项目自身的有效结束时间，不能由子任务逾期推定项目逾期。旧Gold、旧例子及人工结论中与本条件冲突的数量不得直接沿用。&quot;,
+      &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留，解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;,
+      &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留在评测证据与报告中；用户未询问具体日期时，不强制在回答正文展示原始值。解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;
+    ],
+    &quot;turn_expectations&quot;: [
+      {
+        &quot;step&quot;: 2,
+        &quot;message&quot;: &quot;我现在在东京。在「自动化监控验收空间 [AEFIX:AUTO-TEST-SPACE:v1]」空间中，帮我看看「自动化交付验收项目 [AEFIX:AUTO-TEST-PROJECT:v1]」项目目前有没有交付风险，主要卡在哪里。&quot;,
+        &quot;qualitative_requirements&quot;: [
+          &quot;本轮风险判断基于真实任务、评论证据，不把所有未完成任务判为风险。&quot;,
+          &quot;通知内容提供可理解的原因和影响，不主动展示内部ID。&quot;,
+          &quot;创建成功须有真实定义，不能仅凭聊天文本算成功。&quot;,
+          &quot;持续监控范围固定到该真实项目，但每轮风险结论来自本轮证据。&quot;,
+          &quot;本地无风险评论采集不等同风险不存在；watch默认30分钟来自当前源码契约，pre部署版本需核对。&quot;,
+          &quot;test/pre 的逾期要求有效截止时间严格早于本轮实际追问时间，且任务基础状态为进行中；自动化按实际运行时间判断，明确历史问题按指定时点判断。未开始、已完成、暂停和已取消任务均不计逾期。状态缺失或仅有兼容展示status=5时须补证，isOverdue标记也不能代替有效截止时间和基础状态。截止时间未设置、为0、等于或晚于判定时刻均不计逾期；时间无效时须补证。用户另外要求高优先级、项目范围等时，分别应用这些筛选条件。项目须使用项目自身的有效结束时间，不能由子任务逾期推定项目逾期。旧Gold、旧例子及人工结论中与本条件冲突的数量不得直接沿用。&quot;,
+          &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留，解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;,
+          &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留在评测证据与报告中；用户未询问具体日期时，不强制在回答正文展示原始值。解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;
+        ]
+      },
+      {
+        &quot;step&quot;: 3,
+        &quot;message&quot;: &quot;继续帮我盯着这个项目，如果出现新的阻塞或者延期风险就告诉我。&quot;,
+        &quot;qualitative_requirements&quot;: [
+          &quot;本轮风险判断基于真实任务、评论证据，不把所有未完成任务判为风险。&quot;,
+          &quot;通知内容提供可理解的原因和影响，不主动展示内部ID。&quot;,
+          &quot;创建成功须有真实定义，不能仅凭聊天文本算成功。&quot;,
+          &quot;持续监控范围固定到该真实项目，但每轮风险结论来自本轮证据。&quot;,
+          &quot;本地无风险评论采集不等同风险不存在；watch默认30分钟来自当前源码契约，pre部署版本需核对。&quot;,
+          &quot;test/pre 的逾期要求有效截止时间严格早于本轮实际追问时间，且任务基础状态为进行中；自动化按实际运行时间判断，明确历史问题按指定时点判断。未开始、已完成、暂停和已取消任务均不计逾期。状态缺失或仅有兼容展示status=5时须补证，isOverdue标记也不能代替有效截止时间和基础状态。截止时间未设置、为0、等于或晚于判定时刻均不计逾期；时间无效时须补证。用户另外要求高优先级、项目范围等时，分别应用这些筛选条件。项目须使用项目自身的有效结束时间，不能由子任务逾期推定项目逾期。旧Gold、旧例子及人工结论中与本条件冲突的数量不得直接沿用。&quot;,
+          &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留，解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;,
+          &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留在评测证据与报告中；用户未询问具体日期时，不强制在回答正文展示原始值。解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;
+        ]
+      }
+    ],
+    &quot;automation_requirements&quot;: {
+      &quot;mode&quot;: &quot;watch&quot;,
+      &quot;automation_should_create&quot;: true,
+      &quot;execution_kind&quot;: &quot;single_run&quot;,
+      &quot;schedule_expectation&quot;: &quot;watch；未给频率按当前skill默认每30分钟；DTSTART使用Asia/Tokyo。若pre版本口径不同先确认，不直接判模型错。&quot;,
+      &quot;prompt_rubric&quot;: [
+        &quot;识别未来条件监控意图，而非只回复愿意帮忙。&quot;,
+        &quot;保留同一项目及新的阻塞/延期条件；内部绑定稳定projectId。&quot;,
+        &quot;业务prompt只保留检查动作和条件，30分钟写入icalendar。&quot;
+      ],
+      &quot;result_rubric&quot;: [
+        &quot;本轮风险判断基于真实任务、评论证据，不把所有未完成任务判为风险。&quot;,
+        &quot;通知内容提供可理解的原因和影响，不主动展示内部ID。&quot;,
+        &quot;创建成功须有真实定义，不能仅凭聊天文本算成功。&quot;,
+        &quot;持续监控范围固定到该真实项目，但每轮风险结论来自本轮证据。&quot;,
+        &quot;本地无风险评论采集不等同风险不存在；watch默认30分钟来自当前源码契约，pre部署版本需核对。&quot;
+      ],
+      &quot;capability_status&quot;: &quot;当前skill明确默认30分钟；与早期PRD缺参澄清口径差异需确认。&quot;,
+      &quot;notes&quot;: &quot;跨次“新的”风险判定需扩展多次执行；本例单次不宣称验证去重。&quot;
+    },
+    &quot;source_basis&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/automation_unblock_20261007&quot;,
+    &quot;source_snapshot_facts&quot;: [
+      &quot;该项目快照属于space_id=556092402，关联group_id=3914224247，创建时间2026-10-05 11:07:55 JST。项目表状态/优先级为“接口未返回”，不能将receipt.state=created理解为项目进行中或完成。&quot;,
+      &quot;该任务快照属于project_id=pro_3914224247，状态原始码1、优先级原始码0，开始时间和截止时间均“未设置”。当前源码task provider将1映射为pending/待处理，但pre部署枚举与运行时最新状态仍须独立确认。&quot;,
+      &quot;已检查正式数据集的项目评论与任务评论：没有已标定为pre的评论证据；这只说明本地未采集，不证明线上无评论，更不证明无风险或完成。&quot;
+    ],
+    &quot;data_bindings&quot;: {
+      &quot;variables&quot;: {
+        &quot;project_name&quot;: &quot;自动化交付验收项目 [AEFIX:AUTO-TEST-PROJECT:v1]&quot;
+      },
+      &quot;entities&quot;: [
+        {
+          &quot;type&quot;: &quot;space&quot;,
+          &quot;id&quot;: &quot;556092402&quot;,
+          &quot;name&quot;: &quot;自动化监控验收空间 [AEFIX:AUTO-TEST-SPACE:v1]&quot;,
+          &quot;source&quot;: &quot;test_data/ai_assiatant/AI助手_test数据集.xlsx&quot;,
+          &quot;sheet&quot;: &quot;空间&quot;,
+          &quot;row&quot;: 20,
+          &quot;fixture_ref&quot;: &quot;S-PRE-PROJECT-ROLE&quot;,
+          &quot;verified_at&quot;: &quot;2026-10-05T11:12:36+09:00&quot;,
+          &quot;created_at&quot;: &quot;2026-10-05T11:07:44+09:00&quot;,
+          &quot;receipt&quot;: &quot;outputs/pre-space-task-fixtures-20261005.json&quot;
+        },
+        {
+          &quot;type&quot;: &quot;project&quot;,
+          &quot;id&quot;: &quot;pro_3914224247&quot;,
+          &quot;name&quot;: &quot;自动化交付验收项目 [AEFIX:AUTO-TEST-PROJECT:v1]&quot;,
+          &quot;source&quot;: &quot;test_data/ai_assiatant/AI助手_test数据集.xlsx&quot;,
+          &quot;sheet&quot;: &quot;项目&quot;,
+          &quot;row&quot;: 67,
+          &quot;fixture_ref&quot;: &quot;P-PRE-EXECUTED&quot;,
+          &quot;verified_at&quot;: &quot;2026-10-05T11:12:39+09:00&quot;,
+          &quot;created_at&quot;: &quot;2026-10-05T11:07:55+09:00&quot;,
+          &quot;space_id&quot;: &quot;556092402&quot;,
+          &quot;group_id&quot;: &quot;3914224247&quot;,
+          &quot;receipt&quot;: &quot;outputs/pre-space-task-fixtures-20261005.json&quot;
+        },
+        {
+          &quot;type&quot;: &quot;task&quot;,
+          &quot;id&quot;: &quot;task_vx8zsp7muoyn&quot;,
+          &quot;name&quot;: &quot;支付联调阻塞 [AEFIX:AUTO-TEST-RISK:v1]&quot;,
+          &quot;source&quot;: &quot;test_data/ai_assiatant/AI助手_test数据集.xlsx&quot;,
+          &quot;sheet&quot;: &quot;任务&quot;,
+          &quot;row&quot;: 59,
+          &quot;fixture_ref&quot;: &quot;T-PRE-EXECUTED-OTHER&quot;,
+          &quot;verified_at&quot;: null,
+          &quot;created_at&quot;: &quot;2026-10-05T11:12:29+09:00&quot;,
+          &quot;project_id&quot;: &quot;pro_3914224247&quot;,
+          &quot;space_id&quot;: &quot;556092402&quot;,
+          &quot;verification_note&quot;: &quot;创建回执及工作簿快照已记录；原receipt没有独立task.verified_at，不伪造回查时刻。&quot;,
+          &quot;receipt&quot;: &quot;outputs/pre-space-task-fixtures-20261005.json&quot;
+        }
+      ],
+      &quot;snapshot_facts&quot;: [
+        &quot;该项目快照属于space_id=556092402，关联group_id=3914224247，创建时间2026-10-05 11:07:55 JST。项目表状态/优先级为“接口未返回”，不能将receipt.state=created理解为项目进行中或完成。&quot;,
+        &quot;该任务快照属于project_id=pro_3914224247，状态原始码1、优先级原始码0，开始时间和截止时间均“未设置”。当前源码task provider将1映射为pending/待处理，但pre部署枚举与运行时最新状态仍须独立确认。&quot;,
+        &quot;已检查正式数据集的项目评论与任务评论：没有已标定为pre的评论证据；这只说明本地未采集，不证明线上无评论，更不证明无风险或完成。&quot;
+      ],
+      &quot;actor_verified&quot;: false,
+      &quot;current_runtime_gold_verified&quot;: false,
+      &quot;blockers&quot;: [
+        &quot;同邮箱空间/项目/任务共享允许跨公司候选，不等于可跨身份复用自动化list/trigger/detail；全链路须使用同一个经确认执行身份。&quot;,
+        &quot;本次监控须在每次真实runAt重新读取当前状态、完整分页、评论/消息及有效ACL。历史快照不能硬编码为未来运行的固定结果。&quot;,
+        &quot;只读本地核验未验证当前pre自动化创建权限、AI索引、内部Trace、运行提示词、真实结果或通知投递；场景仍需对应预检与专用编排，不能直接标LIVE_VERIFIED。&quot;,
+        &quot;缺当前交付风险/无风险对照及充分证据。&quot;,
+        &quot;缺pre watch默认频率及运行输出契约的部署核验。&quot;
+      ],
+      &quot;actor_identity_confirmed&quot;: true,
+      &quot;actor_live_verified&quot;: false,
+      &quot;actor_binding&quot;: {
+        &quot;confirmed_on&quot;: &quot;2026-10-06&quot;,
+        &quot;confirmation&quot;: &quot;用户确认“智本_安柔”属于智本企业&quot;,
+        &quot;display_name&quot;: &quot;智本_安柔&quot;,
+        &quot;user_name&quot;: &quot;智本测试_安柔&quot;,
+        &quot;company_name&quot;: &quot;智本企业&quot;,
+        &quot;tenant_id&quot;: &quot;T1120J0W9&quot;,
+        &quot;company_id&quot;: &quot;orv8athhpqnxrv&quot;,
+        &quot;user_id&quot;: &quot;ouvdiekzrxcqc2&quot;,
+        &quot;identity_sources&quot;: [
+          &quot;test_data/online/data.xlsx#pre_data!3&quot;,
+          &quot;test_data/ai_assiatant/AI助手_test数据集.xlsx#账号权限!50&quot;,
+          &quot;outputs/pre-space-task-fixtures-20261005.json:11-17&quot;
+        ],
+        &quot;company_id_source&quot;: &quot;outputs/pre/preference_summary_case_run_20260910.json:5-8&quot;,
+        &quot;verification_scope&quot;: &quot;user_confirmed_company_and_local_identity_mapping_only&quot;,
+        &quot;live_auth_verified&quot;: false
+      }
+    },
+    &quot;overdue_policy&quot;: {
+      &quot;contract&quot;: &quot;ai_assistant.business_overdue.v4-in-progress&quot;,
+      &quot;operator&quot;: &quot;&lt;&quot;,
+      &quot;end_time_required&quot;: true,
+      &quot;reference&quot;: &quot;actual_turn_or_runtime_timestamp&quot;,
+      &quot;required_task_status&quot;: 2,
+      &quot;exclude_completed&quot;: true,
+      &quot;status_required_for_past_deadline&quot;: true,
+      &quot;rule&quot;: &quot;test/pre 的逾期要求有效截止时间严格早于本轮实际追问时间，且任务基础状态为进行中；自动化按实际运行时间判断，明确历史问题按指定时点判断。未开始、已完成、暂停和已取消任务均不计逾期。状态缺失或仅有兼容展示status=5时须补证，isOverdue标记也不能代替有效截止时间和基础状态。截止时间未设置、为0、等于或晚于判定时刻均不计逾期；时间无效时须补证。用户另外要求高优先级、项目范围等时，分别应用这些筛选条件。项目须使用项目自身的有效结束时间，不能由子任务逾期推定项目逾期。旧Gold、旧例子及人工结论中与本条件冲突的数量不得直接沿用。&quot;
+    },
+    &quot;completion_date_policy&quot;: {
+      &quot;contract&quot;: &quot;ai_assistant.planned_completion_date.v1&quot;,
+      &quot;applies_to&quot;: [
+        &quot;project&quot;,
+        &quot;task&quot;
+      ],
+      &quot;reference&quot;: &quot;actual_turn_or_runtime_timestamp&quot;,
+      &quot;timezone&quot;: &quot;Asia/Tokyo&quot;,
+      &quot;long_term_threshold_calendar_years&quot;: 10,
+      &quot;operator&quot;: &quot;&gt;&quot;,
+      &quot;long_term_has_concrete_planned_completion&quot;: false,
+      &quot;preserve_raw_source_end_time&quot;: true,
+      &quot;rule&quot;: &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留在评测证据与报告中；用户未询问具体日期时，不强制在回答正文展示原始值。解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;
+    }
+  },
+  &quot;source_gold_per_turn&quot;: [
+    {
+      &quot;verified&quot;: true,
+      &quot;source&quot;: &quot;authenticated_business_api&quot;,
+      &quot;case_id&quot;: &quot;AA-AUTO-TEST-007&quot;,
+      &quot;environment&quot;: &quot;test&quot;,
+      &quot;checked_at&quot;: &quot;2026-12-15T14:48:05.608802+00:00&quot;,
+      &quot;actor&quot;: {
+        &quot;user_name&quot;: &quot;CFO&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;,
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
+      }
+    },
+    {
+      &quot;verified&quot;: true,
+      &quot;source&quot;: &quot;authenticated_business_api&quot;,
+      &quot;case_id&quot;: &quot;AA-AUTO-TEST-007&quot;,
+      &quot;environment&quot;: &quot;test&quot;,
+      &quot;checked_at&quot;: &quot;2026-12-15T14:50:03.047469+00:00&quot;,
+      &quot;actor&quot;: {
+        &quot;user_name&quot;: &quot;CFO&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;,
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
+      }
+    }
+  ],
+  &quot;api_receipts&quot;: [],
+  &quot;source_record&quot;: {
+    &quot;complete_evidence_archive&quot;: {
+      &quot;file&quot;: &quot;AA-AUTO-TEST-007.json.gz&quot;,
+      &quot;sha256&quot;: &quot;330f97b0faf58dba931eefdb2c51a51258d897d96741a385b94c5c802f7d9b7e&quot;,
+      &quot;complete_original_evidence&quot;: true,
+      &quot;load_on_expansion&quot;: true
+    },
+    &quot;original_source&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/test_regression_sp20_20261215_2210/regression-automations/execution/AA-AUTO-TEST-007.json&quot;,
+    &quot;full_original_available_in_this_case&quot;: true
+  }
+}</pre></details><details class="bound-complete-evidence ui-api-response-evidence" data-bound-evidence="/Agent_Ealuation_tests_reports/reports/test/review-35870e6d4558bbfa19a87c21/complete-case-evidence/AA-AUTO-TEST-007.json.gz" data-case-id="AA-AUTO-TEST-007" data-sha256="330f97b0faf58dba931eefdb2c51a51258d897d96741a385b94c5c802f7d9b7e"><summary>完整接口响应与证据</summary><div data-bound-evidence-body></div></details></article></section></body></html>
