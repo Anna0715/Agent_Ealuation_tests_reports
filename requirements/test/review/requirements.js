@@ -20,7 +20,7 @@ const base=data[0],allRows=data.flatMap(d=>d.rows),sources=[...new Map(data.flat
 // projection even when the user has not selected an additional filter.
 const executionScoped=panel==='agent'&&base.execution_scope?.mode==='executed_batch';
 const executionScopeNote=executionScoped?document.createElement('p'):null;
-if(executionScopeNote){executionScopeNote.className='report-execution-scope';executionScopeNote.textContent='本报告仅展示本轮实际执行或已发起的用例；未完成和待复核保留真实状态。';}
+if(executionScopeNote){executionScopeNote.className='report-execution-scope';executionScopeNote.textContent=base.execution_scope.description||'本报告仅展示本轮实际执行或已发起的用例；未完成和待复核保留真实状态。';}
 const reportHeading=installReportHeading({metadata:base,panel});
 const modelCatalog=panel==='agent'||businessOverview?await fetch(asset('./model-reports.json'),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null):null;
 const sections=panel==='agent'||businessOverview?await fetch(asset('./business-sections.json'),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null):null;

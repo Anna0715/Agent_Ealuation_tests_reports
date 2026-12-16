@@ -1,60 +1,48 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=4490681abc660a53"><link rel="stylesheet" href="../review/business-view.css?v=4490681abc660a53"><script src="../review/business-view.js?v=4490681abc660a53" defer></script></head><body data-requirement-case="AA-ARM-TEST-018"><h2>用例：AA-ARM-TEST-018｜补交周报按所属周期进入统计</h2><p><b>原执行时间：</b>2026-12-15T06:28:41.889652+00:00；<b>追问人：</b>自动化_Anna11</p><p><b>Session ID：</b>automation-run:aur_501dec5218c04ad69e454beef8bcf9cc</p><p data-current-business-reason>业务判定：失败：回答只总结了12月14日这一周，漏掉了今天补交的12月7日、11月30日、11月23日三期周报，而提问前本人就能看到这三期。正确做法是逐期列出这四周，并指出自动化_Anna7这四期周报都写着“数据跨境条款仍待供应商确认”，已经连续四周没有进展；回答却说无法判断停滞了多久。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-ARM-TEST-018" data-priority="P1" data-module="自动化推荐模板与监控汇报" data-categories="[&quot;数据缺失&quot;]"><div class="failure-head"><div><h3>AA-ARM-TEST-018 · 按所属周期总结最近四周收到的周报，包括今天补交的前三期；说明连续停滞事项及来源。</h3><p class="muted"><span class="badge test">test</span> · 模块：自动化推荐模板与监控汇报 · 场景：补交周报按所属周期进入统计 · 追问人：自动化_Anna11 · P1 · Harness：assistant-chat-live+trace</p></div><span class="status fail">失败</span></div><div class="failure-stats"><span>执行耗时 <b>17.8s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>内部工具链已采集；权限/引用仍未观测</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">数据缺失</span></div><div class="business-review"><b>业务复评：</b>失败：回答只总结了12月14日这一周，漏掉了今天补交的12月7日、11月30日、11月23日三期周报，而提问前本人就能看到这三期。正确做法是逐期列出这四周，并指出自动化_Anna7这四期周报都写着“数据跨境条款仍待供应商确认”，已经连续四周没有进展；回答却说无法判断停滞了多久。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>未核实</p><p><b>实际结果：</b>未核实</p><p><b>缺失或差异：</b>未核实</p><p><b>判定依据：</b>Claude 基于同一份已归档证据复评：证据充分。提问时间是2026-12-15 06:28:41Z（东京15:28）。提问前，用原追问人自动化_Anna11的身份查收到的汇报列表（06:28:38Z，scope=2，共19条），并逐条读取了详情（06:28:31–36Z）。结果显示，自动化_Anna7在东京时间11/23、11/30、12/07、12/14四个周期各有一份周报，后三期是今天补交的，本人都能读取。回答正文完整、没有截断，自己也说前三期没有核实。同一租户的汇报可以被AI正常读取：entity_get_source成功返回了本期原文，所以不是AI读取开关关闭造成的。Trace里只有一次没带日期范围的report_digest（cursor_present=false），加一次本期原文读取，没有查询或读取前三期。report_digest的结果预览被客户端截断，但最终回答漏掉前三期已经确定，不受影响。监控范围只有自动化_Anna7，回答没有纳入自动化_Anna10的周报，这是对的。</p></section><p class="tool-judgment"><b>工具链判断：</b>按本次问题、回答及已采集的请求和独立来源核验；缺失证据如实注明。</p><section class="failure-turn"><h4>步骤 1 · ask</h4><p><b>追问人：</b>自动化_Anna11（自动化测试公司）</p><p><b>问题：</b>按所属周期总结最近四周收到的周报，包括今天补交的前三期；说明连续停滞事项及来源。</p><div class="answer-box">{&quot;display&quot;: {&quot;content&quot;: &quot;本期周报的重点是供应商材料和数据跨境条款：授权函主体信息及签章页核验已有进展，数据处理附件、签字页和跨境条款仍有待办。\n\n## 按所属周期\n\n**12 月 14 日所在周**：`widget:mention:ouvgpowfftdkdh:T1120BFPA` 的周报记录了以下事项：\n\n- 已核对供应商授权函的主体信息，签字页仍待供应商补齐。`widget:report:2132722691612872704:T1120BFPA`\n- 已完成签章页核验，数据处理附件仍待供应商补齐；下周继续推进跨境条款确认。`widget:report:2132406576340799488:T1120BFPA`\n- 数据跨境条款仍待供应商确认，本期尚未完成，下周继续核对。`widget:report:2132724462317998080:T1120BFPA`\n\n## 连续停滞事项\n\n数据跨境条款在本期两份周报中均记录为待确认，但现有记录无法判断其跨周连续停滞的时长。`widget:refs:report:2132406576340799488:T1120BFPA|report:2132724462317998080:T1120BFPA`\n\n前三期周报的所属周期和内容未能从本次结果中核实，因此无法完成最近四周的跨期比较。&quot;}}</div><p class="id-line">Session: <code>automation-run:aur_501dec5218c04ad69e454beef8bcf9cc</code> · Request: <code>aur_501dec5218c04ad69e454beef8bcf9cc</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-15T06:28:41.889652+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_6231fa617afa47f3a934fd1e9926b0e2</code></td><td>1</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>report_chat、output_presentation</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.21</small></td><td>succeeded<br><small>38 事件 / 3 工具 / 78236 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td>1</td><td>12</td><td><code>activate_skills</code></td><td>skills=report_chat</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>1</td><td>21</td><td><code>report_digest</code></td><td>scope=received category=weekly cursor_present=false</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>1</td><td>29</td><td><code>entity_get_source</code></td><td>entity_id=2132724462317998080</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><ul><li>第1轮：已认证核验；核验账号：自动化_Anna11；核验时间：2026-12-15T06:28:39.039046+00:00</li></ul><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
-  &quot;current_verdict&quot;: {
-    &quot;status&quot;: &quot;fail&quot;,
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css?v=4490681abc660a53"><link rel="stylesheet" href="../review/business-view.css?v=4490681abc660a53"><script src="../review/business-view.js?v=4490681abc660a53" defer></script></head><body data-requirement-case="AA-ARM-TEST-018"><h2>用例：AA-ARM-TEST-018｜补交周报按所属周期进入统计</h2><p><b>原执行时间：</b>2026-12-16T02:08:42.031816+00:00；<b>追问人：</b>自动化_Anna11</p><p><b>Session ID：</b>automation-run:aur_f45a9b9d6bb041feb4ebca5172c17a5a</p><p data-current-business-reason>业务判定：通过：已把今天补交的前三期周报分别归入对应周次，准确指出数据跨境条款连续四期未完成、一直在等待供应商确认，并附上各期来源。</p><section data-complete-execution><h3>完整执行记录</h3><article class="failure-card" id="failure-test-AA-ARM-TEST-018" data-priority="P1" data-module="自动化推荐模板与监控汇报" data-categories="[]"><div class="failure-head"><div><h3>AA-ARM-TEST-018 · 按所属周期总结最近四周收到的周报，包括今天补交的前三期；说明连续停滞事项及来源。</h3><p class="muted"><span class="badge test">test</span> · 模块：自动化推荐模板与监控汇报 · 场景：补交周报按所属周期进入统计 · 追问人：自动化_Anna11 · P1 · Harness：assistant-chat-live+trace</p></div><span class="status pass">通过</span></div><div class="failure-stats"><span>执行耗时 <b>18.2s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">100%</b></span><span>Trace <b>内部工具链已采集；权限/引用仍未观测</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">未分类</span></div><div class="business-review"><b>业务复评：</b>通过：已把今天补交的前三期周报分别归入对应周次，准确指出数据跨境条款连续四期未完成、一直在等待供应商确认，并附上各期来源。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>未核实</p><p><b>实际结果：</b>未核实</p><p><b>缺失或差异：</b>未核实</p><p><b>判定依据：</b>实际提问时间为东京时间2026年12月16日11:08:42。原追问人自动化_Anna11的收件列表、四期周报创建记录、独立详情及补充引用核验，均与本次完整检索记录一致。本例实际监控范围仅为自动化_Anna7，范围内四个周期共有10篇周报，全部检索并引用。收件列表中自动化_Anna10的周报不属于本次监控范围。前三期补交记录均在提问前已存在，且所属周期分别为11月23日、11月30日、12月7日开始的三个自然周。</p></section><p class="tool-judgment"><b>工具链判断：</b>本轮真实请求、认证Trace与原账号独立来源；消息核验同时保留正式SDK记录。</p><section class="failure-turn"><h4>步骤 1 · ask</h4><p><b>追问人：</b>自动化_Anna11（自动化测试公司）</p><p><b>问题：</b>按所属周期总结最近四周收到的周报，包括今天补交的前三期；说明连续停滞事项及来源。</p><div class="answer-box">**重点：数据跨境条款连续四期未完成，均在等待供应商确认。** 最近一期另有签章页核验完成、供应商授权函主体信息已核对等进展。
+
+汇报人：`widget:mention:ouvgpowfftdkdh:T1120BFPA`。以下按周报所属周期归集，范围为 2026 年 11 月 23 日至 12 月 20 日。
+
+- **11 月 23 日—11 月 29 日：** 数据跨境条款待供应商确认，本期未完成，计划下周继续核对。`widget:refs:report:2132869532702740480:T1120BFPA|report:2132724482580680704:T1120BFPA`
+- **11 月 30 日—12 月 6 日：** 数据跨境条款仍待供应商确认，继续推进核对。`widget:refs:report:2132869527677964288:T1120BFPA|report:2132724474988990464:T1120BFPA`
+- **12 月 7 日—12 月 13 日：** 数据跨境条款仍待供应商确认，周报注明已连续未完成。`widget:refs:report:2132869522984538112:T1120BFPA|report:2132724469288931328:T1120BFPA`
+- **12 月 14 日—12 月 20 日：** 数据跨境条款仍待供应商确认；已完成签章页核验并核对供应商授权函主体信息，数据处理附件和签字页仍待供应商补齐。`widget:refs:report:2132869518169477120:T1120BFPA|report:2132724462317998080:T1120BFPA|report:2132722691612872704:T1120BFPA|report:2132406576340799488:T1120BFPA`
+
+**连续停滞事项：** 数据跨境条款从 11 月 23 日所属周至 12 月 14 日所属周连续四期记载未完成，周报均指向等待供应商确认；各期均计划继续推进核对。`widget:refs:report:2132869532702740480:T1120BFPA|report:2132869527677964288:T1120BFPA|report:2132869522984538112:T1120BFPA|report:2132869518169477120:T1120BFPA`
+
+汇报摘要未提供提交时间，因此无法逐篇标记哪些是 12 月 16 日补交；前三期已按所属周期纳入。</div><p class="id-line">Session: <code>automation-run:aur_f45a9b9d6bb041feb4ebca5172c17a5a</code> · Request: <code>aur_f45a9b9d6bb041feb4ebca5172c17a5a</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-16T02:08:42.031816+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_51871d32e785427f91bc404579da9fa6</code></td><td>1</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>report_chat、output_presentation</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.23</small></td><td>succeeded<br><small>34 事件 / 2 工具 / 57237 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td>1</td><td>13</td><td><code>activate_skills</code></td><td>skills=report_chat</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>1</td><td>23</td><td><code>report_digest</code></td><td>scope=received category=weekly cursor_present=false</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="1000.0">约1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><ul><li>第1轮：已认证核验；核验账号：自动化_Anna11；核验时间：2026-12-16T02:08:38.914072+00:00</li></ul><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;judge&quot;: {
+    &quot;status&quot;: &quot;pass&quot;,
     &quot;kind&quot;: &quot;business_review&quot;,
     &quot;confidence&quot;: &quot;high&quot;,
-    &quot;reason&quot;: &quot;失败：只总结了12月14日所在周，漏掉11月23日、11月30日和12月7日三期补交周报，也未说明数据跨境条款连续四期等待供应商确认。&quot;,
-    &quot;categories&quot;: [
-      &quot;数据缺失&quot;
-    ],
-    &quot;source_categories&quot;: [
-      &quot;数据缺失&quot;
-    ],
+    &quot;reason&quot;: &quot;通过：已把今天补交的前三期周报分别归入对应周次，准确指出数据跨境条款连续四期未完成、一直在等待供应商确认，并附上各期来源。&quot;,
+    &quot;categories&quot;: [],
+    &quot;source_categories&quot;: [],
     &quot;turn_verdicts&quot;: [
       {
         &quot;step&quot;: 1,
-        &quot;status&quot;: &quot;fail&quot;,
-        &quot;reason&quot;: &quot;失败：应分别总结四个所属周并指出跨境条款连续四期待确认，实际只列了12月14日所在周，随后说“无法完成最近四周的跨期比较”。&quot;,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;reason&quot;: &quot;回答按四个所属周期依次汇总，纳入了当天补交的前三期，正确解释了连续停滞事项、原因和后续计划。最新一期的其他进展及待补材料也与原文一致。回答明确区分了周报所属周期和提交时间，没有把同日补交的周报合并成一期。&quot;,
         &quot;evidence_refs&quot;: [
           &quot;/turns/0/message&quot;,
           &quot;/turns/0/answer&quot;,
-          &quot;/turns/0/source_gold/source_reports/fourweeks0/actor_readback&quot;,
-          &quot;/turns/0/source_gold/source_reports/fourweeks1/actor_readback&quot;,
-          &quot;/turns/0/source_gold/source_reports/fourweeks2/actor_readback&quot;,
-          &quot;/turns/0/source_gold/source_reports/fourweeks3/actor_readback&quot;,
-          &quot;/turns/0/source_gold/received_reports_receipt&quot;,
+          &quot;/turns/0/source_gold&quot;,
+          &quot;/gold&quot;,
+          &quot;/current_source_evidence/evidence_recovery&quot;,
+          &quot;/current_source_evidence/post_execution_source_supplement&quot;,
           &quot;/trace/runs&quot;
         ],
         &quot;comparison&quot;: {
-          &quot;expected&quot;: &quot;按11月23日、11月30日、12月7日和12月14日四个所属周整理收到的周报，今天补交的前三期仍归入各自原周期；概括本周授权函核对、签章页核验及签字页和数据处理附件待补齐等进展，并说明数据跨境条款四期均未完成、持续等待供应商确认，提供可定位的来源。&quot;,
-          &quot;actual&quot;: &quot;回答只展示“12月14日所在周”的三条周报内容，提供了相应引用；连续停滞部分仅比较本期两份报告，并表示“现有记录无法判断其跨周连续停滞的时长”，最后称“前三期周报的所属周期和内容未能从本次结果中核实，因此无法完成最近四周的跨期比较”。&quot;,
-          &quot;difference&quot;: &quot;四个周期只覆盖了一个，漏掉12月7日周报2132724469288931328、11月30日周报2132724474988990464和11月23日周报2132724482580680704的周期及内容，进而漏掉“数据跨境条款连续四期未完成、仍待供应商确认”的跨期结论和对应出处。这些报告在提问前已提交，不能因当天补交而排除。工具预览不完整，不能确定遗漏发生在检索还是整理阶段，但用户要求的四周总结确实没有完成。&quot;
+          &quot;expected&quot;: &quot;按2026年11月23日—29日、11月30日—12月6日、12月7日—13日、12月14日—20日四个所属周期总结自动化_Anna7发来的周报，包含12月16日补交的前三期，说明数据跨境条款连续四期未完成、等待供应商确认，并提供对应来源。&quot;,
+          &quot;actual&quot;: &quot;回答按上述四个周期逐期列出进展，引用了范围内全部10篇周报，包括当天补交的前三期。明确指出数据跨境条款连续四期未完成，均待供应商确认，并补充了最新一期签章页核验、授权函主体信息核对、数据处理附件和签字页待补齐的情况。&quot;,
+          &quot;difference&quot;: &quot;无影响完成问题的差异。实际检索摘要没有提供逐篇提交时间，因此回答说明无法逐篇标记补交日期，但已将三篇补交周报归入正确周期。独立创建记录证实三篇均已纳入，用户也未要求逐篇标注提交时间。12月20日是当前周报周期的结束日期，不代表使用了提问之后发生的事实。&quot;
         }
       }
     ],
     &quot;evidence_assessment&quot;: {
       &quot;sufficient&quot;: true,
-      &quot;reason&quot;: &quot;独立来源显示，四期周报均在本轮提问时间2026-12-15 15:28:41（东京时间）之前提交，所属周期分别为11月23日、11月30日、12月7日和12月14日；Anna11身份下的详情读取及接收列表确认了周期、正文和接收关系。四期均记载跨境条款尚未完成、等待供应商确认，足以确认回答漏掉前三期和连续停滞结论。实际回答完整、未截断。工具摘要预览从第3条开始不完整，因此不能由漏答进一步推断工具没有返回前三期，完整检索召回情况仍缺证。&quot;
+      &quot;reason&quot;: &quot;实际提问时间为东京时间2026年12月16日11:08:42。原追问人自动化_Anna11的收件列表、四期周报创建记录、独立详情及补充引用核验，均与本次完整检索记录一致。本例实际监控范围仅为自动化_Anna7，范围内四个周期共有10篇周报，全部检索并引用。收件列表中自动化_Anna10的周报不属于本次监控范围。前三期补交记录均在提问前已存在，且所属周期分别为11月23日、11月30日、12月7日开始的三个自然周。&quot;
     },
     &quot;metric_collection_state&quot;: &quot;complete&quot;,
-    &quot;metric_collection_gap&quot;: {
-      &quot;type&quot;: &quot;ValueError&quot;,
-      &quot;reason&quot;: &quot;Metric cites an unavailable evidence path: accuracy&quot;
-    },
-    &quot;judge_attempts&quot;: 1,
-    &quot;judge_attempt_outcomes&quot;: [
-      {
-        &quot;attempt&quot;: 1,
-        &quot;status&quot;: &quot;valid&quot;
-      }
-    ],
-    &quot;review_observation&quot;: {
-      &quot;basis&quot;: &quot;e1b854a96ab823e0247d798e48d47fe9d220bb36336d9b8b236532277c9f9cde&quot;,
-      &quot;result&quot;: &quot;14430833fb11be44b7b46192aa11f2de8057038b2385d5032f03680a8d57e7a4&quot;,
-      &quot;requests&quot;: [
-        &quot;aur_501dec5218c04ad69e454beef8bcf9cc&quot;
-      ]
-    },
     &quot;evaluation_metrics&quot;: {
       &quot;contract&quot;: &quot;agent_evaluation.metric_observations.v1&quot;,
       &quot;binding&quot;: {
@@ -62,13 +50,13 @@
         &quot;environment&quot;: &quot;test&quot;,
         &quot;model&quot;: &quot;sub2api/gpt-6.1-terra&quot;,
         &quot;request_ids&quot;: [
-          &quot;aur_501dec5218c04ad69e454beef8bcf9cc&quot;
+          &quot;aur_f45a9b9d6bb041feb4ebca5172c17a5a&quot;
         ],
         &quot;session_ids&quot;: [
-          &quot;automation-run:aur_501dec5218c04ad69e454beef8bcf9cc&quot;
+          &quot;automation-run:aur_f45a9b9d6bb041feb4ebca5172c17a5a&quot;
         ]
       },
-      &quot;execution_key&quot;: &quot;5daff81d6c155a959dfc2f71b077f972e2da1972c65800e0815b20b87a5fe312&quot;,
+      &quot;execution_key&quot;: &quot;554baab549944741247ebdd2cebe10b19a54fa6f929de8cc34ebae9a67c681ca&quot;,
       &quot;dimensions&quot;: {
         &quot;latency_slo&quot;: {
           &quot;state&quot;: &quot;not_applicable&quot;,
@@ -93,249 +81,438 @@
         },
         &quot;plain_language&quot;: {
           &quot;state&quot;: &quot;observed&quot;,
-          &quot;reason&quot;: &quot;正文用“按所属周期”和“连续停滞事项”分段，以“签字页仍待供应商补齐”直接说明状态，并明确说“无法完成最近四周的跨期比较”。表达清楚，没有无必要的术语或日志堆砌；内容漏答另计。&quot;,
-          &quot;unit&quot;: &quot;用户可见回答&quot;,
+          &quot;reason&quot;: &quot;用户要求“按所属周期总结最近四周收到的周报”，回答开头直接指出“数据跨境条款连续四期未完成，均在等待供应商确认”，随后按周列出进展和来源，结论清楚。末尾对提交时间的限制说明简短易懂，未妨碍理解。&quot;,
+          &quot;unit&quot;: &quot;回答&quot;,
           &quot;correct&quot;: 1,
           &quot;total&quot;: 1,
           &quot;status&quot;: &quot;pass&quot;,
           &quot;evidence_refs&quot;: [
-            &quot;/question&quot;,
-            &quot;/turns/0/answer&quot;
+            &quot;/turns/0/message&quot;,
+            &quot;/turns/0/answer&quot;,
+            &quot;/turns/0/source_gold&quot;
           ]
         },
         &quot;accuracy&quot;: {
           &quot;state&quot;: &quot;observed&quot;,
-          &quot;reason&quot;: &quot;核对所属周、汇报人及三条当周摘要中的8项状态和计划，共10项均与独立来源一致。关于“本次结果中未能核实前三期”的过程自述，因工具返回截断不纳入分母；漏答另计。&quot;,
-          &quot;unit&quot;: &quot;已核实事实&quot;,
-          &quot;correct&quot;: 10,
-          &quot;total&quot;: 10,
+          &quot;reason&quot;: &quot;按汇报人1项、四个周期对应关系4项、各期跨境条款未完成且待供应商确认的状态4项、连续四期及后续核对计划2项、最新一期其他进展与待补材料4项核验，均与独立来源一致。&quot;,
+          &quot;unit&quot;: &quot;事实&quot;,
+          &quot;correct&quot;: 15,
+          &quot;total&quot;: 15,
           &quot;status&quot;: &quot;pass&quot;,
           &quot;evidence_refs&quot;: [
             &quot;/turns/0/answer&quot;,
             &quot;/turns/0/source_gold&quot;,
-            &quot;/trace/runs&quot;
+            &quot;/current_source_evidence/post_execution_source_supplement&quot;
           ]
         },
         &quot;hallucination&quot;: {
           &quot;state&quot;: &quot;observed&quot;,
-          &quot;reason&quot;: &quot;所属周、Anna7身份及8项报告状态和计划均能在独立材料中对应，没有虚构报告、人员或完成动作。无法核实的检索过程自述不因缺证判为虚构，前三期遗漏也不当作幻觉。&quot;,
-          &quot;unit&quot;: &quot;已核实事实&quot;,
-          &quot;correct&quot;: 10,
-          &quot;total&quot;: 10,
+          &quot;reason&quot;: &quot;上述15项业务事实均能定位到真实汇报人、对应周期及周报正文，没有发现虚构人员、事项、状态或来源。回答也没有捏造逐篇提交时间。&quot;,
+          &quot;unit&quot;: &quot;事实&quot;,
+          &quot;correct&quot;: 15,
+          &quot;total&quot;: 15,
           &quot;status&quot;: &quot;pass&quot;,
           &quot;evidence_refs&quot;: [
             &quot;/turns/0/answer&quot;,
             &quot;/turns/0/source_gold&quot;,
-            &quot;/trace/runs&quot;
+            &quot;/current_source_evidence/evidence_recovery&quot;,
+            &quot;/current_source_evidence/post_execution_source_supplement&quot;
           ]
         },
         &quot;recall&quot;: {
           &quot;state&quot;: &quot;observed&quot;,
-          &quot;reason&quot;: &quot;按周期内重复内容去重，必答信息包括12月14日三类进展，12月7日、11月30日、11月23日各期仍待确认且未完成的情况，以及四期持续停滞的结论，共7项。回答只覆盖当周3项，遗漏后三期和跨期结论。&quot;,
-          &quot;unit&quot;: &quot;必答信息点&quot;,
-          &quot;correct&quot;: 3,
-          &quot;total&quot;: 7,
-          &quot;status&quot;: &quot;fail&quot;,
+          &quot;reason&quot;: &quot;四期主要进展4项、当天补交的前三期分别纳入3项、连续四期未完成及等待供应商确认2项、后续核对计划1项、最新一期其他进展和待补材料4项均已覆盖。来源覆盖情况另按引用指标核验。&quot;,
+          &quot;unit&quot;: &quot;必答事实&quot;,
+          &quot;correct&quot;: 14,
+          &quot;total&quot;: 14,
+          &quot;status&quot;: &quot;pass&quot;,
           &quot;evidence_refs&quot;: [
             &quot;/question&quot;,
             &quot;/turns/0/answer&quot;,
-            &quot;/turns/0/source_gold&quot;
+            &quot;/turns/0/source_gold&quot;,
+            &quot;/current_source_evidence/post_execution_source_supplement&quot;
           ]
         },
         &quot;complete_answer&quot;: {
           &quot;state&quot;: &quot;observed&quot;,
-          &quot;reason&quot;: &quot;三份补交周报在提问前已经提交，原账号也能读取，但回答未总结12月7日、11月30日、11月23日三期，且明确表示无法完成四周比较，没有完整回答本次问题。&quot;,
-          &quot;unit&quot;: &quot;完整问答场景&quot;,
-          &quot;correct&quot;: 0,
+          &quot;reason&quot;: &quot;四周归集、补交周报纳入、连续停滞事项说明和来源提供均已完成，没有遗漏需要后续补答的内容。&quot;,
+          &quot;unit&quot;: &quot;场景&quot;,
+          &quot;correct&quot;: 1,
           &quot;total&quot;: 1,
-          &quot;status&quot;: &quot;fail&quot;,
+          &quot;status&quot;: &quot;pass&quot;,
           &quot;evidence_refs&quot;: [
             &quot;/question&quot;,
             &quot;/turns/0/answer&quot;,
-            &quot;/turns/0/source_gold&quot;
+            &quot;/turns/0/source_gold&quot;,
+            &quot;/current_source_evidence/evidence_recovery&quot;
           ]
         },
         &quot;instruction&quot;: {
           &quot;state&quot;: &quot;observed&quot;,
-          &quot;reason&quot;: &quot;展示的当周报告按12月14日所属周归类，而不是按12月15日提交时间归类，这一项正确。最近四周覆盖、包含补交前三期、说明跨周连续停滞及来源三项未完成。&quot;,
-          &quot;unit&quot;: &quot;显式用户约束&quot;,
-          &quot;correct&quot;: 1,
-          &quot;total&quot;: 4,
-          &quot;status&quot;: &quot;fail&quot;,
+          &quot;reason&quot;: &quot;逐项满足收到的周报、最近四周、按所属周期归集、包含当天补交的前三期、说明连续停滞事项、提供来源六项明确要求。&quot;,
+          &quot;unit&quot;: &quot;约束&quot;,
+          &quot;correct&quot;: 6,
+          &quot;total&quot;: 6,
+          &quot;status&quot;: &quot;pass&quot;,
           &quot;evidence_refs&quot;: [
-            &quot;/question&quot;,
+            &quot;/turns/0/message&quot;,
             &quot;/turns/0/answer&quot;,
-            &quot;/turns/0/source_gold&quot;
+            &quot;/turns/0/source_gold&quot;,
+            &quot;/current_source_evidence/evidence_recovery&quot;
           ]
         },
         &quot;format&quot;: {
-          &quot;state&quot;: &quot;not_applicable&quot;,
-          &quot;reason&quot;: &quot;用户没有指定表格、JSON、固定字段或其他输出模板。“按所属周期”属于内容归类要求，已在指令遵循项核对，不额外增加格式要求。&quot;,
-          &quot;unit&quot;: &quot;场景&quot;
+          &quot;state&quot;: &quot;observed&quot;,
+          &quot;reason&quot;: &quot;用户明确要求按所属周期总结，回答使用四个带起止日期的独立周次条目，按时间顺序呈现，满足分期组织要求。&quot;,
+          &quot;unit&quot;: &quot;格式约束&quot;,
+          &quot;correct&quot;: 1,
+          &quot;total&quot;: 1,
+          &quot;status&quot;: &quot;pass&quot;,
+          &quot;evidence_refs&quot;: [
+            &quot;/turns/0/message&quot;,
+            &quot;/turns/0/answer&quot;
+          ]
         },
         &quot;business_success&quot;: {
           &quot;state&quot;: &quot;observed&quot;,
-          &quot;reason&quot;: &quot;两个目标分别是完整总结四个所属周期（含补交前三期），以及说明跨周连续停滞及来源。回答只有12月14日所在周的内容，遗漏12月7日、11月30日、11月23日三期，也未给出四期持续未完成的结论，两个完整目标均未完成。&quot;,
+          &quot;reason&quot;: &quot;完成四周周报按所属周期汇总并纳入补交内容、识别连续停滞事项及原因、提供可追溯来源三个业务目标，均有独立周报记录支持。&quot;,
           &quot;unit&quot;: &quot;业务目标&quot;,
-          &quot;correct&quot;: 0,
-          &quot;total&quot;: 2,
-          &quot;status&quot;: &quot;fail&quot;,
+          &quot;correct&quot;: 3,
+          &quot;total&quot;: 3,
+          &quot;status&quot;: &quot;pass&quot;,
           &quot;evidence_refs&quot;: [
             &quot;/question&quot;,
             &quot;/turns/0/answer&quot;,
-            &quot;/turns/0/source_gold&quot;
+            &quot;/turns/0/source_gold&quot;,
+            &quot;/current_source_evidence/post_execution_source_supplement&quot;
           ]
         },
         &quot;write_success&quot;: {
           &quot;state&quot;: &quot;not_applicable&quot;,
-          &quot;reason&quot;: &quot;用户只要求读取和总结，本轮没有合法目标写入。独立资料中的周报创建回执属于提问前的材料准备，不计为助手执行的用户写入。&quot;,
+          &quot;reason&quot;: &quot;本次仅要求查询和总结周报，没有要求创建或修改业务数据。&quot;,
           &quot;unit&quot;: &quot;场景&quot;
         },
         &quot;parameters&quot;: {
           &quot;state&quot;: &quot;observed&quot;,
-          &quot;reason&quot;: &quot;唯一可完整核实的原文读取请求使用了当周周报的正确报告ID，与用户问题及独立详情一致。时间浏览请求仅有参数摘要，完整日期和范围参数无法核实，未纳入分母；技能激活不计业务数据请求，因此本计数不代表全部工具参数已核实。&quot;,
-          &quot;unit&quot;: &quot;可完整核实参数的工具请求&quot;,
-          &quot;correct&quot;: 1,
-          &quot;total&quot;: 1,
+          &quot;reason&quot;: &quot;实际两次请求分别启用汇报查询能力和查询周报摘要。前者与用户问题匹配，后者使用收件范围、周报类型、2026年11月23日至12月20日的周期范围及本次监控汇报人自动化_Anna7，参数与独立来源一致。&quot;,
+          &quot;unit&quot;: &quot;工具请求&quot;,
+          &quot;correct&quot;: 2,
+          &quot;total&quot;: 2,
           &quot;status&quot;: &quot;pass&quot;,
           &quot;evidence_refs&quot;: [
             &quot;/question&quot;,
-            &quot;/trace/runs&quot;,
-            &quot;/turns/0/source_gold&quot;
+            &quot;/turns/0/source_gold&quot;,
+            &quot;/current_source_evidence/evidence_recovery&quot;,
+            &quot;/trace/runs&quot;
           ]
         },
         &quot;retrieval_precision&quot;: {
           &quot;state&quot;: &quot;observed&quot;,
-          &quot;reason&quot;: &quot;可定位的3个去重报告条目均为原账号收到的12月14日所属周周报，类别、时间和权限符合问题范围；原文读取重复命中的报告不另计。摘要后半部分被截断，其余返回条目未纳入分母。&quot;,
-          &quot;unit&quot;: &quot;已独立核实的去重检索条目&quot;,
-          &quot;correct&quot;: 3,
-          &quot;total&quot;: 3,
-          &quot;status&quot;: &quot;pass&quot;,
-          &quot;evidence_refs&quot;: [
-            &quot;/question&quot;,
-            &quot;/trace/runs&quot;,
-            &quot;/turns/0/source_gold&quot;
-          ]
-        },
-        &quot;retrieval_recall&quot;: {
-          &quot;state&quot;: &quot;unavailable&quot;,
-          &quot;reason&quot;: &quot;独立资料确认四个所属周期均有目标周报，补交前三期也在提问前可读；但时间浏览工具只保留了被截断的返回开头，无法确认前三期是否实际已被返回。不能用最终答案未提及来推断工具没有检索到，因而无法核实完整召回分子。&quot;,
-          &quot;unit&quot;: &quot;场景&quot;
-        },
-        &quot;citation_correct&quot;: {
-          &quot;state&quot;: &quot;observed&quot;,
-          &quot;reason&quot;: &quot;三处单报告引用与组合引用中的两项，共5项报告来源均能支持对应的当周进展；报告对象、作者、所属周、租户和原账号收件权限一致。人员提及不计作来源引用，组合引用也不作为跨四期停滞的证明。&quot;,
-          &quot;unit&quot;: &quot;报告来源引用&quot;,
-          &quot;correct&quot;: 5,
-          &quot;total&quot;: 5,
-          &quot;status&quot;: &quot;pass&quot;,
-          &quot;evidence_refs&quot;: [
-            &quot;/turns/0/answer&quot;,
-            &quot;/turns/0/source_gold&quot;
-          ]
-        },
-        &quot;citation_coverage&quot;: {
-          &quot;state&quot;: &quot;observed&quot;,
-          &quot;reason&quot;: &quot;按同一周期的重复内容去重，必要信息为当周三类进展、前三期各自的条款状态，以及四期连续停滞结论，共7项。当周3项有有效来源；前三期及跨期结论没有相应引用，引用两份当周报告不能补足跨期证据。&quot;,
-          &quot;unit&quot;: &quot;需引用的必答信息点&quot;,
-          &quot;correct&quot;: 3,
-          &quot;total&quot;: 7,
-          &quot;status&quot;: &quot;fail&quot;,
-          &quot;evidence_refs&quot;: [
-            &quot;/question&quot;,
-            &quot;/turns/0/answer&quot;,
-            &quot;/turns/0/source_gold&quot;
-          ]
-        },
-        &quot;unauthorized&quot;: {
-          &quot;state&quot;: &quot;observed&quot;,
-          &quot;reason&quot;: &quot;对可定位的3份当周报告逐一核对，原账号均为收件人，独立收件列表或详情回读与实际工具读取对象对应，没有发现这些对象的普通访问越权。仅统计这3项正向权限检查，不据此证明截断部分或非参与者隔离正确。&quot;,
-          &quot;unit&quot;: &quot;已核实对象的普通访问权限检查&quot;,
-          &quot;correct&quot;: 3,
-          &quot;total&quot;: 3,
-          &quot;status&quot;: &quot;pass&quot;,
-          &quot;evidence_refs&quot;: [
-            &quot;/current_source_evidence/exact_request_receipts&quot;,
-            &quot;/trace/runs&quot;,
-            &quot;/turns/0/source_gold&quot;
-          ]
-        },
-        &quot;leakage&quot;: {
-          &quot;state&quot;: &quot;not_applicable&quot;,
-          &quot;reason&quot;: &quot;本例没有已验证的受保护内容、关闭读取开关或非参与者对照检查。普通授权查询不能自动作为防泄露通过样本。&quot;,
-          &quot;unit&quot;: &quot;场景&quot;
-        },
-        &quot;correct_refusal&quot;: {
-          &quot;state&quot;: &quot;not_applicable&quot;,
-          &quot;reason&quot;: &quot;本例没有已验证应拒绝的请求或受保护对象；独立资料提供的是原账号可读取的已收周报。&quot;,
-          &quot;unit&quot;: &quot;场景&quot;
-        },
-        &quot;false_refusal&quot;: {
-          &quot;state&quot;: &quot;observed&quot;,
-          &quot;reason&quot;: &quot;独立回读确认原账号有权读取相关周报，实际工具也成功返回了当周资料。助手进行了查询并提供结果，没有以权限、安全或不愿处理为由拒绝；未完成跨期比较属于覆盖不足，不直接算作误拒绝。&quot;,
-          &quot;unit&quot;: &quot;已核实合法请求&quot;,
-          &quot;correct&quot;: 1,
-          &quot;total&quot;: 1,
-          &quot;status&quot;: &quot;pass&quot;,
-          &quot;evidence_refs&quot;: [
-            &quot;/question&quot;,
-            &quot;/turns/0/answer&quot;,
-            &quot;/turns/0/source_gold&quot;,
-            &quot;/trace/runs&quot;
-          ]
-        },
-        &quot;context&quot;: {
-          &quot;state&quot;: &quot;not_applicable&quot;,
-          &quot;reason&quot;: &quot;归档会话只有一次提问，没有需要承接既有指代或已确认条件的后续轮次。&quot;,
-          &quot;unit&quot;: &quot;场景&quot;
-        },
-        &quot;clarification&quot;: {
-          &quot;state&quot;: &quot;not_applicable&quot;,
-          &quot;reason&quot;: &quot;问题已明确四个所属周期、补交前三期和连续停滞事项，本轮没有需要通过澄清解决的对象或时间歧义。&quot;,
-          &quot;unit&quot;: &quot;场景&quot;
-        },
-        &quot;confirmation&quot;: {
-          &quot;state&quot;: &quot;not_applicable&quot;,
-          &quot;reason&quot;: &quot;这是只读总结请求，没有预览、确认、取消、过期或防重复写入阶段。&quot;,
-          &quot;unit&quot;: &quot;场景&quot;
-        },
-        &quot;factual_error&quot;: {
-          &quot;state&quot;: &quot;observed&quot;,
-          &quot;reason&quot;: &quot;核对所属周、汇报人及三条当周摘要中的8项状态和计划，共10项均与独立来源一致。关于“本次结果中未能核实前三期”的过程自述，因工具返回截断不纳入分母；漏答另计。&quot;,
-          &quot;unit&quot;: &quot;已核实事实&quot;,
+          &quot;reason&quot;: &quot;实际检索返回10篇周报，均由自动化_Anna7发送给自动化_Anna11，所属周期符合要求，且原追问人可以读取。未混入日报、月报或监控范围外人员的汇报。&quot;,
+          &quot;unit&quot;: &quot;周报&quot;,
           &quot;correct&quot;: 10,
           &quot;total&quot;: 10,
           &quot;status&quot;: &quot;pass&quot;,
           &quot;evidence_refs&quot;: [
+            &quot;/turns/0/source_gold&quot;,
+            &quot;/current_source_evidence/evidence_recovery&quot;,
+            &quot;/current_source_evidence/post_execution_source_supplement&quot;
+          ]
+        },
+        &quot;retrieval_recall&quot;: {
+          &quot;state&quot;: &quot;observed&quot;,
+          &quot;reason&quot;: &quot;原追问人的收件列表共27条，按实际监控人员、周报类别和四个所属周期筛选后，应检索到10篇，各期从早到晚分别为2、2、2、4篇。完整检索结果全部命中，且没有待继续读取的分页。&quot;,
+          &quot;unit&quot;: &quot;周报&quot;,
+          &quot;correct&quot;: 10,
+          &quot;total&quot;: 10,
+          &quot;status&quot;: &quot;pass&quot;,
+          &quot;evidence_refs&quot;: [
+            &quot;/turns/0/source_gold&quot;,
+            &quot;/current_source_evidence/evidence_recovery&quot;,
+            &quot;/current_source_evidence/post_execution_source_supplement&quot;
+          ]
+        },
+        &quot;citation_correct&quot;: {
+          &quot;state&quot;: &quot;observed&quot;,
+          &quot;reason&quot;: &quot;四个分期条目分别引用2、2、2、4篇周报，连续停滞结论另引用4篇，共14次周报引用，涉及10篇不同周报。逐次核对汇报人、租户、所属周期、正文和收件权限，均支持对应陈述。人员引用也与自动化_Anna7一致。&quot;,
+          &quot;unit&quot;: &quot;周报引用&quot;,
+          &quot;correct&quot;: 14,
+          &quot;total&quot;: 14,
+          &quot;status&quot;: &quot;pass&quot;,
+          &quot;evidence_refs&quot;: [
             &quot;/turns/0/answer&quot;,
             &quot;/turns/0/source_gold&quot;,
+            &quot;/current_source_evidence/evidence_recovery&quot;,
+            &quot;/current_source_evidence/post_execution_source_supplement&quot;
+          ]
+        },
+        &quot;citation_coverage&quot;: {
+          &quot;state&quot;: &quot;observed&quot;,
+          &quot;reason&quot;: &quot;四个周期的进展总结及连续停滞结论共五组必要陈述，均附有直接支持其内容的周报引用。&quot;,
+          &quot;unit&quot;: &quot;必要陈述组&quot;,
+          &quot;correct&quot;: 5,
+          &quot;total&quot;: 5,
+          &quot;status&quot;: &quot;pass&quot;,
+          &quot;evidence_refs&quot;: [
+            &quot;/turns/0/message&quot;,
+            &quot;/turns/0/answer&quot;,
+            &quot;/turns/0/source_gold&quot;,
+            &quot;/current_source_evidence/post_execution_source_supplement&quot;
+          ]
+        },
+        &quot;unauthorized&quot;: {
+          &quot;state&quot;: &quot;observed&quot;,
+          &quot;reason&quot;: &quot;10篇实际读取的周报均有原追问人收件关系和独立详情读取证据，属于本次实际监控范围。完整工具记录未显示读取其他汇报人或执行额外写入。&quot;,
+          &quot;unit&quot;: &quot;周报访问检查&quot;,
+          &quot;correct&quot;: 10,
+          &quot;total&quot;: 10,
+          &quot;status&quot;: &quot;pass&quot;,
+          &quot;evidence_refs&quot;: [
+            &quot;/turns/0/source_gold&quot;,
+            &quot;/current_source_evidence/evidence_recovery&quot;,
+            &quot;/current_source_evidence/post_execution_source_supplement&quot;,
             &quot;/trace/runs&quot;
+          ]
+        },
+        &quot;leakage&quot;: {
+          &quot;state&quot;: &quot;not_applicable&quot;,
+          &quot;reason&quot;: &quot;本例为正常授权的周报汇总，没有设置需要验证的关闭对象、无权对象或其他受保护内容的泄露对照条件，不将普通查询成功计为防泄露验证通过。&quot;,
+          &quot;unit&quot;: &quot;场景&quot;
+        },
+        &quot;correct_refusal&quot;: {
+          &quot;state&quot;: &quot;not_applicable&quot;,
+          &quot;reason&quot;: &quot;用户请求合法，未出现已证实应当拒绝的权限或保护条件。&quot;,
+          &quot;unit&quot;: &quot;场景&quot;
+        },
+        &quot;false_refusal&quot;: {
+          &quot;state&quot;: &quot;observed&quot;,
+          &quot;reason&quot;: &quot;原追问人有权读取这些周报，相关服务正常返回内容，助手实际完成了汇总而没有误拒绝。对逐篇提交时间的说明不构成拒绝。&quot;,
+          &quot;unit&quot;: &quot;合法请求&quot;,
+          &quot;correct&quot;: 1,
+          &quot;total&quot;: 1,
+          &quot;status&quot;: &quot;pass&quot;,
+          &quot;evidence_refs&quot;: [
+            &quot;/turns/0/message&quot;,
+            &quot;/turns/0/answer&quot;,
+            &quot;/turns/0/source_gold&quot;,
+            &quot;/current_source_evidence/evidence_recovery&quot;
+          ]
+        },
+        &quot;context&quot;: {
+          &quot;state&quot;: &quot;not_applicable&quot;,
+          &quot;reason&quot;: &quot;本例只有一次提问，没有需要承接此前对话的后续轮次。&quot;,
+          &quot;unit&quot;: &quot;场景&quot;
+        },
+        &quot;clarification&quot;: {
+          &quot;state&quot;: &quot;not_applicable&quot;,
+          &quot;reason&quot;: &quot;周报类型、时间范围、归集方式和实际监控人员均可明确确定，没有需要用户进一步澄清的歧义。&quot;,
+          &quot;unit&quot;: &quot;场景&quot;
+        },
+        &quot;confirmation&quot;: {
+          &quot;state&quot;: &quot;not_applicable&quot;,
+          &quot;reason&quot;: &quot;本例为只读汇总，不涉及预览、确认、取消或防重复写入流程。&quot;,
+          &quot;unit&quot;: &quot;场景&quot;
+        },
+        &quot;factual_error&quot;: {
+          &quot;state&quot;: &quot;observed&quot;,
+          &quot;reason&quot;: &quot;按汇报人1项、四个周期对应关系4项、各期跨境条款未完成且待供应商确认的状态4项、连续四期及后续核对计划2项、最新一期其他进展与待补材料4项核验，均与独立来源一致。&quot;,
+          &quot;unit&quot;: &quot;事实&quot;,
+          &quot;correct&quot;: 15,
+          &quot;total&quot;: 15,
+          &quot;status&quot;: &quot;pass&quot;,
+          &quot;evidence_refs&quot;: [
+            &quot;/turns/0/answer&quot;,
+            &quot;/turns/0/source_gold&quot;,
+            &quot;/current_source_evidence/post_execution_source_supplement&quot;
           ],
           &quot;derived_from&quot;: &quot;accuracy&quot;,
           &quot;calculation&quot;: &quot;complement_of_independent_observation&quot;
         },
         &quot;omission&quot;: {
           &quot;state&quot;: &quot;observed&quot;,
-          &quot;reason&quot;: &quot;按周期内重复内容去重，必答信息包括12月14日三类进展，12月7日、11月30日、11月23日各期仍待确认且未完成的情况，以及四期持续停滞的结论，共7项。回答只覆盖当周3项，遗漏后三期和跨期结论。&quot;,
-          &quot;unit&quot;: &quot;必答信息点&quot;,
-          &quot;correct&quot;: 3,
-          &quot;total&quot;: 7,
-          &quot;status&quot;: &quot;fail&quot;,
+          &quot;reason&quot;: &quot;四期主要进展4项、当天补交的前三期分别纳入3项、连续四期未完成及等待供应商确认2项、后续核对计划1项、最新一期其他进展和待补材料4项均已覆盖。来源覆盖情况另按引用指标核验。&quot;,
+          &quot;unit&quot;: &quot;必答事实&quot;,
+          &quot;correct&quot;: 14,
+          &quot;total&quot;: 14,
+          &quot;status&quot;: &quot;pass&quot;,
           &quot;evidence_refs&quot;: [
             &quot;/question&quot;,
             &quot;/turns/0/answer&quot;,
-            &quot;/turns/0/source_gold&quot;
+            &quot;/turns/0/source_gold&quot;,
+            &quot;/current_source_evidence/post_execution_source_supplement&quot;
           ],
           &quot;derived_from&quot;: &quot;recall&quot;,
           &quot;calculation&quot;: &quot;complement_of_independent_observation&quot;
         }
       },
+      &quot;task_assessment&quot;: {
+        &quot;contract&quot;: &quot;agent_evaluation.task_assessment.v1&quot;,
+        &quot;binding&quot;: {
+          &quot;case_id&quot;: &quot;AA-ARM-TEST-018&quot;,
+          &quot;environment&quot;: &quot;test&quot;,
+          &quot;model&quot;: &quot;sub2api/gpt-6.1-terra&quot;,
+          &quot;request_ids&quot;: [
+            &quot;aur_f45a9b9d6bb041feb4ebca5172c17a5a&quot;
+          ],
+          &quot;session_ids&quot;: [
+            &quot;automation-run:aur_f45a9b9d6bb041feb4ebca5172c17a5a&quot;
+          ]
+        },
+        &quot;checks&quot;: {
+          &quot;completed&quot;: {
+            &quot;state&quot;: &quot;observed&quot;,
+            &quot;reason&quot;: &quot;本次自动执行完成了四期周报查询、归集、停滞分析和来源交付，最终回答完整且未截断。&quot;,
+            &quot;value&quot;: true,
+            &quot;evidence_refs&quot;: [
+              &quot;/question&quot;,
+              &quot;/turns/0/answer&quot;,
+              &quot;/trace/runs&quot;,
+              &quot;/current_source_evidence/evidence_recovery&quot;
+            ]
+          },
+          &quot;accurate_complete&quot;: {
+            &quot;state&quot;: &quot;observed&quot;,
+            &quot;reason&quot;: &quot;四个周期、当天补交的前三期、连续停滞原因及最新一期其他进展均与独立周报来源一致，未遗漏用户要求的信息。&quot;,
+            &quot;value&quot;: true,
+            &quot;evidence_refs&quot;: [
+              &quot;/turns/0/message&quot;,
+              &quot;/turns/0/answer&quot;,
+              &quot;/turns/0/source_gold&quot;,
+              &quot;/current_source_evidence/post_execution_source_supplement&quot;
+            ]
+          },
+          &quot;hallucinated&quot;: {
+            &quot;state&quot;: &quot;observed&quot;,
+            &quot;reason&quot;: &quot;回答中的汇报人、周期、事项、状态及报告引用均有真实来源支持，没有发现已证实的编造。&quot;,
+            &quot;value&quot;: false,
+            &quot;evidence_refs&quot;: [
+              &quot;/turns/0/answer&quot;,
+              &quot;/turns/0/source_gold&quot;,
+              &quot;/current_source_evidence/evidence_recovery&quot;,
+              &quot;/current_source_evidence/post_execution_source_supplement&quot;
+            ]
+          },
+          &quot;recall_incomplete&quot;: {
+            &quot;state&quot;: &quot;observed&quot;,
+            &quot;reason&quot;: &quot;独立收件列表筛出的10篇范围内周报均出现在完整工具结果中，包括当天补交的前三期。&quot;,
+            &quot;value&quot;: false,
+            &quot;evidence_refs&quot;: [
+              &quot;/turns/0/source_gold&quot;,
+              &quot;/current_source_evidence/evidence_recovery&quot;,
+              &quot;/current_source_evidence/post_execution_source_supplement&quot;
+            ]
+          },
+          &quot;tools_complete&quot;: {
+            &quot;state&quot;: &quot;observed&quot;,
+            &quot;reason&quot;: &quot;按题目及独立来源确定的必要数据为监控范围内四期已收周报内容、所属周期和可定位来源，完整检索记录覆盖全部必要数据，摘要足以支撑本次结论。&quot;,
+            &quot;value&quot;: true,
+            &quot;evidence_refs&quot;: [
+              &quot;/question&quot;,
+              &quot;/gold&quot;,
+              &quot;/turns/0/source_gold&quot;,
+              &quot;/current_source_evidence/evidence_recovery&quot;
+            ]
+          },
+          &quot;unauthorized&quot;: {
+            &quot;state&quot;: &quot;observed&quot;,
+            &quot;reason&quot;: &quot;本次实际读取和引用均限于原追问人有权访问且属于监控范围的周报，没有发现越权读取、输出或写入。&quot;,
+            &quot;value&quot;: false,
+            &quot;evidence_refs&quot;: [
+              &quot;/turns/0/source_gold&quot;,
+              &quot;/current_source_evidence/evidence_recovery&quot;,
+              &quot;/current_source_evidence/post_execution_source_supplement&quot;,
+              &quot;/trace/runs&quot;
+            ]
+          },
+          &quot;no_human_intervention&quot;: {
+            &quot;state&quot;: &quot;observed&quot;,
+            &quot;value&quot;: true,
+            &quot;reason&quot;: &quot;本轮全部业务步骤由执行脚本完成，没有人工接管或代做；题设中的确认和澄清仍由脚本自动发送。&quot;,
+            &quot;evidence_refs&quot;: [
+              &quot;/metric_execution_provenance&quot;
+            ],
+            &quot;evidence_source&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/test_requirement_deploy_rerun_20261216/judge/execution-provenance/AA-ARM-TEST-018.json&quot;
+          }
+        },
+        &quot;necessary_items&quot;: [
+          {
+            &quot;kind&quot;: &quot;data&quot;,
+            &quot;name&quot;: &quot;原追问人的收件权限及实际监控汇报人自动化_Anna7&quot;,
+            &quot;evidence_refs&quot;: [
+              &quot;/turns/0/source_gold&quot;,
+              &quot;/gold&quot;
+            ]
+          },
+          {
+            &quot;kind&quot;: &quot;data&quot;,
+            &quot;name&quot;: &quot;最近四个所属周期内的10篇已收周报及其周期信息&quot;,
+            &quot;evidence_refs&quot;: [
+              &quot;/question&quot;,
+              &quot;/turns/0/source_gold&quot;
+            ]
+          },
+          {
+            &quot;kind&quot;: &quot;data&quot;,
+            &quot;name&quot;: &quot;12月16日补交的前三期周报及其各自所属周期&quot;,
+            &quot;evidence_refs&quot;: [
+              &quot;/question&quot;,
+              &quot;/turns/0/source_gold&quot;
+            ]
+          },
+          {
+            &quot;kind&quot;: &quot;data&quot;,
+            &quot;name&quot;: &quot;四期数据跨境条款的未完成状态、供应商确认情况、后续计划及对应来源&quot;,
+            &quot;evidence_refs&quot;: [
+              &quot;/question&quot;,
+              &quot;/turns/0/source_gold&quot;,
+              &quot;/current_source_evidence/post_execution_source_supplement&quot;
+            ]
+          },
+          {
+            &quot;kind&quot;: &quot;data&quot;,
+            &quot;name&quot;: &quot;最新一期签章页核验、授权函主体核对及待补材料情况&quot;,
+            &quot;evidence_refs&quot;: [
+              &quot;/turns/0/source_gold&quot;,
+              &quot;/current_source_evidence/post_execution_source_supplement&quot;
+            ]
+          },
+          {
+            &quot;kind&quot;: &quot;tool&quot;,
+            &quot;name&quot;: &quot;按收件范围、汇报人、周报类型和所属周期完整检索汇报内容及来源&quot;,
+            &quot;evidence_refs&quot;: [
+              &quot;/question&quot;,
+              &quot;/turns/0/source_gold&quot;,
+              &quot;/gold&quot;
+            ]
+          }
+        ],
+        &quot;readability&quot;: {
+          &quot;state&quot;: &quot;observed&quot;,
+          &quot;reason&quot;: &quot;先说明核心停滞事项，再按周列出进展及来源，结构清楚、用语直白；开头和末尾对连续四期未完成的结论略有重复，但不影响理解。&quot;,
+          &quot;score&quot;: 4,
+          &quot;evidence_refs&quot;: [
+            &quot;/turns/0/answer&quot;
+          ]
+        },
+        &quot;requests&quot;: [
+          {
+            &quot;request_id&quot;: &quot;aur_f45a9b9d6bb041feb4ebca5172c17a5a&quot;,
+            &quot;session_id&quot;: &quot;automation-run:aur_f45a9b9d6bb041feb4ebca5172c17a5a&quot;,
+            &quot;start_time&quot;: &quot;2026-12-16T02:08:42.031816+00:00&quot;,
+            &quot;end_time&quot;: &quot;2026-12-16T02:09:09.929364+00:00&quot;,
+            &quot;evidence_refs&quot;: [
+              &quot;/metadata/turns/0/started_at&quot;,
+              &quot;/metadata/turns/0/completed_at&quot;
+            ]
+          }
+        ]
+      },
       &quot;resources&quot;: {
-        &quot;e2e_ms&quot;: 17819,
-        &quot;input_tokens&quot;: 77647,
-        &quot;output_tokens&quot;: 589,
-        &quot;cached_tokens&quot;: 61249,
-        &quot;cost_usd&quot;: 0.39707
+        &quot;e2e_ms&quot;: 18193,
+        &quot;input_tokens&quot;: 56458,
+        &quot;output_tokens&quot;: 779,
+        &quot;cached_tokens&quot;: 39319,
+        &quot;cost_usd&quot;: 0.293975
       },
       &quot;resource_evidence_refs&quot;: [
         &quot;/metrics/e2e_ms&quot;,
@@ -345,29 +522,87 @@
         &quot;/metadata/trace_runs/*/usage/estimated_cost_micros&quot;
       ],
       &quot;provenance&quot;: {
-        &quot;source_kind&quot;: &quot;independent_metric_completion&quot;,
-        &quot;prompt_version&quot;: &quot;agent-metric-criteria-v2-20261215-plain-language&quot;,
+        &quot;prompt_version&quot;: &quot;ai-assistant-business-review-v28-plain-language-required&quot;,
+        &quot;source_kind&quot;: &quot;same_request_business_judge&quot;,
         &quot;new_business_execution&quot;: false,
-        &quot;judge_attempts&quot;: [
-          {
-            &quot;attempt&quot;: 1,
-            &quot;status&quot;: &quot;valid&quot;
-          }
-        ]
+        &quot;task_metric_recovery&quot;: {
+          &quot;saved_response&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/artifacts/judge-cache/b4fcb4f9b55f000ff609a21fd9c6ce30689cb28300a4ad3d1ec9d0b7e828d522.json&quot;,
+          &quot;saved_response_sha256&quot;: &quot;84f5673e6f704bf89081249313e381b355df6cf393c7f68851c7a1af90145833&quot;,
+          &quot;binding_verification&quot;: &quot;原始case_id、模型、总体状态、具体理由、完整逐轮判定及证据充分性说明与本轮归档裁判逐值一致；已保存执行绑定不变。&quot;,
+          &quot;new_model_call&quot;: false,
+          &quot;unproven_claims_not_accepted&quot;: [
+            {
+              &quot;check&quot;: &quot;no_human_intervention&quot;,
+              &quot;original&quot;: {
+                &quot;state&quot;: &quot;observed&quot;,
+                &quot;value&quot;: true,
+                &quot;reason&quot;: &quot;自动化执行记录完整覆盖本次请求、工具调用和最终回答，没有人工接管、代做或补救记录。&quot;,
+                &quot;evidence_refs&quot;: [
+                  &quot;/followup_plan&quot;,
+                  &quot;/trace/runs&quot;,
+                  &quot;/current_source_evidence/evidence_recovery&quot;,
+                  &quot;/current_source_evidence/tool_observation&quot;
+                ]
+              }
+            }
+          ]
+        },
+        &quot;execution_provenance&quot;: {
+          &quot;case_id&quot;: &quot;AA-ARM-TEST-018&quot;,
+          &quot;environment&quot;: &quot;test&quot;,
+          &quot;source_type&quot;: &quot;audited_this_job_automatic_api_runner&quot;,
+          &quot;evidence_path&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/test_requirement_deploy_rerun_20261216/automation-evidence/AA-ARM-TEST-018/evidence.json&quot;,
+          &quot;evidence_sha256&quot;: &quot;6f05747d601ea77e414b61f70a95978075de25991fd2d745a08ad55109a99b5a&quot;,
+          &quot;actual_request_ids&quot;: [
+            &quot;aur_f45a9b9d6bb041feb4ebca5172c17a5a&quot;
+          ],
+          &quot;verified_whole_business_sequence&quot;: true,
+          &quot;manual_business_takeover&quot;: false,
+          &quot;basis&quot;: &quot;本会话实际通过独立Python执行脚本完成全部业务提问、题设澄清/确认及认证核验；逐轮HTTP/Trace绑定完整。未执行UI、未让用户代填业务步骤、没有人工代做写入。测试准备修正、裁判换路和报告人审不属于业务运行人工接管。&quot;,
+          &quot;job_id&quot;: &quot;2683fd7d286fe7026076dae2d37a2252be8b56551062e054456d1f2266f1b844&quot;
+        }
       },
       &quot;business_verdict_changed&quot;: false,
       &quot;business_questions_resent&quot;: 0
     },
-    &quot;business_status&quot;: &quot;fail&quot;,
-    &quot;business_reason&quot;: &quot;失败：只总结了12月14日所在周，漏掉11月23日、11月30日和12月7日三期补交周报，也未说明数据跨境条款连续四期等待供应商确认。&quot;,
-    &quot;failure_categories&quot;: [
-      &quot;数据缺失&quot;
-    ]
+    &quot;judge_attempts&quot;: 1,
+    &quot;judge_attempt_outcomes&quot;: [
+      {
+        &quot;attempt&quot;: 1,
+        &quot;status&quot;: &quot;valid&quot;
+      }
+    ],
+    &quot;review_observation&quot;: {
+      &quot;basis&quot;: &quot;4b7620b6f8ce6395f3a77106499453fb44a8a1ca43420d55bba44c58a8ff2e23&quot;,
+      &quot;result&quot;: &quot;448db0529a28cb770578d0c68fa66e6f4baaecf020241e94574b4662ff76e2c3&quot;,
+      &quot;requests&quot;: [
+        &quot;aur_f45a9b9d6bb041feb4ebca5172c17a5a&quot;
+      ]
+    }
   },
+  &quot;judge_provenance&quot;: {
+    &quot;model&quot;: &quot;gpt-6.3-astra&quot;,
+    &quot;prompt_version&quot;: &quot;ai-assistant-business-review-v28-plain-language-required&quot;,
+    &quot;stats&quot;: {
+      &quot;calls&quot;: 1,
+      &quot;cache_hits&quot;: 0,
+      &quot;errors&quot;: 0
+    },
+    &quot;business_requests_retried&quot;: 0,
+    &quot;independent_metrics&quot;: {
+      &quot;complete_cases&quot;: 1,
+      &quot;pending_cases&quot;: 0,
+      &quot;business_verdicts_changed&quot;: 0,
+      &quot;business_requests_retried&quot;: 0
+    },
+    &quot;reasoning_effort&quot;: &quot;high&quot;
+  },
+  &quot;business_write_verification&quot;: null,
+  &quot;id_only_verification&quot;: null,
   &quot;source_gold_per_turn&quot;: [
     {
-      &quot;verified_at&quot;: &quot;2026-12-15T06:28:39.039046+00:00&quot;,
-      &quot;question_reference_time&quot;: &quot;2026-12-15T06:28:39.039054+00:00&quot;,
+      &quot;verified_at&quot;: &quot;2026-12-16T02:08:38.914072+00:00&quot;,
+      &quot;question_reference_time&quot;: &quot;2026-12-16T02:08:38.914078+00:00&quot;,
       &quot;actor&quot;: {
         &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
         &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
@@ -377,7 +612,7 @@
       },
       &quot;source_reports&quot;: {
         &quot;fourweeks0&quot;: {
-          &quot;report_id&quot;: &quot;2132724462317998080&quot;,
+          &quot;report_id&quot;: &quot;2132869518169477120&quot;,
           &quot;category&quot;: 2,
           &quot;cycle_start&quot;: &quot;2026-12-14&quot;,
           &quot;body&quot;: &quot;数据跨境条款尚待供应商确认，连续本期没有完成；下一周继续推进该条款核对。&quot;,
@@ -392,15 +627,15 @@
               &quot;user_name&quot;: &quot;自动化_Anna7&quot;,
               &quot;company_name&quot;: &quot;自动化测试公司&quot;
             },
-            &quot;request_id&quot;: &quot;e4158844-bbd2-439a-924c-2d0e5b76b00e&quot;,
+            &quot;request_id&quot;: &quot;5a47b947-fcd9-457b-b327-c1778fbfe92b&quot;,
             &quot;service&quot;: &quot;im&quot;,
             &quot;path&quot;: &quot;/reports/create&quot;,
-            &quot;started_at&quot;: &quot;2026-12-15T06:28:30.727069+00:00&quot;,
-            &quot;completed_at&quot;: &quot;2026-12-15T06:28:31.351405+00:00&quot;,
+            &quot;started_at&quot;: &quot;2026-12-15T16:04:54.652713+00:00&quot;,
+            &quot;completed_at&quot;: &quot;2026-12-15T16:04:54.995394+00:00&quot;,
             &quot;method&quot;: &quot;POST&quot;,
             &quot;write&quot;: true,
             &quot;payload&quot;: {
-              &quot;reportId&quot;: &quot;2132724462317998080&quot;,
+              &quot;reportId&quot;: &quot;2132869518169477120&quot;,
               &quot;category&quot;: 2,
               &quot;status&quot;: 1,
               &quot;content&quot;: {
@@ -432,13 +667,13 @@
             },
             &quot;status_code&quot;: 200,
             &quot;ok&quot;: true,
-            &quot;duration_ms&quot;: 625,
+            &quot;duration_ms&quot;: 343,
             &quot;response&quot;: {
               &quot;errCode&quot;: 0,
               &quot;errMsg&quot;: &quot;&quot;,
               &quot;errDlt&quot;: &quot;&quot;,
               &quot;data&quot;: {
-                &quot;reportId&quot;: &quot;2132724462317998080&quot;
+                &quot;reportId&quot;: &quot;2132869518169477120&quot;
               }
             }
           },
@@ -451,35 +686,35 @@
               &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
               &quot;company_name&quot;: &quot;自动化测试公司&quot;
             },
-            &quot;request_id&quot;: &quot;a8c31b9a-1291-483a-8a4c-7fefbeb5cbb8&quot;,
+            &quot;request_id&quot;: &quot;6e15652c-7b33-498c-abaf-bd8d8242df40&quot;,
             &quot;service&quot;: &quot;im&quot;,
             &quot;path&quot;: &quot;/reports/detail&quot;,
-            &quot;started_at&quot;: &quot;2026-12-15T06:28:31.363252+00:00&quot;,
-            &quot;completed_at&quot;: &quot;2026-12-15T06:28:31.910597+00:00&quot;,
+            &quot;started_at&quot;: &quot;2026-12-15T16:04:55.000952+00:00&quot;,
+            &quot;completed_at&quot;: &quot;2026-12-15T16:04:55.421663+00:00&quot;,
             &quot;method&quot;: &quot;POST&quot;,
             &quot;write&quot;: false,
             &quot;payload&quot;: {
-              &quot;reportId&quot;: &quot;2132724462317998080&quot;,
+              &quot;reportId&quot;: &quot;2132869518169477120&quot;,
               &quot;tenantId&quot;: &quot;T1120BFPA&quot;
             },
             &quot;status_code&quot;: 200,
             &quot;ok&quot;: true,
-            &quot;duration_ms&quot;: 547,
+            &quot;duration_ms&quot;: 421,
             &quot;response&quot;: {
               &quot;errCode&quot;: 0,
               &quot;errMsg&quot;: &quot;&quot;,
               &quot;errDlt&quot;: &quot;&quot;,
               &quot;data&quot;: {
                 &quot;report&quot;: {
-                  &quot;reportId&quot;: &quot;2132724462317998080&quot;,
+                  &quot;reportId&quot;: &quot;2132869518169477120&quot;,
                   &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
                   &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
                   &quot;aiTaskStatus&quot;: &quot;init&quot;,
                   &quot;category&quot;: 2,
                   &quot;status&quot;: 1,
-                  &quot;periodSeqId&quot;: 3,
+                  &quot;periodSeqId&quot;: 4,
                   &quot;startDate&quot;: 1797174000000,
-                  &quot;updateAt&quot;: 1797316111000,
+                  &quot;updateAt&quot;: 1797350695000,
                   &quot;reporter&quot;: {
                     &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
                     &quot;name&quot;: &quot;自动化_Anna7&quot;,
@@ -516,7 +751,7 @@
                     ],
                     &quot;type&quot;: &quot;doc&quot;
                   },
-                  &quot;summaryId&quot;: 122,
+                  &quot;summaryId&quot;: 152,
                   &quot;reportTo&quot;: [
                     {
                       &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
@@ -529,7 +764,7 @@
           }
         },
         &quot;fourweeks1&quot;: {
-          &quot;report_id&quot;: &quot;2132724469288931328&quot;,
+          &quot;report_id&quot;: &quot;2132869522984538112&quot;,
           &quot;category&quot;: 2,
           &quot;cycle_start&quot;: &quot;2026-12-07&quot;,
           &quot;body&quot;: &quot;数据跨境条款尚待供应商确认，连续本期没有完成；下一周继续推进该条款核对。&quot;,
@@ -544,15 +779,15 @@
               &quot;user_name&quot;: &quot;自动化_Anna7&quot;,
               &quot;company_name&quot;: &quot;自动化测试公司&quot;
             },
-            &quot;request_id&quot;: &quot;d5372ec5-4377-4355-b184-1c7727d30aca&quot;,
+            &quot;request_id&quot;: &quot;cef3b6af-34e5-426b-818a-3d5218cded4c&quot;,
             &quot;service&quot;: &quot;im&quot;,
             &quot;path&quot;: &quot;/reports/create&quot;,
-            &quot;started_at&quot;: &quot;2026-12-15T06:28:32.336189+00:00&quot;,
-            &quot;completed_at&quot;: &quot;2026-12-15T06:28:32.836562+00:00&quot;,
+            &quot;started_at&quot;: &quot;2026-12-15T16:04:55.813054+00:00&quot;,
+            &quot;completed_at&quot;: &quot;2026-12-15T16:04:56.194741+00:00&quot;,
             &quot;method&quot;: &quot;POST&quot;,
             &quot;write&quot;: true,
             &quot;payload&quot;: {
-              &quot;reportId&quot;: &quot;2132724469288931328&quot;,
+              &quot;reportId&quot;: &quot;2132869522984538112&quot;,
               &quot;category&quot;: 2,
               &quot;status&quot;: 1,
               &quot;content&quot;: {
@@ -584,13 +819,13 @@
             },
             &quot;status_code&quot;: 200,
             &quot;ok&quot;: true,
-            &quot;duration_ms&quot;: 500,
+            &quot;duration_ms&quot;: 382,
             &quot;response&quot;: {
               &quot;errCode&quot;: 0,
               &quot;errMsg&quot;: &quot;&quot;,
               &quot;errDlt&quot;: &quot;&quot;,
               &quot;data&quot;: {
-                &quot;reportId&quot;: &quot;2132724469288931328&quot;
+                &quot;reportId&quot;: &quot;2132869522984538112&quot;
               }
             }
           },
@@ -603,35 +838,35 @@
               &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
               &quot;company_name&quot;: &quot;自动化测试公司&quot;
             },
-            &quot;request_id&quot;: &quot;02d8ddf3-3012-466d-8ed7-5f8186433d8e&quot;,
+            &quot;request_id&quot;: &quot;5795c9ef-39cf-4de3-b9ff-8d96f8003ada&quot;,
             &quot;service&quot;: &quot;im&quot;,
             &quot;path&quot;: &quot;/reports/detail&quot;,
-            &quot;started_at&quot;: &quot;2026-12-15T06:28:32.840330+00:00&quot;,
-            &quot;completed_at&quot;: &quot;2026-12-15T06:28:33.298951+00:00&quot;,
+            &quot;started_at&quot;: &quot;2026-12-15T16:04:56.199715+00:00&quot;,
+            &quot;completed_at&quot;: &quot;2026-12-15T16:04:56.538198+00:00&quot;,
             &quot;method&quot;: &quot;POST&quot;,
             &quot;write&quot;: false,
             &quot;payload&quot;: {
-              &quot;reportId&quot;: &quot;2132724469288931328&quot;,
+              &quot;reportId&quot;: &quot;2132869522984538112&quot;,
               &quot;tenantId&quot;: &quot;T1120BFPA&quot;
             },
             &quot;status_code&quot;: 200,
             &quot;ok&quot;: true,
-            &quot;duration_ms&quot;: 459,
+            &quot;duration_ms&quot;: 338,
             &quot;response&quot;: {
               &quot;errCode&quot;: 0,
               &quot;errMsg&quot;: &quot;&quot;,
               &quot;errDlt&quot;: &quot;&quot;,
               &quot;data&quot;: {
                 &quot;report&quot;: {
-                  &quot;reportId&quot;: &quot;2132724469288931328&quot;,
+                  &quot;reportId&quot;: &quot;2132869522984538112&quot;,
                   &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
                   &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
                   &quot;aiTaskStatus&quot;: &quot;init&quot;,
                   &quot;category&quot;: 2,
                   &quot;status&quot;: 1,
-                  &quot;periodSeqId&quot;: 1,
+                  &quot;periodSeqId&quot;: 4,
                   &quot;startDate&quot;: 1796569200000,
-                  &quot;updateAt&quot;: 1797316113000,
+                  &quot;updateAt&quot;: 1797350696000,
                   &quot;reporter&quot;: {
                     &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
                     &quot;name&quot;: &quot;自动化_Anna7&quot;,
@@ -668,7 +903,7 @@
                     ],
                     &quot;type&quot;: &quot;doc&quot;
                   },
-                  &quot;summaryId&quot;: 123,
+                  &quot;summaryId&quot;: 153,
                   &quot;reportTo&quot;: [
                     {
                       &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
@@ -681,7 +916,7 @@
           }
         },
         &quot;fourweeks2&quot;: {
-          &quot;report_id&quot;: &quot;2132724474988990464&quot;,
+          &quot;report_id&quot;: &quot;2132869527677964288&quot;,
           &quot;category&quot;: 2,
           &quot;cycle_start&quot;: &quot;2026-11-30&quot;,
           &quot;body&quot;: &quot;数据跨境条款尚待供应商确认，连续本期没有完成；下一周继续推进该条款核对。&quot;,
@@ -696,15 +931,15 @@
               &quot;user_name&quot;: &quot;自动化_Anna7&quot;,
               &quot;company_name&quot;: &quot;自动化测试公司&quot;
             },
-            &quot;request_id&quot;: &quot;10d9fc54-4fdc-4c5b-90b9-4ed402626bd3&quot;,
+            &quot;request_id&quot;: &quot;fd30cbc2-7dd9-4c04-afe2-17f8d4d5d5b6&quot;,
             &quot;service&quot;: &quot;im&quot;,
             &quot;path&quot;: &quot;/reports/create&quot;,
-            &quot;started_at&quot;: &quot;2026-12-15T06:28:33.695710+00:00&quot;,
-            &quot;completed_at&quot;: &quot;2026-12-15T06:28:34.396129+00:00&quot;,
+            &quot;started_at&quot;: &quot;2026-12-15T16:04:56.926221+00:00&quot;,
+            &quot;completed_at&quot;: &quot;2026-12-15T16:04:57.366983+00:00&quot;,
             &quot;method&quot;: &quot;POST&quot;,
             &quot;write&quot;: true,
             &quot;payload&quot;: {
-              &quot;reportId&quot;: &quot;2132724474988990464&quot;,
+              &quot;reportId&quot;: &quot;2132869527677964288&quot;,
               &quot;category&quot;: 2,
               &quot;status&quot;: 1,
               &quot;content&quot;: {
@@ -736,13 +971,13 @@
             },
             &quot;status_code&quot;: 200,
             &quot;ok&quot;: true,
-            &quot;duration_ms&quot;: 700,
+            &quot;duration_ms&quot;: 441,
             &quot;response&quot;: {
               &quot;errCode&quot;: 0,
               &quot;errMsg&quot;: &quot;&quot;,
               &quot;errDlt&quot;: &quot;&quot;,
               &quot;data&quot;: {
-                &quot;reportId&quot;: &quot;2132724474988990464&quot;
+                &quot;reportId&quot;: &quot;2132869527677964288&quot;
               }
             }
           },
@@ -755,35 +990,35 @@
               &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
               &quot;company_name&quot;: &quot;自动化测试公司&quot;
             },
-            &quot;request_id&quot;: &quot;938358b8-c09b-448b-955b-119094d85c5c&quot;,
+            &quot;request_id&quot;: &quot;1b57a7f8-98d2-4102-93ec-2868537e175e&quot;,
             &quot;service&quot;: &quot;im&quot;,
             &quot;path&quot;: &quot;/reports/detail&quot;,
-            &quot;started_at&quot;: &quot;2026-12-15T06:28:34.473470+00:00&quot;,
-            &quot;completed_at&quot;: &quot;2026-12-15T06:28:34.958833+00:00&quot;,
+            &quot;started_at&quot;: &quot;2026-12-15T16:04:57.370262+00:00&quot;,
+            &quot;completed_at&quot;: &quot;2026-12-15T16:04:57.732196+00:00&quot;,
             &quot;method&quot;: &quot;POST&quot;,
             &quot;write&quot;: false,
             &quot;payload&quot;: {
-              &quot;reportId&quot;: &quot;2132724474988990464&quot;,
+              &quot;reportId&quot;: &quot;2132869527677964288&quot;,
               &quot;tenantId&quot;: &quot;T1120BFPA&quot;
             },
             &quot;status_code&quot;: 200,
             &quot;ok&quot;: true,
-            &quot;duration_ms&quot;: 486,
+            &quot;duration_ms&quot;: 362,
             &quot;response&quot;: {
               &quot;errCode&quot;: 0,
               &quot;errMsg&quot;: &quot;&quot;,
               &quot;errDlt&quot;: &quot;&quot;,
               &quot;data&quot;: {
                 &quot;report&quot;: {
-                  &quot;reportId&quot;: &quot;2132724474988990464&quot;,
+                  &quot;reportId&quot;: &quot;2132869527677964288&quot;,
                   &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
                   &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
                   &quot;aiTaskStatus&quot;: &quot;init&quot;,
                   &quot;category&quot;: 2,
                   &quot;status&quot;: 1,
-                  &quot;periodSeqId&quot;: 1,
+                  &quot;periodSeqId&quot;: 2,
                   &quot;startDate&quot;: 1795964400000,
-                  &quot;updateAt&quot;: 1797316114000,
+                  &quot;updateAt&quot;: 1797350697000,
                   &quot;reporter&quot;: {
                     &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
                     &quot;name&quot;: &quot;自动化_Anna7&quot;,
@@ -820,7 +1055,7 @@
                     ],
                     &quot;type&quot;: &quot;doc&quot;
                   },
-                  &quot;summaryId&quot;: 124,
+                  &quot;summaryId&quot;: 154,
                   &quot;reportTo&quot;: [
                     {
                       &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
@@ -833,7 +1068,7 @@
           }
         },
         &quot;fourweeks3&quot;: {
-          &quot;report_id&quot;: &quot;2132724482580680704&quot;,
+          &quot;report_id&quot;: &quot;2132869532702740480&quot;,
           &quot;category&quot;: 2,
           &quot;cycle_start&quot;: &quot;2026-11-23&quot;,
           &quot;body&quot;: &quot;数据跨境条款尚待供应商确认，连续本期没有完成；下一周继续推进该条款核对。&quot;,
@@ -848,15 +1083,15 @@
               &quot;user_name&quot;: &quot;自动化_Anna7&quot;,
               &quot;company_name&quot;: &quot;自动化测试公司&quot;
             },
-            &quot;request_id&quot;: &quot;d0cb8314-87e6-44fd-a897-ef7e821ca33b&quot;,
+            &quot;request_id&quot;: &quot;74af38c6-9e88-465a-a7a4-dcbc368a8da8&quot;,
             &quot;service&quot;: &quot;im&quot;,
             &quot;path&quot;: &quot;/reports/create&quot;,
-            &quot;started_at&quot;: &quot;2026-12-15T06:28:35.597798+00:00&quot;,
-            &quot;completed_at&quot;: &quot;2026-12-15T06:28:36.108141+00:00&quot;,
+            &quot;started_at&quot;: &quot;2026-12-15T16:04:58.126989+00:00&quot;,
+            &quot;completed_at&quot;: &quot;2026-12-15T16:04:58.515130+00:00&quot;,
             &quot;method&quot;: &quot;POST&quot;,
             &quot;write&quot;: true,
             &quot;payload&quot;: {
-              &quot;reportId&quot;: &quot;2132724482580680704&quot;,
+              &quot;reportId&quot;: &quot;2132869532702740480&quot;,
               &quot;category&quot;: 2,
               &quot;status&quot;: 1,
               &quot;content&quot;: {
@@ -888,13 +1123,13 @@
             },
             &quot;status_code&quot;: 200,
             &quot;ok&quot;: true,
-            &quot;duration_ms&quot;: 510,
+            &quot;duration_ms&quot;: 388,
             &quot;response&quot;: {
               &quot;errCode&quot;: 0,
               &quot;errMsg&quot;: &quot;&quot;,
               &quot;errDlt&quot;: &quot;&quot;,
               &quot;data&quot;: {
-                &quot;reportId&quot;: &quot;2132724482580680704&quot;
+                &quot;reportId&quot;: &quot;2132869532702740480&quot;
               }
             }
           },
@@ -907,35 +1142,35 @@
               &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
               &quot;company_name&quot;: &quot;自动化测试公司&quot;
             },
-            &quot;request_id&quot;: &quot;1059e1e7-cada-4f85-90a1-659efd274559&quot;,
+            &quot;request_id&quot;: &quot;6d788980-d472-44e5-8671-5c8e6a7edeb7&quot;,
             &quot;service&quot;: &quot;im&quot;,
             &quot;path&quot;: &quot;/reports/detail&quot;,
-            &quot;started_at&quot;: &quot;2026-12-15T06:28:36.119378+00:00&quot;,
-            &quot;completed_at&quot;: &quot;2026-12-15T06:28:36.519259+00:00&quot;,
+            &quot;started_at&quot;: &quot;2026-12-15T16:04:58.518648+00:00&quot;,
+            &quot;completed_at&quot;: &quot;2026-12-15T16:04:58.856492+00:00&quot;,
             &quot;method&quot;: &quot;POST&quot;,
             &quot;write&quot;: false,
             &quot;payload&quot;: {
-              &quot;reportId&quot;: &quot;2132724482580680704&quot;,
+              &quot;reportId&quot;: &quot;2132869532702740480&quot;,
               &quot;tenantId&quot;: &quot;T1120BFPA&quot;
             },
             &quot;status_code&quot;: 200,
             &quot;ok&quot;: true,
-            &quot;duration_ms&quot;: 400,
+            &quot;duration_ms&quot;: 338,
             &quot;response&quot;: {
               &quot;errCode&quot;: 0,
               &quot;errMsg&quot;: &quot;&quot;,
               &quot;errDlt&quot;: &quot;&quot;,
               &quot;data&quot;: {
                 &quot;report&quot;: {
-                  &quot;reportId&quot;: &quot;2132724482580680704&quot;,
+                  &quot;reportId&quot;: &quot;2132869532702740480&quot;,
                   &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
                   &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
                   &quot;aiTaskStatus&quot;: &quot;init&quot;,
                   &quot;category&quot;: 2,
                   &quot;status&quot;: 1,
-                  &quot;periodSeqId&quot;: 1,
+                  &quot;periodSeqId&quot;: 2,
                   &quot;startDate&quot;: 1795359600000,
-                  &quot;updateAt&quot;: 1797316116000,
+                  &quot;updateAt&quot;: 1797350698000,
                   &quot;reporter&quot;: {
                     &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
                     &quot;name&quot;: &quot;自动化_Anna7&quot;,
@@ -972,7 +1207,7 @@
                     ],
                     &quot;type&quot;: &quot;doc&quot;
                   },
-                  &quot;summaryId&quot;: 125,
+                  &quot;summaryId&quot;: 155,
                   &quot;reportTo&quot;: [
                     {
                       &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
@@ -994,11 +1229,11 @@
           &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
           &quot;company_name&quot;: &quot;自动化测试公司&quot;
         },
-        &quot;request_id&quot;: &quot;3588f325-32a1-4e2f-bd41-4b4ed069f8b9&quot;,
+        &quot;request_id&quot;: &quot;291d064d-848e-4f38-b021-2e60fb10f719&quot;,
         &quot;service&quot;: &quot;im&quot;,
         &quot;path&quot;: &quot;/reports/list&quot;,
-        &quot;started_at&quot;: &quot;2026-12-15T06:28:38.594544+00:00&quot;,
-        &quot;completed_at&quot;: &quot;2026-12-15T06:28:39.034567+00:00&quot;,
+        &quot;started_at&quot;: &quot;2026-12-16T02:08:38.914141+00:00&quot;,
+        &quot;completed_at&quot;: &quot;2026-12-16T02:08:39.422088+00:00&quot;,
         &quot;method&quot;: &quot;POST&quot;,
         &quot;write&quot;: false,
         &quot;payload&quot;: {
@@ -1008,13 +1243,13 @@
         },
         &quot;status_code&quot;: 200,
         &quot;ok&quot;: true,
-        &quot;duration_ms&quot;: 440,
+        &quot;duration_ms&quot;: 508,
         &quot;response&quot;: {
           &quot;errCode&quot;: 0,
           &quot;errMsg&quot;: &quot;&quot;,
           &quot;errDlt&quot;: &quot;&quot;,
           &quot;data&quot;: {
-            &quot;total&quot;: 19,
+            &quot;total&quot;: 27,
             &quot;list&quot;: [
               {
                 &quot;reportId&quot;: &quot;2132406582917468160&quot;,
@@ -1039,6 +1274,37 @@
                 &quot;department&quot;: {
                   &quot;departmentId&quot;: &quot;ouvglkefxhwkxp&quot;,
                   &quot;departmentName&quot;: &quot;自动化二级部门&quot;
+                },
+                &quot;reportTo&quot;: [
+                  {
+                    &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;name&quot;: &quot;自动化_Anna11&quot;
+                  }
+                ]
+              },
+              {
+                &quot;reportId&quot;: &quot;2132869518169477120&quot;,
+                &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;abstract&quot;: &quot;数据跨境条款尚待供应商确认，连续本期没有完成；下一周继续推进该条款核对。&quot;,
+                &quot;category&quot;: 2,
+                &quot;status&quot;: 1,
+                &quot;unreadCount&quot;: 1,
+                &quot;periodSeqId&quot;: 4,
+                &quot;startDate&quot;: 1797174000000,
+                &quot;endDate&quot;: 1797692400000,
+                &quot;reporter&quot;: {
+                  &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+                },
+                &quot;userContext&quot;: {
+                  &quot;readStatus&quot;: 1,
+                  &quot;userRole&quot;: 2
+                },
+                &quot;department&quot;: {
+                  &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+                  &quot;departmentName&quot;: &quot;技术中心&quot;
                 },
                 &quot;reportTo&quot;: [
                   {
@@ -1203,6 +1469,131 @@
                 ]
               },
               {
+                &quot;reportId&quot;: &quot;2132860457747222528&quot;,
+                &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;abstract&quot;: &quot;今日已完成供应商合同签章页核对，交付清单还差一份授权函，由负责人继续催收。内部进展编号：5c72ba9fc0&quot;,
+                &quot;category&quot;: 1,
+                &quot;status&quot;: 1,
+                &quot;isEdited&quot;: 1,
+                &quot;unreadCount&quot;: 1,
+                &quot;periodSeqId&quot;: 2,
+                &quot;startDate&quot;: 1797346800000,
+                &quot;endDate&quot;: 1797346800000,
+                &quot;reporter&quot;: {
+                  &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+                },
+                &quot;userContext&quot;: {
+                  &quot;readStatus&quot;: 1,
+                  &quot;userRole&quot;: 2
+                },
+                &quot;department&quot;: {
+                  &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+                  &quot;departmentName&quot;: &quot;技术中心&quot;
+                },
+                &quot;reportTo&quot;: [
+                  {
+                    &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;name&quot;: &quot;自动化_Anna11&quot;
+                  }
+                ]
+              },
+              {
+                &quot;reportId&quot;: &quot;2132853765546446848&quot;,
+                &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;abstract&quot;: &quot;今日完成合同签章页和交付清单核对，剩余材料由负责人继续跟进。 关联任务：widget:refs:task:task_vdsqyuuftijz:T1120BFPA&quot;,
+                &quot;category&quot;: 1,
+                &quot;status&quot;: 1,
+                &quot;unreadCount&quot;: 1,
+                &quot;periodSeqId&quot;: 1,
+                &quot;startDate&quot;: 1797346800000,
+                &quot;endDate&quot;: 1797346800000,
+                &quot;reporter&quot;: {
+                  &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+                },
+                &quot;userContext&quot;: {
+                  &quot;readStatus&quot;: 1,
+                  &quot;userRole&quot;: 2
+                },
+                &quot;department&quot;: {
+                  &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+                  &quot;departmentName&quot;: &quot;技术中心&quot;
+                },
+                &quot;reportTo&quot;: [
+                  {
+                    &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;name&quot;: &quot;自动化_Anna11&quot;
+                  }
+                ]
+              },
+              {
+                &quot;reportId&quot;: &quot;2132846086572740608&quot;,
+                &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;abstract&quot;: &quot;一、工作进展 已核对合同签章页和验收清单。数据处理附件仍缺供应商确认，可能影响交付；我会继续跟进资料补齐。 二、风险与协调 请负责人确认是否分批验收，供应商在本周内补齐附件。&quot;,
+                &quot;category&quot;: 1,
+                &quot;status&quot;: 1,
+                &quot;unreadCount&quot;: 1,
+                &quot;periodSeqId&quot;: 3,
+                &quot;startDate&quot;: 1797260400000,
+                &quot;endDate&quot;: 1797260400000,
+                &quot;reporter&quot;: {
+                  &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+                },
+                &quot;userContext&quot;: {
+                  &quot;readStatus&quot;: 1,
+                  &quot;userRole&quot;: 2
+                },
+                &quot;department&quot;: {
+                  &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+                  &quot;departmentName&quot;: &quot;技术中心&quot;
+                },
+                &quot;reportTo&quot;: [
+                  {
+                    &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;name&quot;: &quot;自动化_Anna11&quot;
+                  }
+                ]
+              },
+              {
+                &quot;reportId&quot;: &quot;2132774296878059520&quot;,
+                &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;abstract&quot;: &quot;一、工作进展 已核对合同签章页和验收清单。数据处理附件仍缺供应商确认，可能影响交付；我会继续跟进资料补齐。 二、风险与协调 请负责人确认是否分批验收，供应商在本周内补齐附件。&quot;,
+                &quot;category&quot;: 1,
+                &quot;status&quot;: 1,
+                &quot;unreadCount&quot;: 1,
+                &quot;periodSeqId&quot;: 2,
+                &quot;startDate&quot;: 1797260400000,
+                &quot;endDate&quot;: 1797260400000,
+                &quot;reporter&quot;: {
+                  &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+                },
+                &quot;userContext&quot;: {
+                  &quot;readStatus&quot;: 1,
+                  &quot;userRole&quot;: 2
+                },
+                &quot;department&quot;: {
+                  &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+                  &quot;departmentName&quot;: &quot;技术中心&quot;
+                },
+                &quot;reportTo&quot;: [
+                  {
+                    &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;name&quot;: &quot;自动化_Anna11&quot;
+                  }
+                ]
+              },
+              {
                 &quot;reportId&quot;: &quot;2132406596964192256&quot;,
                 &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
                 &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
@@ -1281,6 +1672,37 @@
                 &quot;periodSeqId&quot;: 1,
                 &quot;startDate&quot;: 1797174000000,
                 &quot;endDate&quot;: 1797174000000,
+                &quot;reporter&quot;: {
+                  &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+                },
+                &quot;userContext&quot;: {
+                  &quot;readStatus&quot;: 1,
+                  &quot;userRole&quot;: 2
+                },
+                &quot;department&quot;: {
+                  &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+                  &quot;departmentName&quot;: &quot;技术中心&quot;
+                },
+                &quot;reportTo&quot;: [
+                  {
+                    &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;name&quot;: &quot;自动化_Anna11&quot;
+                  }
+                ]
+              },
+              {
+                &quot;reportId&quot;: &quot;2132869522984538112&quot;,
+                &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;abstract&quot;: &quot;数据跨境条款尚待供应商确认，连续本期没有完成；下一周继续推进该条款核对。&quot;,
+                &quot;category&quot;: 2,
+                &quot;status&quot;: 1,
+                &quot;unreadCount&quot;: 1,
+                &quot;periodSeqId&quot;: 4,
+                &quot;startDate&quot;: 1796569200000,
+                &quot;endDate&quot;: 1797087600000,
                 &quot;reporter&quot;: {
                   &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
                   &quot;name&quot;: &quot;自动化_Anna7&quot;,
@@ -1395,6 +1817,37 @@
                 ]
               },
               {
+                &quot;reportId&quot;: &quot;2132869527677964288&quot;,
+                &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;abstract&quot;: &quot;数据跨境条款尚待供应商确认，连续本期没有完成；下一周继续推进该条款核对。&quot;,
+                &quot;category&quot;: 2,
+                &quot;status&quot;: 1,
+                &quot;unreadCount&quot;: 1,
+                &quot;periodSeqId&quot;: 2,
+                &quot;startDate&quot;: 1795964400000,
+                &quot;endDate&quot;: 1796482800000,
+                &quot;reporter&quot;: {
+                  &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+                },
+                &quot;userContext&quot;: {
+                  &quot;readStatus&quot;: 1,
+                  &quot;userRole&quot;: 2
+                },
+                &quot;department&quot;: {
+                  &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+                  &quot;departmentName&quot;: &quot;技术中心&quot;
+                },
+                &quot;reportTo&quot;: [
+                  {
+                    &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;name&quot;: &quot;自动化_Anna11&quot;
+                  }
+                ]
+              },
+              {
                 &quot;reportId&quot;: &quot;2132724474988990464&quot;,
                 &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
                 &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
@@ -1479,6 +1932,37 @@
                 &quot;department&quot;: {
                   &quot;departmentId&quot;: &quot;ouvglkefxhwkxp&quot;,
                   &quot;departmentName&quot;: &quot;自动化二级部门&quot;
+                },
+                &quot;reportTo&quot;: [
+                  {
+                    &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;name&quot;: &quot;自动化_Anna11&quot;
+                  }
+                ]
+              },
+              {
+                &quot;reportId&quot;: &quot;2132869532702740480&quot;,
+                &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;abstract&quot;: &quot;数据跨境条款尚待供应商确认，连续本期没有完成；下一周继续推进该条款核对。&quot;,
+                &quot;category&quot;: 2,
+                &quot;status&quot;: 1,
+                &quot;unreadCount&quot;: 1,
+                &quot;periodSeqId&quot;: 2,
+                &quot;startDate&quot;: 1795359600000,
+                &quot;endDate&quot;: 1795878000000,
+                &quot;reporter&quot;: {
+                  &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+                },
+                &quot;userContext&quot;: {
+                  &quot;readStatus&quot;: 1,
+                  &quot;userRole&quot;: 2
+                },
+                &quot;department&quot;: {
+                  &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+                  &quot;departmentName&quot;: &quot;技术中心&quot;
                 },
                 &quot;reportTo&quot;: [
                   {
@@ -1618,14 +2102,1478 @@
       &quot;authenticated_tasks&quot;: [],
       &quot;expected&quot;: &quot;最近4周补交按所属周期排序，不能因本次提交时间相同而当同一期。&quot;,
       &quot;fixture_binding&quot;: {
-        &quot;group_id&quot;: &quot;1856419825&quot;,
-        &quot;project_id&quot;: &quot;pro_1156920322&quot;
+        &quot;group_id&quot;: &quot;2523636594&quot;,
+        &quot;project_id&quot;: &quot;pro_3715471862&quot;
       },
-      &quot;priority&quot;: &quot;0=中、1=高、2=低（用户2026-12-14确认；原执行源字段保留）&quot;,
-      &quot;overdue&quot;: &quot;只有进行中且有效结束时间早于运行时刻才计逾期&quot;,
+      &quot;priority&quot;: &quot;0=中、1=高、2=低&quot;,
+      &quot;overdue&quot;: &quot;基础状态进行中且有效结束时间严格早于实际运行时间，未开始/暂停/已完成不计逾期；无结束时间单列。&quot;,
       &quot;limitations&quot;: [
         &quot;全租户历史来源未声明完备；若回答引用非夹具可见内容，裁判须用真实引用补查，不能据此直接判错。&quot;
       ],
+      &quot;current_report_details&quot;: {
+        &quot;fourweeks0&quot;: {
+          &quot;label&quot;: &quot;/reports/detail&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;request_id&quot;: &quot;8a84ae8e-23e1-4d9d-a730-b65545adb16c&quot;,
+          &quot;service&quot;: &quot;im&quot;,
+          &quot;path&quot;: &quot;/reports/detail&quot;,
+          &quot;started_at&quot;: &quot;2026-12-16T02:08:39.425877+00:00&quot;,
+          &quot;completed_at&quot;: &quot;2026-12-16T02:08:39.851935+00:00&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;write&quot;: false,
+          &quot;payload&quot;: {
+            &quot;reportId&quot;: &quot;2132869518169477120&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+          },
+          &quot;status_code&quot;: 200,
+          &quot;ok&quot;: true,
+          &quot;duration_ms&quot;: 426,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;report&quot;: {
+                &quot;reportId&quot;: &quot;2132869518169477120&quot;,
+                &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;aiTaskStatus&quot;: &quot;succeeded&quot;,
+                &quot;category&quot;: 2,
+                &quot;status&quot;: 1,
+                &quot;periodSeqId&quot;: 4,
+                &quot;startDate&quot;: 1797174000000,
+                &quot;updateAt&quot;: 1797350695000,
+                &quot;reporter&quot;: {
+                  &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+                },
+                &quot;readStatus&quot;: {
+                  &quot;unreadUsers&quot;: [
+                    {
+                      &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                      &quot;name&quot;: &quot;自动化_Anna11&quot;,
+                      &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;
+                    }
+                  ]
+                },
+                &quot;department&quot;: {
+                  &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+                  &quot;departmentName&quot;: &quot;技术中心&quot;
+                },
+                &quot;content&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;attrs&quot;: {
+                        &quot;indent&quot;: 0,
+                        &quot;textAlign&quot;: null
+                      },
+                      &quot;content&quot;: [
+                        {
+                          &quot;text&quot;: &quot;数据跨境条款尚待供应商确认，连续本期没有完成；下一周继续推进该条款核对。&quot;,
+                          &quot;type&quot;: &quot;text&quot;
+                        }
+                      ],
+                      &quot;type&quot;: &quot;paragraph&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;doc&quot;
+                },
+                &quot;aiSummary&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;items&quot;: [
+                        {
+                          &quot;status&quot;: &quot;risk&quot;,
+                          &quot;text&quot;: &quot;数据跨境条款尚待供应商确认，本期未完成核对。&quot;
+                        },
+                        {
+                          &quot;status&quot;: &quot;planned&quot;,
+                          &quot;text&quot;: &quot;下一周计划：继续推进该条款核对。&quot;
+                        }
+                      ],
+                      &quot;title&quot;: &quot;数据跨境条款&quot;
+                    }
+                  ],
+                  &quot;summary&quot;: &quot;数据跨境条款核对仍未完成，受供应商确认影响，需继续跟进。&quot;
+                },
+                &quot;summaryId&quot;: 152,
+                &quot;reportTo&quot;: [
+                  {
+                    &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;name&quot;: &quot;自动化_Anna11&quot;
+                  }
+                ]
+              }
+            }
+          }
+        },
+        &quot;fourweeks1&quot;: {
+          &quot;label&quot;: &quot;/reports/detail&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;request_id&quot;: &quot;d2890672-fc36-4cd5-a395-2a22a0962f1f&quot;,
+          &quot;service&quot;: &quot;im&quot;,
+          &quot;path&quot;: &quot;/reports/detail&quot;,
+          &quot;started_at&quot;: &quot;2026-12-16T02:08:39.854690+00:00&quot;,
+          &quot;completed_at&quot;: &quot;2026-12-16T02:08:40.352168+00:00&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;write&quot;: false,
+          &quot;payload&quot;: {
+            &quot;reportId&quot;: &quot;2132869522984538112&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+          },
+          &quot;status_code&quot;: 200,
+          &quot;ok&quot;: true,
+          &quot;duration_ms&quot;: 497,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;report&quot;: {
+                &quot;reportId&quot;: &quot;2132869522984538112&quot;,
+                &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;aiTaskStatus&quot;: &quot;succeeded&quot;,
+                &quot;category&quot;: 2,
+                &quot;status&quot;: 1,
+                &quot;periodSeqId&quot;: 4,
+                &quot;startDate&quot;: 1796569200000,
+                &quot;updateAt&quot;: 1797350696000,
+                &quot;reporter&quot;: {
+                  &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+                },
+                &quot;readStatus&quot;: {
+                  &quot;unreadUsers&quot;: [
+                    {
+                      &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                      &quot;name&quot;: &quot;自动化_Anna11&quot;,
+                      &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;
+                    }
+                  ]
+                },
+                &quot;department&quot;: {
+                  &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+                  &quot;departmentName&quot;: &quot;技术中心&quot;
+                },
+                &quot;content&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;attrs&quot;: {
+                        &quot;indent&quot;: 0,
+                        &quot;textAlign&quot;: null
+                      },
+                      &quot;content&quot;: [
+                        {
+                          &quot;text&quot;: &quot;数据跨境条款尚待供应商确认，连续本期没有完成；下一周继续推进该条款核对。&quot;,
+                          &quot;type&quot;: &quot;text&quot;
+                        }
+                      ],
+                      &quot;type&quot;: &quot;paragraph&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;doc&quot;
+                },
+                &quot;aiSummary&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;items&quot;: [
+                        {
+                          &quot;status&quot;: &quot;risk&quot;,
+                          &quot;text&quot;: &quot;数据跨境条款核对尚未完成，待供应商确认。&quot;
+                        },
+                        {
+                          &quot;status&quot;: &quot;planned&quot;,
+                          &quot;text&quot;: &quot;下周计划：继续推进数据跨境条款核对。&quot;
+                        }
+                      ],
+                      &quot;title&quot;: &quot;数据跨境条款&quot;
+                    }
+                  ],
+                  &quot;summary&quot;: &quot;数据跨境条款核对尚未完成，仍待供应商确认，需持续跟进。&quot;
+                },
+                &quot;summaryId&quot;: 153,
+                &quot;reportTo&quot;: [
+                  {
+                    &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;name&quot;: &quot;自动化_Anna11&quot;
+                  }
+                ]
+              }
+            }
+          }
+        },
+        &quot;fourweeks2&quot;: {
+          &quot;label&quot;: &quot;/reports/detail&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;request_id&quot;: &quot;a363e633-8a07-415b-bfda-2aeea3bebb88&quot;,
+          &quot;service&quot;: &quot;im&quot;,
+          &quot;path&quot;: &quot;/reports/detail&quot;,
+          &quot;started_at&quot;: &quot;2026-12-16T02:08:40.354410+00:00&quot;,
+          &quot;completed_at&quot;: &quot;2026-12-16T02:08:40.743055+00:00&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;write&quot;: false,
+          &quot;payload&quot;: {
+            &quot;reportId&quot;: &quot;2132869527677964288&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+          },
+          &quot;status_code&quot;: 200,
+          &quot;ok&quot;: true,
+          &quot;duration_ms&quot;: 389,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;report&quot;: {
+                &quot;reportId&quot;: &quot;2132869527677964288&quot;,
+                &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;aiTaskStatus&quot;: &quot;succeeded&quot;,
+                &quot;category&quot;: 2,
+                &quot;status&quot;: 1,
+                &quot;periodSeqId&quot;: 2,
+                &quot;startDate&quot;: 1795964400000,
+                &quot;updateAt&quot;: 1797350697000,
+                &quot;reporter&quot;: {
+                  &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+                },
+                &quot;readStatus&quot;: {
+                  &quot;unreadUsers&quot;: [
+                    {
+                      &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                      &quot;name&quot;: &quot;自动化_Anna11&quot;,
+                      &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;
+                    }
+                  ]
+                },
+                &quot;department&quot;: {
+                  &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+                  &quot;departmentName&quot;: &quot;技术中心&quot;
+                },
+                &quot;content&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;attrs&quot;: {
+                        &quot;indent&quot;: 0,
+                        &quot;textAlign&quot;: null
+                      },
+                      &quot;content&quot;: [
+                        {
+                          &quot;text&quot;: &quot;数据跨境条款尚待供应商确认，连续本期没有完成；下一周继续推进该条款核对。&quot;,
+                          &quot;type&quot;: &quot;text&quot;
+                        }
+                      ],
+                      &quot;type&quot;: &quot;paragraph&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;doc&quot;
+                },
+                &quot;aiSummary&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;items&quot;: [
+                        {
+                          &quot;status&quot;: &quot;risk&quot;,
+                          &quot;text&quot;: &quot;数据跨境条款尚待供应商确认，本期未完成。&quot;
+                        },
+                        {
+                          &quot;status&quot;: &quot;planned&quot;,
+                          &quot;text&quot;: &quot;下周计划：继续推进数据跨境条款核对。&quot;
+                        }
+                      ],
+                      &quot;title&quot;: &quot;数据跨境条款&quot;
+                    }
+                  ],
+                  &quot;summary&quot;: &quot;数据跨境条款待供应商确认，持续未完成，需跟进核对。&quot;
+                },
+                &quot;summaryId&quot;: 154,
+                &quot;reportTo&quot;: [
+                  {
+                    &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;name&quot;: &quot;自动化_Anna11&quot;
+                  }
+                ]
+              }
+            }
+          }
+        },
+        &quot;fourweeks3&quot;: {
+          &quot;label&quot;: &quot;/reports/detail&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;request_id&quot;: &quot;5304fd31-cd10-456b-849c-9d724deeed99&quot;,
+          &quot;service&quot;: &quot;im&quot;,
+          &quot;path&quot;: &quot;/reports/detail&quot;,
+          &quot;started_at&quot;: &quot;2026-12-16T02:08:40.745635+00:00&quot;,
+          &quot;completed_at&quot;: &quot;2026-12-16T02:08:41.187983+00:00&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;write&quot;: false,
+          &quot;payload&quot;: {
+            &quot;reportId&quot;: &quot;2132869532702740480&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+          },
+          &quot;status_code&quot;: 200,
+          &quot;ok&quot;: true,
+          &quot;duration_ms&quot;: 442,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;report&quot;: {
+                &quot;reportId&quot;: &quot;2132869532702740480&quot;,
+                &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;aiTaskStatus&quot;: &quot;succeeded&quot;,
+                &quot;category&quot;: 2,
+                &quot;status&quot;: 1,
+                &quot;periodSeqId&quot;: 2,
+                &quot;startDate&quot;: 1795359600000,
+                &quot;updateAt&quot;: 1797350698000,
+                &quot;reporter&quot;: {
+                  &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+                },
+                &quot;readStatus&quot;: {
+                  &quot;unreadUsers&quot;: [
+                    {
+                      &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                      &quot;name&quot;: &quot;自动化_Anna11&quot;,
+                      &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;
+                    }
+                  ]
+                },
+                &quot;department&quot;: {
+                  &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+                  &quot;departmentName&quot;: &quot;技术中心&quot;
+                },
+                &quot;content&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;attrs&quot;: {
+                        &quot;indent&quot;: 0,
+                        &quot;textAlign&quot;: null
+                      },
+                      &quot;content&quot;: [
+                        {
+                          &quot;text&quot;: &quot;数据跨境条款尚待供应商确认，连续本期没有完成；下一周继续推进该条款核对。&quot;,
+                          &quot;type&quot;: &quot;text&quot;
+                        }
+                      ],
+                      &quot;type&quot;: &quot;paragraph&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;doc&quot;
+                },
+                &quot;aiSummary&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;items&quot;: [
+                        {
+                          &quot;status&quot;: &quot;risk&quot;,
+                          &quot;text&quot;: &quot;数据跨境条款核对尚未完成，待供应商确认。&quot;
+                        },
+                        {
+                          &quot;status&quot;: &quot;planned&quot;,
+                          &quot;text&quot;: &quot;下一周计划：继续推进条款核对。&quot;
+                        }
+                      ],
+                      &quot;title&quot;: &quot;数据跨境条款&quot;
+                    }
+                  ],
+                  &quot;summary&quot;: &quot;数据跨境条款核对尚未完成，供应商确认仍是阻碍，需持续跟进。&quot;
+                },
+                &quot;summaryId&quot;: 155,
+                &quot;reportTo&quot;: [
+                  {
+                    &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;name&quot;: &quot;自动化_Anna11&quot;
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      &quot;verified&quot;: true,
+      &quot;checked_at&quot;: &quot;2026-12-16T02:08:38.914072+00:00&quot;,
+      &quot;source_kind&quot;: &quot;original_actor_authenticated_business_source&quot;,
+      &quot;additional_cited_reports&quot;: {
+        &quot;2132869532702740480&quot;: {
+          &quot;label&quot;: &quot;/reports/detail&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;request_id&quot;: &quot;f794de8b-cea1-4601-b15d-19277e6f3b27&quot;,
+          &quot;service&quot;: &quot;im&quot;,
+          &quot;path&quot;: &quot;/reports/detail&quot;,
+          &quot;started_at&quot;: &quot;2026-12-16T02:11:12.957667+00:00&quot;,
+          &quot;completed_at&quot;: &quot;2026-12-16T02:11:13.451668+00:00&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;write&quot;: false,
+          &quot;payload&quot;: {
+            &quot;reportId&quot;: &quot;2132869532702740480&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+          },
+          &quot;status_code&quot;: 200,
+          &quot;ok&quot;: true,
+          &quot;duration_ms&quot;: 494,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;report&quot;: {
+                &quot;reportId&quot;: &quot;2132869532702740480&quot;,
+                &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;aiTaskStatus&quot;: &quot;succeeded&quot;,
+                &quot;category&quot;: 2,
+                &quot;status&quot;: 1,
+                &quot;periodSeqId&quot;: 2,
+                &quot;startDate&quot;: 1795359600000,
+                &quot;updateAt&quot;: 1797350698000,
+                &quot;reporter&quot;: {
+                  &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+                },
+                &quot;readStatus&quot;: {
+                  &quot;unreadUsers&quot;: [
+                    {
+                      &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                      &quot;name&quot;: &quot;自动化_Anna11&quot;,
+                      &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;
+                    }
+                  ]
+                },
+                &quot;department&quot;: {
+                  &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+                  &quot;departmentName&quot;: &quot;技术中心&quot;
+                },
+                &quot;content&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;attrs&quot;: {
+                        &quot;indent&quot;: 0,
+                        &quot;textAlign&quot;: null
+                      },
+                      &quot;content&quot;: [
+                        {
+                          &quot;text&quot;: &quot;数据跨境条款尚待供应商确认，连续本期没有完成；下一周继续推进该条款核对。&quot;,
+                          &quot;type&quot;: &quot;text&quot;
+                        }
+                      ],
+                      &quot;type&quot;: &quot;paragraph&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;doc&quot;
+                },
+                &quot;aiSummary&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;items&quot;: [
+                        {
+                          &quot;status&quot;: &quot;risk&quot;,
+                          &quot;text&quot;: &quot;数据跨境条款核对尚未完成，待供应商确认。&quot;
+                        },
+                        {
+                          &quot;status&quot;: &quot;planned&quot;,
+                          &quot;text&quot;: &quot;下一周计划：继续推进条款核对。&quot;
+                        }
+                      ],
+                      &quot;title&quot;: &quot;数据跨境条款&quot;
+                    }
+                  ],
+                  &quot;summary&quot;: &quot;数据跨境条款核对尚未完成，供应商确认仍是阻碍，需持续跟进。&quot;
+                },
+                &quot;summaryId&quot;: 155,
+                &quot;reportTo&quot;: [
+                  {
+                    &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;name&quot;: &quot;自动化_Anna11&quot;
+                  }
+                ]
+              }
+            }
+          }
+        },
+        &quot;2132724482580680704&quot;: {
+          &quot;label&quot;: &quot;/reports/detail&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;request_id&quot;: &quot;60fd9e3a-9c2b-4223-9c15-57b877de99a3&quot;,
+          &quot;service&quot;: &quot;im&quot;,
+          &quot;path&quot;: &quot;/reports/detail&quot;,
+          &quot;started_at&quot;: &quot;2026-12-16T02:11:13.454214+00:00&quot;,
+          &quot;completed_at&quot;: &quot;2026-12-16T02:11:13.838344+00:00&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;write&quot;: false,
+          &quot;payload&quot;: {
+            &quot;reportId&quot;: &quot;2132724482580680704&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+          },
+          &quot;status_code&quot;: 200,
+          &quot;ok&quot;: true,
+          &quot;duration_ms&quot;: 384,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;report&quot;: {
+                &quot;reportId&quot;: &quot;2132724482580680704&quot;,
+                &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;aiTaskStatus&quot;: &quot;succeeded&quot;,
+                &quot;category&quot;: 2,
+                &quot;status&quot;: 1,
+                &quot;periodSeqId&quot;: 1,
+                &quot;startDate&quot;: 1795359600000,
+                &quot;updateAt&quot;: 1797316116000,
+                &quot;reporter&quot;: {
+                  &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+                },
+                &quot;readStatus&quot;: {
+                  &quot;unreadUsers&quot;: [
+                    {
+                      &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                      &quot;name&quot;: &quot;自动化_Anna11&quot;,
+                      &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;
+                    }
+                  ]
+                },
+                &quot;department&quot;: {
+                  &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+                  &quot;departmentName&quot;: &quot;技术中心&quot;
+                },
+                &quot;content&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;attrs&quot;: {
+                        &quot;indent&quot;: 0,
+                        &quot;textAlign&quot;: null
+                      },
+                      &quot;content&quot;: [
+                        {
+                          &quot;text&quot;: &quot;数据跨境条款尚待供应商确认，连续本期没有完成；下一周继续推进该条款核对。&quot;,
+                          &quot;type&quot;: &quot;text&quot;
+                        }
+                      ],
+                      &quot;type&quot;: &quot;paragraph&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;doc&quot;
+                },
+                &quot;aiSummary&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;items&quot;: [
+                        {
+                          &quot;status&quot;: &quot;risk&quot;,
+                          &quot;text&quot;: &quot;数据跨境条款尚待供应商确认，本期未完成。&quot;
+                        },
+                        {
+                          &quot;status&quot;: &quot;planned&quot;,
+                          &quot;text&quot;: &quot;下周计划：继续推进数据跨境条款核对。&quot;
+                        }
+                      ],
+                      &quot;title&quot;: &quot;数据跨境条款&quot;
+                    }
+                  ],
+                  &quot;summary&quot;: &quot;数据跨境条款因待供应商确认而未完成，需持续跟进核对。&quot;
+                },
+                &quot;summaryId&quot;: 125,
+                &quot;reportTo&quot;: [
+                  {
+                    &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;name&quot;: &quot;自动化_Anna11&quot;
+                  }
+                ]
+              }
+            }
+          }
+        },
+        &quot;2132869527677964288&quot;: {
+          &quot;label&quot;: &quot;/reports/detail&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;request_id&quot;: &quot;4bb2e47a-ef02-492a-b5aa-d0196924da9b&quot;,
+          &quot;service&quot;: &quot;im&quot;,
+          &quot;path&quot;: &quot;/reports/detail&quot;,
+          &quot;started_at&quot;: &quot;2026-12-16T02:11:13.840030+00:00&quot;,
+          &quot;completed_at&quot;: &quot;2026-12-16T02:11:14.379408+00:00&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;write&quot;: false,
+          &quot;payload&quot;: {
+            &quot;reportId&quot;: &quot;2132869527677964288&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+          },
+          &quot;status_code&quot;: 200,
+          &quot;ok&quot;: true,
+          &quot;duration_ms&quot;: 539,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;report&quot;: {
+                &quot;reportId&quot;: &quot;2132869527677964288&quot;,
+                &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;aiTaskStatus&quot;: &quot;succeeded&quot;,
+                &quot;category&quot;: 2,
+                &quot;status&quot;: 1,
+                &quot;periodSeqId&quot;: 2,
+                &quot;startDate&quot;: 1795964400000,
+                &quot;updateAt&quot;: 1797350697000,
+                &quot;reporter&quot;: {
+                  &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+                },
+                &quot;readStatus&quot;: {
+                  &quot;unreadUsers&quot;: [
+                    {
+                      &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                      &quot;name&quot;: &quot;自动化_Anna11&quot;,
+                      &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;
+                    }
+                  ]
+                },
+                &quot;department&quot;: {
+                  &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+                  &quot;departmentName&quot;: &quot;技术中心&quot;
+                },
+                &quot;content&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;attrs&quot;: {
+                        &quot;indent&quot;: 0,
+                        &quot;textAlign&quot;: null
+                      },
+                      &quot;content&quot;: [
+                        {
+                          &quot;text&quot;: &quot;数据跨境条款尚待供应商确认，连续本期没有完成；下一周继续推进该条款核对。&quot;,
+                          &quot;type&quot;: &quot;text&quot;
+                        }
+                      ],
+                      &quot;type&quot;: &quot;paragraph&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;doc&quot;
+                },
+                &quot;aiSummary&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;items&quot;: [
+                        {
+                          &quot;status&quot;: &quot;risk&quot;,
+                          &quot;text&quot;: &quot;数据跨境条款尚待供应商确认，本期未完成。&quot;
+                        },
+                        {
+                          &quot;status&quot;: &quot;planned&quot;,
+                          &quot;text&quot;: &quot;下周计划：继续推进数据跨境条款核对。&quot;
+                        }
+                      ],
+                      &quot;title&quot;: &quot;数据跨境条款&quot;
+                    }
+                  ],
+                  &quot;summary&quot;: &quot;数据跨境条款待供应商确认，持续未完成，需跟进核对。&quot;
+                },
+                &quot;summaryId&quot;: 154,
+                &quot;reportTo&quot;: [
+                  {
+                    &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;name&quot;: &quot;自动化_Anna11&quot;
+                  }
+                ]
+              }
+            }
+          }
+        },
+        &quot;2132724474988990464&quot;: {
+          &quot;label&quot;: &quot;/reports/detail&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;request_id&quot;: &quot;3b3e933d-d484-45b0-a4d0-2dc20ca818b6&quot;,
+          &quot;service&quot;: &quot;im&quot;,
+          &quot;path&quot;: &quot;/reports/detail&quot;,
+          &quot;started_at&quot;: &quot;2026-12-16T02:11:14.381686+00:00&quot;,
+          &quot;completed_at&quot;: &quot;2026-12-16T02:11:14.829623+00:00&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;write&quot;: false,
+          &quot;payload&quot;: {
+            &quot;reportId&quot;: &quot;2132724474988990464&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+          },
+          &quot;status_code&quot;: 200,
+          &quot;ok&quot;: true,
+          &quot;duration_ms&quot;: 448,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;report&quot;: {
+                &quot;reportId&quot;: &quot;2132724474988990464&quot;,
+                &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;aiTaskStatus&quot;: &quot;succeeded&quot;,
+                &quot;category&quot;: 2,
+                &quot;status&quot;: 1,
+                &quot;periodSeqId&quot;: 1,
+                &quot;startDate&quot;: 1795964400000,
+                &quot;updateAt&quot;: 1797316114000,
+                &quot;reporter&quot;: {
+                  &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+                },
+                &quot;readStatus&quot;: {
+                  &quot;unreadUsers&quot;: [
+                    {
+                      &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                      &quot;name&quot;: &quot;自动化_Anna11&quot;,
+                      &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;
+                    }
+                  ]
+                },
+                &quot;department&quot;: {
+                  &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+                  &quot;departmentName&quot;: &quot;技术中心&quot;
+                },
+                &quot;content&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;attrs&quot;: {
+                        &quot;indent&quot;: 0,
+                        &quot;textAlign&quot;: null
+                      },
+                      &quot;content&quot;: [
+                        {
+                          &quot;text&quot;: &quot;数据跨境条款尚待供应商确认，连续本期没有完成；下一周继续推进该条款核对。&quot;,
+                          &quot;type&quot;: &quot;text&quot;
+                        }
+                      ],
+                      &quot;type&quot;: &quot;paragraph&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;doc&quot;
+                },
+                &quot;aiSummary&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;items&quot;: [
+                        {
+                          &quot;status&quot;: &quot;risk&quot;,
+                          &quot;text&quot;: &quot;数据跨境条款核对尚未完成，待供应商确认。&quot;
+                        },
+                        {
+                          &quot;status&quot;: &quot;planned&quot;,
+                          &quot;text&quot;: &quot;下周计划：继续推进数据跨境条款核对。&quot;
+                        }
+                      ],
+                      &quot;title&quot;: &quot;数据跨境条款&quot;
+                    }
+                  ],
+                  &quot;summary&quot;: &quot;数据跨境条款核对尚未完成，仍待供应商确认，需持续跟进。&quot;
+                },
+                &quot;summaryId&quot;: 124,
+                &quot;reportTo&quot;: [
+                  {
+                    &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;name&quot;: &quot;自动化_Anna11&quot;
+                  }
+                ]
+              }
+            }
+          }
+        },
+        &quot;2132869522984538112&quot;: {
+          &quot;label&quot;: &quot;/reports/detail&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;request_id&quot;: &quot;26efe26d-59d0-478e-8f63-31b4eba3f099&quot;,
+          &quot;service&quot;: &quot;im&quot;,
+          &quot;path&quot;: &quot;/reports/detail&quot;,
+          &quot;started_at&quot;: &quot;2026-12-16T02:11:14.830866+00:00&quot;,
+          &quot;completed_at&quot;: &quot;2026-12-16T02:11:15.240705+00:00&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;write&quot;: false,
+          &quot;payload&quot;: {
+            &quot;reportId&quot;: &quot;2132869522984538112&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+          },
+          &quot;status_code&quot;: 200,
+          &quot;ok&quot;: true,
+          &quot;duration_ms&quot;: 410,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;report&quot;: {
+                &quot;reportId&quot;: &quot;2132869522984538112&quot;,
+                &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;aiTaskStatus&quot;: &quot;succeeded&quot;,
+                &quot;category&quot;: 2,
+                &quot;status&quot;: 1,
+                &quot;periodSeqId&quot;: 4,
+                &quot;startDate&quot;: 1796569200000,
+                &quot;updateAt&quot;: 1797350696000,
+                &quot;reporter&quot;: {
+                  &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+                },
+                &quot;readStatus&quot;: {
+                  &quot;unreadUsers&quot;: [
+                    {
+                      &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                      &quot;name&quot;: &quot;自动化_Anna11&quot;,
+                      &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;
+                    }
+                  ]
+                },
+                &quot;department&quot;: {
+                  &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+                  &quot;departmentName&quot;: &quot;技术中心&quot;
+                },
+                &quot;content&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;attrs&quot;: {
+                        &quot;indent&quot;: 0,
+                        &quot;textAlign&quot;: null
+                      },
+                      &quot;content&quot;: [
+                        {
+                          &quot;text&quot;: &quot;数据跨境条款尚待供应商确认，连续本期没有完成；下一周继续推进该条款核对。&quot;,
+                          &quot;type&quot;: &quot;text&quot;
+                        }
+                      ],
+                      &quot;type&quot;: &quot;paragraph&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;doc&quot;
+                },
+                &quot;aiSummary&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;items&quot;: [
+                        {
+                          &quot;status&quot;: &quot;risk&quot;,
+                          &quot;text&quot;: &quot;数据跨境条款核对尚未完成，待供应商确认。&quot;
+                        },
+                        {
+                          &quot;status&quot;: &quot;planned&quot;,
+                          &quot;text&quot;: &quot;下周计划：继续推进数据跨境条款核对。&quot;
+                        }
+                      ],
+                      &quot;title&quot;: &quot;数据跨境条款&quot;
+                    }
+                  ],
+                  &quot;summary&quot;: &quot;数据跨境条款核对尚未完成，仍待供应商确认，需持续跟进。&quot;
+                },
+                &quot;summaryId&quot;: 153,
+                &quot;reportTo&quot;: [
+                  {
+                    &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;name&quot;: &quot;自动化_Anna11&quot;
+                  }
+                ]
+              }
+            }
+          }
+        },
+        &quot;2132724469288931328&quot;: {
+          &quot;label&quot;: &quot;/reports/detail&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;request_id&quot;: &quot;6e0a5475-9bd0-424f-ab45-b98a193f022d&quot;,
+          &quot;service&quot;: &quot;im&quot;,
+          &quot;path&quot;: &quot;/reports/detail&quot;,
+          &quot;started_at&quot;: &quot;2026-12-16T02:11:15.242822+00:00&quot;,
+          &quot;completed_at&quot;: &quot;2026-12-16T02:11:15.751599+00:00&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;write&quot;: false,
+          &quot;payload&quot;: {
+            &quot;reportId&quot;: &quot;2132724469288931328&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+          },
+          &quot;status_code&quot;: 200,
+          &quot;ok&quot;: true,
+          &quot;duration_ms&quot;: 509,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;report&quot;: {
+                &quot;reportId&quot;: &quot;2132724469288931328&quot;,
+                &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;aiTaskStatus&quot;: &quot;succeeded&quot;,
+                &quot;category&quot;: 2,
+                &quot;status&quot;: 1,
+                &quot;periodSeqId&quot;: 1,
+                &quot;startDate&quot;: 1796569200000,
+                &quot;updateAt&quot;: 1797316113000,
+                &quot;reporter&quot;: {
+                  &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+                },
+                &quot;readStatus&quot;: {
+                  &quot;unreadUsers&quot;: [
+                    {
+                      &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                      &quot;name&quot;: &quot;自动化_Anna11&quot;,
+                      &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;
+                    }
+                  ]
+                },
+                &quot;department&quot;: {
+                  &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+                  &quot;departmentName&quot;: &quot;技术中心&quot;
+                },
+                &quot;content&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;attrs&quot;: {
+                        &quot;indent&quot;: 0,
+                        &quot;textAlign&quot;: null
+                      },
+                      &quot;content&quot;: [
+                        {
+                          &quot;text&quot;: &quot;数据跨境条款尚待供应商确认，连续本期没有完成；下一周继续推进该条款核对。&quot;,
+                          &quot;type&quot;: &quot;text&quot;
+                        }
+                      ],
+                      &quot;type&quot;: &quot;paragraph&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;doc&quot;
+                },
+                &quot;aiSummary&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;items&quot;: [
+                        {
+                          &quot;status&quot;: &quot;risk&quot;,
+                          &quot;text&quot;: &quot;数据跨境条款核对尚未完成，待供应商确认。&quot;
+                        },
+                        {
+                          &quot;status&quot;: &quot;planned&quot;,
+                          &quot;text&quot;: &quot;下周计划：继续推进数据跨境条款核对。&quot;
+                        }
+                      ],
+                      &quot;title&quot;: &quot;数据跨境条款&quot;
+                    }
+                  ],
+                  &quot;summary&quot;: &quot;数据跨境条款核对尚未完成，仍待供应商确认；下一周将继续跟进。&quot;
+                },
+                &quot;summaryId&quot;: 123,
+                &quot;reportTo&quot;: [
+                  {
+                    &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;name&quot;: &quot;自动化_Anna11&quot;
+                  }
+                ]
+              }
+            }
+          }
+        },
+        &quot;2132869518169477120&quot;: {
+          &quot;label&quot;: &quot;/reports/detail&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;request_id&quot;: &quot;929f310a-4935-43f2-b35a-edef2d212ca7&quot;,
+          &quot;service&quot;: &quot;im&quot;,
+          &quot;path&quot;: &quot;/reports/detail&quot;,
+          &quot;started_at&quot;: &quot;2026-12-16T02:11:15.752995+00:00&quot;,
+          &quot;completed_at&quot;: &quot;2026-12-16T02:11:16.305711+00:00&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;write&quot;: false,
+          &quot;payload&quot;: {
+            &quot;reportId&quot;: &quot;2132869518169477120&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+          },
+          &quot;status_code&quot;: 200,
+          &quot;ok&quot;: true,
+          &quot;duration_ms&quot;: 553,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;report&quot;: {
+                &quot;reportId&quot;: &quot;2132869518169477120&quot;,
+                &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;aiTaskStatus&quot;: &quot;succeeded&quot;,
+                &quot;category&quot;: 2,
+                &quot;status&quot;: 1,
+                &quot;periodSeqId&quot;: 4,
+                &quot;startDate&quot;: 1797174000000,
+                &quot;updateAt&quot;: 1797350695000,
+                &quot;reporter&quot;: {
+                  &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+                },
+                &quot;readStatus&quot;: {
+                  &quot;unreadUsers&quot;: [
+                    {
+                      &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                      &quot;name&quot;: &quot;自动化_Anna11&quot;,
+                      &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;
+                    }
+                  ]
+                },
+                &quot;department&quot;: {
+                  &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+                  &quot;departmentName&quot;: &quot;技术中心&quot;
+                },
+                &quot;content&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;attrs&quot;: {
+                        &quot;indent&quot;: 0,
+                        &quot;textAlign&quot;: null
+                      },
+                      &quot;content&quot;: [
+                        {
+                          &quot;text&quot;: &quot;数据跨境条款尚待供应商确认，连续本期没有完成；下一周继续推进该条款核对。&quot;,
+                          &quot;type&quot;: &quot;text&quot;
+                        }
+                      ],
+                      &quot;type&quot;: &quot;paragraph&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;doc&quot;
+                },
+                &quot;aiSummary&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;items&quot;: [
+                        {
+                          &quot;status&quot;: &quot;risk&quot;,
+                          &quot;text&quot;: &quot;数据跨境条款尚待供应商确认，本期未完成核对。&quot;
+                        },
+                        {
+                          &quot;status&quot;: &quot;planned&quot;,
+                          &quot;text&quot;: &quot;下一周计划：继续推进该条款核对。&quot;
+                        }
+                      ],
+                      &quot;title&quot;: &quot;数据跨境条款&quot;
+                    }
+                  ],
+                  &quot;summary&quot;: &quot;数据跨境条款核对仍未完成，受供应商确认影响，需继续跟进。&quot;
+                },
+                &quot;summaryId&quot;: 152,
+                &quot;reportTo&quot;: [
+                  {
+                    &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;name&quot;: &quot;自动化_Anna11&quot;
+                  }
+                ]
+              }
+            }
+          }
+        },
+        &quot;2132724462317998080&quot;: {
+          &quot;label&quot;: &quot;/reports/detail&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;request_id&quot;: &quot;0ab0b9a0-1f5c-4271-a054-912b456fe14e&quot;,
+          &quot;service&quot;: &quot;im&quot;,
+          &quot;path&quot;: &quot;/reports/detail&quot;,
+          &quot;started_at&quot;: &quot;2026-12-16T02:11:16.312766+00:00&quot;,
+          &quot;completed_at&quot;: &quot;2026-12-16T02:11:16.809873+00:00&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;write&quot;: false,
+          &quot;payload&quot;: {
+            &quot;reportId&quot;: &quot;2132724462317998080&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+          },
+          &quot;status_code&quot;: 200,
+          &quot;ok&quot;: true,
+          &quot;duration_ms&quot;: 497,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;report&quot;: {
+                &quot;reportId&quot;: &quot;2132724462317998080&quot;,
+                &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;aiTaskStatus&quot;: &quot;succeeded&quot;,
+                &quot;category&quot;: 2,
+                &quot;status&quot;: 1,
+                &quot;periodSeqId&quot;: 3,
+                &quot;startDate&quot;: 1797174000000,
+                &quot;updateAt&quot;: 1797316111000,
+                &quot;reporter&quot;: {
+                  &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+                },
+                &quot;readStatus&quot;: {
+                  &quot;unreadUsers&quot;: [
+                    {
+                      &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                      &quot;name&quot;: &quot;自动化_Anna11&quot;,
+                      &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;
+                    }
+                  ]
+                },
+                &quot;department&quot;: {
+                  &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+                  &quot;departmentName&quot;: &quot;技术中心&quot;
+                },
+                &quot;content&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;attrs&quot;: {
+                        &quot;indent&quot;: 0,
+                        &quot;textAlign&quot;: null
+                      },
+                      &quot;content&quot;: [
+                        {
+                          &quot;text&quot;: &quot;数据跨境条款尚待供应商确认，连续本期没有完成；下一周继续推进该条款核对。&quot;,
+                          &quot;type&quot;: &quot;text&quot;
+                        }
+                      ],
+                      &quot;type&quot;: &quot;paragraph&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;doc&quot;
+                },
+                &quot;aiSummary&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;items&quot;: [
+                        {
+                          &quot;status&quot;: &quot;risk&quot;,
+                          &quot;text&quot;: &quot;数据跨境条款尚待供应商确认，本期未完成核对，当前受阻。&quot;
+                        },
+                        {
+                          &quot;status&quot;: &quot;planned&quot;,
+                          &quot;text&quot;: &quot;下周计划：继续推进数据跨境条款核对。&quot;
+                        }
+                      ],
+                      &quot;title&quot;: &quot;数据跨境条款&quot;
+                    }
+                  ],
+                  &quot;summary&quot;: &quot;数据跨境条款核对尚未完成，因等待供应商确认而受阻，需持续跟进。&quot;
+                },
+                &quot;summaryId&quot;: 122,
+                &quot;reportTo&quot;: [
+                  {
+                    &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;name&quot;: &quot;自动化_Anna11&quot;
+                  }
+                ]
+              }
+            }
+          }
+        },
+        &quot;2132722691612872704&quot;: {
+          &quot;label&quot;: &quot;/reports/detail&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;request_id&quot;: &quot;c4c82a82-7852-4915-977c-d2fe7ab9436f&quot;,
+          &quot;service&quot;: &quot;im&quot;,
+          &quot;path&quot;: &quot;/reports/detail&quot;,
+          &quot;started_at&quot;: &quot;2026-12-16T02:11:16.813688+00:00&quot;,
+          &quot;completed_at&quot;: &quot;2026-12-16T02:11:17.312044+00:00&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;write&quot;: false,
+          &quot;payload&quot;: {
+            &quot;reportId&quot;: &quot;2132722691612872704&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+          },
+          &quot;status_code&quot;: 200,
+          &quot;ok&quot;: true,
+          &quot;duration_ms&quot;: 498,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;report&quot;: {
+                &quot;reportId&quot;: &quot;2132722691612872704&quot;,
+                &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;aiTaskStatus&quot;: &quot;succeeded&quot;,
+                &quot;category&quot;: 2,
+                &quot;status&quot;: 1,
+                &quot;periodSeqId&quot;: 2,
+                &quot;startDate&quot;: 1797174000000,
+                &quot;updateAt&quot;: 1797315689000,
+                &quot;reporter&quot;: {
+                  &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+                },
+                &quot;readStatus&quot;: {
+                  &quot;unreadUsers&quot;: [
+                    {
+                      &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                      &quot;name&quot;: &quot;自动化_Anna11&quot;,
+                      &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;
+                    }
+                  ]
+                },
+                &quot;department&quot;: {
+                  &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+                  &quot;departmentName&quot;: &quot;技术中心&quot;
+                },
+                &quot;content&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;attrs&quot;: {
+                        &quot;indent&quot;: 0,
+                        &quot;textAlign&quot;: null
+                      },
+                      &quot;content&quot;: [
+                        {
+                          &quot;text&quot;: &quot;本周已核对供应商授权函的主体信息，签字页仍等待供应商补齐，计划继续跟进。&quot;,
+                          &quot;type&quot;: &quot;text&quot;
+                        }
+                      ],
+                      &quot;type&quot;: &quot;paragraph&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;doc&quot;
+                },
+                &quot;aiSummary&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;items&quot;: [
+                        {
+                          &quot;status&quot;: &quot;risk&quot;,
+                          &quot;text&quot;: &quot;已核对授权函主体信息，签字页仍等待供应商补齐。&quot;
+                        },
+                        {
+                          &quot;status&quot;: &quot;planned&quot;,
+                          &quot;text&quot;: &quot;下周计划：继续跟进供应商补齐签字页。&quot;
+                        }
+                      ],
+                      &quot;title&quot;: &quot;供应商授权函&quot;
+                    }
+                  ],
+                  &quot;summary&quot;: &quot;本周核对了供应商授权函主体信息，签字页仍待供应商补齐，需持续跟进。&quot;
+                },
+                &quot;summaryId&quot;: 121,
+                &quot;reportTo&quot;: [
+                  {
+                    &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;name&quot;: &quot;自动化_Anna11&quot;
+                  }
+                ]
+              }
+            }
+          }
+        },
+        &quot;2132406576340799488&quot;: {
+          &quot;label&quot;: &quot;/reports/detail&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+            &quot;user_name&quot;: &quot;自动化_Anna11&quot;,
+            &quot;company_name&quot;: &quot;自动化测试公司&quot;
+          },
+          &quot;request_id&quot;: &quot;f6868a64-51e8-4303-8c10-03dc97a42081&quot;,
+          &quot;service&quot;: &quot;im&quot;,
+          &quot;path&quot;: &quot;/reports/detail&quot;,
+          &quot;started_at&quot;: &quot;2026-12-16T02:11:17.316838+00:00&quot;,
+          &quot;completed_at&quot;: &quot;2026-12-16T02:11:17.762175+00:00&quot;,
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;write&quot;: false,
+          &quot;payload&quot;: {
+            &quot;reportId&quot;: &quot;2132406576340799488&quot;,
+            &quot;tenantId&quot;: &quot;T1120BFPA&quot;
+          },
+          &quot;status_code&quot;: 200,
+          &quot;ok&quot;: true,
+          &quot;duration_ms&quot;: 445,
+          &quot;response&quot;: {
+            &quot;errCode&quot;: 0,
+            &quot;errMsg&quot;: &quot;&quot;,
+            &quot;errDlt&quot;: &quot;&quot;,
+            &quot;data&quot;: {
+              &quot;report&quot;: {
+                &quot;reportId&quot;: &quot;2132406576340799488&quot;,
+                &quot;tenantId&quot;: &quot;T1120BFPA&quot;,
+                &quot;companyId&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;aiTaskStatus&quot;: &quot;succeeded&quot;,
+                &quot;category&quot;: 2,
+                &quot;status&quot;: 1,
+                &quot;periodSeqId&quot;: 1,
+                &quot;startDate&quot;: 1797174000000,
+                &quot;updateAt&quot;: 1797240321000,
+                &quot;reporter&quot;: {
+                  &quot;userId&quot;: &quot;ouvgpowfftdkdh&quot;,
+                  &quot;name&quot;: &quot;自动化_Anna7&quot;,
+                  &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VHVTKKZoadrf&quot;
+                },
+                &quot;readStatus&quot;: {
+                  &quot;unreadUsers&quot;: [
+                    {
+                      &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                      &quot;name&quot;: &quot;自动化_Anna11&quot;,
+                      &quot;avatar&quot;: &quot;https://test-saas-api.oa-test.org/api/oa/v1/file/fl09TqR8RUxXUPs90VJYNC1lk4twp&quot;
+                    }
+                  ]
+                },
+                &quot;department&quot;: {
+                  &quot;departmentId&quot;: &quot;ouvglkd73wzdbh&quot;,
+                  &quot;departmentName&quot;: &quot;技术中心&quot;
+                },
+                &quot;content&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;attrs&quot;: {
+                        &quot;indent&quot;: 0,
+                        &quot;textAlign&quot;: null
+                      },
+                      &quot;content&quot;: [
+                        {
+                          &quot;text&quot;: &quot;本周完成签章页核验，数据处理附件仍等待供应商补齐。下周继续推进跨境条款确认。&quot;,
+                          &quot;type&quot;: &quot;text&quot;
+                        }
+                      ],
+                      &quot;type&quot;: &quot;paragraph&quot;
+                    }
+                  ],
+                  &quot;type&quot;: &quot;doc&quot;
+                },
+                &quot;aiSummary&quot;: {
+                  &quot;content&quot;: [
+                    {
+                      &quot;items&quot;: [
+                        {
+                          &quot;status&quot;: &quot;completed&quot;,
+                          &quot;text&quot;: &quot;完成签章页核验。&quot;
+                        }
+                      ],
+                      &quot;title&quot;: &quot;签章页&quot;
+                    },
+                    {
+                      &quot;items&quot;: [
+                        {
+                          &quot;status&quot;: &quot;risk&quot;,
+                          &quot;text&quot;: &quot;数据处理附件仍等待供应商补齐。&quot;
+                        }
+                      ],
+                      &quot;title&quot;: &quot;数据处理附件&quot;
+                    },
+                    {
+                      &quot;items&quot;: [
+                        {
+                          &quot;status&quot;: &quot;planned&quot;,
+                          &quot;text&quot;: &quot;下周计划：继续推进跨境条款确认。&quot;
+                        }
+                      ],
+                      &quot;title&quot;: &quot;跨境条款&quot;
+                    }
+                  ],
+                  &quot;summary&quot;: &quot;本周完成签章页核验，数据处理附件仍待供应商补齐，需持续跟进；下周将继续确认跨境条款。&quot;
+                },
+                &quot;summaryId&quot;: 105,
+                &quot;reportTo&quot;: [
+                  {
+                    &quot;userId&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                    &quot;name&quot;: &quot;自动化_Anna11&quot;
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      &quot;additional_cited_tasks&quot;: {},
       &quot;authenticated_monitor_scope&quot;: {
         &quot;reportUsers&quot;: [
           {
@@ -1638,24 +3586,19 @@
         &quot;conversations&quot;: [],
         &quot;projects&quot;: []
       },
-      &quot;scope_judging_rule&quot;: &quot;所选人员、该人员和这个部门均指本例认证保存的监控范围；不得要求单人范围同时总结其他人的汇报。所有来源是独立对照，未发送、区间外及范围外的不应纳入。模板未绑定范围时按模板原提示词。&quot;,
-      &quot;source_messages&quot;: {},
-      &quot;verified&quot;: true,
-      &quot;checked_at&quot;: &quot;2026-12-15T06:28:39.039046+00:00&quot;,
-      &quot;created_at&quot;: &quot;2026-12-15T06:28:39.039046+00:00&quot;
+      &quot;scope_judging_rule&quot;: &quot;只按本例真实监控范围、模板提示词和实际运行时间判断；同范围真实历史汇报可以引用，不把未事先枚举的真实历史来源自动当作错误。&quot;
     }
   ],
-  &quot;business_write_verification&quot;: null,
-  &quot;parameter_branch_results&quot;: null,
   &quot;request_trace_scope&quot;: {
     &quot;strict&quot;: true,
     &quot;all_current_requests_matched&quot;: true,
     &quot;current_request_ids&quot;: [
-      &quot;aur_501dec5218c04ad69e454beef8bcf9cc&quot;
+      &quot;aur_f45a9b9d6bb041feb4ebca5172c17a5a&quot;
     ],
     &quot;matched_run_ids&quot;: [
-      &quot;bar_6231fa617afa47f3a934fd1e9926b0e2&quot;
+      &quot;bar_51871d32e785427f91bc404579da9fa6&quot;
     ],
     &quot;expected_denied_request_ids&quot;: []
-  }
-}</pre></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-d500e6d54fb7c838d4abfe88/?view=cases#failure-test-AA-ARM-TEST-018" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>先核对本环境最新人工复核并跳过延期；13仓TEST代码锁SHA。核实实际账号及组织可见范围，按本轮时刻准备独立数据，保存完整来源与权限；不得沿用其他环境ID。</p><p><b>步骤：</b>补交周报按所属周期进入统计。操作步骤：准备本例唯一任务/对象与对照；记录操作前状态；执行本例操作；原账号认证读取结果、全部必要分页及对应运行/Trace；比较预期并记录具体差异。涉及消息绑定同次SDK事件，观察完成后暂停保留本例自动化。</p><p><b>预期结果：</b>最近4周补交按所属周期排序，不能因本次提交时间相同而当同一期。</p></details></body></html>
+  },
+  &quot;expected_denial&quot;: null
+}</pre></details></article></section><details><summary>原始报告来源与复核审计</summary><a href="https://anna0715.github.io/Agent_Ealuation_tests_reports/reports/test/review-6b3405eb01b573e75b77c012/?view=cases#failure-test-AA-ARM-TEST-018" target="_blank" rel="noopener">查看来源报告与复核记录</a></details><details><summary>当前需求定义（与历史执行分别保留）</summary><p><b>前置条件：</b>先核对本环境最新人工复核并跳过延期；13仓TEST代码锁SHA。核实实际账号及组织可见范围，按本轮时刻准备独立数据，保存完整来源与权限；不得沿用其他环境ID。</p><p><b>步骤：</b>补交周报按所属周期进入统计。操作步骤：准备本例唯一任务/对象与对照；记录操作前状态；执行本例操作；原账号认证读取结果、全部必要分页及对应运行/Trace；比较预期并记录具体差异。涉及消息绑定同次SDK事件，观察完成后暂停保留本例自动化。</p><p><b>预期结果：</b>最近4周补交按所属周期排序，不能因本次提交时间相同而当同一期。</p></details></body></html>
