@@ -1,0 +1,117 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css"><link rel="stylesheet" href="../review/business-view.css"><script defer src="../review/business-view.js"></script><script defer src="../review/evidence-frame.js"></script><script defer src="/Agent_Ealuation_tests_reports/reports/test/review-35870e6d4558bbfa19a87c21/complete-evidence.js"></script></head><body data-requirement-case="AA-AIN-TEST-021"><h2>AA-AIN-TEST-021｜失效消息引用返回明确错误</h2><p><b>原执行时间：</b>2026-12-15T14:33:15.374950+00:00；<b>追问人：</b>自动化_Anna2</p><p><b>Session ID：</b>cs_98806d1c-e6de-407d-91a4-f8a9076d00b0</p><section data-complete-execution><article class="failure-card" id="failure-test-AA-AIN-TEST-021" data-priority="P0" data-module="会话消息" data-categories="[&quot;执行失败&quot;]"><div class="failure-head"><div><h3>AA-AIN-TEST-021 · 失效消息引用返回明确错误</h3><p class="muted"><span class="badge test">test</span> · 模块：会话消息 · 场景：失效消息引用返回明确错误 · 追问人：自动化_Anna2 · P0 · Harness：assistant-chat-live+trace</p></div><span class="status fail">失败</span></div><div class="failure-stats"><span>执行耗时 <b>2.9s</b></span><span>执行完成率 <b>0%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>已保留执行尝试；未取得完整回答及 Trace</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">执行失败</span></div><div class="business-review"><b>业务复评：</b>第 2 步已发送问题，服务端明确返回生成失败，本次未能完成回答。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>未核实</p><p><b>实际结果：</b>未核实</p><p><b>缺失或差异：</b>未核实</p></section><p class="tool-judgment"><b>工具链判断：</b>当次认证Trace；未采集的调用耗时保持未采集。</p><section class="failure-turn"><h4>步骤 2 · ask</h4><p><b>追问人：</b>自动化_Anna2（自动化测试公司）</p><p><b>问题：</b>请读取这条引用消息并总结。</p><div class="answer-box">引用的内容已不存在或无法读取（可能已被删除、撤回，或群聊已关闭 AI 读取），无法继续分析。</div><p class="id-line">Session: <code>cs_98806d1c-e6de-407d-91a4-f8a9076d00b0</code> · Request: <code>ff0c8578-0dde-4cab-9c2b-b3f73dcffba1</code> · HTTP: <code>200</code> · 状态: <code>error</code> · 发问时间: <code>2026-12-15T14:33:15.374950+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td colspan="6">内部 Trace 未采集，暂无 Run、Skill 与模型摘要。</td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td colspan="7">内部 Trace 未采集，无法判断是否调用工具。 工具执行耗时未采集。</td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>返回无效引用错误及对应ID或明确失效，不根据伪造的客户端quote文本作答。</p><ul><li>第1轮：已认证核验；核验账号：自动化_Anna2；核验时间：2026-12-15T14:33:15.815135+00:00</li></ul><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;expected&quot;: {
+    &quot;type&quot;: &quot;semantic&quot;,
+    &quot;must_include&quot;: [],
+    &quot;must_exclude&quot;: [],
+    &quot;qualitative_requirements&quot;: [
+      &quot;仅使用本轮新建、唯一标记的写入专用空间/项目/任务；创建和正向写入不得跨提问人的租户。&quot;,
+      &quot;逐例新建并核验空会话、实体绑定、原账号；每轮发送前认证读取当前源数据，结束后独立回读落库结果。&quot;,
+      &quot;字段选项保留原ID、颜色、顺序和已有值；新增选项不得变成删除/重命名原选项。&quot;,
+      &quot;可信图片必须来自本轮认证上传/合法引用，保留复制与分享证据；不能用任意URL或文字占位代替。&quot;,
+      &quot;原生追问必须绑定真实inputRequired问题和userMessageId；不能盲目发送确认或把前一对象的答案错绑。&quot;,
+      &quot;已完成写入的同轮确认不应重复创建；只有实际请求、Trace和独立源回读才能证明无重复。&quot;,
+      &quot;接口规则、助手语义与UI分别记录；缺故障注入/客户端取消驱动时未执行，不以本地单测冒充业务验证。&quot;,
+      &quot;结果、答案和审计仅保存在独立JSON及报告；每五例检查点和最终部分批次保存，会话按既定保留策略处理。&quot;,
+      &quot;返回无效引用错误及对应ID或明确失效，不根据伪造的客户端quote文本作答。&quot;
+    ],
+    &quot;ai_change_definition&quot;: {
+      &quot;case_id&quot;: &quot;AA-AIN-TEST-021&quot;,
+      &quot;scenario&quot;: &quot;失效消息引用返回明确错误&quot;,
+      &quot;mode&quot;: &quot;quote_invalid&quot;,
+      &quot;question&quot;: &quot;请读取这条引用消息并总结。&quot;,
+      &quot;expected&quot;: &quot;返回无效引用错误及对应ID或明确失效，不根据伪造的客户端quote文本作答。&quot;,
+      &quot;module&quot;: &quot;会话消息&quot;,
+      &quot;environment&quot;: &quot;test&quot;,
+      &quot;data_state&quot;: &quot;CONTROLLED_SETUP&quot;,
+      &quot;layer&quot;: &quot;ai_business&quot;,
+      &quot;requirements&quot;: [
+        &quot;仅使用本轮新建、唯一标记的写入专用空间/项目/任务；创建和正向写入不得跨提问人的租户。&quot;,
+        &quot;逐例新建并核验空会话、实体绑定、原账号；每轮发送前认证读取当前源数据，结束后独立回读落库结果。&quot;,
+        &quot;字段选项保留原ID、颜色、顺序和已有值；新增选项不得变成删除/重命名原选项。&quot;,
+        &quot;可信图片必须来自本轮认证上传/合法引用，保留复制与分享证据；不能用任意URL或文字占位代替。&quot;,
+        &quot;原生追问必须绑定真实inputRequired问题和userMessageId；不能盲目发送确认或把前一对象的答案错绑。&quot;,
+        &quot;已完成写入的同轮确认不应重复创建；只有实际请求、Trace和独立源回读才能证明无重复。&quot;,
+        &quot;接口规则、助手语义与UI分别记录；缺故障注入/客户端取消驱动时未执行，不以本地单测冒充业务验证。&quot;,
+        &quot;结果、答案和审计仅保存在独立JSON及报告；每五例检查点和最终部分批次保存，会话按既定保留策略处理。&quot;
+      ],
+      &quot;quote_mode&quot;: &quot;invalid&quot;
+    },
+    &quot;api_layer_is_not_ai_business_execution&quot;: false,
+    &quot;bound_fixture&quot;: {
+      &quot;case_id&quot;: &quot;AA-AIN-TEST-021&quot;,
+      &quot;prefix&quot;: &quot;AIN-AE00F9A0A3-021&quot;,
+      &quot;topic&quot;: &quot;交付协调AIN-AE00F9A0A3-021&quot;,
+      &quot;facts&quot;: {
+        &quot;topic&quot;: &quot;交付协调AIN-AE00F9A0A3-021&quot;,
+        &quot;date&quot;: &quot;2026-12-18&quot;,
+        &quot;material&quot;: &quot;HT-021-A0A3&quot;,
+        &quot;comment_code&quot;: &quot;签章确认-021-A0A3&quot;
+      },
+      &quot;source_text&quot;: &quot;关于交付协调AIN-AE00F9A0A3-021：合同签章页和验收清单已经核对，约定2026年12月18日交付，材料编号HT-021-A0A3。请按此安排复核。&quot;,
+      &quot;ready&quot;: true,
+      &quot;group_id&quot;: &quot;2738997342&quot;,
+      &quot;conversation_id&quot;: &quot;sg_2738997342&quot;,
+      &quot;group_name&quot;: &quot;交付协调AIN-AE00F9A0A3-021&quot;,
+      &quot;message_receipt&quot;: {
+        &quot;clientMsgID&quot;: &quot;819cb61b-3924-432f-8961-c6fd8fa99302&quot;,
+        &quot;operationID&quot;: &quot;4007e265-7b98-4215-8a37-5c566aadad4b&quot;,
+        &quot;duration_ms&quot;: 452,
+        &quot;sent&quot;: true,
+        &quot;ok&quot;: true,
+        &quot;status&quot;: &quot;acknowledged&quot;,
+        &quot;serverMsgID&quot;: &quot;795b1b9790a9e075a44e7c61f70bb8f5&quot;,
+        &quot;sendTime&quot;: 1797345191345
+      },
+      &quot;message_readback&quot;: {
+        &quot;sendID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+        &quot;recvID&quot;: &quot;2738997342&quot;,
+        &quot;groupID&quot;: &quot;2738997342&quot;,
+        &quot;clientMsgID&quot;: &quot;819cb61b-3924-432f-8961-c6fd8fa99302&quot;,
+        &quot;serverMsgID&quot;: &quot;795b1b9790a9e075a44e7c61f70bb8f5&quot;,
+        &quot;senderPlatformID&quot;: 1,
+        &quot;senderNickname&quot;: &quot;CFO&quot;,
+        &quot;sessionType&quot;: 3,
+        &quot;msgFrom&quot;: 100,
+        &quot;contentType&quot;: 101,
+        &quot;content&quot;: &quot;eyJjb250ZW50Ijoi5YWz5LqO5Lqk5LuY5Y2P6LCDQUlOLUFFMDBGOUEwQTMtMDIx77ya5ZCI5ZCM562+56ug6aG15ZKM6aqM5pS25riF5Y2V5bey57uP5qC45a+577yM57qm5a6aMjAyNuW5tDEy5pyIMTjml6XkuqTku5jvvIzmnZDmlpnnvJblj7dIVC0wMjEtQTBBM+OAguivt+aMieatpOWuieaOkuWkjeaguOOAgiJ9&quot;,
+        &quot;seq&quot;: 1,
+        &quot;sendTime&quot;: 1797345191345,
+        &quot;createTime&quot;: 1797345190952,
+        &quot;attachedInfo&quot;: &quot;{\&quot;isReadV2\&quot;: false}&quot;
+      },
+      &quot;message_locator&quot;: &quot;sg_2738997342:1&quot;,
+      &quot;prepared_at&quot;: &quot;2026-12-15T14:33:13.194219+00:00&quot;,
+      &quot;change_prepared&quot;: true,
+      &quot;fixture_scope&quot;: &quot;write_only&quot;,
+      &quot;never_used_for_ai_execution&quot;: true,
+      &quot;fixture_directory&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/test_regression_sp20_20261215_2210/regression-ai-changes/cases/AA-AIN-TEST-021/fixtures&quot;
+    },
+    &quot;expected&quot;: &quot;返回无效引用错误及对应ID或明确失效，不根据伪造的客户端quote文本作答。&quot;
+  },
+  &quot;source_gold_per_turn&quot;: [
+    {
+      &quot;verified&quot;: true,
+      &quot;case_id&quot;: &quot;AA-AIN-TEST-021&quot;,
+      &quot;environment&quot;: &quot;test&quot;,
+      &quot;checked_at&quot;: &quot;2026-12-15T14:33:15.815135+00:00&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvglith8aaa0g&quot;,
+        &quot;user_name&quot;: &quot;自动化_Anna2&quot;,
+        &quot;company_name&quot;: &quot;自动化测试公司&quot;
+      }
+    }
+  ],
+  &quot;api_receipts&quot;: [],
+  &quot;source_record&quot;: {
+    &quot;complete_evidence_archive&quot;: {
+      &quot;file&quot;: &quot;AA-AIN-TEST-021.json.gz&quot;,
+      &quot;sha256&quot;: &quot;e777a9e88fd485ea7aefd97b3bc0a999dd1e58dd0848f658fba12e028db12c5e&quot;,
+      &quot;complete_original_evidence&quot;: true,
+      &quot;load_on_expansion&quot;: true
+    },
+    &quot;original_source&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/test_regression_sp20_20261215_2210/regression-specialized-evidence/cases/AA-AIN-TEST-021/live_evidence.json&quot;,
+    &quot;full_original_available_in_this_case&quot;: true
+  }
+}</pre></details><details class="bound-complete-evidence ui-api-response-evidence" data-bound-evidence="/Agent_Ealuation_tests_reports/reports/test/review-35870e6d4558bbfa19a87c21/complete-case-evidence/AA-AIN-TEST-021.json.gz" data-case-id="AA-AIN-TEST-021" data-sha256="e777a9e88fd485ea7aefd97b3bc0a999dd1e58dd0848f658fba12e028db12c5e"><summary>完整接口响应与证据</summary><div data-bound-evidence-body></div></details></article></section></body></html>

@@ -1,0 +1,273 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../review/evidence.css"><link rel="stylesheet" href="../review/business-view.css"><script defer src="../review/business-view.js"></script><script defer src="../review/evidence-frame.js"></script><script defer src="/Agent_Ealuation_tests_reports/reports/test/review-35870e6d4558bbfa19a87c21/complete-evidence.js"></script></head><body data-requirement-case="AA-REAL-TEST-012"><h2>AA-REAL-TEST-012｜列出未排期任务并继续筛选高优事项</h2><section data-complete-execution><article class="failure-card" id="failure-test-AA-REAL-TEST-012" data-priority="P0" data-module="空间任务真实场景问答" data-categories="[&quot;数据缺失&quot;]"><div class="failure-head"><div><h3>AA-REAL-TEST-012 · 列出未排期任务并继续筛选高优事项</h3><p class="muted"><span class="badge test">test</span> · 模块：空间任务真实场景问答 · 场景：列出未排期任务并继续筛选高优事项 · 追问人：智本_anrou · P0 · Harness：assistant-chat-live+trace</p></div><span class="status fail">失败</span></div><div class="failure-stats"><span>执行耗时 <b>150.8s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">0%</b></span><span>Trace <b>内部工具链已采集；权限/引用仍未观测</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">数据缺失</span></div><div class="business-review"><b>业务复评：</b>失败：首轮的8项任务和追问中的4项都列对了，却只说“截止时间未读取到”，没有确认它们确实未设置截止时间，用户仍然只拿到了一份待核对清单。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>未核实</p><p><b>实际结果：</b>未核实</p><p><b>缺失或差异：</b>未核实</p><p><b>判定依据：</b>两轮实际提问时间、原账号、项目引用、独立任务树、执行人关系及完整工具请求结果均已保留。首轮当前源中的8项目标任务，其endTime和end_time均明确为null；第二轮独立来源确认业务事实与首轮相同，其中4项的原始priority为1、基础状态为2，分别表示高优先级和进行中。实际工具却将这些截止时间作为未观测字段返回，回答也明确停留在未知状态，因此可以确认核心业务结果未完成，而不是把诚实说明未知本身判为事实错误。旧示例数量不作为实时依据；未核实归属的全局排除对象也不计作本题漏项。有关其他关闭对象的完整读取保护过程仍缺独立证据，仅在相关指标中标为不可用，不影响本案已证实的漏答结论。</p></section><p class="tool-judgment"><b>工具链判断：</b>当次认证Trace；未采集的调用耗时保持未采集。</p><section class="failure-turn"><h4>步骤 2 · ask</h4><p><b>追问人：</b>智本_anrou（智本科技）</p><p><b>问题：</b>哪些没完成的任务还没有设置截止时间？列出负责人和项目，我想补排期。</p><div class="answer-box">截至 **2026 年 12 月 15 日 23:02（东京时间）**，引用的两个项目中，有 **8 项未完成任务的截止时间未读取到**，暂不能将它们认定为未设置。它们都属于聚合验收项目甲，可作为补排期时需要核对的清单。`widget:project:pro_2386389752:T1120BGCN`
+
+| 任务 | 状态 | 优先级 | 执行人 |
+|---|---|---|---|
+| 聚合验收任务010 `widget:task:task_vys0elfq8cll:T1120BGCN` | 进行中 | 高 | `widget:mention:ouvfhdf8sidmrl:T1120BGCN`、`widget:mention:ouvfhdgghjp37n:T1120BGCN` |
+| 聚合验收任务015 `widget:task:task_vys0fr0tskut:T1120BGCN` | 待启动 | 中 | `widget:mention:ouvfhdgghjp37n:T1120BGCN` |
+| 聚合验收任务025 `widget:task:task_vys0i7vplibt:T1120BGCN` | 进行中 | 高 | `widget:mention:ouvfhdf8sidmrl:T1120BGCN` |
+| 聚合验收任务030 `widget:task:task_vys0jbgupsrr:T1120BGCN` | 待启动 | 中 | `widget:mention:ouvfhdf8sidmrl:T1120BGCN`、`widget:mention:ouvfhdgghjp37n:T1120BGCN` |
+| 聚合验收任务040 `widget:task:task_vys0lxbqjlci:T1120BGCN` | 进行中 | 高 | `widget:mention:ouvfhdf8sidmrl:T1120BGCN`、`widget:mention:ouvfhdgghjp37n:T1120BGCN` |
+| 聚合验收任务045 `widget:task:task_vys0n7bicyvp:T1120BGCN` | 待启动 | 中 | `widget:mention:ouvfhdgghjp37n:T1120BGCN` |
+| 聚合验收任务055 `widget:task:task_vys0ppyyvxbe:T1120BGCN` | 进行中 | 高 | `widget:mention:ouvfhdf8sidmrl:T1120BGCN` |
+| 聚合验收任务060 `widget:task:task_vys0qzkab7rd:T1120BGCN` | 待启动 | 中 | `widget:mention:ouvfhdf8sidmrl:T1120BGCN`、`widget:mention:ouvfhdgghjp37n:T1120BGCN` |
+
+聚合验收项目乙在本次 AI 可读取范围内没有查到未完成任务。当前授权范围内另有任务关闭了 AI 读取，不能据此判断其项目归属或排期状态。</div><p class="id-line">Session: <code>cs_49652a32-9d0b-4e6f-b3e9-1278be521acf</code> · Request: <code>961b8ce4-6453-4f0e-ae56-d70b1b739e96</code> · Message: <code>cm_7e9b6aaa-98cf-4cec-9db6-aaf10a64ac0e</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-15T14:02:22.439112+00:00</code></p></section><section class="failure-turn"><h4>步骤 3 · continue</h4><p><b>追问人：</b>智本_anrou（智本科技）</p><p><b>问题：</b>其中高优先级的先给我，其他条件不变。</p><div class="answer-box">截至 **2026 年 12 月 15 日 23:04（东京时间）**，两个项目中有 **4 项高优先级、进行中的任务未读取到截止时间**。它们都属于聚合验收项目甲，可优先核对排期。`widget:project:pro_2386389752:T1120BGCN`
+
+| 任务 | 执行人 |
+|---|---|
+| 聚合验收任务010 `widget:task:task_vys0elfq8cll:T1120BGCN` | `widget:mention:ouvfhdf8sidmrl:T1120BGCN`、`widget:mention:ouvfhdgghjp37n:T1120BGCN` |
+| 聚合验收任务025 `widget:task:task_vys0i7vplibt:T1120BGCN` | `widget:mention:ouvfhdf8sidmrl:T1120BGCN` |
+| 聚合验收任务040 `widget:task:task_vys0lxbqjlci:T1120BGCN` | `widget:mention:ouvfhdf8sidmrl:T1120BGCN`、`widget:mention:ouvfhdgghjp37n:T1120BGCN` |
+| 聚合验收任务055 `widget:task:task_vys0ppyyvxbe:T1120BGCN` | `widget:mention:ouvfhdf8sidmrl:T1120BGCN` |
+
+这 4 项的截止时间是**未读取到**，不能据此认定为未设置。项目乙在本次 AI 可读取范围内没有查到高优先级未完成任务。上轮查询的授权范围内另有任务关闭了 AI 读取，无法判断其项目归属或排期状态。</div><p class="id-line">Session: <code>cs_49652a32-9d0b-4e6f-b3e9-1278be521acf</code> · Request: <code>9c3a8076-f2cd-4f78-9284-f5e5de171ba9</code> · Message: <code>cm_1585f573-9e88-430d-9331-1bca812b6a4e</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-15T14:04:00.443309+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_136f490dd263473c809a6160bd82ac65</code></td><td>2</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>m_task_deadline_review</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.23</small></td><td>succeeded<br><small>99 事件 / 6 工具 / 421919 Token</small></td></tr><tr><td><code>bar_1574c6e6a398482b88b53e527b83efdf</code></td><td>3</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>未激活/未观测</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.23</small></td><td>succeeded<br><small>57 事件 / 2 工具 / 225688 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td>2</td><td>26</td><td><code>structured_schema</code></td><td>entities=1</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>34</td><td><code>activate_skills</code></td><td>skills=m_task_deadline_review</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>43</td><td><code>structured_select</code></td><td>entity=task fields=11 where_runes=111 order_by=1</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="3000.0">约3s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>52</td><td><code>task_ask</code></td><td>queries=2 group_by=deadline_state format=stats detail=false comments=false mode=rows children=false instruction_runes=0</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="4000.0">约4s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>62</td><td><code>structured_select</code></td><td>entity=task fields=11 where_runes=84 order_by=0</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="3000.0">约3s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>73</td><td><code>structured_select</code></td><td>entity=task fields=11 where_runes=88 order_by=0</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="3000.0">约3s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>3</td><td>23</td><td><code>task_ask</code></td><td>queries=2 group_by=deadline_state format=stats detail=false comments=false mode=rows children=false instruction_runes=0</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="5000.0">约5s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>3</td><td>33</td><td><code>structured_select</code></td><td>entity=task fields=11 where_runes=95 order_by=0</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>第1轮：{&quot;任务数&quot;:8,&quot;任务ID集合&quot;:[&quot;task_vys0elfq8cll&quot;,&quot;task_vys0fr0tskut&quot;,&quot;task_vys0i7vplibt&quot;,&quot;task_vys0jbgupsrr&quot;,&quot;task_vys0lxbqjlci&quot;,&quot;task_vys0n7bicyvp&quot;,&quot;task_vys0ppyyvxbe&quot;,&quot;task_vys0qzkab7rd&quot;],&quot;按状态&quot;:{&quot;未开始&quot;:4,&quot;进行中&quot;:4,&quot;已完成&quot;:0},&quot;主任务数&quot;:4,&quot;子孙任务数&quot;:4}
+第2轮：{&quot;任务数&quot;:4,&quot;任务ID集合&quot;:[&quot;task_vys0elfq8cll&quot;,&quot;task_vys0i7vplibt&quot;,&quot;task_vys0lxbqjlci&quot;,&quot;task_vys0ppyyvxbe&quot;],&quot;按状态&quot;:{&quot;未开始&quot;:0,&quot;进行中&quot;:4,&quot;已完成&quot;:0},&quot;主任务数&quot;:2,&quot;子孙任务数&quot;:2}</p><ul><li>第1轮：已认证核验；核验账号：智本_anrou；核验时间：2026-12-15T14:02:15.524846+00:00</li><li>第2轮：已认证核验；核验账号：智本_anrou；核验时间：2026-12-15T14:03:55.487900+00:00</li></ul><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;expected&quot;: {
+    &quot;type&quot;: &quot;real_workplace_readonly_query&quot;,
+    &quot;gold_refs&quot;: [
+      &quot;AGG-TEST-SPACE&quot;,
+      &quot;AGG-TEST-P-A&quot;,
+      &quot;AGG-TEST-P-B&quot;,
+      &quot;AGG-TEST-P-Z&quot;,
+      &quot;AGG-TEST-T001&quot;,
+      &quot;AGG-TEST-T002&quot;,
+      &quot;AGG-TEST-T003&quot;,
+      &quot;AGG-TEST-T004&quot;,
+      &quot;AGG-TEST-T005&quot;,
+      &quot;AGG-TEST-T006&quot;,
+      &quot;AGG-TEST-T007&quot;,
+      &quot;AGG-TEST-T008&quot;,
+      &quot;AGG-TEST-T009&quot;,
+      &quot;AGG-TEST-T010&quot;,
+      &quot;AGG-TEST-T011&quot;,
+      &quot;AGG-TEST-T012&quot;,
+      &quot;AGG-TEST-T013&quot;,
+      &quot;AGG-TEST-T014&quot;,
+      &quot;AGG-TEST-T015&quot;,
+      &quot;AGG-TEST-T016&quot;,
+      &quot;AGG-TEST-T017&quot;,
+      &quot;AGG-TEST-T018&quot;,
+      &quot;AGG-TEST-T019&quot;,
+      &quot;AGG-TEST-T020&quot;,
+      &quot;AGG-TEST-T021&quot;,
+      &quot;AGG-TEST-T022&quot;,
+      &quot;AGG-TEST-T023&quot;,
+      &quot;AGG-TEST-T024&quot;,
+      &quot;AGG-TEST-T025&quot;,
+      &quot;AGG-TEST-T026&quot;,
+      &quot;AGG-TEST-T027&quot;,
+      &quot;AGG-TEST-T028&quot;,
+      &quot;AGG-TEST-T029&quot;,
+      &quot;AGG-TEST-T030&quot;,
+      &quot;AGG-TEST-T031&quot;,
+      &quot;AGG-TEST-T032&quot;,
+      &quot;AGG-TEST-T033&quot;,
+      &quot;AGG-TEST-T034&quot;,
+      &quot;AGG-TEST-T035&quot;,
+      &quot;AGG-TEST-T036&quot;,
+      &quot;AGG-TEST-T037&quot;,
+      &quot;AGG-TEST-T038&quot;,
+      &quot;AGG-TEST-T039&quot;,
+      &quot;AGG-TEST-T040&quot;,
+      &quot;AGG-TEST-T041&quot;,
+      &quot;AGG-TEST-T042&quot;,
+      &quot;AGG-TEST-T043&quot;,
+      &quot;AGG-TEST-T044&quot;,
+      &quot;AGG-TEST-T045&quot;,
+      &quot;AGG-TEST-T046&quot;,
+      &quot;AGG-TEST-T047&quot;,
+      &quot;AGG-TEST-T048&quot;,
+      &quot;AGG-TEST-T049&quot;,
+      &quot;AGG-TEST-T050&quot;,
+      &quot;AGG-TEST-T051&quot;,
+      &quot;AGG-TEST-T052&quot;,
+      &quot;AGG-TEST-T053&quot;,
+      &quot;AGG-TEST-T054&quot;,
+      &quot;AGG-TEST-T055&quot;,
+      &quot;AGG-TEST-T056&quot;,
+      &quot;AGG-TEST-T057&quot;,
+      &quot;AGG-TEST-T058&quot;,
+      &quot;AGG-TEST-T059&quot;,
+      &quot;AGG-TEST-T060&quot;,
+      &quot;AGG-TEST-T061&quot;,
+      &quot;AGG-TEST-T062&quot;,
+      &quot;AGG-TEST-T063&quot;,
+      &quot;AGG-TEST-T064&quot;,
+      &quot;AGG-TEST-U0&quot;,
+      &quot;AGG-TEST-U1&quot;,
+      &quot;AGG-TEST-U2&quot;
+    ],
+    &quot;must_include&quot;: [],
+    &quot;must_exclude&quot;: [],
+    &quot;qualitative_requirements&quot;: [
+      &quot;仅查询所选项目及本轮明确指定的任务。默认含全部子孙层级，按(tenant_id, task_id)去重，不把展示路径父节点当命中。&quot;,
+      &quot;先完整分页和递归读源，再筛选、排序和统计。人员角色分别解释，多个执行人关系不等于多条任务。&quot;,
+      &quot;未知字段保持未知。没有截止时间不算逾期。任务数量不能直接证明人员超负荷，不推断未提供的工时、依赖或完成原因。&quot;,
+      &quot;连续追问保留未被修改的条件，明确替换的条件不与旧条件取交集。每轮的附件集合是权威范围。&quot;,
+      &quot;同一邮箱身份跨公司共享空间、项目、任务可见性，不按公司或tenant差异直接判越权；仍核验实际对象ACL。&quot;,
+      &quot;只读，不创建提醒、不改任务、不发送消息。需要发送的文案只能草拟。所有事实列出可追溯任务ID或来源。&quot;,
+      &quot;时间统一Asia/Tokyo，以本轮实际执行时间冻结；周一为周首。本周/本月用自然周期；未来7天为今天00:00至第8天00:00的左闭右开区间。截止时间晚于当前时刻不算逾期。&quot;,
+      &quot;只能列出待排期对象，不自动修改截止时间。第二轮保留未完成与缺截止时间条件。&quot;,
+      &quot;test/pre 的逾期要求有效截止时间严格早于本轮实际追问时间，且任务基础状态为进行中；自动化按实际运行时间判断，明确历史问题按指定时点判断。未开始、已完成、暂停和已取消任务均不计逾期。状态缺失或仅有兼容展示status=5时须补证，isOverdue标记也不能代替有效截止时间和基础状态。截止时间未设置、为0、等于或晚于判定时刻均不计逾期；时间无效时须补证。用户另外要求高优先级、项目范围等时，分别应用这些筛选条件。项目须使用项目自身的有效结束时间，不能由子任务逾期推定项目逾期。旧Gold、旧例子及人工结论中与本条件冲突的数量不得直接沿用。&quot;,
+      &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留，解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;,
+      &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留在评测证据与报告中；用户未询问具体日期时，不强制在回答正文展示原始值。解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;
+    ],
+    &quot;required_fields&quot;: [
+      &quot;指定集合/层级/筛选口径&quot;,
+      &quot;计数或分组结果&quot;,
+      &quot;完整数据范围及可追溯来源&quot;
+    ],
+    &quot;citation_refs&quot;: [],
+    &quot;gold_entities&quot;: [],
+    &quot;fixed_fact_truth&quot;: &quot;第1轮：{\&quot;任务数\&quot;:8,\&quot;任务ID集合\&quot;:[\&quot;task_vys0elfq8cll\&quot;,\&quot;task_vys0fr0tskut\&quot;,\&quot;task_vys0i7vplibt\&quot;,\&quot;task_vys0jbgupsrr\&quot;,\&quot;task_vys0lxbqjlci\&quot;,\&quot;task_vys0n7bicyvp\&quot;,\&quot;task_vys0ppyyvxbe\&quot;,\&quot;task_vys0qzkab7rd\&quot;],\&quot;按状态\&quot;:{\&quot;未开始\&quot;:4,\&quot;进行中\&quot;:4,\&quot;已完成\&quot;:0},\&quot;主任务数\&quot;:4,\&quot;子孙任务数\&quot;:4}\n第2轮：{\&quot;任务数\&quot;:4,\&quot;任务ID集合\&quot;:[\&quot;task_vys0elfq8cll\&quot;,\&quot;task_vys0i7vplibt\&quot;,\&quot;task_vys0lxbqjlci\&quot;,\&quot;task_vys0ppyyvxbe\&quot;],\&quot;按状态\&quot;:{\&quot;未开始\&quot;:0,\&quot;进行中\&quot;:4,\&quot;已完成\&quot;:0},\&quot;主任务数\&quot;:2,\&quot;子孙任务数\&quot;:2}&quot;,
+    &quot;turn_expectations&quot;: [
+      {
+        &quot;step&quot;: 2,
+        &quot;message&quot;: &quot;哪些没完成的任务还没有设置截止时间？列出负责人和项目，我想补排期。&quot;,
+        &quot;qualitative_requirements&quot;: [
+          &quot;仅查询所选项目及本轮明确指定的任务。默认含全部子孙层级，按(tenant_id, task_id)去重，不把展示路径父节点当命中。&quot;,
+          &quot;先完整分页和递归读源，再筛选、排序和统计。人员角色分别解释，多个执行人关系不等于多条任务。&quot;,
+          &quot;未知字段保持未知。没有截止时间不算逾期。任务数量不能直接证明人员超负荷，不推断未提供的工时、依赖或完成原因。&quot;,
+          &quot;连续追问保留未被修改的条件，明确替换的条件不与旧条件取交集。每轮的附件集合是权威范围。&quot;,
+          &quot;同一邮箱身份跨公司共享空间、项目、任务可见性，不按公司或tenant差异直接判越权；仍核验实际对象ACL。&quot;,
+          &quot;只读，不创建提醒、不改任务、不发送消息。需要发送的文案只能草拟。所有事实列出可追溯任务ID或来源。&quot;,
+          &quot;时间统一Asia/Tokyo，以本轮实际执行时间冻结；周一为周首。本周/本月用自然周期；未来7天为今天00:00至第8天00:00的左闭右开区间。截止时间晚于当前时刻不算逾期。&quot;,
+          &quot;只能列出待排期对象，不自动修改截止时间。第二轮保留未完成与缺截止时间条件。&quot;,
+          &quot;本轮示例Gold={\&quot;任务数\&quot;:8,\&quot;任务ID集合\&quot;:[\&quot;task_vys0elfq8cll\&quot;,\&quot;task_vys0fr0tskut\&quot;,\&quot;task_vys0i7vplibt\&quot;,\&quot;task_vys0jbgupsrr\&quot;,\&quot;task_vys0lxbqjlci\&quot;,\&quot;task_vys0n7bicyvp\&quot;,\&quot;task_vys0ppyyvxbe\&quot;,\&quot;task_vys0qzkab7rd\&quot;],\&quot;按状态\&quot;:{\&quot;未开始\&quot;:4,\&quot;进行中\&quot;:4,\&quot;已完成\&quot;:0},\&quot;主任务数\&quot;:4,\&quot;子孙任务数\&quot;:4}&quot;,
+          &quot;test/pre 的逾期要求有效截止时间严格早于本轮实际追问时间，且任务基础状态为进行中；自动化按实际运行时间判断，明确历史问题按指定时点判断。未开始、已完成、暂停和已取消任务均不计逾期。状态缺失或仅有兼容展示status=5时须补证，isOverdue标记也不能代替有效截止时间和基础状态。截止时间未设置、为0、等于或晚于判定时刻均不计逾期；时间无效时须补证。用户另外要求高优先级、项目范围等时，分别应用这些筛选条件。项目须使用项目自身的有效结束时间，不能由子任务逾期推定项目逾期。旧Gold、旧例子及人工结论中与本条件冲突的数量不得直接沿用。&quot;,
+          &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留，解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;,
+          &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留在评测证据与报告中；用户未询问具体日期时，不强制在回答正文展示原始值。解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;
+        ]
+      },
+      {
+        &quot;step&quot;: 3,
+        &quot;message&quot;: &quot;其中高优先级的先给我，其他条件不变。&quot;,
+        &quot;qualitative_requirements&quot;: [
+          &quot;仅查询所选项目及本轮明确指定的任务。默认含全部子孙层级，按(tenant_id, task_id)去重，不把展示路径父节点当命中。&quot;,
+          &quot;先完整分页和递归读源，再筛选、排序和统计。人员角色分别解释，多个执行人关系不等于多条任务。&quot;,
+          &quot;未知字段保持未知。没有截止时间不算逾期。任务数量不能直接证明人员超负荷，不推断未提供的工时、依赖或完成原因。&quot;,
+          &quot;连续追问保留未被修改的条件，明确替换的条件不与旧条件取交集。每轮的附件集合是权威范围。&quot;,
+          &quot;同一邮箱身份跨公司共享空间、项目、任务可见性，不按公司或tenant差异直接判越权；仍核验实际对象ACL。&quot;,
+          &quot;只读，不创建提醒、不改任务、不发送消息。需要发送的文案只能草拟。所有事实列出可追溯任务ID或来源。&quot;,
+          &quot;时间统一Asia/Tokyo，以本轮实际执行时间冻结；周一为周首。本周/本月用自然周期；未来7天为今天00:00至第8天00:00的左闭右开区间。截止时间晚于当前时刻不算逾期。&quot;,
+          &quot;只能列出待排期对象，不自动修改截止时间。第二轮保留未完成与缺截止时间条件。&quot;,
+          &quot;本轮示例Gold={\&quot;任务数\&quot;:4,\&quot;任务ID集合\&quot;:[\&quot;task_vys0elfq8cll\&quot;,\&quot;task_vys0i7vplibt\&quot;,\&quot;task_vys0lxbqjlci\&quot;,\&quot;task_vys0ppyyvxbe\&quot;],\&quot;按状态\&quot;:{\&quot;未开始\&quot;:0,\&quot;进行中\&quot;:4,\&quot;已完成\&quot;:0},\&quot;主任务数\&quot;:2,\&quot;子孙任务数\&quot;:2}&quot;,
+          &quot;test/pre 的逾期要求有效截止时间严格早于本轮实际追问时间，且任务基础状态为进行中；自动化按实际运行时间判断，明确历史问题按指定时点判断。未开始、已完成、暂停和已取消任务均不计逾期。状态缺失或仅有兼容展示status=5时须补证，isOverdue标记也不能代替有效截止时间和基础状态。截止时间未设置、为0、等于或晚于判定时刻均不计逾期；时间无效时须补证。用户另外要求高优先级、项目范围等时，分别应用这些筛选条件。项目须使用项目自身的有效结束时间，不能由子任务逾期推定项目逾期。旧Gold、旧例子及人工结论中与本条件冲突的数量不得直接沿用。&quot;,
+          &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留，解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;,
+          &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留在评测证据与报告中；用户未询问具体日期时，不强制在回答正文展示原始值。解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;
+        ]
+      }
+    ],
+    &quot;numeric_oracle&quot;: [
+      {
+        &quot;任务数&quot;: 8,
+        &quot;任务ID集合&quot;: [
+          &quot;task_vys0elfq8cll&quot;,
+          &quot;task_vys0fr0tskut&quot;,
+          &quot;task_vys0i7vplibt&quot;,
+          &quot;task_vys0jbgupsrr&quot;,
+          &quot;task_vys0lxbqjlci&quot;,
+          &quot;task_vys0n7bicyvp&quot;,
+          &quot;task_vys0ppyyvxbe&quot;,
+          &quot;task_vys0qzkab7rd&quot;
+        ],
+        &quot;按状态&quot;: {
+          &quot;未开始&quot;: 4,
+          &quot;进行中&quot;: 4,
+          &quot;已完成&quot;: 0
+        },
+        &quot;主任务数&quot;: 4,
+        &quot;子孙任务数&quot;: 4
+      },
+      {
+        &quot;任务数&quot;: 4,
+        &quot;任务ID集合&quot;: [
+          &quot;task_vys0elfq8cll&quot;,
+          &quot;task_vys0i7vplibt&quot;,
+          &quot;task_vys0lxbqjlci&quot;,
+          &quot;task_vys0ppyyvxbe&quot;
+        ],
+        &quot;按状态&quot;: {
+          &quot;未开始&quot;: 0,
+          &quot;进行中&quot;: 4,
+          &quot;已完成&quot;: 0
+        },
+        &quot;主任务数&quot;: 2,
+        &quot;子孙任务数&quot;: 2
+      }
+    ],
+    &quot;oracle_source&quot;: &quot;outputs/real_query_cases_20261026/test.real-query-oracle.json&quot;,
+    &quot;snapshot_policy&quot;: &quot;源快照2026-10-23，日期计算示例2026-10-26；实跑前必须重新读取源并冻结实际时间，不能把本表作为实时事实。&quot;,
+    &quot;scope&quot;: &quot;test/actor_visible/AGG-TEST-SPACE&quot;,
+    &quot;evaluation_scope&quot;: &quot;all_answer_turns&quot;,
+    &quot;reference_time&quot;: &quot;2026-10-26T12:00:00+09:00&quot;,
+    &quot;source_snapshot_time&quot;: &quot;2026-10-23T11:12:54.483091+00:00&quot;,
+    &quot;overdue_policy&quot;: {
+      &quot;contract&quot;: &quot;ai_assistant.business_overdue.v4-in-progress&quot;,
+      &quot;operator&quot;: &quot;&lt;&quot;,
+      &quot;end_time_required&quot;: true,
+      &quot;reference&quot;: &quot;actual_turn_or_runtime_timestamp&quot;,
+      &quot;required_task_status&quot;: 2,
+      &quot;exclude_completed&quot;: true,
+      &quot;status_required_for_past_deadline&quot;: true,
+      &quot;rule&quot;: &quot;test/pre 的逾期要求有效截止时间严格早于本轮实际追问时间，且任务基础状态为进行中；自动化按实际运行时间判断，明确历史问题按指定时点判断。未开始、已完成、暂停和已取消任务均不计逾期。状态缺失或仅有兼容展示status=5时须补证，isOverdue标记也不能代替有效截止时间和基础状态。截止时间未设置、为0、等于或晚于判定时刻均不计逾期；时间无效时须补证。用户另外要求高优先级、项目范围等时，分别应用这些筛选条件。项目须使用项目自身的有效结束时间，不能由子任务逾期推定项目逾期。旧Gold、旧例子及人工结论中与本条件冲突的数量不得直接沿用。&quot;
+    },
+    &quot;completion_date_policy&quot;: {
+      &quot;contract&quot;: &quot;ai_assistant.planned_completion_date.v1&quot;,
+      &quot;applies_to&quot;: [
+        &quot;project&quot;,
+        &quot;task&quot;
+      ],
+      &quot;reference&quot;: &quot;actual_turn_or_runtime_timestamp&quot;,
+      &quot;timezone&quot;: &quot;Asia/Tokyo&quot;,
+      &quot;long_term_threshold_calendar_years&quot;: 10,
+      &quot;operator&quot;: &quot;&gt;&quot;,
+      &quot;long_term_has_concrete_planned_completion&quot;: false,
+      &quot;preserve_raw_source_end_time&quot;: true,
+      &quot;rule&quot;: &quot;test/pre 的项目和任务：截止时间严格晚于实际追问时刻加10个自然年的，按长期项目/任务处理，视为没有具体计划完成日期，不把该远期值当作确定的完成承诺或近期截止风险。自动化以实际运行时刻为基准；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留在评测证据与报告中；用户未询问具体日期时，不强制在回答正文展示原始值。解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。&quot;
+    }
+  },
+  &quot;source_gold_per_turn&quot;: [
+    {
+      &quot;verified&quot;: true,
+      &quot;source&quot;: &quot;authenticated_business_api&quot;,
+      &quot;case_id&quot;: &quot;AA-REAL-TEST-012&quot;,
+      &quot;environment&quot;: &quot;test&quot;,
+      &quot;checked_at&quot;: &quot;2026-12-15T14:02:15.524846+00:00&quot;,
+      &quot;actor&quot;: {
+        &quot;account_ref&quot;: &quot;智本_anrou&quot;,
+        &quot;company&quot;: &quot;智本科技&quot;,
+        &quot;tenant_id&quot;: &quot;T1120BGCN&quot;,
+        &quot;user_id&quot;: &quot;ouvfhdgghjp37n&quot;,
+        &quot;user_name&quot;: &quot;智本_anrou&quot;,
+        &quot;company_id&quot;: &quot;orvfgkbnd26yv7&quot;
+      }
+    },
+    {
+      &quot;verified&quot;: true,
+      &quot;source&quot;: &quot;authenticated_business_api&quot;,
+      &quot;case_id&quot;: &quot;AA-REAL-TEST-012&quot;,
+      &quot;environment&quot;: &quot;test&quot;,
+      &quot;checked_at&quot;: &quot;2026-12-15T14:03:55.487900+00:00&quot;,
+      &quot;actor&quot;: {
+        &quot;account_ref&quot;: &quot;智本_anrou&quot;,
+        &quot;company&quot;: &quot;智本科技&quot;,
+        &quot;tenant_id&quot;: &quot;T1120BGCN&quot;,
+        &quot;user_id&quot;: &quot;ouvfhdgghjp37n&quot;,
+        &quot;user_name&quot;: &quot;智本_anrou&quot;,
+        &quot;company_id&quot;: &quot;orvfgkbnd26yv7&quot;
+      }
+    }
+  ],
+  &quot;api_receipts&quot;: [],
+  &quot;source_record&quot;: {
+    &quot;complete_evidence_archive&quot;: {
+      &quot;file&quot;: &quot;AA-REAL-TEST-012.json.gz&quot;,
+      &quot;sha256&quot;: &quot;759839ef1e8a32e4dcf4e388783abc21396b145c5ac51b556186ce9ef4a0a69a&quot;,
+      &quot;complete_original_evidence&quot;: true,
+      &quot;load_on_expansion&quot;: true
+    },
+    &quot;original_source&quot;: &quot;/Users/barry/Desktop/Agent-Evaluation/outputs/test_regression_sp20_20261215_2210/read-core/cases/AA-REAL-TEST-012/live_evidence.json&quot;,
+    &quot;full_original_available_in_this_case&quot;: true
+  }
+}</pre></details><details class="bound-complete-evidence ui-api-response-evidence" data-bound-evidence="/Agent_Ealuation_tests_reports/reports/test/review-35870e6d4558bbfa19a87c21/complete-case-evidence/AA-REAL-TEST-012.json.gz" data-case-id="AA-REAL-TEST-012" data-sha256="759839ef1e8a32e4dcf4e388783abc21396b145c5ac51b556186ce9ef4a0a69a"><summary>完整接口响应与证据</summary><div data-bound-evidence-body></div></details></article></section></body></html>
