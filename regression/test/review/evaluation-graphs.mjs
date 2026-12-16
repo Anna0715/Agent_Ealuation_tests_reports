@@ -64,6 +64,39 @@ export function installEvaluationGraphs({getRows,env,modelReports=null,productRe
   if(modelReports){listURL.hash='charts';listURL.searchParams.set('models',renderingModel||modelReports.profiles[0]?.id||'');}
   html+=`<p class="eg-note">核心指标按真实任务和请求统计：已发问的待复核任务仍在执行分母中；缺证单列。准确、幻觉及召回等以已完成任务为分母。评测通过率及事实条目明细保留各自口径，不能互相替代。<a href="${esc(listURL.pathname+listURL.search+listURL.hash)}">查看全部用例 ↗</a></p>`;
   target.innerHTML=describeMetricLabels(productReport?html:html+coreMetrics(s.taskMetrics));
+  const attach=(node,key,part='')=>{
+   if(!node)return;
+   const u=new URL(listURL);
+   for(const k of ['cases','requirements','severity','classification','transition','resolution','modelCase','part'])u.searchParams.delete(k);
+   u.searchParams.set('drill',key);
+   if(part)u.searchParams.set('part',part);
+   node.dataset.drill=key;
+   node.tabIndex=0;
+   node.setAttribute('role','link');
+   node.title='查看对应测试用例';
+   const open=e=>{
+    if(e.target.closest('button,a,[data-drill]')!==node)return;
+    e.preventDefault();
+    if(e.ctrlKey||e.metaKey){window.open(u,'_blank','noopener');return}
+    if(location.hash!=='#charts'||!modelReports){location.assign(u);return}
+    history.pushState(history.state,'',u);modelReports.syncLocation();mount();
+   };
+   node.onclick=open;
+   node.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')open(e)};
+  };
+  const each=(css,fn)=>target.querySelectorAll(css).forEach(fn);
+  each('[data-core-metric]',el=>attach(el,el.dataset.coreMetric));
+  each('.pm-totals>div',(el,i)=>attach(el,['executed','completion','uncertain'][i],i===1?'yes':''));
+  each('.eg-donut',el=>attach(el,'overall'));
+  each('.eg-counts>div',(el,i)=>attach(el,['valid','pass','fail'][i]));
+  each('[data-metric-id]',el=>attach(el.closest('.eg-metric'),'detail.'+el.dataset.metricId));
+  each('.eg-kpis>span',(el,i)=>attach(el,'latency'+i));
+  each('.eg-histogram rect',(el,i)=>attach(el,'bin'+i));
+  each('.eg-values .eg-metric',el=>{
+   if(el.dataset.drill)return;
+   const k=el.querySelector('[data-metric-help]')?.dataset.metricHelp;
+   if(k)attach(el,({ttft:'ttft_ms',timeout:'detail.timeout',average_cost:'cost_usd',success_cost:'per_success_usd'})[k]||k);
+  });
  }
  function mount(){
   // Retire the native view dropdown while keeping the surrounding Allure toolbar.
@@ -81,6 +114,7 @@ export function installEvaluationGraphs({getRows,env,modelReports=null,productRe
   if(modelReports){reportURL.hash='charts';reportURL.searchParams.set('models',modelReports.key);}
   const metricsURL=new URL(location.href);metricsURL.hash='charts';metricsURL.searchParams.delete('view');metricsURL.searchParams.delete('metric');metricsURL.searchParams.delete('metricFailures');metricsURL.searchParams.delete('resultStatus');
   if(modelReports)metricsURL.searchParams.set('models',modelReports.key);
+  for(const key of ['drill','part','modelCase'])metricsURL.searchParams.delete(key);
   const showingReport=modelReports?modelReports.isReport:!active;
   const links=(modelReports?.multi||modelReports?.unavailable?'':`<a data-evaluation-view="report" href="${esc(reportURL.pathname+reportURL.search+reportURL.hash)}"${showingReport?' aria-current="page"':''}>测试报告</a>`)+`<a data-evaluation-view="metrics" href="${esc(metricsURL.pathname+metricsURL.search+metricsURL.hash)}"${!showingReport?' aria-current="page"':''}>评测指标</a>`;
   if(navigation.dataset.markup!==links){navigation.innerHTML=links;navigation.dataset.markup=links;}
