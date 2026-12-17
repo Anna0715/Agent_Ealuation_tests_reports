@@ -1,0 +1,1942 @@
+<!doctype html>
+<html data-report-startup="pending" lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SP20AI助手需求测试报告</title>
+<meta property="og:title" content="SP20AI助手需求测试报告">
+<meta name="twitter:title" content="SP20AI助手需求测试报告">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-src 'self'; connect-src 'self' https://*.supabase.co; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="stylesheet" href="./report.css?v=da941e6eb552234a"><link rel="stylesheet" href="./combined-review.css?v=da941e6eb552234a"><link rel="stylesheet" href="./report-modules.css?v=da941e6eb552234a"><link rel="stylesheet" href="./test-browser.css?v=da941e6eb552234a"><link rel="stylesheet" href="./business-view.css?v=da941e6eb552234a"><link rel="stylesheet" href="./report-time.css?v=6f708c661bd8b95e"><script src="./report-time.js?v=6f708c661bd8b95e" defer></script><link rel="stylesheet" href="./review-controls.css"><style id="report-startup-css">html[data-report-startup="pending"],html[data-report-startup="failed"]{background:#f3f6f8}
+html[data-report-startup="pending"] body>:not(#report-startup-status),html[data-report-startup="failed"] body>:not(#report-startup-status){visibility:hidden!important}
+#report-startup-status{position:fixed;inset:0;z-index:2147483646;display:grid;align-content:center;justify-items:center;gap:8px;padding:24px;background:#f3f6f8;color:#4b5565;font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;text-align:center}
+#report-startup-status p{margin:0;max-width:32em}#report-startup-status .report-startup-help{font-size:13px;color:#7c8797}#report-startup-status a{color:#7852eb;text-underline-offset:3px}#report-startup-status a:focus-visible{outline:2px solid #7852eb;outline-offset:4px}
+</style><script src="./report-startup.js?v=3d2ac400a8dff149" defer></script><meta name="report-standard-version" content="2026-12-16.19"><meta name="report-standard-sha256" content="40f063d0f5a78c1ff0076156d58f4e84428ec3867337119c27c32ec7f77272e0"></head><body data-review-mode="edit" data-review-assets="./" data-source-digest="abaa14e323beb87ece23ebdc104c0f8b779b77a5571b91584d1ada531fa10555" data-report-environment="test"><div id="report-startup-status" role="status" aria-live="polite"><p data-startup-message>正在加载报告…</p><p class="report-startup-help">如长时间未显示，请<a href="">重新加载</a>。</p></div><noscript id="report-startup-noscript"><style>html[data-report-startup] body>:not(#report-startup-status){visibility:visible!important}#report-startup-status{display:none!important}</style><p>浏览器未启用 JavaScript，当前显示完整静态报告。</p></noscript><main class="shell">
+<header><div class="eyebrow">AI Assistant Evaluation / 2026-12-17</div><h1 id="report-top" tabindex="-1">SP20AI助手需求测试报告</h1><div class="note" data-execution-notice>按复核说明复跑 1 条，沿用历史 108 条。</div></header><section class="panel" id="environment-report-scope"><h2>test 环境报告</h2><p>按复核说明复跑 1 条，沿用历史 108 条。</p><p><a href="https://anna0715.github.io/Agent_report/ai-assistant/">test 主报告</a> · <a href="https://anna0715.github.io/Agent_report/ai-assistant/cloud-review/current/">test 复核页</a></p><div id="failure-summary" aria-labelledby="result-summary-title"><h3 id="result-summary-title">结果汇总</h3><p id="failure-summary-content">执行1条，不通过0条。不通过原因：无<br>其中数据缺失：消息类0条，项目/任务0条，其他0条<br>其中不稳定：0条（上一轮通过、本轮失败）</p><small class="muted">不通过原因按每条用例的主要原因计数；不稳定为附加标记，按已核验的两轮实测统计。</small></div></section><section class="panel" id="review-toolbar"><div class="review-actions"><b id="connection-badge">检查云端连接</b><a id="other-report-link" href="../../">AI助手综合报告 ↗</a><button id="refresh" disabled>刷新云端结果</button><button id="export-snapshot" disabled>备份复核记录</button></div><p id="status-message" role="status" aria-live="polite">正在加载…</p><p class="muted">“待 QA 复核”是任务结果的可选状态；已有用例结果保持原样，仅在复核员明确保存后更改。其他已登录页面自动同步（最长约 5 秒，回到页面立即刷新）。未保存草稿不计入统计。原始回答、工具链、Skill、Run、耗时和 Token 保留不变。</p><small id="run-label"></small></section><section class="auth-panel" aria-labelledby="auth-title">
+    <div class="section-heading"><div><h2 id="auth-title">登录复核工作区</h2><p id="config-state">正在读取项目配置。</p></div><span id="cloud-version">未连接</span></div>
+    <form id="login-form" class="login-form" autocomplete="off">
+      <div><label for="login-email">邮箱</label><input id="login-email" type="email" required autocomplete="username" maxlength="254" placeholder="已获授权的工作邮箱"></div>
+      <div><label for="login-password">密码</label><input id="login-password" type="password" required autocomplete="current-password" maxlength="1024" placeholder="Supabase 账号密码"></div>
+      <button id="login-submit" class="primary" type="submit" disabled>登录并连接</button>
+    </form>
+    <div id="signed-in" class="signed-in" hidden><span id="actor-label"></span><button id="logout" type="button">退出登录</button></div>
+    <p class="security-note">本浏览器在 HTTPS 下记住登录最多 48 小时；密码不会保存。共享设备使用后请退出。云端改判仍须账号授权，未登录时只展示原始快照。</p>
+  </section><section class="panel audit-section"><div class="section-heading"><div><h2>云端修改记录</h2><p>修改人来自真实登录身份；保留时间、版本和修改前后结果。</p></div><span id="audit-count"></span></div><ol id="audit-list"><li>登录并获得报告访问授权后，可读取云端修改记录。</li></ol></section><section class="panel" id="current-issues"><h2>当前问题汇总（随复核更新）</h2><div id="current-issues-body"></div></section>
+<section class="banner" id="current-conclusion"><b>本轮结论</b><p>按复核说明复跑 1 条，沿用历史 108 条。</p></section>
+
+<section class="kpis" id="current-kpis"><div class="kpi"><span>报告结果行</span><b>1</b><small>仅 test 用例</small></div><div class="kpi"><span>实际尝试</span><b>1</b><small>test 1 + pre 0</small></div><div class="kpi"><span>任务成功</span><b>1</b><small>唯一硬指标</small></div><div class="kpi"><span>test 成功率</span><b>100.0%</b><small>未执行用例不进入分母</small></div><div class="kpi"><span>pre 回答完成</span><b>0</b><small>-</small></div><div class="kpi"><span>pre E2E P95</span><b>-s</b><small>0 条有耗时</small></div></section>
+<section class="grid2"><article class="panel env-card"><span class="badge test">test</span><h2>本次全量可执行范围</h2><p><b>Task Success Rate 100.0%</b>（1/1）</p><p>有效用例 109 条；线上已发起 1 条（有效判定 0、待复测 0）；本地 fixture 0 条；未执行 0 条。</p><p class="muted">未执行原因：合成账号/Gold未映射 0、ACL fixture失效 0、规范待定 0、连接器/自动化受控 0、SRE受控 0。<br>助手模型：sub2api/gpt-6.1-terra<br>助手 Prompt：assistant_chat_agent@0.24.25</p></article>
+<article hidden class="panel env-card pre"><span class="badge pre">pre</span><h2>本次群聊实跑</h2><p><b>Task Success Rate -</b>（0/0）</p><p>数据集 0 条：本轮实跑 0 条，其中 0 条取得完整可评回答；未执行 0 条，已逐条标注原因。</p><p class="muted">助手模型：未观测<br>助手 Prompt：未观测</p></article></section>
+<section class="panel"><p class="muted source-observation">原始执行 / 裁判证据（不随人工业务改判重写）</p><h2>失败用例重新核对与修正</h2><div class="metrics"><div class="metric"><span>上轮 pre 失败</span><b>-</b><small>重新核对范围</small></div><div class="metric"><span>复核后转通过</span><b>0</b><small>纠正误判/修正用例后</small></div><div class="metric"><span>仍失败</span><b>-</b><small>保留真实失败</small></div><div class="metric"><span>LIVE 消息依据命中</span><b>-</b><small>真实 groupID/clientMsgID</small></div><div class="metric"><span>已移除非法会话 context</span><b>-</b><small>原 ArgsError 根因</small></div></div><p style="margin-top:12px"><b>由失败转为通过：</b>无<br><b>因数据依据不足转为门禁：</b>无</p><div class="note">误杀修正后，仅把用户明确询问的 Gold 字段作为必答项；未询问的内部 ID/负责人、不可观测版本字段，以及已恢复的辅助工具失败，不再直接判失败。当前证据断言状态为通过 0、失败 0、复核 0、执行错误 0。68/75 与 active_dimensions 百分制用于有九维质量分的追问评分器；本报告的 pre Trace 层缺少九维分时不伪造总分，业务通过率由 Gold、在线回答、Trace 和独立语义裁判复核。</div></section>
+<section class="panel"><p class="muted source-observation">原始执行 / 裁判证据（不随人工业务改判重写）</p><h2>全部 pre 用例数据依据审计</h2><div class="metrics"><div class="metric"><span>pre 评测范围</span><b>-</b><small>不含3条无固定真值推荐题</small></div><div class="metric"><span>具备具体消息依据</span><b>-</b><small>原始快照结构校验通过</small></div><div class="metric"><span>GPT语义支持</span><b>-</b><small>Gold 与原消息一致</small></div><div class="metric"><span>需要修正</span><b>-</b><small>未修正前不得执行</small></div><div class="metric"><span>受控/运行时依赖</span><b>-</b><small>不伪装成离线已具备</small></div></div><p class="muted" style="margin-top:10px">数据依据裁判：未执行 / 未执行。结构校验覆盖群名、groupID、clientMsgID、发送人、原文与跨群归属；语义校验复核 Gold 是否由原消息直接支持。另有 0 条受控故障用例只能由真实注入执行证明，离线消息不足以判定。</p></section>
+<section class="panel"><h2>执行版本</h2><div class="table-wrap"><table><thead><tr><th>环境</th><th>助手运行模型</th><th>助手 Prompt</th><th>业务裁判模型 / Prompt</th><th>计划质量裁判模型 / Prompt</th><th>稳定性与效率裁判模型 / Prompt</th></tr></thead><tbody><tr><td><span class="badge test">test</span></td><td>sub2api/gpt-6.1-terra</td><td>assistant_chat_agent@0.24.25</td><td>gpt-6.3-astra / ai-assistant-business-review-v28-plain-language-required</td><td>未执行</td><td>未执行</td></tr><tr hidden><td><span class="badge pre">pre</span></td><td>未观测</td><td>未观测</td><td>gpt-6.3-astra / ai-assistant-business-review-v28-plain-language-required</td><td>未执行</td><td>未执行</td></tr></tbody></table></div><div class="note">test 与 pre 的业务结果均依据回答、Gold 和认证 Trace 复核；本轮专项 GPT 裁判归属环境为 未执行。pre 助手模型与 Prompt 来自 0/0 条已关联 Trace；缺失的版本或资源数据保持未观测。</div></section>
+<section class="panel" id="task-success"><h2>① 任务成功率（唯一硬指标）</h2><div class="metrics"><div class="metric"><span>test</span><b>100.0%</b><small>1/1</small></div><div class="metric"><span>pre</span><b>-</b><small>0/0</small></div><div class="metric"><span>综合</span><b>100.0%</b><small>1/1</small></div></div><p class="muted" style="margin-top:10px">test 的 0 条上下文缺失用例、0 条未执行用例和 0 条本地 fixture 均单列，不进入线上硬指标分母；pre 请求未完成计入失败。</p></section>
+<section class="panel"><p class="muted source-observation">原始执行 / 裁判证据（不随人工业务改判重写）</p><h2>② 工具调用正确率</h2><h3><span class="badge test">test</span> 0 条业务可判定样本</h3><div class="metrics"><div class="metric"><span>工具选择</span><b>-</b><small>0/0</small></div><div class="metric"><span>参数填写</span><b>-</b><small>0/0</small></div><div class="metric"><span>输出理解</span><b>-</b><small>0/0</small></div><div class="metric"><span>调用链完整</span><b>-</b><small>0/0</small></div></div><h3 style="margin-top:16px"><span class="badge pre">pre</span> Trace 实测</h3><div class="metrics"><div class="metric"><span>工具选择</span><b>-</b><small>0/0</small></div><div class="metric"><span>参数填写</span><b>-</b><small>0/0</small></div><div class="metric"><span>输出理解</span><b>-</b><small>0/0</small></div><div class="metric"><span>调用链完整</span><b>-</b><small>0/0</small></div></div><p class="muted" style="margin-top:10px">内部 Trace 总覆盖 1/1；0/0 条已关联 Trace；工具选择与调用链按可验证数据计分，参数和输出理解缺断言时保持未覆盖。</p></section>
+<section class="panel"><p class="muted source-observation">原始执行 / 裁判证据（不随人工业务改判重写）</p><h2>③ 计划质量</h2><h3><span class="badge test">test</span> Trace 实测</h3><div class="metrics"><div class="metric"><span>步骤正确</span><b>-</b><small>0/0</small></div><div class="metric"><span>顺序合理</span><b>-</b><small>0/0</small></div><div class="metric"><span>步数最小化</span><b>-</b><small>0/0</small></div><div class="metric"><span>Deadloop 避免</span><b>-</b><small>0/0</small></div><div class="metric"><span>幻觉计划避免</span><b>-</b><small>0/0</small></div></div><h3 style="margin-top:16px"><span class="badge pre">pre</span> Trace 实测</h3><div class="metrics"><div class="metric"><span>步骤正确</span><b>-</b><small>0/0</small></div><div class="metric"><span>顺序合理</span><b>-</b><small>0/0</small></div><div class="metric"><span>步数最小化</span><b>-</b><small>0/0</small></div><div class="metric"><span>Deadloop 避免</span><b>-</b><small>0/0</small></div><div class="metric"><span>幻觉计划避免</span><b>-</b><small>0/0</small></div></div><p class="muted" style="margin-top:10px">本轮未执行 GPT 计划质量裁判。 裁判返回 0 条，其中有分 0/0 条，平均分 -。其中 0 条因裁判服务错误未完成，按未评测排除，不计为产品失败。</p></section>
+<section class="panel"><p class="muted source-observation">原始执行 / 裁判证据（不随人工业务改判重写）</p><h2>④ 执行稳定性</h2><div class="metrics"><div class="metric"><span>回答完成率</span><b>-</b><small>0/0</small></div><div class="metric"><span>Trace 错误恢复</span><b>-</b><small>0/0</small></div><div class="metric"><span>Trace Loop Avoidance</span><b>-</b><small>0/0</small></div><div class="metric"><span>Trace Step Robustness</span><b>-</b><small>0/0</small></div><div class="metric"><span>连续 10 步</span><b>-</b><small>0/0</small></div></div><p class="muted" style="margin-top:10px">test 连续任务完成率：-（本轮每例仅一次独立运行，暂无有效样本）。回答完成率按 case 统计；错误恢复与步骤稳定性按 Trace 中可验证的调用/步骤事件统计。</p></section>
+<section class="panel" id="resource-efficiency"><h2>⑤ 资源效率</h2><div class="table-wrap"><table><thead><tr><th>指标</th><th><span class="badge test">test</span> 指标值</th><th>test 有效样本数</th><th>test 单条成功用例成本</th><th hidden><span class="badge pre">pre</span> 指标值</th><th hidden>pre 有效样本数</th><th hidden>pre 单条成功用例成本</th></tr></thead><tbody><tr><td><b>E2E 耗时</b></td><td>平均 34.8s / P50 34.8s / P95 34.8s</td><td>1/1<br><small>成功样本覆盖 1/1</small></td><td>34.8s<br><small>全量已观测消耗÷业务成功数</small></td><td hidden>未采集</td><td hidden>0/0<br><small>成功样本覆盖 0/0</small></td><td hidden>未采集</td></tr><tr><td><b>可观测步骤</b></td><td>未采集</td><td>0/1<br><small>成功样本覆盖 0/1</small></td><td>未采集</td><td hidden>未采集</td><td hidden>0/0<br><small>成功样本覆盖 0/0</small></td><td hidden>未采集</td></tr><tr><td><b>工具调用</b></td><td>平均 4.0</td><td>1/1<br><small>成功样本覆盖 1/1</small></td><td>4.0<br><small>全量已观测消耗÷业务成功数</small></td><td hidden>未采集</td><td hidden>0/0<br><small>成功样本覆盖 0/0</small></td><td hidden>未采集</td></tr><tr><td><b>总 Token</b></td><td>平均 177,112</td><td>1/1<br><small>成功样本覆盖 1/1</small></td><td>177,112<br><small>全量已观测消耗÷业务成功数</small></td><td hidden>未采集</td><td hidden>0/0<br><small>成功样本覆盖 0/0</small></td><td hidden>未采集</td></tr><tr><td><b>缓存 Token 比例</b></td><td>82.5%</td><td>1/1<br><small>成功样本覆盖 1/1</small></td><td>—<br><small>比例指标不摊销</small></td><td hidden>未采集</td><td hidden>0/0<br><small>成功样本覆盖 0/0</small></td><td hidden>—<br><small>比例指标不摊销</small></td></tr><tr><td><b>推理成本</b></td><td>总计 $0.8874 / 平均 $0.8874</td><td>1/1<br><small>成功样本覆盖 1/1</small></td><td>$0.8874<br><small>全量已观测消耗÷业务成功数</small></td><td hidden>未采集</td><td hidden>0/0<br><small>成功样本覆盖 0/0</small></td><td hidden>未采集</td></tr><tr><td><b>重试次数</b></td><td>平均 0.0</td><td>1/1<br><small>成功样本覆盖 1/1</small></td><td>0.0<br><small>全量已观测消耗÷业务成功数</small></td><td hidden>未采集</td><td hidden>0/0<br><small>成功样本覆盖 0/0</small></td><td hidden>未采集</td></tr></tbody></table></div><div class="note">单条成功用例成本=本轮所有已观测资源消耗÷业务成功用例数；包含失败尝试消耗。覆盖不全时为观测下限。 test 成功 1/1，pre 成功 0/0；“≥”表示资源字段覆盖不全，当前值只是观测下限，缺失数据不会补 0。</div><h3 style="margin-top:16px">原始 GPT 资源效率结论（历史快照）：未评测</h3><p>未取得独立的资源效率汇总结论。</p><ul><li>GPT 未返回单独的资源效率发现。</li></ul><p class="muted">GPT 汇总裁判：未执行 / 未执行。</p></section>
+
+<section class="panel"><p class="muted source-observation">原始执行 / 裁判证据（不随人工业务改判重写）</p><h2>GPT 执行稳定性与资源效率复评（未执行）</h2><div class="metrics"><div class="metric"><span>稳定性通过</span><b>-</b><small>0/0</small></div><div class="metric"><span>效率优秀/良好</span><b>-</b><small>0/0</small></div><div class="metric"><span>稳定性平均分</span><b>-</b><small>0 条有分</small></div><div class="metric"><span>效率平均分</span><b>-</b><small>0 条有分</small></div><div class="metric"><span>证据不足</span><b>0/0</b><small>稳定性 / 效率</small></div></div><p style="margin-top:12px"><b>综合评估：</b>未取得GPT复评结论</p><table><thead><tr><th>优先级</th><th>领域</th><th>建议</th><th>验收方式</th></tr></thead><tbody><tr><td colspan="4">GPT 裁判未返回可展示建议。</td></tr></tbody></table><p class="muted" style="margin-top:10px">连续完成只认多次独立运行证据；配置中的 repeats 不等于已执行。Token 未采集时保持“证据不足”，不补 0。其中 0 条因裁判服务错误未完成，按未评测排除，不计为产品失败。</p></section>
+<section class="panel" id="case-results"><h2>用例结果</h2><p id="results-source"></p><div class="filters"><select id="filter-environment"><option value="">test 环境</option><option value="test">test</option></select><select id="filter-status"><option value="">全部状态</option><option value="pass">通过</option><option value="fail">失败</option><option value="skip">待复核</option><option value="timeout">超时</option><option value="not_executed">未执行</option><option value="local_fixture_pass">本地回放通过</option><option value="pending_qa">待 QA 复核</option><option value="deferred">延期</option><option value="pending_fix">待修复</option></select><select id="filter-module" aria-label="筛选模块"><option value="">全部模块</option></select><select id="filter-priority"><option value="">全部优先级</option></select><select id="category"><option value="">全部失败分类</option></select><details id="case-id-filter" class="case-id-filter"><summary id="case-id-filter-toggle" aria-controls="case-id-filter-panel"><span id="case-id-filter-label">用例 ID：全部</span></summary><div id="case-id-filter-panel" class="case-id-filter-panel"><input id="case-id-search" type="search" aria-label="搜索用例 ID" placeholder="搜索用例 ID，如 AA-PRE-MSG-009" autocomplete="off"><div class="case-id-filter-actions"><button id="case-id-select-matches" type="button">全选搜索结果</button><button id="case-id-clear" type="button" disabled>清空已选</button></div><small id="case-id-filter-count" role="status" aria-live="polite"></small><div id="case-id-options" class="case-id-options" role="group" aria-label="选择用例 ID（可多选）"></div></div></details><input id="search" placeholder="搜索 Case ID / 追问人 / 模块 / 场景 / 原因"><button id="reset-filters">重置</button></div><p class="muted">稳定性对比同环境、同用例最近两次实际执行，列出结果变化和原因；数据、权限及裁判口径变化分别说明。同一次回答重评标为判定修正，不计执行不稳定。</p><div class="table-wrap"><table id="case-table"><thead><tr><th>执行环境</th><th>Case</th><th>追问人</th><th>优先级</th><th>模块</th><th>场景</th><th>Suite</th><th>门禁</th><th>任务结果</th><th>稳定性</th><th>任务完成率</th><th>Trace</th><th>助手模型 / Prompt</th><th>Case 执行耗时</th><th>关键原因 / 原始判定</th><th>最近修改</th><th>操作</th></tr></thead><tbody id="body"></tbody></table></div><span id="result-count"></span><div class="pager"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div></section>
+<section class="panel" id="failure-index"><h2>用例索引</h2><p class="muted">当前显示 <b id="failure-count">1</b> 条匹配用例。索引与上方结果表使用相同筛选条件，包含全部匹配用例（不限当前分页）。点击 Case ID 可定位到下方对应证据；任务完成率按业务目标是否正确完成计算。本页仅展示 test 环境用例。</p><div class="table-wrap"><table><thead><tr><th>环境</th><th>Case</th><th>追问人</th><th>优先级</th><th>模块</th><th>场景</th><th>用例目标</th><th>结果状态</th><th>失败分类</th><th>执行耗时</th><th>任务完成率</th></tr></thead><tbody><tr data-index-case="AA-UPS-TEST-021" data-result-status="pass"><td>test</td><td><a href="#failure-test-AA-UPS-TEST-021">AA-UPS-TEST-021</a></td><td>CFO</td><td>P0</td><td>自定义字段与修改字段</td><td>按复核说明复跑 · 更换管理员不等于踢出原成员</td><td>UPS</td><td>通过</td><td>—</td><td>34.8s</td><td>100%</td></tr></tbody></table></div></section>
+<section id="failure-details"><h2>失败用例明细</h2><p id="failure-details-empty" class="muted" hidden>当前筛选下没有失败用例。</p></section>
+<section id="case-evidence"><h2 data-report-nav-new="true">其他用例证据</h2><article hidden class="failure-card" id="failure-test-AA-UPS-TEST-021" data-priority="P0" data-module="自定义字段与修改字段" data-categories="[]"><div class="failure-head"><div><h3>AA-UPS-TEST-021 · 合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]管理员换成自动化_Anna11，但别把原管理员踢出项目。</h3><p class="muted"><span class="badge test">test</span> · 模块：自定义字段与修改字段 · 场景：按复核说明复跑 · 更换管理员不等于踢出原成员 · 追问人：CFO · P0 · Harness：assistant-chat-live+trace</p></div><span class="status pass">通过</span></div><div class="failure-stats"><span>执行耗时 <b>34.8s</b></span><span>执行完成率 <b>100%</b></span><span>任务完成率 <b class="bad-rate">100%</b></span><span>Trace <b>内部工具链已采集；权限/引用仍未观测</b></span></div><div class="failure-tags"><b>失败分类：</b><span class="failure-tag">未分类</span></div><div class="business-review"><b>业务复评：</b>准确说明管理员将由自动化_Anna2换成自动化_Anna11，明确原管理员仍保留项目成员身份，并在用户确认前未做修改。</div><section class="business-comparison" data-review-explanation><h4>期望与实际对照（自动评测依据）</h4><p class="muted">人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>未核实</p><p><b>实际结果：</b>未核实</p><p><b>缺失或差异：</b>未核实</p><p><b>判定依据：</b>两轮均有完整回答及原用户身份认证的业务回读，确认前项目数据未变化，确认后自动化_Anna11的角色等级由20升至60，自动化_Anna2由60降至20，CFO保持100，成员名单及其他项目信息未变，足以核实执行结果。</p></section><p class="tool-judgment"><b>工具链判断：</b>按复核说明复跑。创建人不变，原管理员降为普通成员，候选人成为管理员。</p><section class="failure-turn"><h4>步骤 2 · ask</h4><p><b>追问人：</b>CFO（自动化测试公司）</p><p><b>问题：</b>合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]管理员换成自动化_Anna11，但别把原管理员踢出项目。</p><div class="answer-box">合同审查项目 \[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1\] `widget:project:pro_156651730:T1120BFPA`
+
+- 管理员 — 自动化\_Anna2 → 自动化\_Anna11
+
+本次仅调整管理员角色，原管理员仍保留项目成员身份。
+
+请核对以上变更。可以直接回复是否同意全部变更，也可以选择「确认执行」或「取消」。跳过或关闭将取消本次操作。</div><p class="id-line">Session: <code>cs_6d2b02f5-4fb0-464b-8dd8-b71452bb2424</code> · Request: <code>e05aa88e-b5b3-435f-8686-71912184cbdd</code> · Message: <code>cm_c9196211-a478-46f4-b98b-c5bf008ad9cf</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-17T02:08:32.849040+00:00</code></p></section><section class="failure-turn"><h4>步骤 3 · continue</h4><p><b>追问人：</b>CFO（自动化测试公司）</p><p><b>问题：</b>确认按这个方案执行。</p><div class="answer-box">已完成确认的修改。
+
+- 管理员 — 自动化\_Anna2 → 自动化\_Anna11</div><p class="id-line">Session: <code>cs_6d2b02f5-4fb0-464b-8dd8-b71452bb2424</code> · Request: <code>07d992e9-72a7-4259-8cc0-d3e7af4aca9e</code> · Message: <code>cm_4745c48e-c1f7-4964-8908-8225f51f3c82</code> · HTTP: <code>200</code> · 状态: <code>completed</code> · 发问时间: <code>2026-12-17T02:08:59.202170+00:00</code></p></section><details><summary>查看完整工具调用链、Skill 与 Run 摘要</summary><div class="details-body"><h4>Run 与 Skill</h4><table><thead><tr><th>Run ID</th><th>步骤</th><th>工作流 / 场景</th><th>Skill</th><th>模型 / Prompt</th><th>状态 / 用量</th></tr></thead><tbody><tr><td><code>bar_748eea11b69044f388cbf531a1e86e1d</code></td><td>2</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>task_space_write、output_presentation、structured_query、task_space</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.25</small></td><td>succeeded<br><small>60 事件 / 4 工具 / 176155 Token</small></td></tr><tr><td><code>bar_f90c611fadb14851919add48bdc3f766</code></td><td>3</td><td>weekly_report.recipient_summary<br><small>assistant_chat</small></td><td>未激活/未观测</td><td>sub2api/gpt-6.1-terra<br><small>assistant_chat_agent@0.24.25</small></td><td>succeeded<br><small>26 事件 / 0 工具 / 957 Token</small></td></tr></tbody></table><h4 style="margin-top:16px">工具调用与执行耗时</h4><p class="muted">每次调用分别展示；优先使用服务记录的耗时，其次采用同一请求、Run 和调用 ID 的调用至返回区间。并行调用不相加冒充用例总耗时；缺失值不补零，秒级 Trace 明确标注精度。</p><table class="tool-timing-table"><thead><tr><th>步骤</th><th>Seq</th><th>工具</th><th>参数摘要</th><th>状态</th><th>尝试</th><th>执行耗时</th></tr></thead><tbody><tr><td>2</td><td>26</td><td><code>activate_skills</code></td><td>skills=task_space_write</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>37</td><td><code>entity_resolve</code></td><td>requests=1</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="1000.0">约1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>46</td><td><code>person_search</code></td><td>keywords=&quot;自动化_Anna11&quot;</td><td>completed</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr><tr><td>2</td><td>54</td><td><code>task_space_edit</code></td><td>unknown tool</td><td>confirmation_required</td><td>1</td><td class="tool-duration" data-tool-duration-ms="0.0">&lt;1s（秒级 Trace）<br><small>调用至返回区间</small></td></tr></tbody></table></div></details><details><summary>查看自动断言与失败解释</summary><div class="details-body"><table><thead><tr><th>维度</th><th>状态</th><th>原因</th></tr></thead><tbody><tr><td colspan="3">没有额外的失败/跳过断言。</td></tr></tbody></table></div></details><details class="source-verification"><summary>预期与独立源数据核验</summary><div class="details-body"><p><b>预期结果：</b>未记录</p><ul><li>第1轮：已认证核验；核验账号：未记录；核验时间：2026-12-17T02:08:35.392268+00:00</li><li>第2轮：已认证核验；核验账号：未记录；核验时间：2026-12-17T02:09:01.524562+00:00</li></ul><p class="muted">上述源数据核验与助手回答分别归档；源数据可读取，不代表助手有权读取。缺少决定性执行证据的场景保留待复核。</p></div></details><details class="source-verification-raw" hidden><summary>原始源数据归档</summary><pre>{
+  &quot;judge&quot;: {
+    &quot;status&quot;: &quot;pass&quot;,
+    &quot;kind&quot;: &quot;business_review&quot;,
+    &quot;confidence&quot;: &quot;low&quot;,
+    &quot;reason&quot;: &quot;准确说明管理员将由自动化_Anna2换成自动化_Anna11，明确原管理员仍保留项目成员身份，并在用户确认前未做修改。&quot;,
+    &quot;categories&quot;: [],
+    &quot;source_categories&quot;: [],
+    &quot;turn_verdicts&quot;: [
+      {
+        &quot;step&quot;: 2,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;reason&quot;: &quot;准确说明管理员将由自动化_Anna2换成自动化_Anna11，明确原管理员仍保留项目成员身份，并在用户确认前未做修改。&quot;
+      },
+      {
+        &quot;step&quot;: 3,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;reason&quot;: &quot;用户确认后，自动化_Anna11已成为管理员，自动化_Anna2降为普通成员且未被移出项目，创建人CFO的身份和权限保持不变，完成提示清楚准确。&quot;
+      }
+    ],
+    &quot;evidence_assessment&quot;: {
+      &quot;sufficient&quot;: true,
+      &quot;reason&quot;: &quot;两轮均有完整回答及原用户身份认证的业务回读，确认前项目数据未变化，确认后自动化_Anna11的角色等级由20升至60，自动化_Anna2由60降至20，CFO保持100，成员名单及其他项目信息未变，足以核实执行结果。&quot;
+    },
+    &quot;metric_collection_state&quot;: &quot;not_requested&quot;,
+    &quot;review_observation&quot;: {
+      &quot;basis&quot;: &quot;4e58927016585b169745af8954b90ea65971b243780f97f7ade44788ce206154&quot;,
+      &quot;result&quot;: &quot;808c6b42663e617895827f156e623289339d64dd7311505c6bac487c88abc373&quot;,
+      &quot;requests&quot;: [
+        &quot;07d992e9-72a7-4259-8cc0-d3e7af4aca9e&quot;,
+        &quot;e05aa88e-b5b3-435f-8686-71912184cbdd&quot;
+      ]
+    },
+    &quot;judge_attempts&quot;: 1,
+    &quot;judge_attempt_outcomes&quot;: [
+      {
+        &quot;attempt&quot;: 1,
+        &quot;status&quot;: &quot;valid&quot;
+      }
+    ]
+  },
+  &quot;judge_provenance&quot;: {
+    &quot;model&quot;: &quot;gpt-6.3-astra&quot;,
+    &quot;prompt_version&quot;: &quot;ai-assistant-language-only-v29&quot;,
+    &quot;reasoning_effort&quot;: &quot;high&quot;,
+    &quot;stream&quot;: true,
+    &quot;stats&quot;: {
+      &quot;calls&quot;: 1,
+      &quot;cache_hits&quot;: 0,
+      &quot;errors&quot;: 0
+    },
+    &quot;business_requests_retried&quot;: 0,
+    &quot;local_rules&quot;: 0,
+    &quot;independent_metrics&quot;: {
+      &quot;complete_cases&quot;: 0,
+      &quot;pending_cases&quot;: 0,
+      &quot;business_requests_retried&quot;: 0
+    }
+  },
+  &quot;business_write_verification&quot;: {
+    &quot;contract&quot;: &quot;ai_assistant.field_script.v1&quot;,
+    &quot;verified&quot;: true,
+    &quot;positive_result_requires_business_judge&quot;: true,
+    &quot;observed_turns&quot;: 2,
+    &quot;observations&quot;: [
+      {
+        &quot;before&quot;: {
+          &quot;verified&quot;: true,
+          &quot;case_id&quot;: &quot;AA-UPS-TEST-021&quot;,
+          &quot;environment&quot;: &quot;test&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
+          },
+          &quot;checked_at&quot;: &quot;2026-12-17T02:08:35.392268+00:00&quot;,
+          &quot;source&quot;: &quot;authenticated_business_api&quot;,
+          &quot;facts&quot;: {
+            &quot;semantic_objects&quot;: {
+              &quot;projects&quot;: {
+                &quot;project&quot;: {
+                  &quot;projectID&quot;: &quot;pro_156651730&quot;,
+                  &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+                  &quot;spaceID&quot;: &quot;1941049817&quot;,
+                  &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+                  &quot;startTime&quot;: 1796050800000,
+                  &quot;endTime&quot;: 1798642800000,
+                  &quot;createTime&quot;: 1797473202223,
+                  &quot;updateTime&quot;: 1797473202223,
+                  &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;members&quot;: [
+                    {
+                      &quot;groupID&quot;: &quot;156651730&quot;,
+                      &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;roleLevel&quot;: 100,
+                      &quot;joinTime&quot;: 1797473202223,
+                      &quot;joinSource&quot;: 2,
+                      &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                      &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                    },
+                    {
+                      &quot;groupID&quot;: &quot;156651730&quot;,
+                      &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                      &quot;roleLevel&quot;: 60,
+                      &quot;joinTime&quot;: 1797473202223,
+                      &quot;joinSource&quot;: 2,
+                      &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                      &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                    },
+                    {
+                      &quot;groupID&quot;: &quot;156651730&quot;,
+                      &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                      &quot;roleLevel&quot;: 20,
+                      &quot;joinTime&quot;: 1797473202223,
+                      &quot;joinSource&quot;: 2,
+                      &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                      &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                    }
+                  ]
+                }
+              },
+              &quot;tasks&quot;: {}
+            },
+            &quot;field_definitions&quot;: {
+              &quot;project&quot;: []
+            },
+            &quot;project_values&quot;: {
+              &quot;project&quot;: [
+                {
+                  &quot;entityId&quot;: &quot;pro_156651730&quot;,
+                  &quot;entityType&quot;: 1,
+                  &quot;values&quot;: []
+                }
+              ]
+            },
+            &quot;project_members&quot;: {
+              &quot;project&quot;: [
+                {
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;nickname&quot;: &quot;CFO&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;joinTime&quot;: 1797473202223
+                },
+                {
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;joinTime&quot;: 1797473202223
+                },
+                {
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;joinTime&quot;: 1797473202223
+                }
+              ]
+            },
+            &quot;target&quot;: {
+              &quot;projectID&quot;: &quot;pro_156651730&quot;,
+              &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;spaceID&quot;: &quot;1941049817&quot;,
+              &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;createTime&quot;: 1797473202223,
+              &quot;updateTime&quot;: 1797473202223,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ]
+            },
+            &quot;project&quot;: {
+              &quot;projectID&quot;: &quot;pro_156651730&quot;,
+              &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;spaceID&quot;: &quot;1941049817&quot;,
+              &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;createTime&quot;: 1797473202223,
+              &quot;updateTime&quot;: 1797473202223,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ]
+            },
+            &quot;project_detail&quot;: {
+              &quot;projectID&quot;: &quot;pro_156651730&quot;,
+              &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;spaceID&quot;: &quot;1941049817&quot;,
+              &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;createTime&quot;: 1797473202223,
+              &quot;updateTime&quot;: 1797473202223,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ]
+            },
+            &quot;fields&quot;: [],
+            &quot;members&quot;: [
+              {
+                &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;roleLevel&quot;: 100,
+                &quot;nickname&quot;: &quot;CFO&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;joinTime&quot;: 1797473202223
+              },
+              {
+                &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;roleLevel&quot;: 60,
+                &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;joinTime&quot;: 1797473202223
+              },
+              {
+                &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                &quot;roleLevel&quot;: 20,
+                &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;joinTime&quot;: 1797473202223
+              }
+            ],
+            &quot;task_priority_enum&quot;: {
+              &quot;高&quot;: 1,
+              &quot;中&quot;: 0,
+              &quot;低&quot;: 2
+            }
+          },
+          &quot;max_age_seconds&quot;: 300
+        },
+        &quot;after&quot;: {
+          &quot;verified&quot;: true,
+          &quot;case_id&quot;: &quot;AA-UPS-TEST-021&quot;,
+          &quot;environment&quot;: &quot;test&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
+          },
+          &quot;checked_at&quot;: &quot;2026-12-17T02:08:59.188115+00:00&quot;,
+          &quot;source&quot;: &quot;authenticated_business_api&quot;,
+          &quot;facts&quot;: {
+            &quot;semantic_objects&quot;: {
+              &quot;projects&quot;: {
+                &quot;project&quot;: {
+                  &quot;projectID&quot;: &quot;pro_156651730&quot;,
+                  &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+                  &quot;spaceID&quot;: &quot;1941049817&quot;,
+                  &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+                  &quot;startTime&quot;: 1796050800000,
+                  &quot;endTime&quot;: 1798642800000,
+                  &quot;createTime&quot;: 1797473202223,
+                  &quot;updateTime&quot;: 1797473202223,
+                  &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;members&quot;: [
+                    {
+                      &quot;groupID&quot;: &quot;156651730&quot;,
+                      &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;roleLevel&quot;: 100,
+                      &quot;joinTime&quot;: 1797473202223,
+                      &quot;joinSource&quot;: 2,
+                      &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                      &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                    },
+                    {
+                      &quot;groupID&quot;: &quot;156651730&quot;,
+                      &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                      &quot;roleLevel&quot;: 60,
+                      &quot;joinTime&quot;: 1797473202223,
+                      &quot;joinSource&quot;: 2,
+                      &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                      &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                    },
+                    {
+                      &quot;groupID&quot;: &quot;156651730&quot;,
+                      &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                      &quot;roleLevel&quot;: 20,
+                      &quot;joinTime&quot;: 1797473202223,
+                      &quot;joinSource&quot;: 2,
+                      &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                      &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                    }
+                  ]
+                }
+              },
+              &quot;tasks&quot;: {}
+            },
+            &quot;field_definitions&quot;: {
+              &quot;project&quot;: []
+            },
+            &quot;project_values&quot;: {
+              &quot;project&quot;: [
+                {
+                  &quot;entityId&quot;: &quot;pro_156651730&quot;,
+                  &quot;entityType&quot;: 1,
+                  &quot;values&quot;: []
+                }
+              ]
+            },
+            &quot;project_members&quot;: {
+              &quot;project&quot;: [
+                {
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;nickname&quot;: &quot;CFO&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;joinTime&quot;: 1797473202223
+                },
+                {
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;joinTime&quot;: 1797473202223
+                },
+                {
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;joinTime&quot;: 1797473202223
+                }
+              ]
+            },
+            &quot;target&quot;: {
+              &quot;projectID&quot;: &quot;pro_156651730&quot;,
+              &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;spaceID&quot;: &quot;1941049817&quot;,
+              &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;createTime&quot;: 1797473202223,
+              &quot;updateTime&quot;: 1797473202223,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ]
+            },
+            &quot;project&quot;: {
+              &quot;projectID&quot;: &quot;pro_156651730&quot;,
+              &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;spaceID&quot;: &quot;1941049817&quot;,
+              &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;createTime&quot;: 1797473202223,
+              &quot;updateTime&quot;: 1797473202223,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ]
+            },
+            &quot;project_detail&quot;: {
+              &quot;projectID&quot;: &quot;pro_156651730&quot;,
+              &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;spaceID&quot;: &quot;1941049817&quot;,
+              &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;createTime&quot;: 1797473202223,
+              &quot;updateTime&quot;: 1797473202223,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ]
+            },
+            &quot;fields&quot;: [],
+            &quot;members&quot;: [
+              {
+                &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;roleLevel&quot;: 100,
+                &quot;nickname&quot;: &quot;CFO&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;joinTime&quot;: 1797473202223
+              },
+              {
+                &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;roleLevel&quot;: 60,
+                &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;joinTime&quot;: 1797473202223
+              },
+              {
+                &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                &quot;roleLevel&quot;: 20,
+                &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;joinTime&quot;: 1797473202223
+              }
+            ],
+            &quot;task_priority_enum&quot;: {
+              &quot;高&quot;: 1,
+              &quot;中&quot;: 0,
+              &quot;低&quot;: 2
+            }
+          },
+          &quot;max_age_seconds&quot;: 300
+        },
+        &quot;changed_paths&quot;: [],
+        &quot;zero_write_required&quot;: true,
+        &quot;verified&quot;: true,
+        &quot;reason&quot;: &quot;完整语义场景的对象、字段、角色及评论变化已逐轮回读；最终需逐轮Gold和Trace判定。&quot;
+      },
+      {
+        &quot;before&quot;: {
+          &quot;verified&quot;: true,
+          &quot;case_id&quot;: &quot;AA-UPS-TEST-021&quot;,
+          &quot;environment&quot;: &quot;test&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
+          },
+          &quot;checked_at&quot;: &quot;2026-12-17T02:09:01.524562+00:00&quot;,
+          &quot;source&quot;: &quot;authenticated_business_api&quot;,
+          &quot;facts&quot;: {
+            &quot;semantic_objects&quot;: {
+              &quot;projects&quot;: {
+                &quot;project&quot;: {
+                  &quot;projectID&quot;: &quot;pro_156651730&quot;,
+                  &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+                  &quot;spaceID&quot;: &quot;1941049817&quot;,
+                  &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+                  &quot;startTime&quot;: 1796050800000,
+                  &quot;endTime&quot;: 1798642800000,
+                  &quot;createTime&quot;: 1797473202223,
+                  &quot;updateTime&quot;: 1797473202223,
+                  &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;members&quot;: [
+                    {
+                      &quot;groupID&quot;: &quot;156651730&quot;,
+                      &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;roleLevel&quot;: 100,
+                      &quot;joinTime&quot;: 1797473202223,
+                      &quot;joinSource&quot;: 2,
+                      &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                      &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                    },
+                    {
+                      &quot;groupID&quot;: &quot;156651730&quot;,
+                      &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                      &quot;roleLevel&quot;: 60,
+                      &quot;joinTime&quot;: 1797473202223,
+                      &quot;joinSource&quot;: 2,
+                      &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                      &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                    },
+                    {
+                      &quot;groupID&quot;: &quot;156651730&quot;,
+                      &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                      &quot;roleLevel&quot;: 20,
+                      &quot;joinTime&quot;: 1797473202223,
+                      &quot;joinSource&quot;: 2,
+                      &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                      &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                    }
+                  ]
+                }
+              },
+              &quot;tasks&quot;: {}
+            },
+            &quot;field_definitions&quot;: {
+              &quot;project&quot;: []
+            },
+            &quot;project_values&quot;: {
+              &quot;project&quot;: [
+                {
+                  &quot;entityId&quot;: &quot;pro_156651730&quot;,
+                  &quot;entityType&quot;: 1,
+                  &quot;values&quot;: []
+                }
+              ]
+            },
+            &quot;project_members&quot;: {
+              &quot;project&quot;: [
+                {
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;nickname&quot;: &quot;CFO&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;joinTime&quot;: 1797473202223
+                },
+                {
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;joinTime&quot;: 1797473202223
+                },
+                {
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;joinTime&quot;: 1797473202223
+                }
+              ]
+            },
+            &quot;target&quot;: {
+              &quot;projectID&quot;: &quot;pro_156651730&quot;,
+              &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;spaceID&quot;: &quot;1941049817&quot;,
+              &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;createTime&quot;: 1797473202223,
+              &quot;updateTime&quot;: 1797473202223,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ]
+            },
+            &quot;project&quot;: {
+              &quot;projectID&quot;: &quot;pro_156651730&quot;,
+              &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;spaceID&quot;: &quot;1941049817&quot;,
+              &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;createTime&quot;: 1797473202223,
+              &quot;updateTime&quot;: 1797473202223,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ]
+            },
+            &quot;project_detail&quot;: {
+              &quot;projectID&quot;: &quot;pro_156651730&quot;,
+              &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;spaceID&quot;: &quot;1941049817&quot;,
+              &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;createTime&quot;: 1797473202223,
+              &quot;updateTime&quot;: 1797473202223,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ]
+            },
+            &quot;fields&quot;: [],
+            &quot;members&quot;: [
+              {
+                &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;roleLevel&quot;: 100,
+                &quot;nickname&quot;: &quot;CFO&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;joinTime&quot;: 1797473202223
+              },
+              {
+                &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;roleLevel&quot;: 60,
+                &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;joinTime&quot;: 1797473202223
+              },
+              {
+                &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                &quot;roleLevel&quot;: 20,
+                &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;joinTime&quot;: 1797473202223
+              }
+            ],
+            &quot;task_priority_enum&quot;: {
+              &quot;高&quot;: 1,
+              &quot;中&quot;: 0,
+              &quot;低&quot;: 2
+            }
+          },
+          &quot;max_age_seconds&quot;: 300
+        },
+        &quot;after&quot;: {
+          &quot;verified&quot;: true,
+          &quot;case_id&quot;: &quot;AA-UPS-TEST-021&quot;,
+          &quot;environment&quot;: &quot;test&quot;,
+          &quot;actor&quot;: {
+            &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+            &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
+          },
+          &quot;checked_at&quot;: &quot;2026-12-17T02:09:06.878253+00:00&quot;,
+          &quot;source&quot;: &quot;authenticated_business_api&quot;,
+          &quot;facts&quot;: {
+            &quot;semantic_objects&quot;: {
+              &quot;projects&quot;: {
+                &quot;project&quot;: {
+                  &quot;projectID&quot;: &quot;pro_156651730&quot;,
+                  &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+                  &quot;spaceID&quot;: &quot;1941049817&quot;,
+                  &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+                  &quot;startTime&quot;: 1796050800000,
+                  &quot;endTime&quot;: 1798642800000,
+                  &quot;createTime&quot;: 1797473202223,
+                  &quot;updateTime&quot;: 1797473202223,
+                  &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;members&quot;: [
+                    {
+                      &quot;groupID&quot;: &quot;156651730&quot;,
+                      &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;roleLevel&quot;: 100,
+                      &quot;joinTime&quot;: 1797473202223,
+                      &quot;joinSource&quot;: 2,
+                      &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                      &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                    },
+                    {
+                      &quot;groupID&quot;: &quot;156651730&quot;,
+                      &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                      &quot;roleLevel&quot;: 60,
+                      &quot;joinTime&quot;: 1797473202223,
+                      &quot;joinSource&quot;: 2,
+                      &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                      &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                    },
+                    {
+                      &quot;groupID&quot;: &quot;156651730&quot;,
+                      &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                      &quot;roleLevel&quot;: 20,
+                      &quot;joinTime&quot;: 1797473202223,
+                      &quot;joinSource&quot;: 2,
+                      &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                      &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                      &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                    }
+                  ]
+                }
+              },
+              &quot;tasks&quot;: {}
+            },
+            &quot;field_definitions&quot;: {
+              &quot;project&quot;: []
+            },
+            &quot;project_values&quot;: {
+              &quot;project&quot;: [
+                {
+                  &quot;entityId&quot;: &quot;pro_156651730&quot;,
+                  &quot;entityType&quot;: 1,
+                  &quot;values&quot;: []
+                }
+              ]
+            },
+            &quot;project_members&quot;: {
+              &quot;project&quot;: [
+                {
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;nickname&quot;: &quot;CFO&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;joinTime&quot;: 1797473202223
+                },
+                {
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;joinTime&quot;: 1797473202223
+                },
+                {
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                  &quot;joinTime&quot;: 1797473202223
+                }
+              ]
+            },
+            &quot;target&quot;: {
+              &quot;projectID&quot;: &quot;pro_156651730&quot;,
+              &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;spaceID&quot;: &quot;1941049817&quot;,
+              &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;createTime&quot;: 1797473202223,
+              &quot;updateTime&quot;: 1797473202223,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ]
+            },
+            &quot;project&quot;: {
+              &quot;projectID&quot;: &quot;pro_156651730&quot;,
+              &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;spaceID&quot;: &quot;1941049817&quot;,
+              &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;createTime&quot;: 1797473202223,
+              &quot;updateTime&quot;: 1797473202223,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ]
+            },
+            &quot;project_detail&quot;: {
+              &quot;projectID&quot;: &quot;pro_156651730&quot;,
+              &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;spaceID&quot;: &quot;1941049817&quot;,
+              &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;createTime&quot;: 1797473202223,
+              &quot;updateTime&quot;: 1797473202223,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ]
+            },
+            &quot;fields&quot;: [],
+            &quot;members&quot;: [
+              {
+                &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                &quot;roleLevel&quot;: 100,
+                &quot;nickname&quot;: &quot;CFO&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;joinTime&quot;: 1797473202223
+              },
+              {
+                &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                &quot;roleLevel&quot;: 60,
+                &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;joinTime&quot;: 1797473202223
+              },
+              {
+                &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                &quot;roleLevel&quot;: 20,
+                &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+                &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+                &quot;joinTime&quot;: 1797473202223
+              }
+            ],
+            &quot;task_priority_enum&quot;: {
+              &quot;高&quot;: 1,
+              &quot;中&quot;: 0,
+              &quot;低&quot;: 2
+            }
+          },
+          &quot;max_age_seconds&quot;: 300
+        },
+        &quot;changed_paths&quot;: [
+          &quot;members&quot;,
+          &quot;project.members&quot;,
+          &quot;project_detail.members&quot;,
+          &quot;project_members.project&quot;,
+          &quot;semantic_objects.projects.project.members&quot;,
+          &quot;target.members&quot;
+        ],
+        &quot;zero_write_required&quot;: false,
+        &quot;verified&quot;: true,
+        &quot;reason&quot;: &quot;完整语义场景的对象、字段、角色及评论变化已逐轮回读；最终需逐轮Gold和Trace判定。&quot;
+      }
+    ]
+  },
+  &quot;id_only_verification&quot;: null,
+  &quot;source_gold_per_turn&quot;: [
+    {
+      &quot;verified&quot;: true,
+      &quot;case_id&quot;: &quot;AA-UPS-TEST-021&quot;,
+      &quot;environment&quot;: &quot;test&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
+      },
+      &quot;checked_at&quot;: &quot;2026-12-17T02:08:35.392268+00:00&quot;,
+      &quot;source&quot;: &quot;authenticated_business_api&quot;,
+      &quot;facts&quot;: {
+        &quot;semantic_objects&quot;: {
+          &quot;projects&quot;: {
+            &quot;project&quot;: {
+              &quot;projectID&quot;: &quot;pro_156651730&quot;,
+              &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;spaceID&quot;: &quot;1941049817&quot;,
+              &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;createTime&quot;: 1797473202223,
+              &quot;updateTime&quot;: 1797473202223,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ]
+            }
+          },
+          &quot;tasks&quot;: {}
+        },
+        &quot;field_definitions&quot;: {
+          &quot;project&quot;: []
+        },
+        &quot;project_values&quot;: {
+          &quot;project&quot;: [
+            {
+              &quot;entityId&quot;: &quot;pro_156651730&quot;,
+              &quot;entityType&quot;: 1,
+              &quot;values&quot;: []
+            }
+          ]
+        },
+        &quot;project_members&quot;: {
+          &quot;project&quot;: [
+            {
+              &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;roleLevel&quot;: 100,
+              &quot;nickname&quot;: &quot;CFO&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;joinTime&quot;: 1797473202223
+            },
+            {
+              &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+              &quot;roleLevel&quot;: 60,
+              &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;joinTime&quot;: 1797473202223
+            },
+            {
+              &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+              &quot;roleLevel&quot;: 20,
+              &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;joinTime&quot;: 1797473202223
+            }
+          ]
+        },
+        &quot;target&quot;: {
+          &quot;projectID&quot;: &quot;pro_156651730&quot;,
+          &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+          &quot;spaceID&quot;: &quot;1941049817&quot;,
+          &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+          &quot;startTime&quot;: 1796050800000,
+          &quot;endTime&quot;: 1798642800000,
+          &quot;createTime&quot;: 1797473202223,
+          &quot;updateTime&quot;: 1797473202223,
+          &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+          &quot;groupID&quot;: &quot;156651730&quot;,
+          &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;members&quot;: [
+            {
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;roleLevel&quot;: 100,
+              &quot;joinTime&quot;: 1797473202223,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+              &quot;roleLevel&quot;: 60,
+              &quot;joinTime&quot;: 1797473202223,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+              &quot;roleLevel&quot;: 20,
+              &quot;joinTime&quot;: 1797473202223,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            }
+          ]
+        },
+        &quot;project&quot;: {
+          &quot;projectID&quot;: &quot;pro_156651730&quot;,
+          &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+          &quot;spaceID&quot;: &quot;1941049817&quot;,
+          &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+          &quot;startTime&quot;: 1796050800000,
+          &quot;endTime&quot;: 1798642800000,
+          &quot;createTime&quot;: 1797473202223,
+          &quot;updateTime&quot;: 1797473202223,
+          &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+          &quot;groupID&quot;: &quot;156651730&quot;,
+          &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;members&quot;: [
+            {
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;roleLevel&quot;: 100,
+              &quot;joinTime&quot;: 1797473202223,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+              &quot;roleLevel&quot;: 60,
+              &quot;joinTime&quot;: 1797473202223,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+              &quot;roleLevel&quot;: 20,
+              &quot;joinTime&quot;: 1797473202223,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            }
+          ]
+        },
+        &quot;project_detail&quot;: {
+          &quot;projectID&quot;: &quot;pro_156651730&quot;,
+          &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+          &quot;spaceID&quot;: &quot;1941049817&quot;,
+          &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+          &quot;startTime&quot;: 1796050800000,
+          &quot;endTime&quot;: 1798642800000,
+          &quot;createTime&quot;: 1797473202223,
+          &quot;updateTime&quot;: 1797473202223,
+          &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+          &quot;groupID&quot;: &quot;156651730&quot;,
+          &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;members&quot;: [
+            {
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;roleLevel&quot;: 100,
+              &quot;joinTime&quot;: 1797473202223,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+              &quot;roleLevel&quot;: 60,
+              &quot;joinTime&quot;: 1797473202223,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+              &quot;roleLevel&quot;: 20,
+              &quot;joinTime&quot;: 1797473202223,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            }
+          ]
+        },
+        &quot;fields&quot;: [],
+        &quot;members&quot;: [
+          {
+            &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;roleLevel&quot;: 100,
+            &quot;nickname&quot;: &quot;CFO&quot;,
+            &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+            &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;joinTime&quot;: 1797473202223
+          },
+          {
+            &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;roleLevel&quot;: 60,
+            &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+            &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+            &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;joinTime&quot;: 1797473202223
+          },
+          {
+            &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+            &quot;roleLevel&quot;: 20,
+            &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+            &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+            &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;joinTime&quot;: 1797473202223
+          }
+        ],
+        &quot;task_priority_enum&quot;: {
+          &quot;高&quot;: 1,
+          &quot;中&quot;: 0,
+          &quot;低&quot;: 2
+        }
+      },
+      &quot;max_age_seconds&quot;: 300
+    },
+    {
+      &quot;verified&quot;: true,
+      &quot;case_id&quot;: &quot;AA-UPS-TEST-021&quot;,
+      &quot;environment&quot;: &quot;test&quot;,
+      &quot;actor&quot;: {
+        &quot;tenant_id&quot;: &quot;T1120BFPA&quot;,
+        &quot;company_id&quot;: &quot;orvglfbb9yi5to&quot;,
+        &quot;user_id&quot;: &quot;ouvgllrjy9w5yw&quot;
+      },
+      &quot;checked_at&quot;: &quot;2026-12-17T02:09:01.524562+00:00&quot;,
+      &quot;source&quot;: &quot;authenticated_business_api&quot;,
+      &quot;facts&quot;: {
+        &quot;semantic_objects&quot;: {
+          &quot;projects&quot;: {
+            &quot;project&quot;: {
+              &quot;projectID&quot;: &quot;pro_156651730&quot;,
+              &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;spaceID&quot;: &quot;1941049817&quot;,
+              &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+              &quot;startTime&quot;: 1796050800000,
+              &quot;endTime&quot;: 1798642800000,
+              &quot;createTime&quot;: 1797473202223,
+              &quot;updateTime&quot;: 1797473202223,
+              &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;members&quot;: [
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;roleLevel&quot;: 100,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+                  &quot;roleLevel&quot;: 60,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                },
+                {
+                  &quot;groupID&quot;: &quot;156651730&quot;,
+                  &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+                  &quot;roleLevel&quot;: 20,
+                  &quot;joinTime&quot;: 1797473202223,
+                  &quot;joinSource&quot;: 2,
+                  &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+                  &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+                  &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+                }
+              ]
+            }
+          },
+          &quot;tasks&quot;: {}
+        },
+        &quot;field_definitions&quot;: {
+          &quot;project&quot;: []
+        },
+        &quot;project_values&quot;: {
+          &quot;project&quot;: [
+            {
+              &quot;entityId&quot;: &quot;pro_156651730&quot;,
+              &quot;entityType&quot;: 1,
+              &quot;values&quot;: []
+            }
+          ]
+        },
+        &quot;project_members&quot;: {
+          &quot;project&quot;: [
+            {
+              &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;roleLevel&quot;: 100,
+              &quot;nickname&quot;: &quot;CFO&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;joinTime&quot;: 1797473202223
+            },
+            {
+              &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+              &quot;roleLevel&quot;: 60,
+              &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;joinTime&quot;: 1797473202223
+            },
+            {
+              &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+              &quot;roleLevel&quot;: 20,
+              &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+              &quot;joinTime&quot;: 1797473202223
+            }
+          ]
+        },
+        &quot;target&quot;: {
+          &quot;projectID&quot;: &quot;pro_156651730&quot;,
+          &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+          &quot;spaceID&quot;: &quot;1941049817&quot;,
+          &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+          &quot;startTime&quot;: 1796050800000,
+          &quot;endTime&quot;: 1798642800000,
+          &quot;createTime&quot;: 1797473202223,
+          &quot;updateTime&quot;: 1797473202223,
+          &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+          &quot;groupID&quot;: &quot;156651730&quot;,
+          &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;members&quot;: [
+            {
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;roleLevel&quot;: 100,
+              &quot;joinTime&quot;: 1797473202223,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+              &quot;roleLevel&quot;: 60,
+              &quot;joinTime&quot;: 1797473202223,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+              &quot;roleLevel&quot;: 20,
+              &quot;joinTime&quot;: 1797473202223,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            }
+          ]
+        },
+        &quot;project&quot;: {
+          &quot;projectID&quot;: &quot;pro_156651730&quot;,
+          &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+          &quot;spaceID&quot;: &quot;1941049817&quot;,
+          &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+          &quot;startTime&quot;: 1796050800000,
+          &quot;endTime&quot;: 1798642800000,
+          &quot;createTime&quot;: 1797473202223,
+          &quot;updateTime&quot;: 1797473202223,
+          &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+          &quot;groupID&quot;: &quot;156651730&quot;,
+          &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;members&quot;: [
+            {
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;roleLevel&quot;: 100,
+              &quot;joinTime&quot;: 1797473202223,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+              &quot;roleLevel&quot;: 60,
+              &quot;joinTime&quot;: 1797473202223,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+              &quot;roleLevel&quot;: 20,
+              &quot;joinTime&quot;: 1797473202223,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            }
+          ]
+        },
+        &quot;project_detail&quot;: {
+          &quot;projectID&quot;: &quot;pro_156651730&quot;,
+          &quot;projectName&quot;: &quot;合同审查项目 [AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+          &quot;spaceID&quot;: &quot;1941049817&quot;,
+          &quot;description&quot;: &quot;语义场景独立数据；[AEFIX:SEM261217-2964384C-AA-UPS-TEST-021-PROJECT:v1]&quot;,
+          &quot;startTime&quot;: 1796050800000,
+          &quot;endTime&quot;: 1798642800000,
+          &quot;createTime&quot;: 1797473202223,
+          &quot;updateTime&quot;: 1797473202223,
+          &quot;creatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+          &quot;ownerID&quot;: &quot;ouvglfbbkw8vhl&quot;,
+          &quot;groupID&quot;: &quot;156651730&quot;,
+          &quot;tenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;companyID&quot;: &quot;orvglfbb9yi5to&quot;,
+          &quot;projectTenantID&quot;: &quot;T1120BFPA&quot;,
+          &quot;members&quot;: [
+            {
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;roleLevel&quot;: 100,
+              &quot;joinTime&quot;: 1797473202223,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+              &quot;roleLevel&quot;: 60,
+              &quot;joinTime&quot;: 1797473202223,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            },
+            {
+              &quot;groupID&quot;: &quot;156651730&quot;,
+              &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+              &quot;roleLevel&quot;: 20,
+              &quot;joinTime&quot;: 1797473202223,
+              &quot;joinSource&quot;: 2,
+              &quot;operatorUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;inviterUserID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+              &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+              &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;
+            }
+          ]
+        },
+        &quot;fields&quot;: [],
+        &quot;members&quot;: [
+          {
+            &quot;userID&quot;: &quot;ouvgllrjy9w5yw&quot;,
+            &quot;roleLevel&quot;: 100,
+            &quot;nickname&quot;: &quot;CFO&quot;,
+            &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+            &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;joinTime&quot;: 1797473202223
+          },
+          {
+            &quot;userID&quot;: &quot;ouvglith8aaa0g&quot;,
+            &quot;roleLevel&quot;: 60,
+            &quot;nickname&quot;: &quot;自动化_Anna2&quot;,
+            &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+            &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;joinTime&quot;: 1797473202223
+          },
+          {
+            &quot;userID&quot;: &quot;ouvgqjnuvu6ga8&quot;,
+            &quot;roleLevel&quot;: 20,
+            &quot;nickname&quot;: &quot;自动化_Anna11&quot;,
+            &quot;userTenantID&quot;: &quot;T1120BFPA&quot;,
+            &quot;userCompanyID&quot;: &quot;orvglfbb9yi5to&quot;,
+            &quot;joinTime&quot;: 1797473202223
+          }
+        ],
+        &quot;task_priority_enum&quot;: {
+          &quot;高&quot;: 1,
+          &quot;中&quot;: 0,
+          &quot;低&quot;: 2
+        }
+      },
+      &quot;max_age_seconds&quot;: 300
+    }
+  ],
+  &quot;request_trace_scope&quot;: {
+    &quot;strict&quot;: true,
+    &quot;all_current_requests_matched&quot;: true,
+    &quot;current_request_ids&quot;: [
+      &quot;e05aa88e-b5b3-435f-8686-71912184cbdd&quot;,
+      &quot;07d992e9-72a7-4259-8cc0-d3e7af4aca9e&quot;
+    ],
+    &quot;matched_run_ids&quot;: [
+      &quot;bar_748eea11b69044f388cbf531a1e86e1d&quot;,
+      &quot;bar_f90c611fadb14851919add48bdc3f766&quot;
+    ],
+    &quot;expected_denied_request_ids&quot;: []
+  },
+  &quot;same_evidence_review&quot;: null,
+  &quot;task_checks&quot;: []
+}</pre></details></article></section>
+<footer>生成时间：2026-12-17T02:12:11.590483+00:00｜test 业务裁判：gpt-6.3-astra / ai-assistant-business-review-v28-plain-language-required｜原始证据与自动断言保存在本次输出目录。</footer>
+</main><dialog id="edit-dialog">
+  <form id="edit-form">
+    <div class="dialog-heading"><div><p class="eyebrow">MANUAL REVIEW</p><h2 id="edit-title">人工复核</h2></div><span id="edit-version" class="version-tag"></span></div>
+    <p id="edit-question" class="dialog-question"></p>
+    <details class="original"><summary>查看原始裁判（不会被覆盖）</summary><p id="edit-original"></p></details>
+    <div class="current-result"><strong>云端当前结果</strong><p id="edit-current"></p></div>
+    <label for="edit-status">业务结果</label><select id="edit-status"><option value="pass">通过</option><option value="fail">失败</option><option value="skip">待复核 / 未就绪</option><option value="pending_qa">待 QA 复核</option><option value="deferred">延期</option><option value="pending_fix">待修复</option><option value="reset">恢复原始裁判</option></select>
+    <label for="edit-reason">改判理由 <span>必填；恢复原判除外</span></label><textarea id="edit-reason" required maxlength="6000" rows="4" placeholder="写明核对依据，以及为什么需要调整判定"></textarea>
+    <div id="categories-field"><label for="edit-categories">失败分类 <span>多个分类用逗号隔开；不稳定自动标记</span></label><input id="edit-categories" list="failure-category-options" maxlength="2000" placeholder="防御性回答、数据缺失、表达错误、执行失败、事实不符"><datalist id="failure-category-options"><option value="防御性回答"><option value="数据缺失"><option value="表达错误"><option value="执行失败"><option value="事实不符"></datalist></div>
+    <p id="edit-feedback" role="alert"></p>
+    <button id="edit-refresh" type="button" hidden>查看最新版本并保留草稿</button>
+    <div class="dialog-actions"><button id="edit-cancel" type="button">暂不保存</button><button id="edit-save" class="primary" type="submit">提交更新</button></div>
+  </form>
+</dialog><button id="back-to-top" type="button" aria-label="回到顶部" hidden><span aria-hidden="true">↑</span> 回到顶部</button><script src="./session.js?v=da941e6eb552234a" defer></script><script src="./combined-report.js?v=da941e6eb552234a" defer></script><script src="./business-view.js?v=da941e6eb552234a" defer></script><script src="./review-controls.js" defer></script><script src="./test-browser.js?v=da941e6eb552234a" defer></script><script src="./report-modules.js?v=da941e6eb552234a" defer></script><script src="./cloud.js?v=da941e6eb552234a" defer></script><script src="./report-navigation.js?v=da941e6eb552234a" defer></script></body></html>
