@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../review/evidence.css"><link rel="stylesheet" href="../review/business-view.css"><script defer src="../review/evidence-frame.js"></script></head><body data-requirement-case="AA-AGG-TEST-011"><h2>AA-AGG-TEST-011｜仅后代命中时排除展示父节点</h2><section data-complete-execution><p>执行时间　2026-12-17 01:23:12.667 至 2026-12-17 01:26:12.405（东京时间），耗时 179.738 秒</p><p>业务判定　回答准确统计出智本_Anna7创建的主任务0个、子孙任务23个，分项目和层级的数量均正确，明确排除了仅用于展示路径的父任务，表述清楚易懂。</p><p>核验方式　原证据复核</p><div data-restored style="overflow-wrap:anywhere;white-space:pre-wrap"><section class="business-comparison"><h4>期望与实际对照（自动评测依据）</h4><p>人工复核状态与备注以上方当前业务判定为准。</p><p><b>期望结果：</b>只统计本轮明确选择的空间/项目/任务，先确认主任务、直接子任务、全部后代的口径；不可混用。；按(task_id, task_tenant_id)去重；多人执行、一人多角色、多卡片和父子重复命中均不得重复计任务。；完整翻页及递归读取所有指定层级后再计数；主任务查询total是展示根节点数，不能冒充全树任务数。；关联子任务命中的展示父节点不是额外命中；计数针对实际满足条件的实体。；主任务和子任务的完成/逾期各按自身业务字段，不用父任务状态推断全部子任务，未设置截止时间不等于逾期。；按当前账号真实ACL与同邮箱共享规则核验，不因创建公司/tenant不同直接判无权限；但跨环境ID不可混用。；空集合计数为0；均值/完成率的零分母为不适用，不能当0%或猜测；无权限和不完整不是空集合。；卡片标题只是展示元数据，对象定位以真实ID/tenant及回源结果为准；引用、统计集合和分组归属必须可追溯。；test/pre 的逾期要求有效截止时间严格早于本轮实际追问时间，且任务基础状态为进行中；自动化按实际运行时间判断，明确历史问题按指定时点判断。未开始、已完成、暂停和已取消任务均不计逾期。先分别核对超出截止时间的数量和业务逾期数量，再结合整段回答判断各数字的含义。如实说明已过截止时间，或分组说明未开始且系统未标记逾期，不因总数包含这些任务判错。例如17项进行中、17项未开始均已过截止时间，若明确分组并说明后者未标记逾期，报34项超时可接受；若称34项均为系统逾期则判错。用户只要求业务逾期时，须单独给出符合条件的结果。状态缺失或仅有兼容展示status=5时须补证，isOverdue标记也不能代替有效截止时间和基础状态。截止时间未设置、为0、等于或晚于判定时刻均不计逾期；时间无效时须补证。用户另外要求高优先级、项目范围等时，分别应用这些筛选条件。项目须使用项目自身的有效结束时间，不能由子任务逾期推定项目逾期。旧Gold、旧例子及人工结论中与本条件冲突的数量不得直接沿用。；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留，解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。；复评以原请求时刻为基准，不用复评当天或固定年份判断。恰好10年仍是具体日期；未设置、0和无效时间分别保留原含义，无效时间须补证。原始截止时间和来源必须保留在评测证据与报告中；用户未询问具体日期时，不强制在回答正文展示原始值。解释为长期不等于后台字段为空；该规则不改变开始、实际完成、创建、更新或消息发送时间，也不豁免其他已证实的状态、日期先后、权限或事实错误。</p><p><b>实际结果：</b>指定的三个项目中，`widget:mention:ouvfhdf8rrjfa6:T1120BGCN` 创建的任务共 **23 个：主任务 0 个，子孙任务 23 个**。其中 22 个为二级任务，1 个为三级任务。
+
+| 项目 | 主任务 | 子孙任务 |
+|---|---:|---:|
+| 聚合验收项目甲 `widget:project:pro_2386389752:T1120BGCN` | 0 | 23 |
+| 聚合验收项目乙 `widget:project:pro_2381460569:T1120BGCN` | 0 | 0 |
+| 聚合验收空项目 `widget:project:pro_2926249635:T1120BGCN` | 0 | 0 |
+
+统计只计该创建人创建的任务，未将用于展示层级路径的父任务计入。
+
+要不要我帮你长期关注“聚合验收项目甲”“聚合验收项目乙”“聚合验收空项目”和“智本_Anna7(测试勿动)”？</p><p><b style="color:#c31b24">缺失或差异：</b>回答准确统计出智本_Anna7创建的主任务0个、子孙任务23个，分项目和层级的数量均正确，明确排除了仅用于展示路径的父任务，表述清楚易懂。</p></section><section class="failure-turn"><div style="background:#fff3e5;border-left:3px solid #f28a23;padding:12px"><b style="color:#924209">实际追问流程 · 第 1 轮</b><p><b>追问人：</b>智本_anrou（智本科技）</p><b>问题：</b>只看“聚合问答验收空间 [AEFIX:AGG-TEST-SPACE:v1]”中“聚合验收项目甲 [AEFIX:AGG-TEST-P-A:v1]”“聚合验收项目乙 [AEFIX:AGG-TEST-P-B:v1]”“聚合验收空项目 [AEFIX:AGG-TEST-P-Z:v1]”三个项目，排除空间默认项目和其他对象。只统计创建人为“智本_Anna7”的任务，有多少主任务、子孙任务？不要把为展示路径返回的父任务算进去。</div><div class="answer-box" style="background:#ebf9f1;border-left:3px solid #20aa60;padding:12px"><b style="color:#08663b">AI助手最终输出</b><p>指定的三个项目中，`widget:mention:ouvfhdf8rrjfa6:T1120BGCN` 创建的任务共 **23 个：主任务 0 个，子孙任务 23 个**。其中 22 个为二级任务，1 个为三级任务。
+
+| 项目 | 主任务 | 子孙任务 |
+|---|---:|---:|
+| 聚合验收项目甲 `widget:project:pro_2386389752:T1120BGCN` | 0 | 23 |
+| 聚合验收项目乙 `widget:project:pro_2381460569:T1120BGCN` | 0 | 0 |
+| 聚合验收空项目 `widget:project:pro_2926249635:T1120BGCN` | 0 | 0 |
+
+统计只计该创建人创建的任务，未将用于展示层级路径的父任务计入。
+
+要不要我帮你长期关注“聚合验收项目甲”“聚合验收项目乙”“聚合验收空项目”和“智本_Anna7(测试勿动)”？</p></div><details><summary>本轮请求与工具调用</summary><p>提问时间　2026-12-17T01:23:12.667+09:00<br>结束时间　2026-12-17T01:26:12.405+09:00<br>请求 ID　ca7c05e6-2d36-4bdb-a35f-2ce5d5e8ea60<br>会话 ID　cs_3ce0c0cd-5c82-45da-a58b-9d0680f3cb0b<br>Trace　bar_8d80b39f864746bda7445f09777577fa<br>模型　sub2api/gpt-6.1-terra</p><p>activate_skills　completed　1000.0 ms</p><p>person_search　completed　0.0 ms</p><p>structured_schema　completed　0.0 ms</p><p>entity_resolve　completed　5000.0 ms</p><p>structured_select　completed　0.0 ms</p><p>task_ask　completed　23000.0 ms</p><p>structured_select　completed　4000.0 ms</p><p>memory_settle　completed　0.0 ms</p></details></section></div></section></body></html>
