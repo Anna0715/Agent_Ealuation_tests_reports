@@ -1,6 +1,6 @@
 const reportSiteBase=new URL('../../../../',import.meta.url).pathname;
 const productReport=reportSiteBase==='/Agent_Ealuation_product_reports/';
-const asset=name=>{const url=new URL(name,import.meta.url);if(document.body.dataset.reportVersion==='previous'&&['./agent-index.json','./model-reports.json','./evaluation-evidence.json','./business-sections.json'].includes(name))url.pathname=`${reportSiteBase}requirements/${document.body.dataset.reportEnvironment}/previous/review/${name.slice(2)}`;url.search=new URL(import.meta.url).search;return url};
+const asset=name=>{const url=new URL(name,import.meta.url);if(document.body.dataset.reportVersion==='previous'&&['./agent-index.json','./model-reports.json','./evaluation-evidence.json','./business-sections.json'].includes(name))url.pathname=new URL('../previous/review/'+name.slice(2),import.meta.url).pathname;url.search=new URL(import.meta.url).search;return url};
 const env=document.body.dataset.reportEnvironment||'test',panel=document.body.dataset.requirementPanel||'';
 const businessOverview=document.body.hasAttribute('data-business-overview');
 const withModels=panel==='agent'||businessOverview;
