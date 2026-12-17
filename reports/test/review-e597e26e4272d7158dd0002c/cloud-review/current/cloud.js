@@ -42,6 +42,8 @@
   function validateBase(value) {
     if (!plain(value) || !plain(value.identity) || !Array.isArray(value.rows) || !value.rows.length || !plain(value.summary)) throw Error('原始报告格式不正确，已停止连接。');
     const i = value.identity;
+    const requestedDigest = window.AgentReviewControls?.embedded && new URLSearchParams(location.search).get('review_digest');
+    if (requestedDigest && requestedDigest !== i.source_digest) throw Error('所选用例和复核数据的批次不一致，请重新打开报告。');
     if (document.body.dataset.sourceDigest && document.body.dataset.sourceDigest !== i.source_digest) throw Error('页面与报告数据不是同一批次，请刷新页面后重试；未读取或修改云端。');
     if (!/^review-[a-f0-9]{24}$/.test(i.report_id) || !text(i.run_id,200) || !i.run_id || !['test','pre','prod','combined'].includes(i.environment) || !/^[a-f0-9]{64}$/.test(i.source_digest)) throw Error('原始报告身份无效，已停止连接。');
     const ids = new Set();
@@ -237,7 +239,11 @@
   async function operation(callback) {
     if (busy) return;
     busy = true; controls();
-    try { await callback(); } catch(error) { stale=true;render();notice(error.message,true); }
+    try { await callback(); } catch(error) {
+      stale=true;
+      if(!base)document.dispatchEvent(new CustomEvent('agent-report:startup-error',{detail:error.message}));
+      render();notice(error.message,true);
+    }
     finally { busy = false; controls(); }
   }
   function accept(value) {
@@ -339,8 +345,7 @@
   function render() {
     if (!base) { controls(); return; }
     const rows = effectiveRows();
-    const embeddedProduct = window.AgentReviewControls?.embedded;
-    if (embeddedProduct) {
+    if (window.AgentReviewControls?.embedded) {
       document.dispatchEvent(new Event('agent-report:view-ready'));
       controls();
       document.dispatchEvent(new CustomEvent('agent-report:rendered',{detail:{
@@ -396,7 +401,8 @@
     try { requireSession(); } catch(error) { notice(error.message,true); return; }
     const row = effectiveRows().find(item=>item.case_id===id); if (!row) return;
     currentEdit = {case_id:id,base_version:row.version,actor_id:session.userId};
-    $('edit-title').textContent = id+' · 人工复核'; $('edit-question').textContent = row.title;
+    $('edit-title').textContent = window.AgentReviewControls?.embedded ? '人工复核 · '+id : id+' · 人工复核';
+    $('edit-question').textContent = row.title;
     $('edit-status').querySelector('option[value="skip"]').textContent = resultLabel(row,'skip');
     $('edit-status').value = row.status; $('edit-reason').value = ''; $('edit-categories').value = row.failure_categories.filter(value=>value!=='不稳定').join('，');
     $('edit-feedback').textContent = ''; $('edit-refresh').hidden = true;

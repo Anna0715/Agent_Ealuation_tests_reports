@@ -19,6 +19,8 @@ jobs:
     steps:
       - name: Check out published report files
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Check SP20 TEST review pages against their published case lists
+        run: python3 .github/check_sp20_reviews.py
       - name: Upload the static report site
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:

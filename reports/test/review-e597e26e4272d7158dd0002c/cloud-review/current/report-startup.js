@@ -3,19 +3,25 @@
   'use strict';
   const root=document.documentElement;
   if(root.dataset.reportStartup!=='pending')return;
-  let scheduled=false;
+  let scheduled=false,blocked=false;
   const fail=message=>{
-    if(root.dataset.reportStartup==='ready')return;
+    if(blocked||root.dataset.reportStartup==='ready')return;
     root.dataset.reportStartup='failed';
     const label=document.querySelector('[data-startup-message]');
     if(label)label.textContent=message||'报告加载失败，请重新加载。';
   };
   const timeout=setTimeout(()=>fail('报告加载时间较长，请重新加载。'),30000);
+  document.addEventListener('agent-report:startup-error',event=>{
+    clearTimeout(timeout);
+    fail(event.detail);
+    blocked=true;
+  });
   document.addEventListener('agent-report:view-ready',()=>{
-    if(scheduled)return;
+    if(scheduled||blocked)return;
     scheduled=true;
     // All layout and case-detail listeners must finish before the first reveal.
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(blocked)return;
       if(!document.body.classList.contains('modular-report')){
         scheduled=false;fail('报告界面未能完成加载，请重新加载。');return;
       }
