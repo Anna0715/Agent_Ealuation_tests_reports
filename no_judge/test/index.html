@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://*.supabase.co; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>SP20AI助手回归测试报告</title><meta property="og:title" content="SP20AI助手回归测试报告"><meta name="description" content="TEST · 仅问答 · 2026-12-17">
+<link rel="stylesheet" href="./cloud.css"><link rel="stylesheet" href="./review-controls.css"><link rel="stylesheet" href="./qa.css"></head><body data-source-digest="18381fff65429496a05fbf6f323d1c74a9b751e310d80759cca44e5830e6ce4d">
+<main><header><div><h1>SP20AI助手回归测试报告</h1><p>TEST　/　仅问答　/　2026-12-17</p></div><button class="review-account-button" id="account">复核登录</button></header>
+<div class="stats" id="stats"></div>
+<div class="tools"><input id="search" type="search" aria-label="搜索编号、模块或问答" placeholder="搜索编号、模块或问答"><select id="filter-module" aria-label="模块"><option value="">全部模块</option></select><select aria-label="复核状态" id="filter-status"><option value="">全部状态</option></select><button id="reset-filters">重置</button></div>
+<nav id="groups" aria-label="问答记录"></nav><div id="problem" role="alert"></div>
+<div class="split"><aside aria-label="用例列表" id="cases"></aside><article id="detail" aria-label="问答详情" tabindex="-1"></article></div>
+<dialog id="account-dialog"><div class="dialog-heading"><h2>人工复核</h2><button class="close" id="close-account" aria-label="关闭登录">×</button></div><p id="config-state"></p><form id="login-form" class="login-form" autocomplete="off">
+      <div><label for="login-email">邮箱</label><input id="login-email" type="email" required autocomplete="username" maxlength="254" placeholder="已获授权的工作邮箱"></div>
+      <div><label for="login-password">密码</label><input id="login-password" type="password" required autocomplete="current-password" maxlength="1024" placeholder="Supabase 账号密码"></div>
+      <button id="login-submit" class="primary" type="submit" disabled>登录并连接</button>
+    </form>
+    <div id="signed-in" class="signed-in" hidden><span id="actor-label"></span><button id="logout" type="button">退出登录</button></div>
+
+<p id="connection-badge"></p><div id="status-message" role="status"></div><div id="sync" hidden><button id="refresh">刷新复核记录</button> <button id="export-snapshot">导出复核记录</button><details><summary>修改记录 <span id="audit-count"></span></summary><ol id="audit-list"></ol></details></div></dialog></main>
+<dialog id="edit-dialog">
+  <form id="edit-form">
+    <button type="button" class="close" id="close-edit" aria-label="关闭复核">×</button><div class="dialog-heading"><div><p class="eyebrow">MANUAL REVIEW</p><h2 id="edit-title">人工复核</h2></div><span id="edit-version" class="version-tag"></span></div>
+    <p id="edit-question" class="dialog-question"></p>
+    <details class="original"><summary>查看初始状态</summary><p id="edit-original"></p></details>
+    <div class="current-result"><strong>云端当前结果</strong><p id="edit-current"></p></div>
+    <label for="edit-status">复核结果</label><select id="edit-status"><option value="pass">通过</option><option value="fail">失败</option><option value="skip">待复核</option><option value="pending_qa">待 QA 复核</option><option value="deferred">延期</option><option value="pending_fix">待修复</option><option value="reset">恢复初始状态</option></select>
+    <label for="edit-reason">改判理由 <span>必填，恢复初始状态除外</span></label><textarea id="edit-reason" required maxlength="6000" rows="4" placeholder="写明核对依据，以及为什么需要调整判定"></textarea>
+    <div id="categories-field"><label for="edit-categories">失败分类 <span>多个分类用逗号隔开</span></label><input id="edit-categories" list="failure-category-options" maxlength="2000" placeholder="防御性回答、数据缺失、表达错误、执行失败、事实不符"><datalist id="failure-category-options"><option value="防御性回答"><option value="数据缺失"><option value="表达错误"><option value="执行失败"><option value="事实不符"></datalist></div>
+    <p id="edit-feedback" role="alert"></p>
+    <button id="edit-refresh" type="button" hidden>查看最新版本并保留草稿</button>
+    <div class="dialog-actions"><button id="edit-cancel" type="button">暂不保存</button><button id="edit-save" class="primary" type="submit">提交更新</button></div>
+  </form>
+</dialog>
+<script src="./session.js" defer></script><script src="./cloud.js" defer></script></body></html>
