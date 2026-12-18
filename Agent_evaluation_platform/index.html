@@ -42,7 +42,53 @@ function requestError(op,status,reason){
  if(op==='submit'&&[400,422].includes(status))return '提交失败，请核对业务版本、用例编号和报告链接。';
  return ({login:'暂时无法登录，请检查网络后重试。',catalog:'用例库加载失败，请稍后重新登录。',list:'任务状态暂时无法更新，请检查网络，稍后再看。',submit:'暂时无法确认是否提交成功，请先到执行中心查看，避免重复提交。',preview:'暂时无法打开预览报告，请稍后再试。'})[op]||'暂时无法确认操作结果，请先查看任务状态。';
 }
+const cookieName='__Secure-agentPlatform24',cookiePath='/Agent_Ealuation_tests_reports/Agent_evaluation_platform/';
+let expiry=0,renewAt=0,closing=false,expiryTimer,temporaryTicket='';
+function currentTicket(){return temporaryTicket||readTicket()}
+function readTicket(){try{return document.cookie.split('; ').find(s=>s.startsWith(cookieName+'='))?.slice(cookieName.length+1)||''}catch{return ''}}
+function storeTicket(value,until){document.cookie=`${cookieName}=${value}; Path=${cookiePath}; Secure; SameSite=Lax; Expires=${new Date(until).toUTCString()}`}
+const locked=fn=>navigator.locks?navigator.locks.request('agent-platform-session',fn):fn();
+function leave(){closing=true;token='';$('main').hidden=true;location.reload()}
+async function session(op,params){
+ let r,v;
+ try{r=await fetch(apiUrl+'-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,...params}),cache:'no-store'});v=await r.json()}
+ catch{throw new Notice(op==='login'?requestError('login'):'暂时无法恢复登录，请检查网络后刷新页面。')}
+ if(!r.ok){if(op==='restore'&&[401,403].includes(r.status)){storeTicket('',0);if(token)leave();throw new Notice('登录已失效，请重新登录。')}
+ throw new Notice(requestError(op,r.status))}
+ if(op==='logout')return;
+ if(v.ticket){
+  storeTicket(v.ticket,v.until);temporaryTicket=readTicket()===v.ticket?'':v.ticket;
+  expiry=v.until;renewAt=v.expires-60000;clearTimeout(expiryTimer);
+  expiryTimer=setTimeout(leave,Math.max(0,expiry-Date.now()));
+ }
+ return v;
+}
+async function keepSession(){
+ if(!expiry)return;
+ if(closing||Date.now()>=expiry||!currentTicket()){leave();throw new Notice('请重新登录。')}
+ if(Date.now()<renewAt)return;
+ await locked(async()=>{
+  if(Date.now()<renewAt)return;
+  const ticket=currentTicket();if(!ticket)return leave();
+  const previous=expiry,v=await session('restore',{ticket});
+  if(v.until!==previous||v.role!==role)return leave();token=v.token;
+ });
+ if(closing)throw new Notice('请重新登录。');
+}
+async function logout(){
+ closing=true;token='';$('main').hidden=true;
+ await locked(async()=>{const ticket=currentTicket();temporaryTicket='';storeTicket('',0);if(ticket)try{await session('logout',{ticket})}catch{}});leave();
+}
+async function startPlatform(login){
+ const btn=$('#login button');btn.disabled=true;err('');
+ try{
+  const v=await locked(()=>login?session('login',{email:$('#email').value.trim(),password:$('#password').value}):readTicket()?session('restore',{ticket:readTicket()}):null);
+  if(v){await showPlatform(v);if(temporaryTicket)err('浏览器未保存 Cookie，关闭网页后需要重新登录。')}
+ }catch(e){token='';err(e)}finally{btn.disabled=false;$('#password').value='';if(!token)$('#login').hidden=false}
+}
+$('#login').onsubmit=ev=>{ev.preventDefault();startPlatform(true)};
 async function api(op,data={}){
+ await keepSession();
  const preview=op==='preview',endpoint=preview?apiUrl+'-preview':op==='submit'&&data.spec?.report_url?apiUrl+'-rerun':apiUrl;
  let r,v;
  try{r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify({op:preview?'read':op,...data}),cache:'no-store'});v=await r.json()}catch{throw new Notice(requestError(op,r?.status))}
@@ -178,6 +224,7 @@ async function openPreview(j){
  const frame=el('iframe','',modal);frame.title='TEST 预览报告';frame.setAttribute('sandbox','');frame.style.cssText='width:100%;height:92%;border:0';frame.srcdoc=data.body;modal.showModal();
 }
 async function refresh(){
+ await keepSession();
  const seq=++generation;
  const [data,shared,ha]=await Promise.all([api('list'),fetch(apiUrl+'-status',{method:'POST',headers:{Authorization:'Bearer '+token},cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch(apiUrl+'-ha',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({op:'status'}),cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]);
  if(seq!==generation)return;
@@ -240,14 +287,16 @@ function search(){
  $('#useMatches').onclick=()=>useCases(ids,v);
  for(const id of ids){const button=el('button',id,$('#results'));if(v)el('small',v,button,'muted');button.onclick=()=>useCases([id],v)}
 }
-$('#login').onsubmit=async ev=>{ev.preventDefault();let btn=$('#login button');btn.disabled=true;try{err('');const v=await api('login',{email:$('#email').value.trim(),password:$('#password').value});token=v.token;role=v.role;catalog=await api('catalog');versionGroups.clear();for(const [key,data] of Object.entries(catalog)){if(data.versions){versionGroups.set(key,data.versions);catalog[key]=Object.values(data.versions).flat()}}await refresh();$('#login').hidden=true;$('nav').hidden=$('#logout').hidden=false;$('#who').textContent=roles[role];$('#correct').hidden=role!=='admin';options($('#family'),Object.fromEntries(Object.entries(families).filter(([f])=>Object.keys(catalog).some(k=>k.startsWith(f+'.')))));environment();options($('#book'),Object.fromEntries(Object.keys(catalog).map(k=>{let [f,e]=k.split('.');let name=families[f]+' · '+e.toUpperCase();let a=el('a',name+' ↗',el('article','',$('#reports')));a.href=report(f,e);a.target='_blank';a.rel='noopener';return [k,name]})));openBook();el('p',roles[role]+' · '+$('#email').value,$('#settings'));el('p','评测电脑　'+$('#executor').textContent+'',$('#settings'));el('p','可用范围　'+[...$('#book').options].map(x=>x.text).join('、'),$('#settings'));route('new');const tick=()=>refresh().catch(err).finally(()=>setTimeout(tick,3000));setTimeout(tick,3000)}catch(e){token='';err(e)}finally{btn.disabled=false;$('#password').value=''}};
+async function showPlatform(v){token=v.token;role=v.role;catalog=await api('catalog');versionGroups.clear();for(const [key,data] of Object.entries(catalog)){if(data.versions){versionGroups.set(key,data.versions);catalog[key]=Object.values(data.versions).flat()}}await refresh();$('#login').hidden=true;$('nav').hidden=$('#logout').hidden=false;$('#who').textContent=roles[role];$('#correct').hidden=role!=='admin';options($('#family'),Object.fromEntries(Object.entries(families).filter(([f])=>Object.keys(catalog).some(k=>k.startsWith(f+'.')))));environment();options($('#book'),Object.fromEntries(Object.keys(catalog).map(k=>{let [f,e]=k.split('.');let name=families[f]+' · '+e.toUpperCase();let a=el('a',name+' ↗',el('article','',$('#reports')));a.href=report(f,e);a.target='_blank';a.rel='noopener';return [k,name]})));openBook();el('p',roles[role]+' · '+(v.email||$('#email').value),$('#settings'));el('p','评测电脑　'+$('#executor').textContent+'',$('#settings'));el('p','可用范围　'+[...$('#book').options].map(x=>x.text).join('、'),$('#settings'));route('new');const tick=()=>refresh().catch(err).finally(()=>setTimeout(tick,3000));setTimeout(tick,3000)}
 Object.keys(pages).forEach((k,j)=>{const b=el('button',pages[k],$('nav'));b.dataset.id=k;b.onclick=()=>route(k);const icon=document.createElement('i');icon.dataset.lucide=['circle-plus','activity','library','chart-no-axes-combined','settings-2'][j];b.prepend(icon)});
-$('#filter').oninput=$('#caseVersion').onchange=search;$('#book').onchange=openBook;$('#logout').onclick=()=>location.reload();$('#job').onsubmit=e=>{e.preventDefault();submit(false)};$('#check').onclick=()=>submit(true);
+$('#filter').oninput=$('#caseVersion').onchange=search;$('#book').onchange=openBook;$('#logout').onclick=logout;$('#job').onsubmit=e=>{e.preventDefault();submit(false)};$('#check').onclick=()=>submit(true);
 $('#job').oninput=updateSource;
 $('#byReport').onchange=()=>{if(!linked())environment();updateSource()};
 $('#target').oninput=()=>{if(!reportFamily($('#target').value))environment()};
 $('#family').onchange=()=>{environment();updateSource()};
 for(const on of [true,false])$(on?'#correct':'#normal').onclick=()=>{edit(on);environment();updateSource()};
+if(readTicket()){$('#login').hidden=true;startPlatform(false)}
+window.addEventListener('pageshow',()=>{if(token)keepSession().catch(err)});
 </script><!-- ISC License
 
 Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
