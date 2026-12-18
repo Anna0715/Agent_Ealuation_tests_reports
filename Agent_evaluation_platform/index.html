@@ -9,10 +9,11 @@ progress{display:block;width:100%;height:12px;accent-color:#087460;margin:6px 0 
 #preview{flex:none;width:16px;height:16px;margin:0;accent-color:#087460;cursor:pointer}
 #sources input{width:16px;height:16px;margin:0;accent-color:#087460}#sources label{display:flex;align-items:center;gap:8px;cursor:pointer}#sources{gap:28px}#reportBox,#idbox,.layout>div{min-width:0}#reportBox input{width:100%}#reportBox small{display:block}#reportBox[hidden],#sources[hidden],#filters[hidden]{display:none}
 #filters input{width:16px;flex:none}#sources{justify-content:flex-start;margin:12px 0 0}#filters label{white-space:nowrap;flex-basis:auto}
+article,#matched,#error,#summary,.note{overflow-wrap:anywhere}article>small{display:block}summary{cursor:pointer;color:#126554}
 </style>
 <header><div class="logo"><i data-lucide="layers-3"></i>Agent 评测平台</div><nav hidden></nav><span id="who"></span><button hidden id="logout" title="退出登录"><i data-lucide="log-out"></i>退出</button></header>
 <div id="error" role="alert"></div><form id="login"><h1>登录评测平台</h1><label>邮箱<input id="email" type="email" required autocomplete="username"></label><label>密码<input id="password" type="password" required autocomplete="current-password"></label><button class="primary"><i data-lucide="log-in"></i>登录</button></form>
-<main hidden><div class="row"><h1 id="title"></h1><div class="status"><i data-lucide="monitor"></i><span id="executor">执行节点</span><span id="seen"></span></div></div><div id="ha-nodes" class="note" aria-live="polite"></div>
+<main hidden><div class="row"><h1 id="title"></h1><div class="status"><i data-lucide="monitor"></i><span id="executor">评测电脑</span><span id="seen"></span></div></div><div id="ha-nodes" class="note" aria-live="polite"></div>
 <section id="new"><div class="tabs"><button class="active" id="normal"><i data-lucide="play"></i>新建评测</button><button id="correct"><i data-lucide="file-pen-line"></i>修正并复跑</button></div>
 <form id="job" class="layout"><div><div class="grid"><label>评测集<select id="family"></select></label><label>环境<select id="env"></select></label><label>业务版本<input id="version" placeholder="例如 SP20" required maxlength="40"></label></div>
 <strong>执行范围</strong><div class="pick" id="ranges"><label><input type="radio" name="range" value="full">全量用例</label><label><input type="radio" name="range" value="previous_failed">上一版失败</label><label><input type="radio" name="range" value="ids" checked>指定用例 ID</label></div>
@@ -21,7 +22,7 @@ progress{display:block;width:100%;height:12px;accent-color:#087460;margin:6px 0 
 <div id="reportBox" hidden><label>报告链接<input id="target" type="url" maxlength="2048" placeholder="粘贴 TEST 评测报告链接" disabled></label><div id="filters" class="pick"><label><input type="radio" name="filterStatus" value="pending_qa" checked>待 QA 复核</label><label><input type="radio" name="filterStatus" value="fail">失败</label><label><input type="radio" name="filterStatus" value="both">待 QA 复核 + 失败</label></div><small id="targetError" class="warn" role="alert"></small></div>
 <label hidden id="notebox">修正说明<textarea id="note" maxlength="3000"></textarea></label>
 <strong>评测模式</strong><div class="pick"><label><input name="mode" type="radio" value="normal" checked>常规评测</label><label id="direct"><input name="mode" type="radio" value="no_judge">仅问答，待复核</label></div>
-<label id="preview-option" hidden><input type="checkbox" id="preview">TEST 隔离验收 · 最多抽取 1 条 · 仅发布隔离报告</label>
+<label id="preview-option" hidden><input type="checkbox" id="preview">TEST 试跑 1 条，仅生成预览报告</label>
 <hr><h2>并发上限</h2><div class="grid"><div>用例准备　<strong>100</strong></div><div>业务执行　<strong>20</strong></div><div>语义裁判　<strong>20</strong></div></div></div>
 <aside><h2>本次执行</h2><div id="summary"></div><hr><h2>报告入口</h2><a id="report" target="_blank" rel="noopener"></a><div class="note" id="tip"></div><button id="check" type="button"><i data-lucide="list-checks"></i>检查用例范围</button><button class="primary" id="send"><i data-lucide="play"></i><span>发起评测</span></button></aside></form></section>
 <section id="jobs" hidden></section><section id="library" hidden><div class="grid"><select id="book" aria-label="用例库"></select><select id="caseVersion" aria-label="需求版本" hidden></select><input type="search" id="filter" placeholder="搜索用例 ID"></div><div class="row"><p id="total"></p><button id="useMatches" hidden><i data-lucide="circle-plus"></i><span>带入评测</span></button></div><div id="results"></div></section><section id="reports" hidden></section><section id="settings" hidden></section></main>
@@ -30,13 +31,70 @@ const $=s=>document.querySelector(s), apiUrl='https://xfwlzanttmrqgygswkaw.supab
 const families={regression:'回归测试',requirements:'需求测试',product:'产品评测'},roles={admin:'管理员',dev:'开发',pm:'产品'},pages={new:'发起评测',jobs:'执行中心',library:'用例库',reports:'测试报告',settings:'设置'},ranges={full:'全量用例',previous_failed:'上一版失败',ids:'指定用例'},states={running:'处理中',queued:'排队中',completed:'已完成',blocked:'待处理',paused:'已暂停',cancelled:'已取消',preview:'待核对修正',failed:'失败'};
 let token='',role='',catalog={},editing=false,busy=false;
 function el(tag,text,parent,cls=''){let e=document.createElement(tag);e.textContent=text;e.className=cls;parent.append(e);return e}
-function err(e){$('#error').textContent=e.message||String(e)}
-async function api(op,data={}){const endpoint=op==='submit'&&data.spec?.report_url?apiUrl+'-rerun':apiUrl;let r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify({op,...data}),cache:'no-store'});const v=await r.json();if(!r.ok)throw Error(op==='login'?'登录失败，请核对账号和密码':v.error||'连接失败');return v}
+class Notice extends Error {}
+function err(e){$('#error').textContent=typeof e==='string'?e:e instanceof Notice?e.message:'页面暂时无法更新，请刷新后查看任务状态。'}
+function requestError(op,status,reason){
+ if(status===429)return '操作太频繁，请稍后再试。';
+ if(op==='login'&&[400,401,403].includes(status))return '登录失败，请检查邮箱和密码。';
+ if(status===401)return '登录已过期，请刷新页面重新登录。';
+ if(status===403)return '当前账号没有此权限，请联系管理员。';
+ if(reason==='已有相同任务在队列中')return '相同任务已在排队，请到执行中心查看进度。';
+ if(op==='submit'&&[400,422].includes(status))return '提交失败，请核对业务版本、用例编号和报告链接。';
+ return ({login:'暂时无法登录，请检查网络后重试。',catalog:'用例库加载失败，请稍后重新登录。',list:'任务状态暂时无法更新，请检查网络，稍后再看。',submit:'暂时无法确认是否提交成功，请先到执行中心查看，避免重复提交。',preview:'暂时无法打开预览报告，请稍后再试。'})[op]||'暂时无法确认操作结果，请先查看任务状态。';
+}
+async function api(op,data={}){
+ const preview=op==='preview',endpoint=preview?apiUrl+'-preview':op==='submit'&&data.spec?.report_url?apiUrl+'-rerun':apiUrl;
+ let r,v;
+ try{r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify({op:preview?'read':op,...data}),cache:'no-store'});v=await r.json()}catch{throw new Notice(requestError(op,r?.status))}
+ if(!r.ok||!v||v.error)throw new Notice(requestError(op,r.status,v?.error));return v;
+}
+for(const input of document.querySelectorAll('input[required],#target')){
+ const validate=()=>{input.setCustomValidity('');if(input.disabled)return;
+ if(input.validity.typeMismatch)input.setCustomValidity(input.id==='email'?'请填写完整的邮箱地址。':'请粘贴完整的报告网址。');
+ else if(input.required&&!(input.id==='password'?input.value:input.value.trim()))input.setCustomValidity({email:'请输入邮箱。',password:'请输入密码。',version:'请填写业务版本，例如 SP20。',target:'请粘贴报告链接。'}[input.id])};
+ input.addEventListener('input',validate);input.addEventListener('invalid',validate);input.addEventListener('change',validate);
+}
+const missingPlan='缺少本批次预检清单及最新人审快照，未发问';
+const messages=new Map([
+ [missingPlan,'评测还没开始。平台找不到本次用例清单，请联系管理员检查准备步骤。'],
+ ['已存在执行记录，请核对原请求','这批用例已有执行记录，请先查看原任务，避免重复执行。'],
+ ['报告复跑请求无效','无法复跑，请核对报告链接和用例范围。'],
+ ['指定编号未匹配当前环境的用例库','当前环境找不到所选用例，请核对环境和编号。'],
+ ['失败集检查需要上一版有效判定','无法确定上次失败的用例，请先检查上一版报告。'],
+ ['没有与本次请求匹配的已核准验收样本，未执行','评测还没开始。请联系管理员确认哪些用例可以试跑。'],
+ ['修正请求已登记，等待核对定义和同步映射。尚未修改或执行。','已收到修正申请，等待管理员核对。用例尚未修改或执行。'],
+ ['复跑清单与报告选择不一致','用例清单与报告中的选择不同，请重新核对复跑范围。'],
+ ['验收清单与发起人或单例范围不符','试跑账号或用例不匹配，请联系管理员核对。'],
+ ['预检范围或版本不匹配','准备好的用例与本次范围或版本不符，请核对后再提交。'],
+ ['清单已使用，禁止重复发问','这批用例已经提交过，请查看原任务。'],
+ ['修正副本仅支持 TEST 试跑','试跑修改后的用例时，请选择 TEST 环境和一条用例。'],
+ ['需要已核对的只读问题修正','请确认新问题与原问题不同，且只查询数据。'],
+ ['修正副本与指定问题不符','修改后的问题与提交内容不同，请核对修正说明。'],
+ ['尚无上一版报告，未发问','还没有上一版报告，本次没有执行用例。'],
+ ['上一版无有效失败用例，未发问','上一版没有需要复跑的失败用例。'],
+ ['PRE Trace 认证配置不完整，未发问','评测还没开始。请联系管理员配置 PRE 的运行记录访问权限。'],
+ ['回答已收到，评测证据不足，待复核','已收到回答，现有信息不足以判断对错，请人工复核。'],
+ ['执行器异常，已保留现场','评测中断，已保存运行记录。请联系管理员检查后再决定是否复跑。'],
+ ['缺少完整问答证据','问答记录不完整，请联系管理员核对运行记录。'],
+ ['产品评测缺少完整回答','没有收到完整回答，暂时无法判断结果。'],
+ ['产品评测判定未完成','产品评测还没有得出结论，请联系管理员检查评分进度。'],
+ ['产品评测缺少与本次回答对应的判定','找不到本次回答的评分，请联系管理员核对。'],
+ ['执行器已退出，缺少逐例完成记录','评测已停止，暂时无法确认哪些用例已完成。请先核对运行记录。'],
+ ['执行进度与本批清单不一致，请核对原请求','执行进度与用例清单不符，请联系管理员核对。'],
+ ['部分用例缺少完整评测结果','部分用例的结果不完整，请先核对运行记录。'],
+ ['隔离验收，正在自动准备','正在准备试跑用例。'],['执行器运行中','正在执行用例。'],['产品评测判定中','正在给产品评测的回答评分。'],['正在读取报告并准备复跑','正在读取原报告，准备复跑。'],
+ ['本地处理未完成','任务未完成，请将任务编号发给管理员核查，暂时不要重复提交。'],
+ ['只支持对应评测集的 TEST 报告详情链接','请打开所选评测集的 TEST 报告详情页，再复制链接。'],['请选择单个报告模型','请在报告中只选一个模型，再复制链接。'],
+ ['报告环境、评测集或业务版本不匹配','请确认报告和本次评测的环境、评测集及版本一致。'],['报告中找不到对应模型','报告里没有这个模型，请重新选择模型并复制链接。'],
+ ['无法确认报告复核来源','无法确认复核记录属于这份报告，请联系管理员核对。'],['最新复核来源不完整','最新复核记录不完整，请联系管理员检查。'],['报告与复核范围不匹配','复核记录与报告范围不同，请联系管理员核对。'],['报告筛选条件与编号不匹配','请核对所选状态和用例编号。'],
+ ['复核要求删除或停用，已保留原定义并暂停','复核建议删除或停用，已暂停，原用例未改动。'],['复核说明缺少可直接应用的新问题或新预期','请在复核说明里写明新问题或预期结果。'],['当前 TEST 库缺少编号','请核对 TEST 用例编号。'],['用例已暂停','用例已暂停。'],['产品执行器暂不支持该用例','这条用例暂时无法自动执行。'],['缺少已保存的复核说明','请先在报告中保存复核说明。'],['需核对写入数据或修正内容','请核对要修改的数据和修正说明。'],['修正涉及写入操作，需要独立数据','修改后会写入数据，请先准备专用测试数据。'],['多轮问题需明确修正轮次','请说明要修改第几轮对话。'],['缺少该写入用例的独立数据和清理回执','请联系管理员检查专用测试数据和清理结果。'],
+ ['TEST 代码未完全同步','TEST 代码还没同步完成，请联系管理员检查。'],['产品数据集校验失败','产品用例数据检查未通过，请联系管理员核对。'],['报告编号无法唯一匹配','无法确定要更新哪份报告，请核对报告链接。'],['版本记录与报告地址不一致','报告地址与版本记录不符，请核对原报告链接。'],['无法确认原报告模板','无法识别原报告格式，请联系管理员检查。'],['原报告已变化，已保留本次结果，未覆盖报告','原报告已有更新。本次结果已保存，未覆盖原报告。'],['执行期间有新复核，已保留结果，未覆盖原报告','运行期间有人更新了复核意见。本次结果已保存，未覆盖原报告。'],['已提交原报告，网页回读尚未通过，请勿重复发起','已提交报告更新，暂时无法确认网页是否生效。请稍后刷新报告，勿重复提交。']
+]);
 function route(k){$('main').hidden=false;$('#title').textContent=pages[k];document.querySelectorAll('main>section').forEach(x=>x.hidden=x.id!==k);document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.id===k));err('');if(k==='jobs')refresh().catch(err)}
 function options(sel,items){sel.replaceChildren();for(let [k,v] of Object.entries(items))sel.add(new Option(v,k))}
 function report(f,e,m){if(m==='no_judge')return '../no_judge/test/';return f==='product'?'/Agent_Ealuation_product_reports/requirements/test/agent/':f==='regression'?'../regression/index.html':`../requirements/${e}/agent/`}
 function form(){const f=$('#family').value,e=$('#env').value,selection=$('#job').elements.range.value,mode=editing?'correct':$('#job').elements.mode.value;const ids=selection==='ids'?[...new Set($('#ids').value.trim().split(/[\s,，、]+/).filter(Boolean))]:[];const preview=role==='admin'&&e==='test';$('#preview-option').hidden=!preview;if(!preview)$('#preview').checked=false;return {family:f,env:e,selection,mode,ids,version:$('#version').value.trim()+($('#preview').checked?'.preview':''),note:$('#note').value.trim()}}
-function change(){const direct=$('#family').value!=='product'&&$('#env').value==='test'&&!editing;$('#direct').hidden=!direct;if(!direct)$('#job').elements.mode.value='normal';let s=form(),list=catalog[s.family+'.'+s.env]||[],missing=s.ids.filter(x=>!list.includes(x));$('#idbox').hidden=s.selection!=='ids';$('#matched').textContent=missing.length?'未匹配 '+missing.slice(0,6).join('、'):`已匹配 ${s.ids.length} 条，当前库共 ${list.length} 条`;$('#summary').replaceChildren();for(const [a,b] of [['执行端','Agent'],['环境',s.env.toUpperCase()],['范围',s.selection==='ids'?s.ids.length+' 条':ranges[s.selection]],['版本',s.version||'待填写']]){let d=el('div','',$('#summary'),'row');el('span',a,d,'muted');el('strong',b,d)}$('#report').href=report(s.family,s.env,s.mode);$('#report').textContent=s.mode==='no_judge'?'仅问答报告 ↗':families[s.family]+'报告 ↗';$('#tip').textContent=editing?'先登记修正，待核对定义和同步映射后执行。':s.mode==='no_judge'?'仅支持已预检的单例验收，结果待复核，不发布正式报告。':'执行前核对本批预检清单和最新人工复核，缺项会在执行中心列出。';$('#send span').textContent=editing?'登记修正请求':'发起评测';$('#send').disabled=busy||s.mode==='no_judge'&&role!=='admin';$('#check').disabled=busy||editing||s.selection==='previous_failed'}
+function change(){const direct=$('#family').value!=='product'&&$('#env').value==='test'&&!editing;$('#direct').hidden=!direct;if(!direct)$('#job').elements.mode.value='normal';let s=form(),list=catalog[s.family+'.'+s.env]||[],missing=s.ids.filter(x=>!list.includes(x));$('#idbox').hidden=s.selection!=='ids';$('#matched').textContent=missing.length?'当前用例库找不到 '+missing.slice(0,6).join('、'):`已匹配 ${s.ids.length} 条，当前库共 ${list.length} 条`;$('#summary').replaceChildren();for(const [a,b] of [['执行端','Agent'],['环境',s.env.toUpperCase()],['范围',s.selection==='ids'?s.ids.length+' 条':ranges[s.selection]],['版本',$('#version').value.trim()||'待填写']]){let d=el('div','',$('#summary'),'row');el('span',a,d,'muted');el('strong',b,d)}$('#report').href=report(s.family,s.env,s.mode);$('#report').textContent=s.mode==='no_judge'?'仅问答报告 ↗':families[s.family]+'报告 ↗';$('#tip').textContent=editing?'提交后等待管理员核对，不会立即执行。':s.mode==='no_judge'?'仅试跑一条已准备好的用例，回答由人工复核，不更新正式报告。':'提交后可在执行中心查看准备情况和进度。';$('#send span').textContent=editing?'登记修正请求':'发起评测';$('#send').disabled=busy||s.mode==='no_judge'&&role!=='admin';$('#check').disabled=busy||editing||s.selection==='previous_failed'}
 function environment(){options($('#env'),role==='admin'&&$('#family').value!=='product'?{test:'TEST',pre:'PRE'}:{test:'TEST'});change()}
 function edit(on){editing=on&&role==='admin';$('#ranges').hidden=editing;$('#normal').classList.toggle('active',!editing);$('#correct').classList.toggle('active',editing);if(editing)$('#job').elements.range.value='ids';else $('#note').value='';updateSource()}
 const filterNames={pending_qa:'待 QA 复核',fail:'失败',both:'待 QA 复核 + 失败',ids:'指定用例 ID'};
@@ -58,7 +116,7 @@ function updateSource(){
  if(link)$('#preview').checked=false;
  change();if(!editing)return;
  $('#idbox').hidden=!ids;
- if(!ids&&!link){$('#send').disabled=true;$('#tip').textContent='请选择执行范围';return}
+ if(!ids&&!link){$('#send').disabled=true;$('#tip').textContent='请选择用例 ID 或报告链接。';return}
  if(!link)return;
  $('#preview-option').hidden=true;$('#targetError').textContent=url&&!family?'请粘贴单个模型的 TEST 回归、需求或产品报告详情链接':'';
  const filter=ids?'ids':$('#job').elements.filterStatus.value;
@@ -68,11 +126,11 @@ function updateSource(){
  $('#send span').textContent='复跑并更新原报告';$('#send').disabled=$('#check').disabled=busy||!family||ids&&!form().ids.length;
  $('#preview-option').hidden=true;
 }
-async function submit(check){if(busy)return;const s=form(),link=linked();if(!$('#job').reportValidity()||editing&&!link&&!$('#byId').checked)return;
- if(link){if(reportFamily($('#target').value)!==s.family||s.env!=='test'||s.version.endsWith('.preview'))return err('请核对报告和版本');
+async function submit(check){if(busy)return;err('');const s=form(),link=linked();if(!$('#job').reportValidity()||editing&&!link&&!$('#byId').checked)return;
+ if(link){if(reportFamily($('#target').value)!==s.family||s.env!=='test'||s.version.endsWith('.preview'))return err('请核对报告链接和业务版本。');
  s.report_url=$('#target').value.trim();s.note='';s.report_filter=$('#byId').checked?'ids':$('#job').elements.filterStatus.value;
  if(s.report_filter!=='ids'){s.selection='report';s.ids=[]}}
- if(s.selection==='ids'&&(!s.ids.length||s.ids.some(x=>!catalog[s.family+'.'+s.env]?.includes(x))))return err('请填写当前用例库的有效编号');if(check)s.mode='check';if(editing&&!link&&!s.note)return err('请填写修正说明');busy=true;updateSource();try{await api('submit',{spec:s});route('jobs')}catch(e){err(e)}finally{busy=false;updateSource()}}
+ if(s.selection==='ids'&&(!s.ids.length||s.ids.some(x=>!catalog[s.family+'.'+s.env]?.includes(x))))return err('请填写当前用例库中的用例 ID。');if(check)s.mode='check';if(editing&&!link&&!s.note)return err('请填写要修改的问题或预期结果。');busy=true;updateSource();try{await api('submit',{spec:s});route('jobs')}catch(e){err(e)}finally{busy=false;updateSource()}}
 const live=el('div','',$('main'));live.id='live';$('main>section').before(live);
 let generation=0;
 function progress(parent,j){
@@ -81,13 +139,43 @@ function progress(parent,j){
  const label=`已执行 ${completed} / ${total} 条 · ${Math.floor(100*completed/total)}%`;
  el('small',label,parent);const p=el('progress','',parent);p.max=total;p.value=completed;p.setAttribute('aria-label',label);
 }
+function jobMessage(j){
+ const detail=j.detail||{},m=String(detail.message||'');
+ if(messages.has(m))return messages.get(m);
+ if(['本次回答待复核','问答已完成，待复核'].includes(m))return '已收到回答，等待人工复核。';
+ if(['产品评测已完成，未发布正式报告','单例验收执行完成，未发布正式报告'].includes(m))return '评测已完成，正式报告尚未发布。';
+ if(/^(待复核。)?隔离报告已发布并回读，正式报告未修改$/.test(m))return '预览报告已发布，正式报告未改动。'+(m.startsWith('待')?'请人工复核回答。':'');
+ let match=m.match(/^已完成 (\d+) 条评测，报告尚未发布$/);
+ if(match)return `已完成 ${match[1]} 条评测，报告尚未发布。请联系管理员检查发布进度。`;
+ match=m.match(/^用例库检查完成，匹配 (\d+) 条/);if(match)return `找到 ${match[1]} 条用例。本次只检查范围，未执行评测。`;
+ match=m.match(/^匹配 (\d+) 条，其中待 QA 复核 (\d+) 条。未执行，未更新报告。(?: 可进入准备 (\d+) 条，受阻 (\d+) 条。)?/);
+ if(match)return `找到 ${match[1]} 条用例，其中 ${match[2]} 条待 QA 复核。`+(match[3]?`${match[3]} 条可准备，${match[4]} 条暂时无法执行。`:'')+'本次未执行，未更新报告。';
+ match=m.match(/^已更新原报告 (\d+) 条。(?:另有 (\d+) 条未执行。)?/);if(match)return `原报告已更新 ${match[1]} 条。`+(match[2]?`另有 ${match[2]} 条未执行。`:'');
+ if(m.startsWith('没有可安全执行的用例。'))return '所选用例都未能开始。';
+ for(const [prefix,text] of Object.entries({'模型报告中存在重复编号':'报告中的用例编号重复，请联系管理员核对','报告或当前用例库中不存在':'报告或用例库里找不到以下编号，请核对','修正后问题校验失败':'修改后的问题与要求不符，请核对','修正后预期校验失败':'修改后的预期结果与要求不符，请核对','数据准备未完成':'测试数据还没准备好，请联系管理员检查','执行结果与报告模型或编号不一致':'结果与报告中的模型或编号不符，请核对','报告已有更新的结果':'报告中已有更新的结果，请查看原报告'})){
+  if(m.startsWith(prefix+' ')){const ids=m.slice(prefix.length+1);return text+(/^[\w.、-]+$/.test(ids)?' '+ids:'')+'。'}
+ }
+ if(j.state==='running')return '正在处理评测任务，请稍候。';
+ if(['blocked','failed'].includes(j.state))return messages.get('本地处理未完成');
+ return j.state==='queued'?'等待可用的电脑开始评测。':'';
+}
+function renderMessage(j,parent){
+ const detail=j.detail||{},text=jobMessage(j);if(text)el('div',text,parent);
+ const blocked=Object.entries(detail.blocked||{});
+ if(!blocked.length&&detail.message?.startsWith('没有可安全执行的用例。')){
+  for(const part of detail.message.split('。').slice(1).join('。').split('、')){
+   const pair=part.match(/^([\w.-]+) (.+)$/);if(pair)blocked.push(pair.slice(1));
+  }
+ }
+ if(blocked.length){const box=el('details','',parent);el('summary','查看未执行原因',box);
+  for(const [id,reason] of blocked)el('div',`${id} · ${messages.get(reason)||'请联系管理员核对这条用例。'}`,box)}
+ if(detail.missing?.length)el('div','请核对用例 '+detail.missing.join('、'),parent);
+}
 async function openPreview(j){
- const r=await fetch(apiUrl+'-preview',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({id:j.id,op:'read'}),cache:'no-store'});
- if(!r.ok)throw Error('未找到可访问的隔离报告');
- const data=await r.json();if(data.revision!==j.detail.preview_commit)throw Error('报告版本不匹配');
+ const data=await api('preview',{id:j.id});if(data.revision!==j.detail.preview_commit)throw new Notice('报告版本已变化，请刷新页面后重新打开。');
  const modal=el('dialog','',document.body);modal.style.cssText='width:90%;height:85%;border:0;padding:16px';
  el('button','关闭',modal).onclick=()=>modal.close();modal.onclose=()=>modal.remove();
- const frame=el('iframe','',modal);frame.title='TEST 隔离报告';frame.setAttribute('sandbox','');frame.style.cssText='width:100%;height:92%;border:0';frame.srcdoc=data.body;modal.showModal();
+ const frame=el('iframe','',modal);frame.title='TEST 预览报告';frame.setAttribute('sandbox','');frame.style.cssText='width:100%;height:92%;border:0';frame.srcdoc=data.body;modal.showModal();
 }
 async function refresh(){
  const seq=++generation;
@@ -95,35 +183,39 @@ async function refresh(){
  if(seq!==generation)return;
  const online=[data.seen,...[...data.jobs,...(shared?.jobs||[])].filter(j=>j.state==='running').map(j=>j.updated_at)].some(t=>Date.now()-Date.parse(t)<65000);$('#seen').textContent=online?'在线':'离线';$('#seen').className=online?'':'warn';
  renderNodes(ha);
+ const expanded=new Set([...document.querySelectorAll('article details[open]')].map(e=>e.closest('article').dataset.job));
  const root=$('#jobs');root.replaceChildren();live.replaceChildren();
- if(!shared)el('small','团队运行状态暂时无法获取',live,'warn');
+ if($('#error').textContent===requestError('list'))err('');
+ if(!shared)el('small','暂时看不到其他人的进度，稍后会自动刷新。',live,'warn');
  const jobs=new Map(data.jobs.map(j=>[j.id,j]));
  for(const j of shared?.jobs||[])if(!jobs.has(j.id)||jobs.get(j.id).state==='queued')jobs.set(j.id,j);
- if(!jobs.size)el('p','暂无任务',root,'note');
+ if(!jobs.size)el('p','还没有评测任务。',root,'note');
  for(const j of jobs.values()){
   const s=j.spec,running=j.state==='running',a=el('article','',running?live:root),d=el('div','',a,'row');a.dataset.job=j.id;
-  el('strong',[s.version.replace(/\.preview$/,' 单例验收'),families[s.family],s.env.toUpperCase(),['check','smoke'].includes(s.mode)?'范围检查':filterNames[s.report_filter]||ranges[s.selection]].join(' · '),d);
+  el('strong',[s.version.replace(/\.preview$/,' 试跑'),families[s.family],s.env.toUpperCase(),['check','smoke'].includes(s.mode)?'范围检查':filterNames[s.report_filter]||ranges[s.selection]].join(' · '),d);
   if(reportFamily(s.report_url)){const link=el('a','原报告 ↗',a);link.href=s.report_url;link.target='_blank';link.rel='noopener'}
-  el('strong',running?(Date.now()-Date.parse(j.updated_at)>90000?'状态更新延迟':'运行中'):states[j.state],d,j.state==='blocked'?'warn':'status');
-  el('small',new Date(j.created_at).toLocaleString()+'　'+j.actor+'　'+j.id.slice(0,8),a);progress(a,j);
-  if(s.ids.length)el('div',s.ids.join('、'),a);if(s.note)el('div',s.note,a);if(j.detail?.message)el('div',j.detail.message,a);
-  if(!j.shared&&j.detail?.cloud_preview)el('button','查看隔离报告',a).onclick=()=>openPreview(j).catch(err);
+  const status=j.detail?.message===missingPlan?'未开始':j.detail?.execution==='no_cases'?'无需执行':j.detail?.published&&j.state==='blocked'?'部分完成':j.detail?.execution==='completed'&&j.state==='blocked'?'报告未发布':states[j.state];
+  el('strong',running?(Date.now()-Date.parse(j.updated_at)>90000?'进度更新延迟':'运行中'):status||'状态待确认',d,['failed','blocked'].includes(j.state)?'warn':'status');
+  el('small',new Date(j.created_at).toLocaleString()+'　'+j.actor+'　任务编号 '+j.id.slice(0,8),a);progress(a,j);
+  if(s.ids?.length)el('div',s.ids.join('、'),a);if(s.note)el('div',s.note,a);renderMessage(j,a);
+  if(expanded.has(j.id)&&a.querySelector('details'))a.querySelector('details').open=true;
+  if(!j.shared&&j.detail?.cloud_preview)el('button','查看预览报告',a).onclick=()=>openPreview(j).catch(err);
   if(!j.shared&&['paused','queued'].includes(j.state)){const bar=el('div','',a,'tabs');for(let op of [j.state==='paused'?'resume':'pause','cancel'])el('button',{pause:'暂停',resume:'恢复',cancel:'取消'}[op],bar).onclick=()=>api(op,{id:j.id}).then(refresh).catch(err)}
  }
 }
 function renderNodes(ha){
  const box=$('#ha-nodes');box.replaceChildren();
- if(!ha?.cluster||!Array.isArray(ha.nodes)){el('span','主备同步状态暂时无法获取',box,'warn');return}
+ if(!ha?.cluster||!Array.isArray(ha.nodes)){$('#executor').textContent='评测电脑';el('span','暂时无法获取各台电脑的状态，稍后会自动刷新。',box,'warn');return}
  const current=ha.nodes.find(n=>n.id===ha.cluster.owner),valid=Date.parse(ha.cluster.expires)>Date.now();
- $('#executor').textContent=current&&valid?current.name+' 执行中':'等待可用执行节点';
- $('#seen').textContent=current&&valid?'在线':'无执行权';
+ $('#executor').textContent=current&&valid?'当前使用 '+current.name:'暂无可用的评测电脑';
+ $('#seen').textContent=current&&valid?'在线':'等待连接';
  for(const n of ha.nodes){
   const online=Date.now()-Date.parse(n.seen)<65000,synced=!!n.revision&&n.revision===ha.cluster.revision;
-  let state=!n.seen?'尚未接入':!online?'离线':!synced?'等待同步':!n.ready?'配置未完成':n.id===ha.cluster.owner&&valid?'持有执行权':'已同步，待命';
+  let state=!n.seen?'尚未连接':!online?'离线':!synced?'等待同步':!n.ready?'配置未完成':n.id===ha.cluster.owner&&valid?'当前使用':'已就绪，待命';
   const row=el('div','',box,'row');el('strong',(n.kind==='primary'?'主机：':'备用：')+n.name,row);el('span',state,row,online&&n.ready&&synced?'status':'warn');
-  el('small','最后检查：'+(n.seen?new Date(n.seen).toLocaleString():'未采集')+' · 版本：'+(n.revision?.slice(0,12)||'未同步'),box);
-  if(n.health?.missing?.length)el('div','缺项：'+n.health.missing.join('、'),box,'warn');
-  if(n.health?.unresolved_requests)el('div',`有 ${n.health.unresolved_requests} 个请求结果尚未确认；确认前保护执行名额，不自动跨机接管。`,box,'warn');
+  el('small','最后检查：'+(n.seen?new Date(n.seen).toLocaleString():'暂无记录')+' · 版本：'+(n.revision?.slice(0,12)||'未同步'),box);
+  if(n.health?.missing?.length)el('div',n.health.missing.includes('GitHub authentication')?'请管理员检查这台电脑的 GitHub 登录状态。':'请管理员检查这台电脑的评测配置。',box,'warn');
+  if(n.health?.unresolved_requests)el('div',`还有 ${n.health.unresolved_requests} 个请求的结果待确认。为避免重复执行，暂不切换电脑。`,box,'warn');
  }
 }
 const versionGroups=new Map();
@@ -137,18 +229,18 @@ function openBook(){
 function useCases(ids,version){
  const [f,e]=$('#book').value.split('.');$('#family').value=f;environment();$('#env').value=e;
  $('#ids').value=ids.join('\n');$('#job').elements.range.value='ids';
- if(version)$('#version').value=version==='未标版本'?'':version;
+ $('#version').setCustomValidity('');if(version)$('#version').value=version==='未标版本'?'':version;
  edit(false);route('new');
 }
 function search(){
  const key=$('#book').value,v=$('#caseVersion').value,q=$('#filter').value.trim().toLowerCase();
  const ids=(versionGroups.get(key)?.[v]||catalog[key]||[]).filter(x=>x.toLowerCase().includes(q));
- $('#total').textContent=(v?v+' · ':'')+ids.length+' 条';$('#results').replaceChildren();
+ $('#total').textContent=(v?v+' · ':'')+ids.length+' 条';$('#results').replaceChildren();if(!ids.length)el('p',q?'没有找到匹配的用例，请检查编号或切换用例库。':'当前用例库暂无用例。',$('#results'));
  $('#useMatches').hidden=!v||!ids.length;$('#useMatches span').textContent=`将 ${ids.length} 条带入评测`;
  $('#useMatches').onclick=()=>useCases(ids,v);
  for(const id of ids){const button=el('button',id,$('#results'));if(v)el('small',v,button,'muted');button.onclick=()=>useCases([id],v)}
 }
-$('#login').onsubmit=async ev=>{ev.preventDefault();let btn=$('#login button');btn.disabled=true;try{const v=await api('login',{email:$('#email').value.trim(),password:$('#password').value});token=v.token;role=v.role;catalog=await api('catalog');versionGroups.clear();for(const [key,data] of Object.entries(catalog)){if(data.versions){versionGroups.set(key,data.versions);catalog[key]=Object.values(data.versions).flat()}}await refresh();$('#login').hidden=true;$('nav').hidden=$('#logout').hidden=false;$('#who').textContent=roles[role];$('#correct').hidden=role!=='admin';options($('#family'),Object.fromEntries(Object.entries(families).filter(([f])=>Object.keys(catalog).some(k=>k.startsWith(f+'.')))));environment();options($('#book'),Object.fromEntries(Object.keys(catalog).map(k=>{let [f,e]=k.split('.');let name=families[f]+' · '+e.toUpperCase();let a=el('a',name+' ↗',el('article','',$('#reports')));a.href=report(f,e);a.target='_blank';a.rel='noopener';return [k,name]})));openBook();el('p',roles[role]+' · '+$('#email').value,$('#settings'));el('p','执行器　Anna 的 Mac',$('#settings'));el('p','可用范围　'+[...$('#book').options].map(x=>x.text).join('、'),$('#settings'));route('new');const tick=()=>refresh().catch(err).finally(()=>setTimeout(tick,3000));setTimeout(tick,3000)}catch(e){token='';err(e)}finally{btn.disabled=false;$('#password').value=''}};
+$('#login').onsubmit=async ev=>{ev.preventDefault();let btn=$('#login button');btn.disabled=true;try{err('');const v=await api('login',{email:$('#email').value.trim(),password:$('#password').value});token=v.token;role=v.role;catalog=await api('catalog');versionGroups.clear();for(const [key,data] of Object.entries(catalog)){if(data.versions){versionGroups.set(key,data.versions);catalog[key]=Object.values(data.versions).flat()}}await refresh();$('#login').hidden=true;$('nav').hidden=$('#logout').hidden=false;$('#who').textContent=roles[role];$('#correct').hidden=role!=='admin';options($('#family'),Object.fromEntries(Object.entries(families).filter(([f])=>Object.keys(catalog).some(k=>k.startsWith(f+'.')))));environment();options($('#book'),Object.fromEntries(Object.keys(catalog).map(k=>{let [f,e]=k.split('.');let name=families[f]+' · '+e.toUpperCase();let a=el('a',name+' ↗',el('article','',$('#reports')));a.href=report(f,e);a.target='_blank';a.rel='noopener';return [k,name]})));openBook();el('p',roles[role]+' · '+$('#email').value,$('#settings'));el('p','评测电脑　'+$('#executor').textContent+'',$('#settings'));el('p','可用范围　'+[...$('#book').options].map(x=>x.text).join('、'),$('#settings'));route('new');const tick=()=>refresh().catch(err).finally(()=>setTimeout(tick,3000));setTimeout(tick,3000)}catch(e){token='';err(e)}finally{btn.disabled=false;$('#password').value=''}};
 Object.keys(pages).forEach((k,j)=>{const b=el('button',pages[k],$('nav'));b.dataset.id=k;b.onclick=()=>route(k);const icon=document.createElement('i');icon.dataset.lucide=['circle-plus','activity','library','chart-no-axes-combined','settings-2'][j];b.prepend(icon)});
 $('#filter').oninput=$('#caseVersion').onchange=search;$('#book').onchange=openBook;$('#logout').onclick=()=>location.reload();$('#job').onsubmit=e=>{e.preventDefault();submit(false)};$('#check').onclick=()=>submit(true);
 $('#job').oninput=updateSource;
