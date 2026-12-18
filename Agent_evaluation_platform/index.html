@@ -12,7 +12,7 @@ progress{display:block;width:100%;height:12px;accent-color:#087460;margin:6px 0 
 </style>
 <header><div class="logo"><i data-lucide="layers-3"></i>Agent 评测平台</div><nav hidden></nav><span id="who"></span><button hidden id="logout" title="退出登录"><i data-lucide="log-out"></i>退出</button></header>
 <div id="error" role="alert"></div><form id="login"><h1>登录评测平台</h1><label>邮箱<input id="email" type="email" required autocomplete="username"></label><label>密码<input id="password" type="password" required autocomplete="current-password"></label><button class="primary"><i data-lucide="log-in"></i>登录</button></form>
-<main hidden><div class="row"><h1 id="title"></h1><div class="status"><i data-lucide="monitor"></i>Anna 的 Mac <span id="seen"></span></div></div>
+<main hidden><div class="row"><h1 id="title"></h1><div class="status"><i data-lucide="monitor"></i><span id="executor">执行节点</span><span id="seen"></span></div></div><div id="ha-nodes" class="note" aria-live="polite"></div>
 <section id="new"><div class="tabs"><button class="active" id="normal"><i data-lucide="play"></i>新建评测</button><button id="correct"><i data-lucide="file-pen-line"></i>修正并复跑</button></div>
 <form id="job" class="layout"><div><div class="grid"><label>评测集<select id="family"></select></label><label>环境<select id="env"></select></label><label>业务版本<input id="version" placeholder="例如 SP20" required maxlength="40"></label></div>
 <strong>执行范围</strong><div class="pick" id="ranges"><label><input type="radio" name="range" value="full">全量用例</label><label><input type="radio" name="range" value="previous_failed">上一版失败</label><label><input type="radio" name="range" value="ids" checked>指定用例 ID</label></div>
@@ -91,9 +91,10 @@ async function openPreview(j){
 }
 async function refresh(){
  const seq=++generation;
- const [data,shared]=await Promise.all([api('list'),fetch(apiUrl+'-status',{method:'POST',headers:{Authorization:'Bearer '+token},cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]);
+ const [data,shared,ha]=await Promise.all([api('list'),fetch(apiUrl+'-status',{method:'POST',headers:{Authorization:'Bearer '+token},cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch(apiUrl+'-ha',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({op:'status'}),cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]);
  if(seq!==generation)return;
  const online=[data.seen,...[...data.jobs,...(shared?.jobs||[])].filter(j=>j.state==='running').map(j=>j.updated_at)].some(t=>Date.now()-Date.parse(t)<65000);$('#seen').textContent=online?'在线':'离线';$('#seen').className=online?'':'warn';
+ renderNodes(ha);
  const root=$('#jobs');root.replaceChildren();live.replaceChildren();
  if(!shared)el('small','团队运行状态暂时无法获取',live,'warn');
  const jobs=new Map(data.jobs.map(j=>[j.id,j]));
@@ -108,6 +109,21 @@ async function refresh(){
   if(s.ids.length)el('div',s.ids.join('、'),a);if(s.note)el('div',s.note,a);if(j.detail?.message)el('div',j.detail.message,a);
   if(!j.shared&&j.detail?.cloud_preview)el('button','查看隔离报告',a).onclick=()=>openPreview(j).catch(err);
   if(!j.shared&&['paused','queued'].includes(j.state)){const bar=el('div','',a,'tabs');for(let op of [j.state==='paused'?'resume':'pause','cancel'])el('button',{pause:'暂停',resume:'恢复',cancel:'取消'}[op],bar).onclick=()=>api(op,{id:j.id}).then(refresh).catch(err)}
+ }
+}
+function renderNodes(ha){
+ const box=$('#ha-nodes');box.replaceChildren();
+ if(!ha?.cluster||!Array.isArray(ha.nodes)){el('span','主备同步状态暂时无法获取',box,'warn');return}
+ const current=ha.nodes.find(n=>n.id===ha.cluster.owner),valid=Date.parse(ha.cluster.expires)>Date.now();
+ $('#executor').textContent=current&&valid?current.name+' 执行中':'等待可用执行节点';
+ $('#seen').textContent=current&&valid?'在线':'无执行权';
+ for(const n of ha.nodes){
+  const online=Date.now()-Date.parse(n.seen)<65000,synced=!!n.revision&&n.revision===ha.cluster.revision;
+  let state=!n.seen?'尚未接入':!online?'离线':!synced?'等待同步':!n.ready?'配置未完成':n.id===ha.cluster.owner&&valid?'持有执行权':'已同步，待命';
+  const row=el('div','',box,'row');el('strong',(n.kind==='primary'?'主机：':'备用：')+n.name,row);el('span',state,row,online&&n.ready&&synced?'status':'warn');
+  el('small','最后检查：'+(n.seen?new Date(n.seen).toLocaleString():'未采集')+' · 版本：'+(n.revision?.slice(0,12)||'未同步'),box);
+  if(n.health?.missing?.length)el('div','缺项：'+n.health.missing.join('、'),box,'warn');
+  if(n.health?.unresolved_requests)el('div',`有 ${n.health.unresolved_requests} 个请求结果尚未确认；确认前保护执行名额，不自动跨机接管。`,box,'warn');
  }
 }
 const versionGroups=new Map();
