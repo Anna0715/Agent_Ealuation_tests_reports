@@ -40,6 +40,14 @@ function progress(parent,j){
  const label=`已执行 ${completed} / ${total} 条 · ${Math.floor(100*completed/total)}%`;
  el('small',label,parent);const p=el('progress','',parent);p.max=total;p.value=completed;p.setAttribute('aria-label',label);
 }
+async function openPreview(j){
+ const r=await fetch(apiUrl+'-preview',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({id:j.id,op:'read'}),cache:'no-store'});
+ if(!r.ok)throw Error('未找到可访问的隔离报告');
+ const data=await r.json();if(data.revision!==j.detail.preview_commit)throw Error('报告版本不匹配');
+ const modal=el('dialog','',document.body);modal.style.cssText='width:90%;height:85%;border:0;padding:16px';
+ el('button','关闭',modal).onclick=()=>modal.close();modal.onclose=()=>modal.remove();
+ const frame=el('iframe','',modal);frame.title='TEST 隔离报告';frame.setAttribute('sandbox','');frame.style.cssText='width:100%;height:92%;border:0';frame.srcdoc=data.body;modal.showModal();
+}
 async function refresh(){
  const seq=++generation;
  const [data,shared]=await Promise.all([api('list'),fetch(apiUrl+'-status',{method:'POST',headers:{Authorization:'Bearer '+token},cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]);
@@ -56,6 +64,7 @@ async function refresh(){
   el('strong',running?(Date.now()-Date.parse(j.updated_at)>90000?'状态更新延迟':'运行中'):states[j.state],d,j.state==='blocked'?'warn':'status');
   el('small',new Date(j.created_at).toLocaleString()+'　'+j.actor+'　'+j.id.slice(0,8),a);progress(a,j);
   if(s.ids.length)el('div',s.ids.join('、'),a);if(s.note)el('div',s.note,a);if(j.detail?.message)el('div',j.detail.message,a);
+  if(!j.shared&&j.detail?.cloud_preview)el('button','查看隔离报告',a).onclick=()=>openPreview(j).catch(err);
   if(!j.shared&&['paused','queued'].includes(j.state)){const bar=el('div','',a,'tabs');for(let op of [j.state==='paused'?'resume':'pause','cancel'])el('button',{pause:'暂停',resume:'恢复',cancel:'取消'}[op],bar).onclick=()=>api(op,{id:j.id}).then(refresh).catch(err)}
  }
 }
