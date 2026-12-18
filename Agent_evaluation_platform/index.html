@@ -7,14 +7,18 @@ progress{display:block;width:100%;height:12px;accent-color:#087460;margin:6px 0 
 #preview-option:not([hidden]){display:flex;align-items:center;gap:8px;width:fit-content;cursor:pointer}
 #preview-option[hidden]{display:none}
 #preview{flex:none;width:16px;height:16px;margin:0;accent-color:#087460;cursor:pointer}
+#sources input{width:16px;height:16px;margin:0;accent-color:#087460}#sources label{display:flex;align-items:center;gap:8px;cursor:pointer}#sources{gap:28px}#reportBox,#idbox,.layout>div{min-width:0}#reportBox input{width:100%}#reportBox small{display:block}#reportBox[hidden],#sources[hidden],#filters[hidden]{display:none}
+#filters input{width:16px;flex:none}#sources{justify-content:flex-start;margin:12px 0 0}#filters label{white-space:nowrap;flex-basis:auto}
 </style>
 <header><div class="logo"><i data-lucide="layers-3"></i>Agent 评测平台</div><nav hidden></nav><span id="who"></span><button hidden id="logout" title="退出登录"><i data-lucide="log-out"></i>退出</button></header>
 <div id="error" role="alert"></div><form id="login"><h1>登录评测平台</h1><label>邮箱<input id="email" type="email" required autocomplete="username"></label><label>密码<input id="password" type="password" required autocomplete="current-password"></label><button class="primary"><i data-lucide="log-in"></i>登录</button></form>
 <main hidden><div class="row"><h1 id="title"></h1><div class="status"><i data-lucide="monitor"></i>Anna 的 Mac <span id="seen"></span></div></div>
-<section id="new"><div class="tabs"><button class="active" id="normal"><i data-lucide="play"></i>新建评测</button><button id="correct"><i data-lucide="file-pen-line"></i>按 ID 修正并复跑</button></div>
+<section id="new"><div class="tabs"><button class="active" id="normal"><i data-lucide="play"></i>新建评测</button><button id="correct"><i data-lucide="file-pen-line"></i>修正并复跑</button></div>
 <form id="job" class="layout"><div><div class="grid"><label>评测集<select id="family"></select></label><label>环境<select id="env"></select></label><label>业务版本<input id="version" placeholder="例如 SP20" required maxlength="40"></label></div>
 <strong>执行范围</strong><div class="pick" id="ranges"><label><input type="radio" name="range" value="full">全量用例</label><label><input type="radio" name="range" value="previous_failed">上一版失败</label><label><input type="radio" name="range" value="ids" checked>指定用例 ID</label></div>
+<div id="sources" class="row" hidden><label><input type="checkbox" id="byId" checked>用例 ID</label><label><input type="checkbox" id="byReport">报告链接</label></div>
 <label id="idbox">用例 ID<textarea id="ids" placeholder="多个编号用逗号、空格或换行分隔"></textarea><small id="matched"></small></label>
+<div id="reportBox" hidden><label>报告链接<input id="target" type="url" maxlength="2048" placeholder="粘贴 TEST 评测报告链接" disabled></label><div id="filters" class="pick"><label><input type="radio" name="filterStatus" value="pending_qa" checked>待 QA 复核</label><label><input type="radio" name="filterStatus" value="fail">失败</label><label><input type="radio" name="filterStatus" value="both">待 QA 复核 + 失败</label></div><small id="targetError" class="warn" role="alert"></small></div>
 <label hidden id="notebox">修正说明<textarea id="note" maxlength="3000"></textarea></label>
 <strong>评测模式</strong><div class="pick"><label><input name="mode" type="radio" value="normal" checked>常规评测</label><label id="direct"><input name="mode" type="radio" value="no_judge">仅问答，待复核</label></div>
 <label id="preview-option" hidden><input type="checkbox" id="preview">TEST 隔离验收 · 最多抽取 1 条 · 仅发布隔离报告</label>
@@ -27,15 +31,48 @@ const families={regression:'回归测试',requirements:'需求测试',product:'�
 let token='',role='',catalog={},editing=false,busy=false;
 function el(tag,text,parent,cls=''){let e=document.createElement(tag);e.textContent=text;e.className=cls;parent.append(e);return e}
 function err(e){$('#error').textContent=e.message||String(e)}
-async function api(op,data={}){let r=await fetch(apiUrl,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify({op,...data}),cache:'no-store'});const v=await r.json();if(!r.ok)throw Error(op==='login'?'登录失败，请核对账号和密码':v.error||'连接失败');return v}
+async function api(op,data={}){const endpoint=op==='submit'&&data.spec?.report_url?apiUrl+'-rerun':apiUrl;let r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify({op,...data}),cache:'no-store'});const v=await r.json();if(!r.ok)throw Error(op==='login'?'登录失败，请核对账号和密码':v.error||'连接失败');return v}
 function route(k){$('main').hidden=false;$('#title').textContent=pages[k];document.querySelectorAll('main>section').forEach(x=>x.hidden=x.id!==k);document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.id===k));err('');if(k==='jobs')refresh().catch(err)}
 function options(sel,items){sel.replaceChildren();for(let [k,v] of Object.entries(items))sel.add(new Option(v,k))}
 function report(f,e,m){if(m==='no_judge')return '../no_judge/test/';return f==='product'?'/Agent_Ealuation_product_reports/requirements/test/agent/':f==='regression'?'../regression/index.html':`../requirements/${e}/agent/`}
 function form(){const f=$('#family').value,e=$('#env').value,selection=$('#job').elements.range.value,mode=editing?'correct':$('#job').elements.mode.value;const ids=selection==='ids'?[...new Set($('#ids').value.trim().split(/[\s,，、]+/).filter(Boolean))]:[];const preview=role==='admin'&&e==='test';$('#preview-option').hidden=!preview;if(!preview)$('#preview').checked=false;return {family:f,env:e,selection,mode,ids,version:$('#version').value.trim()+($('#preview').checked?'.preview':''),note:$('#note').value.trim()}}
 function change(){const direct=$('#family').value!=='product'&&$('#env').value==='test'&&!editing;$('#direct').hidden=!direct;if(!direct)$('#job').elements.mode.value='normal';let s=form(),list=catalog[s.family+'.'+s.env]||[],missing=s.ids.filter(x=>!list.includes(x));$('#idbox').hidden=s.selection!=='ids';$('#matched').textContent=missing.length?'未匹配 '+missing.slice(0,6).join('、'):`已匹配 ${s.ids.length} 条，当前库共 ${list.length} 条`;$('#summary').replaceChildren();for(const [a,b] of [['执行端','Agent'],['环境',s.env.toUpperCase()],['范围',s.selection==='ids'?s.ids.length+' 条':ranges[s.selection]],['版本',s.version||'待填写']]){let d=el('div','',$('#summary'),'row');el('span',a,d,'muted');el('strong',b,d)}$('#report').href=report(s.family,s.env,s.mode);$('#report').textContent=s.mode==='no_judge'?'仅问答报告 ↗':families[s.family]+'报告 ↗';$('#tip').textContent=editing?'先登记修正，待核对定义和同步映射后执行。':s.mode==='no_judge'?'仅支持已预检的单例验收，结果待复核，不发布正式报告。':'执行前核对本批预检清单和最新人工复核，缺项会在执行中心列出。';$('#send span').textContent=editing?'登记修正请求':'发起评测';$('#send').disabled=busy||s.mode==='no_judge'&&role!=='admin';$('#check').disabled=busy||editing||s.selection==='previous_failed'}
 function environment(){options($('#env'),role==='admin'&&$('#family').value!=='product'?{test:'TEST',pre:'PRE'}:{test:'TEST'});change()}
-function edit(on){editing=on;$('#ranges').hidden=on;$('#notebox').hidden=!on;$('#normal').classList.toggle('active',!on);$('#correct').classList.toggle('active',on);if(on)$('#job').elements.range.value='ids';else $('#note').value='';change()}
-async function submit(check){if(busy)return;const s=form();if(!$('#job').reportValidity())return;if(s.selection==='ids'&&(!s.ids.length||s.ids.some(x=>!catalog[s.family+'.'+s.env]?.includes(x))))return err('请填写当前用例库的有效编号');if(check)s.mode='check';if(editing&&!s.note)return err('请填写修正说明');busy=true;change();try{await api('submit',{spec:s});route('jobs')}catch(e){err(e)}finally{busy=false;change()}}
+function edit(on){editing=on&&role==='admin';$('#ranges').hidden=editing;$('#normal').classList.toggle('active',!editing);$('#correct').classList.toggle('active',editing);if(editing)$('#job').elements.range.value='ids';else $('#note').value='';updateSource()}
+const filterNames={pending_qa:'待 QA 复核',fail:'失败',both:'待 QA 复核 + 失败',ids:'指定用例 ID'};
+function reportFamily(value){
+ try{const u=new URL(value);if(u.origin!=='https://anna0715.github.io'||u.username||u.password||u.searchParams.getAll('models').length>1||u.searchParams.get('models')?.includes(','))return;
+ const path=u.pathname.replace(/index\.html$/,'');
+ if(/^\/Agent_Ealuation_tests_reports\/regression\/test\/[\w-]+\/agent\/$/.test(path))return 'regression';
+ if(path==='/Agent_Ealuation_tests_reports/requirements/test/agent/')return 'requirements';
+ if(path==='/Agent_Ealuation_product_reports/requirements/test/agent/')return 'product';
+ }catch{}
+}
+function linked(){return editing&&role==='admin'&&$('#byReport').checked}
+function updateSource(){
+ const link=linked(),ids=$('#byId').checked,url=$('#target').value.trim(),family=link&&reportFamily(url);
+ $('#sources').hidden=!editing;$('#notebox').hidden=!editing||link;$('#reportBox').hidden=$('#target').disabled=!link;
+ $('#filters').hidden=ids;$('#family').disabled=$('#env').disabled=!!family;
+ $('#target').required=link;
+ if(family){$('#family').value=family;options($('#env'),{test:'TEST'});$('#env').value='test'}
+ if(link)$('#preview').checked=false;
+ change();if(!editing)return;
+ $('#idbox').hidden=!ids;
+ if(!ids&&!link){$('#send').disabled=true;$('#tip').textContent='请选择执行范围';return}
+ if(!link)return;
+ $('#preview-option').hidden=true;$('#targetError').textContent=url&&!family?'请粘贴单个模型的 TEST 回归、需求或产品报告详情链接':'';
+ const filter=ids?'ids':$('#job').elements.filterStatus.value;
+ $('#summary').querySelectorAll('strong')[2].textContent=ids?form().ids.length+' 条指定用例':filterNames[filter];
+ if(family)$('#report').href=url;else $('#report').removeAttribute('href');
+ $('#report').textContent='原报告 ↗';$('#tip').textContent=(ids?'仅复跑报告中的指定 ID。':'')+'待 QA 复核的用例先按复核说明修正，结果更新到原报告。';
+ $('#send span').textContent='复跑并更新原报告';$('#send').disabled=$('#check').disabled=busy||!family||ids&&!form().ids.length;
+ $('#preview-option').hidden=true;
+}
+async function submit(check){if(busy)return;const s=form(),link=linked();if(!$('#job').reportValidity()||editing&&!link&&!$('#byId').checked)return;
+ if(link){if(reportFamily($('#target').value)!==s.family||s.env!=='test'||s.version.endsWith('.preview'))return err('请核对报告和版本');
+ s.report_url=$('#target').value.trim();s.note='';s.report_filter=$('#byId').checked?'ids':$('#job').elements.filterStatus.value;
+ if(s.report_filter!=='ids'){s.selection='report';s.ids=[]}}
+ if(s.selection==='ids'&&(!s.ids.length||s.ids.some(x=>!catalog[s.family+'.'+s.env]?.includes(x))))return err('请填写当前用例库的有效编号');if(check)s.mode='check';if(editing&&!link&&!s.note)return err('请填写修正说明');busy=true;updateSource();try{await api('submit',{spec:s});route('jobs')}catch(e){err(e)}finally{busy=false;updateSource()}}
 const live=el('div','',$('main'));live.id='live';$('main>section').before(live);
 let generation=0;
 function progress(parent,j){
@@ -64,7 +101,8 @@ async function refresh(){
  if(!jobs.size)el('p','暂无任务',root,'note');
  for(const j of jobs.values()){
   const s=j.spec,running=j.state==='running',a=el('article','',running?live:root),d=el('div','',a,'row');a.dataset.job=j.id;
-  el('strong',[s.version.replace(/\.preview$/,' 单例验收'),families[s.family],s.env.toUpperCase(),['check','smoke'].includes(s.mode)?'范围检查':ranges[s.selection]].join(' · '),d);
+  el('strong',[s.version.replace(/\.preview$/,' 单例验收'),families[s.family],s.env.toUpperCase(),['check','smoke'].includes(s.mode)?'范围检查':filterNames[s.report_filter]||ranges[s.selection]].join(' · '),d);
+  if(reportFamily(s.report_url)){const link=el('a','原报告 ↗',a);link.href=s.report_url;link.target='_blank';link.rel='noopener'}
   el('strong',running?(Date.now()-Date.parse(j.updated_at)>90000?'状态更新延迟':'运行中'):states[j.state],d,j.state==='blocked'?'warn':'status');
   el('small',new Date(j.created_at).toLocaleString()+'　'+j.actor+'　'+j.id.slice(0,8),a);progress(a,j);
   if(s.ids.length)el('div',s.ids.join('、'),a);if(s.note)el('div',s.note,a);if(j.detail?.message)el('div',j.detail.message,a);
@@ -75,7 +113,12 @@ async function refresh(){
 function search(){let ids=(catalog[$('#book').value]||[]).filter(x=>x.toLowerCase().includes($('#filter').value.toLowerCase()));$('#total').textContent=ids.length+' 条';$('#results').replaceChildren();for(let id of ids)el('button',id,$('#results')).onclick=()=>{const [f,e]=$('#book').value.split('.');$('#family').value=f;environment();$('#env').value=e;$('#ids').value=id;$('#job').elements.range.value='ids';edit(false);route('new')}}
 $('#login').onsubmit=async ev=>{ev.preventDefault();let btn=$('#login button');btn.disabled=true;try{const v=await api('login',{email:$('#email').value.trim(),password:$('#password').value});token=v.token;role=v.role;catalog=await api('catalog');await refresh();$('#login').hidden=true;$('nav').hidden=$('#logout').hidden=false;$('#who').textContent=roles[role];$('#correct').hidden=role!=='admin';options($('#family'),Object.fromEntries(Object.entries(families).filter(([f])=>Object.keys(catalog).some(k=>k.startsWith(f+'.')))));environment();options($('#book'),Object.fromEntries(Object.keys(catalog).map(k=>{let [f,e]=k.split('.');let name=families[f]+' · '+e.toUpperCase();let a=el('a',name+' ↗',el('article','',$('#reports')));a.href=report(f,e);a.target='_blank';a.rel='noopener';return [k,name]})));search();el('p',roles[role]+' · '+$('#email').value,$('#settings'));el('p','执行器　Anna 的 Mac',$('#settings'));el('p','可用范围　'+[...$('#book').options].map(x=>x.text).join('、'),$('#settings'));route('new');const tick=()=>refresh().catch(err).finally(()=>setTimeout(tick,3000));setTimeout(tick,3000)}catch(e){token='';err(e)}finally{btn.disabled=false;$('#password').value=''}};
 Object.keys(pages).forEach((k,j)=>{const b=el('button',pages[k],$('nav'));b.dataset.id=k;b.onclick=()=>route(k);const icon=document.createElement('i');icon.dataset.lucide=['circle-plus','activity','library','chart-no-axes-combined','settings-2'][j];b.prepend(icon)});
-$('#filter').oninput=$('#book').onchange=search;$('#logout').onclick=()=>location.reload();$('#job').oninput=change;$('#family').onchange=environment;$('#normal').onclick=()=>edit(false);$('#correct').onclick=()=>edit(true);$('#job').onsubmit=e=>{e.preventDefault();submit(false)};$('#check').onclick=()=>submit(true);
+$('#filter').oninput=$('#book').onchange=search;$('#logout').onclick=()=>location.reload();$('#job').onsubmit=e=>{e.preventDefault();submit(false)};$('#check').onclick=()=>submit(true);
+$('#job').oninput=updateSource;
+$('#byReport').onchange=()=>{if(!linked())environment();updateSource()};
+$('#target').oninput=()=>{if(!reportFamily($('#target').value))environment()};
+$('#family').onchange=()=>{environment();updateSource()};
+for(const on of [true,false])$(on?'#correct':'#normal').onclick=()=>{edit(on);environment();updateSource()};
 </script><!-- ISC License
 
 Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
