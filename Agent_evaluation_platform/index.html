@@ -24,7 +24,7 @@ progress{display:block;width:100%;height:12px;accent-color:#087460;margin:6px 0 
 <label id="preview-option" hidden><input type="checkbox" id="preview">TEST 隔离验收 · 最多抽取 1 条 · 仅发布隔离报告</label>
 <hr><h2>并发上限</h2><div class="grid"><div>用例准备　<strong>100</strong></div><div>业务执行　<strong>20</strong></div><div>语义裁判　<strong>20</strong></div></div></div>
 <aside><h2>本次执行</h2><div id="summary"></div><hr><h2>报告入口</h2><a id="report" target="_blank" rel="noopener"></a><div class="note" id="tip"></div><button id="check" type="button"><i data-lucide="list-checks"></i>检查用例范围</button><button class="primary" id="send"><i data-lucide="play"></i><span>发起评测</span></button></aside></form></section>
-<section id="jobs" hidden></section><section id="library" hidden><div class="grid"><select id="book" aria-label="用例库"></select><input type="search" id="filter" placeholder="搜索用例 ID"></div><p id="total"></p><div id="results"></div></section><section id="reports" hidden></section><section id="settings" hidden></section></main>
+<section id="jobs" hidden></section><section id="library" hidden><div class="grid"><select id="book" aria-label="用例库"></select><select id="caseVersion" aria-label="需求版本" hidden></select><input type="search" id="filter" placeholder="搜索用例 ID"></div><div class="row"><p id="total"></p><button id="useMatches" hidden><i data-lucide="circle-plus"></i><span>带入评测</span></button></div><div id="results"></div></section><section id="reports" hidden></section><section id="settings" hidden></section></main>
 <script>
 const $=s=>document.querySelector(s), apiUrl='https://xfwlzanttmrqgygswkaw.supabase.co/functions/v1/agent-platform';
 const families={regression:'回归测试',requirements:'需求测试',product:'产品评测'},roles={admin:'管理员',dev:'开发',pm:'产品'},pages={new:'发起评测',jobs:'执行中心',library:'用例库',reports:'测试报告',settings:'设置'},ranges={full:'全量用例',previous_failed:'上一版失败',ids:'指定用例'},states={running:'处理中',queued:'排队中',completed:'已完成',blocked:'待处理',paused:'已暂停',cancelled:'已取消',preview:'待核对修正',failed:'失败'};
@@ -110,10 +110,31 @@ async function refresh(){
   if(!j.shared&&['paused','queued'].includes(j.state)){const bar=el('div','',a,'tabs');for(let op of [j.state==='paused'?'resume':'pause','cancel'])el('button',{pause:'暂停',resume:'恢复',cancel:'取消'}[op],bar).onclick=()=>api(op,{id:j.id}).then(refresh).catch(err)}
  }
 }
-function search(){let ids=(catalog[$('#book').value]||[]).filter(x=>x.toLowerCase().includes($('#filter').value.toLowerCase()));$('#total').textContent=ids.length+' 条';$('#results').replaceChildren();for(let id of ids)el('button',id,$('#results')).onclick=()=>{const [f,e]=$('#book').value.split('.');$('#family').value=f;environment();$('#env').value=e;$('#ids').value=id;$('#job').elements.range.value='ids';edit(false);route('new')}}
-$('#login').onsubmit=async ev=>{ev.preventDefault();let btn=$('#login button');btn.disabled=true;try{const v=await api('login',{email:$('#email').value.trim(),password:$('#password').value});token=v.token;role=v.role;catalog=await api('catalog');await refresh();$('#login').hidden=true;$('nav').hidden=$('#logout').hidden=false;$('#who').textContent=roles[role];$('#correct').hidden=role!=='admin';options($('#family'),Object.fromEntries(Object.entries(families).filter(([f])=>Object.keys(catalog).some(k=>k.startsWith(f+'.')))));environment();options($('#book'),Object.fromEntries(Object.keys(catalog).map(k=>{let [f,e]=k.split('.');let name=families[f]+' · '+e.toUpperCase();let a=el('a',name+' ↗',el('article','',$('#reports')));a.href=report(f,e);a.target='_blank';a.rel='noopener';return [k,name]})));search();el('p',roles[role]+' · '+$('#email').value,$('#settings'));el('p','执行器　Anna 的 Mac',$('#settings'));el('p','可用范围　'+[...$('#book').options].map(x=>x.text).join('、'),$('#settings'));route('new');const tick=()=>refresh().catch(err).finally(()=>setTimeout(tick,3000));setTimeout(tick,3000)}catch(e){token='';err(e)}finally{btn.disabled=false;$('#password').value=''}};
+const versionGroups=new Map();
+function openBook(){
+ const key=$('#book').value, picker=$('#caseVersion');
+ const groups=versionGroups.get(key);
+ picker.hidden=!groups;picker.replaceChildren();
+ if(groups)for(const v of Object.keys(groups).sort((a,b)=>b.localeCompare(a,'zh',{numeric:true})))picker.add(new Option(`${v} · ${groups[v].length} 条`,v));
+ search();
+}
+function useCases(ids,version){
+ const [f,e]=$('#book').value.split('.');$('#family').value=f;environment();$('#env').value=e;
+ $('#ids').value=ids.join('\n');$('#job').elements.range.value='ids';
+ if(version)$('#version').value=version==='未标版本'?'':version;
+ edit(false);route('new');
+}
+function search(){
+ const key=$('#book').value,v=$('#caseVersion').value,q=$('#filter').value.trim().toLowerCase();
+ const ids=(versionGroups.get(key)?.[v]||catalog[key]||[]).filter(x=>x.toLowerCase().includes(q));
+ $('#total').textContent=(v?v+' · ':'')+ids.length+' 条';$('#results').replaceChildren();
+ $('#useMatches').hidden=!v||!ids.length;$('#useMatches span').textContent=`将 ${ids.length} 条带入评测`;
+ $('#useMatches').onclick=()=>useCases(ids,v);
+ for(const id of ids){const button=el('button',id,$('#results'));if(v)el('small',v,button,'muted');button.onclick=()=>useCases([id],v)}
+}
+$('#login').onsubmit=async ev=>{ev.preventDefault();let btn=$('#login button');btn.disabled=true;try{const v=await api('login',{email:$('#email').value.trim(),password:$('#password').value});token=v.token;role=v.role;catalog=await api('catalog');versionGroups.clear();for(const [key,data] of Object.entries(catalog)){if(data.versions){versionGroups.set(key,data.versions);catalog[key]=Object.values(data.versions).flat()}}await refresh();$('#login').hidden=true;$('nav').hidden=$('#logout').hidden=false;$('#who').textContent=roles[role];$('#correct').hidden=role!=='admin';options($('#family'),Object.fromEntries(Object.entries(families).filter(([f])=>Object.keys(catalog).some(k=>k.startsWith(f+'.')))));environment();options($('#book'),Object.fromEntries(Object.keys(catalog).map(k=>{let [f,e]=k.split('.');let name=families[f]+' · '+e.toUpperCase();let a=el('a',name+' ↗',el('article','',$('#reports')));a.href=report(f,e);a.target='_blank';a.rel='noopener';return [k,name]})));openBook();el('p',roles[role]+' · '+$('#email').value,$('#settings'));el('p','执行器　Anna 的 Mac',$('#settings'));el('p','可用范围　'+[...$('#book').options].map(x=>x.text).join('、'),$('#settings'));route('new');const tick=()=>refresh().catch(err).finally(()=>setTimeout(tick,3000));setTimeout(tick,3000)}catch(e){token='';err(e)}finally{btn.disabled=false;$('#password').value=''}};
 Object.keys(pages).forEach((k,j)=>{const b=el('button',pages[k],$('nav'));b.dataset.id=k;b.onclick=()=>route(k);const icon=document.createElement('i');icon.dataset.lucide=['circle-plus','activity','library','chart-no-axes-combined','settings-2'][j];b.prepend(icon)});
-$('#filter').oninput=$('#book').onchange=search;$('#logout').onclick=()=>location.reload();$('#job').onsubmit=e=>{e.preventDefault();submit(false)};$('#check').onclick=()=>submit(true);
+$('#filter').oninput=$('#caseVersion').onchange=search;$('#book').onchange=openBook;$('#logout').onclick=()=>location.reload();$('#job').onsubmit=e=>{e.preventDefault();submit(false)};$('#check').onclick=()=>submit(true);
 $('#job').oninput=updateSource;
 $('#byReport').onchange=()=>{if(!linked())environment();updateSource()};
 $('#target').oninput=()=>{if(!reportFamily($('#target').value))environment()};
