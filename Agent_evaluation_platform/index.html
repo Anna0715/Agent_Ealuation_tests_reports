@@ -226,6 +226,13 @@ function progress(parent,j){
 }
 function jobMessage(j){
  const detail=j.detail||{},m=String(detail.message||'');
+ const {total,started,completed}=detail;
+ if(j.state==='blocked'&&detail.published&&[total,started,completed].every(Number.isSafeInteger)
+   &&completed>=0&&started>=completed&&total>=started&&total>completed
+   &&Object.keys(detail.blocked||{}).length===total-completed){
+  return '原报告已更新 '+completed+' 条。'+(started>completed?'已启动但结果待核实 '+(started-completed)+' 条，请勿重复提交。':'')
+   +(total>started?'未启动 '+(total-started)+' 条。':'');
+ }
  if(beforeExecution(j))return '执行前检查中断，尚未开始运行用例。'+(detail.type==='CalledProcessError'&&/^执行前检查时子进程退出码 \d+$/.test(m)?'检查程序退出码 '+m.split(' ').pop()+'，当时未记录详细原因。':m);
  if(j.state==='running'&&/^正在发布并核对(预览)?报告$/.test(m))return m+'。';
  if(j.state==='running'&&detail.total>0){
@@ -242,7 +249,7 @@ function jobMessage(j){
  match=m.match(/^用例库检查完成，匹配 (\d+) 条/);if(match)return `找到 ${match[1]} 条用例。本次只检查范围，未执行评测。`;
  match=m.match(/^匹配 (\d+) 条，其中待 QA 复核 (\d+) 条。未执行，未更新报告。(?: 可进入准备 (\d+) 条，受阻 (\d+) 条。)?/);
  if(match)return `找到 ${match[1]} 条用例，其中 ${match[2]} 条待 QA 复核。`+(match[3]?`${match[3]} 条可准备，${match[4]} 条暂时无法执行。`:'')+'本次未执行，未更新报告。';
- match=m.match(/^已更新原报告 (\d+) 条。(?:另有 (\d+) 条未执行。)?/);if(match)return `原报告已更新 ${match[1]} 条。`+(match[2]?`另有 ${match[2]} 条未执行。`:'');
+ match=m.match(/^已更新原报告 (\d+) 条。(?:另有 (\d+) 条未(?:执行|完成)。)?/);if(match)return `原报告已更新 ${match[1]} 条。`+(match[2]?`另有 ${match[2]} 条未完成。`:'');
  if(m.startsWith('没有可安全执行的用例。'))return '所选用例都未能开始。';
  for(const [prefix,text] of Object.entries({'模型报告中存在重复编号':'报告中的用例编号重复，请联系管理员核对','报告或当前用例库中不存在':'报告或用例库里找不到以下编号，请核对','修正后问题校验失败':'修改后的问题与要求不符，请核对','修正后预期校验失败':'修改后的预期结果与要求不符，请核对','数据准备未完成':'测试数据还没准备好，请联系管理员检查','执行结果与报告模型或编号不一致':'结果与报告中的模型或编号不符，请核对','报告已有更新的结果':'报告中已有更新的结果，请查看原报告'})){
   if(m.startsWith(prefix+' ')){const ids=m.slice(prefix.length+1);return text+(/^[\w.、-]+$/.test(ids)?' '+ids:'')+'。'}
