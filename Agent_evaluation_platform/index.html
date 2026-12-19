@@ -3,7 +3,17 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font:14px/1.65 -apple-system,'PingFang SC',sans-serif;color:#202c3d}header,nav,.row,.tabs,button,.logo,.status{display:flex;align-items:center;gap:10px}header{border-bottom:1px solid #dfe6eb;min-height:68px;padding:0 4%;gap:36px}.logo{font-size:18px;font-weight:650}.logo svg{background:#126554;color:white;padding:6px;width:33px;height:33px;border-radius:8px}svg{width:17px;height:17px;flex:none}nav{gap:26px;margin-right:auto}button,input,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #d6dfe5;border-radius:6px;padding:10px 13px}button{cursor:pointer;justify-content:center;font-weight:500}button:hover,a:hover{color:#07816c}button:disabled{opacity:.5;cursor:wait}nav button,.tabs button,#logout{border:0;border-radius:0;padding:16px 0;color:#596679}.active{box-shadow:inset 0 -3px #087862;color:#086957;font-weight:600}input,select,textarea{display:block;width:100%;margin-top:8px}textarea{resize:vertical;min-height:92px}label{display:block;font-weight:550;margin-bottom:22px}select,input,textarea{font-weight:400}main{max-width:1220px;margin:30px auto;padding:0 26px}h1{font-size:25px;margin:0}h2{font-size:17px;margin:0 0 18px}.row{justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}.tabs{border-bottom:1px solid #dce5eb;gap:28px;margin-bottom:28px}.layout{display:grid;grid-template-columns:2.3fr 1fr;gap:40px}aside{border-left:1px solid #e2e8ed;padding-left:30px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}.pick{display:flex;gap:12px;margin:10px 0 22px}.pick label{flex:1;display:flex;align-items:center;gap:9px;border:1px solid #d6dfe5;padding:10px 13px;border-radius:6px;margin:0;font-weight:450}.pick input{margin:0;width:auto;accent-color:#096e5a}.pick label:has(:checked){background:#f1faf7;border-color:#168572;color:#086954}.primary{background:#096e5a;color:white;width:100%;padding:12px;margin-top:18px}.primary:hover{background:#085644;color:white}small,.muted{color:#677387;font-size:13px}hr{border:none;border-top:1px solid #e2e8ed;margin:24px 0}.note{background:#f3f6f8;padding:15px;border-radius:6px;color:#526175;margin:16px 0;overflow-wrap:anywhere}.status,a{color:#087460;text-decoration:none}#login{max-width:390px;margin:12vh auto;padding:22px}#login h1{margin-bottom:26px}#error{color:#ac3c29;max-width:1168px;margin:12px auto;padding:0 16px;overflow-wrap:anywhere}article{padding:19px 0;border-top:1px solid #dde5ea;overflow-wrap:anywhere}article .row{margin:0 0 8px}article button{padding:4px 12px}#check{width:100%}#results{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:18px}[hidden]{display:none!important}strong{font-weight:600}#who{margin-left:auto}.warn{color:#a45718}code{overflow-wrap:anywhere}button:focus-visible,input:focus,select:focus,textarea:focus{outline:2px solid #168572;outline-offset:2px}
 @media(max-width:850px){header{flex-wrap:wrap;gap:10px;padding:14px 16px 0}nav{order:5;width:100%;overflow:auto;gap:18px}nav button{white-space:nowrap;padding:10px 0}.layout{grid-template-columns:1fr;gap:15px}aside{border:0;border-top:1px solid #ddd;padding:16px 0}main{padding:0 16px;margin:20px auto}.pick{flex-wrap:wrap}.pick label{min-width:140px}.grid{gap:8px}.tabs{gap:14px}.row{gap:8px}.logo{font-size:16px}#who{font-size:12px}h1{font-size:22px}}
-progress{display:block;width:100%;height:12px;accent-color:#087460;margin:6px 0 12px}#live{margin-bottom:20px}#live:empty{display:none}
+.case-progress{margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.case-progress .row{gap:4px 10px;margin:0 0 5px}
+.case-progress strong{color:#087460}
+progress{display:block;width:100%;height:7px;border:0;border-radius:4px;overflow:hidden;accent-color:#087460}
+progress[value]{appearance:none;background:#e6eeed}
+progress[value]::-webkit-progress-bar{background:#e6eeed}
+progress[value]::-webkit-progress-value{background:var(--fill,#087460);border-radius:4px}
+progress[value]::-moz-progress-bar{background:var(--fill,#087460);border-radius:4px}
+.case-track{position:relative;--fill:#70bdae}
+.case-track:after{content:"";position:absolute;inset:0 auto 0 0;width:var(--done);background:#087460;border-radius:4px}
+#live{margin-bottom:20px}#live:empty{display:none}
 #preview-option:not([hidden]){display:flex;align-items:center;gap:8px;width:fit-content;cursor:pointer}
 #preview-option[hidden]{display:none}
 #preview{flex:none;width:16px;height:16px;margin:0;accent-color:#087460;cursor:pointer}
@@ -13,9 +23,9 @@ article,#matched,#error,#summary,.note{overflow-wrap:anywhere}article>small{disp
 </style>
 <header><div class="logo"><i data-lucide="layers-3"></i>Agent 评测平台</div><nav hidden></nav><span id="who"></span><button hidden id="logout" title="退出登录"><i data-lucide="log-out"></i>退出</button></header>
 <div id="error" role="alert"></div><form id="login"><h1>登录评测平台</h1><label>邮箱<input id="email" type="email" required autocomplete="username"></label><label>密码<input id="password" type="password" required autocomplete="current-password"></label><button class="primary"><i data-lucide="log-in"></i>登录</button></form>
-<main hidden><div class="row"><h1 id="title"></h1><div class="status"><i data-lucide="monitor"></i><span id="executor">评测电脑</span><span id="seen"></span></div></div><div id="ha-nodes" class="note" aria-live="polite"></div>
+<main hidden><div class="row"><h1 id="title"></h1><div class="status"><i data-lucide="monitor"></i><span id="executor">评测电脑</span><span id="seen"></span></div></div><div id="ha-nodes" class="note" aria-live="polite" hidden></div>
 <section id="new"><div class="tabs"><button class="active" id="normal"><i data-lucide="play"></i>新建评测</button><button id="correct"><i data-lucide="file-pen-line"></i>修正并复跑</button></div>
-<form id="job" class="layout"><div><div class="grid"><label>评测集<select id="family"></select></label><label>环境<select id="env"></select></label><label>业务版本<input id="version" placeholder="例如 SP20" required maxlength="40"></label></div>
+<form id="job" class="layout"><div><div class="grid"><label>评测集<select id="family"></select></label><label>环境<select id="env"></select></label><label>业务版本（必填）<input id="version" placeholder="例如 SP20" required maxlength="40"></label></div>
 <strong>执行范围</strong><div class="pick" id="ranges"><label><input type="radio" name="range" value="full">全量用例</label><label><input type="radio" name="range" value="previous_failed">上一版失败</label><label><input type="radio" name="range" value="ids" checked>指定用例 ID</label></div>
 <div id="sources" class="row" hidden><label><input type="checkbox" id="byId" checked>用例 ID</label><label><input type="checkbox" id="byReport">报告链接</label></div>
 <label id="idbox">用例 ID<textarea id="ids" placeholder="多个编号用逗号、空格或换行分隔"></textarea><small id="matched"></small></label>
@@ -48,7 +58,11 @@ function currentTicket(){return temporaryTicket||readTicket()}
 function readTicket(){try{return document.cookie.split('; ').find(s=>s.startsWith(cookieName+'='))?.slice(cookieName.length+1)||''}catch{return ''}}
 function storeTicket(value,until){document.cookie=`${cookieName}=${value}; Path=${cookiePath}; Secure; SameSite=Lax; Expires=${new Date(until).toUTCString()}`}
 const locked=fn=>navigator.locks?navigator.locks.request('agent-platform-session',fn):fn();
-function leave(){closing=true;token='';$('main').hidden=true;location.reload()}
+function clearPlatform(){
+ closing=true;token='';role='';generation++;$('main').hidden=true;
+ renderNodes(null);$('#settings').replaceChildren();
+}
+function leave(){clearPlatform();location.reload()}
 async function session(op,params){
  let r,v;
  try{r=await fetch(apiUrl+'-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,...params}),cache:'no-store'});v=await r.json()}
@@ -76,7 +90,7 @@ async function keepSession(){
  if(closing)throw new Notice('请重新登录。');
 }
 async function logout(){
- closing=true;token='';$('main').hidden=true;
+ clearPlatform();
  await locked(async()=>{const ticket=currentTicket();temporaryTicket='';storeTicket('',0);if(ticket)try{await session('logout',{ticket})}catch{}});leave();
 }
 async function startPlatform(login){
@@ -94,14 +108,25 @@ async function api(op,data={}){
  try{r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify({op:preview?'read':op,...data}),cache:'no-store'});v=await r.json()}catch{throw new Notice(requestError(op,r?.status))}
  if(!r.ok||!v||v.error)throw new Notice(requestError(op,r.status,v?.error));return v;
 }
+function versionError(){
+ const value=$('#version').value.trim();
+ if(!value||/^(全部|全量|全部用例|全量用例|all)$/i.test(value))return '请填写具体业务版本，例如 SP20。全量用例请在执行范围中选择。';
+ if(!/^[-a-zA-Z0-9_.一-龥]{1,40}$/.test(value)||!/[a-zA-Z0-9一-龥]/.test(value)||/\.preview$/i.test(value)||value.length+($('#preview').checked?8:0)>40)return '业务版本可用中文、字母、数字、点、短横线或下划线，最长 40 个字符。';
+ return '';
+}
 for(const input of document.querySelectorAll('input[required],#target')){
  const validate=()=>{input.setCustomValidity('');if(input.disabled)return;
+ if(input.id==='version')return input.setCustomValidity(versionError());
  if(input.validity.typeMismatch)input.setCustomValidity(input.id==='email'?'请填写完整的邮箱地址。':'请粘贴完整的报告网址。');
  else if(input.required&&!(input.id==='password'?input.value:input.value.trim()))input.setCustomValidity({email:'请输入邮箱。',password:'请输入密码。',version:'请填写业务版本，例如 SP20。',target:'请粘贴报告链接。'}[input.id])};
  input.addEventListener('input',validate);input.addEventListener('invalid',validate);input.addEventListener('change',validate);
 }
 const missingPlan='缺少本批次预检清单及最新人审快照，未发问';
 const messages=new Map([
+ ['没有找到该版本的 TEST 回归报告，请核对业务版本','找不到该业务版本的 TEST 回归报告。请核对版本号，全量用例请在执行范围中选择。'],
+ ['请填写具体业务版本，例如 SP20','请填写具体业务版本，例如 SP20。'],
+ ['该版本没有匹配的需求用例，请核对版本和编号。','该版本没有匹配的需求用例，请核对版本和编号。'],
+ ['字段数据或权限校验未通过','字段数据或权限校验未通过。'],
  [missingPlan,'评测还没开始。平台找不到本次用例清单，请联系管理员检查准备步骤。'],
  ['已存在执行记录，请核对原请求','这批用例已有执行记录，请先查看原任务，避免重复执行。'],
  ['报告复跑请求无效','无法复跑，请核对报告链接和用例范围。'],
@@ -133,7 +158,7 @@ const messages=new Map([
  ['只支持对应评测集的 TEST 报告详情链接','请打开所选评测集的 TEST 报告详情页，再复制链接。'],['请选择单个报告模型','请在报告中只选一个模型，再复制链接。'],
  ['报告环境、评测集或业务版本不匹配','请确认报告和本次评测的环境、评测集及版本一致。'],['报告中找不到对应模型','报告里没有这个模型，请重新选择模型并复制链接。'],
  ['无法确认报告复核来源','无法确认复核记录属于这份报告，请联系管理员核对。'],['最新复核来源不完整','最新复核记录不完整，请联系管理员检查。'],['报告与复核范围不匹配','复核记录与报告范围不同，请联系管理员核对。'],['报告筛选条件与编号不匹配','请核对所选状态和用例编号。'],
- ['复核要求删除或停用，已保留原定义并暂停','复核建议删除或停用，已暂停，原用例未改动。'],['复核说明缺少可直接应用的新问题或新预期','请在复核说明里写明新问题或预期结果。'],['当前 TEST 库缺少编号','请核对 TEST 用例编号。'],['用例已暂停','用例已暂停。'],['产品执行器暂不支持该用例','这条用例暂时无法自动执行。'],['缺少已保存的复核说明','请先在报告中保存复核说明。'],['需核对写入数据或修正内容','请核对要修改的数据和修正说明。'],['修正涉及写入操作，需要独立数据','修改后会写入数据，请先准备专用测试数据。'],['多轮问题需明确修正轮次','请说明要修改第几轮对话。'],['缺少该写入用例的独立数据和清理回执','请联系管理员检查专用测试数据和清理结果。'],
+ ['复核要求删除或停用，已保留原定义并暂停','复核建议删除或停用，已暂停，原用例未改动。'],['复核说明缺少可直接应用的新问题或新预期','请在复核说明里写明新问题或预期结果。'],['当前 TEST 库缺少编号','请核对 TEST 用例编号。'],['用例已暂停','用例已暂停。'],['产品执行器暂不支持该用例','这条用例暂时无法自动执行。'],['缺少已保存的复核说明','请先在报告中保存复核说明。'],['需核对写入数据或修正内容','请核对要修改的数据和修正说明。'],['修正涉及写入操作，需要独立数据','修改后会写入数据，请先准备专用测试数据。'],['多轮问题需明确修正轮次','请说明要修改第几轮对话。'],['缺少该写入用例的独立数据和清理回执','旧执行器在准备前拦截了写入用例，未发问。'],
  ['TEST 代码未完全同步','TEST 代码还没同步完成，请联系管理员检查。'],['产品数据集校验失败','产品用例数据检查未通过，请联系管理员核对。'],['报告编号无法唯一匹配','无法确定要更新哪份报告，请核对报告链接。'],['版本记录与报告地址不一致','报告地址与版本记录不符，请核对原报告链接。'],['无法确认原报告模板','无法识别原报告格式，请联系管理员检查。'],['原报告已变化，已保留本次结果，未覆盖报告','原报告已有更新。本次结果已保存，未覆盖原报告。'],['执行期间有新复核，已保留结果，未覆盖原报告','运行期间有人更新了复核意见。本次结果已保存，未覆盖原报告。'],['已提交原报告，网页回读尚未通过，请勿重复发起','已提交报告更新，暂时无法确认网页是否生效。请稍后刷新报告，勿重复提交。']
 ]);
 function route(k){$('main').hidden=false;$('#title').textContent=pages[k];document.querySelectorAll('main>section').forEach(x=>x.hidden=x.id!==k);document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.id===k));err('');if(k==='jobs')refresh().catch(err)}
@@ -172,7 +197,7 @@ function updateSource(){
  $('#send span').textContent='复跑并更新原报告';$('#send').disabled=$('#check').disabled=busy||!family||ids&&!form().ids.length;
  $('#preview-option').hidden=true;
 }
-async function submit(check){if(busy)return;err('');const s=form(),link=linked();if(!$('#job').reportValidity()||editing&&!link&&!$('#byId').checked)return;
+async function submit(check){if(busy)return;err('');$('#version').setCustomValidity(versionError());const s=form(),link=linked();if(!$('#job').reportValidity()||editing&&!link&&!$('#byId').checked)return;
  if(link){if(reportFamily($('#target').value)!==s.family||s.env!=='test'||s.version.endsWith('.preview'))return err('请核对报告链接和业务版本。');
  s.report_url=$('#target').value.trim();s.note='';s.report_filter=$('#byId').checked?'ids':$('#job').elements.filterStatus.value;
  if(s.report_filter!=='ids'){s.selection='report';s.ids=[]}}
@@ -180,13 +205,34 @@ async function submit(check){if(busy)return;err('');const s=form(),link=linked()
 const live=el('div','',$('main'));live.id='live';$('main>section').before(live);
 let generation=0;
 function progress(parent,j){
- const {completed,total}=j.detail||{};
- if(!Number.isInteger(total)||total<1||!Number.isInteger(completed)||completed<0||completed>total)return;
- const label=`已执行 ${completed} / ${total} 条 · ${Math.floor(100*completed/total)}%`;
- el('small',label,parent);const p=el('progress','',parent);p.max=total;p.value=completed;p.setAttribute('aria-label',label);
+ const {completed,total,started}=j.detail||{},running=j.state==='running';
+ if(['check','smoke'].includes(j.spec.mode)||total===0)return;
+ const known=Number.isSafeInteger(total)&&total>0&&Number.isSafeInteger(completed)&&completed>=0&&completed<=total;
+ if(!known){
+  if(running)el('progress','',el('div','',parent,'case-progress')).setAttribute('aria-label','正在核对用例范围');
+  return;
+ }
+ const current=running&&Number.isSafeInteger(started)&&started>=completed&&started<=total?started:completed;
+ const box=el('div','',parent,'case-progress'),row=el('div','',box,'row');
+ const title=current>completed?'执行至':running&&current===0?'执行进度':'已完成';
+ const label=`${title} ${current}/${total}`;
+ el('strong',label,row);
+ const summary=`已完成 ${completed} 条`;
+ el('small',current>completed?summary:`${Math.floor(100*completed/total)}%`,row);
+ const track=current>completed?el('div','',box,'case-track'):box;
+ track.style.setProperty('--done',100*completed/total+'%');
+ const p=el('progress','',track);p.max=total;p.value=current;
+ p.setAttribute('aria-label','用例执行进度');p.setAttribute('aria-valuetext',current>completed?label+'，'+summary:label);
 }
 function jobMessage(j){
  const detail=j.detail||{},m=String(detail.message||'');
+ if(beforeExecution(j))return '执行前检查中断，尚未开始运行用例。'+(detail.type==='CalledProcessError'&&/^执行前检查时子进程退出码 \d+$/.test(m)?'检查程序退出码 '+m.split(' ').pop()+'，当时未记录详细原因。':m);
+ if(j.state==='running'&&/^正在发布并核对(预览)?报告$/.test(m))return m+'。';
+ if(j.state==='running'&&detail.total>0){
+  if(detail.completed===detail.total&&m!=='产品评测判定中')return '用例已执行完，正在核对结果。';
+  if(detail.started===0&&detail.completed===0)return '正在准备评测用例。';
+ }
+ if(detail.diagnostics===1&&safeReason(m))return m;
  if(messages.has(m))return messages.get(m);
  if(['本次回答待复核','问答已完成，待复核'].includes(m))return '已收到回答，等待人工复核。';
  if(['产品评测已完成，未发布正式报告','单例验收执行完成，未发布正式报告'].includes(m))return '评测已完成，正式报告尚未发布。';
@@ -201,9 +247,21 @@ function jobMessage(j){
  for(const [prefix,text] of Object.entries({'模型报告中存在重复编号':'报告中的用例编号重复，请联系管理员核对','报告或当前用例库中不存在':'报告或用例库里找不到以下编号，请核对','修正后问题校验失败':'修改后的问题与要求不符，请核对','修正后预期校验失败':'修改后的预期结果与要求不符，请核对','数据准备未完成':'测试数据还没准备好，请联系管理员检查','执行结果与报告模型或编号不一致':'结果与报告中的模型或编号不符，请核对','报告已有更新的结果':'报告中已有更新的结果，请查看原报告'})){
   if(m.startsWith(prefix+' ')){const ids=m.slice(prefix.length+1);return text+(/^[\w.、-]+$/.test(ids)?' '+ids:'')+'。'}
  }
- if(j.state==='running')return '正在处理评测任务，请稍候。';
+ if(j.state==='running'){
+  if(['check','smoke'].includes(j.spec.mode))return '正在检查用例范围。';
+  if(detail.total>0)return detail.started===0?'正在准备评测用例。':'正在执行用例。';
+  return '正在核对用例范围。';
+ }
  if(['blocked','failed'].includes(j.state))return messages.get('本地处理未完成');
  return j.state==='queued'?'等待可用的电脑开始评测。':'';
+}
+function beforeExecution(j){
+ const d=j.detail||{};
+ return j.state==='blocked'&&d.diagnostics===1&&!d.completed&&!d.execution&&!d.publication&&!d.published&&safeReason(d.message)&&
+  /^(执行前检查时|读取报告时|报告仓库)/.test(d.message);
+}
+function safeReason(s){
+ return typeof s==='string'&&s.length<=240&&/^[\u4e00-\u9fff0-9A-Z ，。；、（）·_-]+$/.test(s)&&/[\u4e00-\u9fff]/.test(s);
 }
 function renderMessage(j,parent){
  const detail=j.detail||{},text=jobMessage(j);if(text)el('div',text,parent);
@@ -213,8 +271,14 @@ function renderMessage(j,parent){
    const pair=part.match(/^([\w.-]+) (.+)$/);if(pair)blocked.push(pair.slice(1));
   }
  }
- if(blocked.length){const box=el('details','',parent);el('summary','查看未执行原因',box);
-  for(const [id,reason] of blocked)el('div',`${id} · ${messages.get(reason)||'请联系管理员核对这条用例。'}`,box)}
+ if(blocked.length){
+  const box=el('details','',parent);
+  const missing=detail.message?.startsWith('没有可安全执行的用例。')&&j.spec.selection==='ids'
+   ?(j.spec.ids||[]).filter(id=>!blocked.some(([key])=>id===key)):[];
+  el('summary','查看受阻原因（'+(blocked.length+missing.length)+' 条）',box);
+  for(const [id,reason] of blocked)el('div',id+' · '+(messages.get(reason)||(safeReason(reason)?reason:'该用例的详细原因未采集。')),box);
+  for(const id of missing)el('div',id+' · 旧任务未上传这条用例的具体原因。',box);
+ }
  if(detail.missing?.length)el('div','请核对用例 '+detail.missing.join('、'),parent);
 }
 async function openPreview(j){
@@ -225,9 +289,15 @@ async function openPreview(j){
 }
 async function refresh(){
  await keepSession();
+ if(closing)return;
  const seq=++generation;
- const [data,shared,ha]=await Promise.all([api('list'),fetch(apiUrl+'-status',{method:'POST',headers:{Authorization:'Bearer '+token},cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch(apiUrl+'-ha',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({op:'status'}),cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]);
+ const [data,shared,ha]=await Promise.all([
+  api('list'),
+  fetch(apiUrl+'-status',{method:'POST',headers:{Authorization:'Bearer '+token},cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  role==='admin'?fetch(apiUrl+'-ha',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({op:'status'}),cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null):null
+ ]);
  if(seq!==generation)return;
+ if(data.role&&data.role!==role)return leave();
  const online=[data.seen,...[...data.jobs,...(shared?.jobs||[])].filter(j=>j.state==='running').map(j=>j.updated_at)].some(t=>Date.now()-Date.parse(t)<65000);$('#seen').textContent=online?'在线':'离线';$('#seen').className=online?'':'warn';
  renderNodes(ha);
  const expanded=new Set([...document.querySelectorAll('article details[open]')].map(e=>e.closest('article').dataset.job));
@@ -241,11 +311,12 @@ async function refresh(){
   const s=j.spec,running=j.state==='running',a=el('article','',running?live:root),d=el('div','',a,'row');a.dataset.job=j.id;
   el('strong',[s.version.replace(/\.preview$/,' 试跑'),families[s.family],s.env.toUpperCase(),['check','smoke'].includes(s.mode)?'范围检查':filterNames[s.report_filter]||ranges[s.selection]].join(' · '),d);
   if(reportFamily(s.report_url)){const link=el('a','原报告 ↗',a);link.href=s.report_url;link.target='_blank';link.rel='noopener'}
-  const status=j.detail?.message===missingPlan?'未开始':j.detail?.execution==='no_cases'?'无需执行':j.detail?.published&&j.state==='blocked'?'部分完成':j.detail?.execution==='completed'&&j.state==='blocked'?'报告未发布':states[j.state];
+  const status=j.detail?.message===missingPlan||beforeExecution(j)?'未开始':j.detail?.execution==='no_cases'?'无需执行':j.detail?.published&&j.state==='blocked'?'部分完成':j.detail?.execution==='completed'&&j.state==='blocked'?'报告未发布':states[j.state];
   el('strong',running?(Date.now()-Date.parse(j.updated_at)>90000?'进度更新延迟':'运行中'):status||'状态待确认',d,['failed','blocked'].includes(j.state)?'warn':'status');
-  const actorName=(j.actor||'').split('@',1)[0].trim()||'未知';
-  el('small',new Date(j.created_at).toLocaleString()+'　'+actorName+'　任务编号 '+j.id.slice(0,8),a);progress(a,j);
-  if(s.ids?.length)el('div',s.ids.join('、'),a);if(s.note)el('div',s.note,a);renderMessage(j,a);
+  const account=(j.actor||'').split('@',1)[0].trim();
+  const actorName=account.toLowerCase()==='anna.admin'?'anna':account||'未知';
+  el('small',new Date(j.created_at).toLocaleString()+'　'+actorName+'　任务编号 '+j.id.slice(0,8),a);
+  if(s.ids?.length)el('div',s.ids.join('、'),a);if(s.note)el('div',s.note,a);renderMessage(j,a);progress(a,j);
   if(expanded.has(j.id)&&a.querySelector('details'))a.querySelector('details').open=true;
   if(!j.shared&&j.detail?.cloud_preview)el('button','查看预览报告',a).onclick=()=>openPreview(j).catch(err);
   if(!j.shared&&['paused','queued'].includes(j.state)){const bar=el('div','',a,'tabs');for(let op of [j.state==='paused'?'resume':'pause','cancel'])el('button',{pause:'暂停',resume:'恢复',cancel:'取消'}[op],bar).onclick=()=>api(op,{id:j.id}).then(refresh).catch(err)}
@@ -253,7 +324,9 @@ async function refresh(){
 }
 function renderNodes(ha){
  const box=$('#ha-nodes');box.replaceChildren();
- if(!ha?.cluster||!Array.isArray(ha.nodes)){$('#executor').textContent='评测电脑';el('span','暂时无法获取各台电脑的状态，稍后会自动刷新。',box,'warn');return}
+ box.hidden=role!=='admin';$('#executor').textContent='评测电脑';
+ if(box.hidden)return;
+ if(!ha?.cluster||!Array.isArray(ha.nodes)){el('span','暂时无法获取各台电脑的状态，稍后会自动刷新。',box,'warn');return}
  const current=ha.nodes.find(n=>n.id===ha.cluster.owner),valid=Date.parse(ha.cluster.expires)>Date.now();
  $('#executor').textContent=current&&valid?'当前使用 '+current.name:'暂无可用的评测电脑';
  $('#seen').textContent=current&&valid?'在线':'等待连接';
@@ -288,7 +361,7 @@ function search(){
  $('#useMatches').onclick=()=>useCases(ids,v);
  for(const id of ids){const button=el('button',id,$('#results'));if(v)el('small',v,button,'muted');button.onclick=()=>useCases([id],v)}
 }
-async function showPlatform(v){token=v.token;role=v.role;catalog=await api('catalog');versionGroups.clear();for(const [key,data] of Object.entries(catalog)){if(data.versions){versionGroups.set(key,data.versions);catalog[key]=Object.values(data.versions).flat()}}await refresh();$('#login').hidden=true;$('nav').hidden=$('#logout').hidden=false;$('#who').textContent=roles[role];$('#correct').hidden=role!=='admin';options($('#family'),Object.fromEntries(Object.entries(families).filter(([f])=>Object.keys(catalog).some(k=>k.startsWith(f+'.')))));environment();options($('#book'),Object.fromEntries(Object.keys(catalog).map(k=>{let [f,e]=k.split('.');let name=families[f]+' · '+e.toUpperCase();let a=el('a',name+' ↗',el('article','',$('#reports')));a.href=report(f,e);a.target='_blank';a.rel='noopener';return [k,name]})));openBook();el('p',roles[role]+' · '+(v.email||$('#email').value),$('#settings'));el('p','评测电脑　'+$('#executor').textContent+'',$('#settings'));el('p','可用范围　'+[...$('#book').options].map(x=>x.text).join('、'),$('#settings'));route('new');const tick=()=>refresh().catch(err).finally(()=>setTimeout(tick,3000));setTimeout(tick,3000)}
+async function showPlatform(v){token=v.token;role=v.role;$('#settings').replaceChildren();if(role!=='admin')renderNodes(null);catalog=await api('catalog');versionGroups.clear();for(const [key,data] of Object.entries(catalog)){if(data.versions){versionGroups.set(key,data.versions);catalog[key]=Object.values(data.versions).flat()}}await refresh();$('#login').hidden=true;$('nav').hidden=$('#logout').hidden=false;$('#who').textContent=roles[role];$('#correct').hidden=role!=='admin';options($('#family'),Object.fromEntries(Object.entries(families).filter(([f])=>Object.keys(catalog).some(k=>k.startsWith(f+'.')))));environment();options($('#book'),Object.fromEntries(Object.keys(catalog).map(k=>{let [f,e]=k.split('.');let name=families[f]+' · '+e.toUpperCase();let a=el('a',name+' ↗',el('article','',$('#reports')));a.href=report(f,e);a.target='_blank';a.rel='noopener';return [k,name]})));openBook();el('p',roles[role]+' · '+(v.email||$('#email').value),$('#settings'));if(role==='admin')el('p','评测电脑　'+$('#executor').textContent,$('#settings'));el('p','可用范围　'+[...$('#book').options].map(x=>x.text).join('、'),$('#settings'));route('new');const tick=()=>refresh().catch(err).finally(()=>setTimeout(tick,3000));setTimeout(tick,3000)}
 Object.keys(pages).forEach((k,j)=>{const b=el('button',pages[k],$('nav'));b.dataset.id=k;b.onclick=()=>route(k);const icon=document.createElement('i');icon.dataset.lucide=['circle-plus','activity','library','chart-no-axes-combined','settings-2'][j];b.prepend(icon)});
 $('#filter').oninput=$('#caseVersion').onchange=search;$('#book').onchange=openBook;$('#logout').onclick=logout;$('#job').onsubmit=e=>{e.preventDefault();submit(false)};$('#check').onclick=()=>submit(true);
 $('#job').oninput=updateSource;
