@@ -334,13 +334,23 @@ function renderNodes(ha){
  box.hidden=role!=='admin';$('#executor').textContent='评测电脑';
  if(box.hidden)return;
  if(!ha?.cluster||!Array.isArray(ha.nodes)){el('span','暂时无法获取各台电脑的状态，稍后会自动刷新。',box,'warn');return}
- const current=ha.nodes.find(n=>n.id===ha.cluster.owner),valid=Date.parse(ha.cluster.expires)>Date.now();
- $('#executor').textContent=current&&valid?'当前使用 '+current.name:'暂无可用的评测电脑';
- $('#seen').textContent=current&&valid?'在线':'等待连接';
+ const now=Date.now(),online=n=>n.enabled!==false&&now-Date.parse(n.seen)<65000;
+ const ready=n=>online(n)&&n.ready&&n.revision&&n.revision===ha.cluster.revision;
+ const valid=Date.parse(ha.cluster.expires)>now;
+ const current=ha.nodes.find(n=>n.id===ha.cluster.owner&&ready(n)&&valid);
+ const pending=ha.nodes.some(n=>n.health?.unresolved_requests>0);
+ const next=ha.nodes.some(ready);
+ const syncing=ha.nodes.some(n=>online(n)&&n.revision!==ha.cluster.revision);
+ const status=current?['当前使用 '+current.name,'在线']
+  :pending?['有请求结果待核实','等待核对']
+  :next?['评测电脑已就绪','等待接管']
+  :syncing?['正在同步评测版本','同步中']
+  :ha.nodes.some(online)?['评测电脑配置未完成','待配置']:['评测电脑均已离线','等待连接'];
+ $('#executor').textContent=status[0];$('#seen').textContent=status[1];$('#seen').className=current?'':'warn';
  for(const n of ha.nodes){
-  const online=Date.now()-Date.parse(n.seen)<65000,synced=!!n.revision&&n.revision===ha.cluster.revision;
-  let state=!n.seen?'尚未连接':!online?'离线':!synced?'等待同步':!n.ready?'配置未完成':n.id===ha.cluster.owner&&valid?'当前使用':'已就绪，待命';
-  const row=el('div','',box,'row');el('strong',(n.kind==='primary'?'主机：':'备用：')+n.name,row);el('span',state,row,online&&n.ready&&synced?'status':'warn');
+  const synced=!!n.revision&&n.revision===ha.cluster.revision;
+  let state=n.enabled===false?'已停用':!n.seen?'尚未连接':!online(n)?'离线':!synced?'等待同步':!n.ready?'配置未完成':n===current?'当前使用':'已就绪，待命';
+  const row=el('div','',box,'row');el('strong',(n.kind==='primary'?'主机：':'备用：')+n.name,row);el('span',state,row,ready(n)?'status':'warn');
   el('small','最后检查：'+(n.seen?new Date(n.seen).toLocaleString():'暂无记录')+' · 版本：'+(n.revision?.slice(0,12)||'未同步'),box);
   if(n.health?.missing?.length)el('div',n.health.missing.includes('GitHub authentication')?'请管理员检查这台电脑的 GitHub 登录状态。':'请管理员检查这台电脑的评测配置。',box,'warn');
   if(n.health?.unresolved_requests)el('div',`还有 ${n.health.unresolved_requests} 个请求的结果待确认。为避免重复执行，暂不切换电脑。`,box,'warn');
