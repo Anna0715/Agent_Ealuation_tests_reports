@@ -243,7 +243,8 @@ async function refresh(){
   if(reportFamily(s.report_url)){const link=el('a','原报告 ↗',a);link.href=s.report_url;link.target='_blank';link.rel='noopener'}
   const status=j.detail?.message===missingPlan?'未开始':j.detail?.execution==='no_cases'?'无需执行':j.detail?.published&&j.state==='blocked'?'部分完成':j.detail?.execution==='completed'&&j.state==='blocked'?'报告未发布':states[j.state];
   el('strong',running?(Date.now()-Date.parse(j.updated_at)>90000?'进度更新延迟':'运行中'):status||'状态待确认',d,['failed','blocked'].includes(j.state)?'warn':'status');
-  el('small',new Date(j.created_at).toLocaleString()+'　'+j.actor+'　任务编号 '+j.id.slice(0,8),a);progress(a,j);
+  const actorName=(j.actor||'').split('@',1)[0].trim()||'未知';
+  el('small',new Date(j.created_at).toLocaleString()+'　'+actorName+'　任务编号 '+j.id.slice(0,8),a);progress(a,j);
   if(s.ids?.length)el('div',s.ids.join('、'),a);if(s.note)el('div',s.note,a);renderMessage(j,a);
   if(expanded.has(j.id)&&a.querySelector('details'))a.querySelector('details').open=true;
   if(!j.shared&&j.detail?.cloud_preview)el('button','查看预览报告',a).onclick=()=>openPreview(j).catch(err);
