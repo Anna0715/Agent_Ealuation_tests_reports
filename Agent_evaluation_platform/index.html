@@ -318,6 +318,10 @@ function runState(j){
  if(j.state!=='running')return null;
  const d=j.detail||{},time=Date.parse(j.updated_at);
  if(d.phase==='interrupted'){
+  if(d.retry_after>0&&['case_retry','maintenance'].includes(d.interruption)){
+   return {title:d.interruption==='case_retry'?'等待重试':'等待维护结束',
+     text:'下一次处理时间 '+new Date(d.retry_after*1000).toLocaleString()};
+  }
   const reason={guard:'未能确认执行权',unconfirmed:'有原请求需要核实',review:'需要重新核对复核记录',worker:'执行进程已停止'}[d.interruption]||'执行已暂停';
   return {title:'执行中断，等待恢复',text:reason+'。已保留进度，请勿重复发起。',warn:true,at:d.interrupted_at||j.updated_at};
  }
@@ -329,7 +333,7 @@ function scheduledCases(j){
  const d=j.detail||{};
  const ids=new Set();
  if(!['running','queued'].includes(j.state))return ids;
- if(d.phase==='interrupted'&&d.interruption==='maintenance'&&Number.isFinite(d.retry_after)&&d.retry_after>0){
+ if(d.phase!=='interrupted'||(['maintenance','case_retry'].includes(d.interruption)&&Number.isFinite(d.retry_after)&&d.retry_after>0)){
   for(const [id,at] of Object.entries(d.maintenance||{}))if(Number.isFinite(at)&&at>0)ids.add(id);
  }
  return ids;
@@ -341,8 +345,16 @@ function renderMessage(j,parent,run){
   if(Number.isFinite(time))el('small',(run.at?'中断时间 ':'最后更新 ')+new Date(time).toLocaleString(),parent);
  }
  const scheduled=scheduledCases(j);
- const blocked=Object.entries(detail.blocked||{}).filter(([id])=>!scheduled.has(id));
+ const retries=new Set(Object.entries(detail.retry_queue||{}).filter(([id,at])=>j.state==='running'&&
+  !scheduled.has(id)&&Number.isFinite(at)&&at>0&&(detail.phase!=='interrupted'||
+  (detail.interruption==='case_retry'&&detail.retry_after>0))).map(([id])=>id));
+ const blocked=Object.entries(detail.blocked||{}).filter(([id])=>!scheduled.has(id)&&!retries.has(id));
  if(scheduled.size)el('small',scheduled.size+' 条已安排维护后续跑',parent);
+ if(retries.size){
+  const queue=el('details','',parent);
+  el('summary',retries.size+' 条已安排重试',queue);
+  for(const id of retries)el('div',id+' · '+new Date(detail.retry_queue[id]*1000).toLocaleString(),queue);
+ }
  if(!blocked.length&&!scheduled.size&&detail.message?.startsWith('没有可安全执行的用例。')){
   for(const part of detail.message.split('。').slice(1).join('。').split('、')){
    const pair=part.match(/^([\w.-]+) (.+)$/);if(pair)blocked.push(pair.slice(1));
@@ -351,7 +363,7 @@ function renderMessage(j,parent,run){
  if(blocked.length){
   const box=el('details','',parent);
   const missing=detail.message?.startsWith('没有可安全执行的用例。')&&j.spec.selection==='ids'
-   ?(j.spec.ids||[]).filter(id=>!scheduled.has(id)&&!blocked.some(([key])=>id===key)):[];
+   ?(j.spec.ids||[]).filter(id=>!scheduled.has(id)&&!retries.has(id)&&!blocked.some(([key])=>id===key)):[];
   el('summary','查看受阻原因（'+(blocked.length+missing.length)+' 条）',box);
   for(const [id,reason] of blocked)el('div',id+' · '+(messages.get(reason)||(safeReason(reason)?reason:'该用例的详细原因未采集。')),box);
   for(const id of missing)el('div',id+' · 旧任务未上传这条用例的具体原因。',box);
