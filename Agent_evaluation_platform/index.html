@@ -270,8 +270,23 @@ function beforeExecution(j){
 function safeReason(s){
  return typeof s==='string'&&s.length<=240&&/^[\u4e00-\u9fff0-9A-Z ，。；、（）·_-]+$/.test(s)&&/[\u4e00-\u9fff]/.test(s);
 }
-function renderMessage(j,parent){
- const detail=j.detail||{},text=jobMessage(j);if(text)el('div',text,parent);
+function runState(j){
+ if(j.state!=='running')return null;
+ const d=j.detail||{},time=Date.parse(j.updated_at);
+ if(d.phase==='interrupted'){
+  const reason={guard:'未能确认执行权',unconfirmed:'有原请求需要核实',review:'需要重新核对复核记录',worker:'执行进程已停止'}[d.interruption]||'执行已暂停';
+  return {title:'执行中断，等待恢复',text:reason+'。已保留进度，请勿重复发起。',warn:true,at:d.interrupted_at||j.updated_at};
+ }
+ if(!Number.isFinite(time)||Date.now()-time>90000)return {title:'进度暂未更新',text:'暂时无法确认执行状态，请勿重复发起。',warn:true};
+ if(d.phase==='recovering')return {title:'正在恢复',text:'正在核对原请求和已完成的用例。'};
+ return {title:'运行中'};
+}
+function renderMessage(j,parent,run){
+ const detail=j.detail||{},text=run?.text||jobMessage(j);if(text)el('div',text,parent,run?.warn?'warn':'');
+ if(run){
+  const time=Date.parse(run.at||j.updated_at);
+  if(Number.isFinite(time))el('small',(run.at?'中断时间 ':'最后更新 ')+new Date(time).toLocaleString(),parent);
+ }
  const blocked=Object.entries(detail.blocked||{});
  if(!blocked.length&&detail.message?.startsWith('没有可安全执行的用例。')){
   for(const part of detail.message.split('。').slice(1).join('。').split('、')){
@@ -319,11 +334,12 @@ async function refresh(){
   el('strong',[s.version.replace(/\.preview$/,' 试跑'),families[s.family],s.env.toUpperCase(),['check','smoke'].includes(s.mode)?'范围检查':filterNames[s.report_filter]||ranges[s.selection]].join(' · '),d);
   if(reportFamily(s.report_url)){const link=el('a','原报告 ↗',a);link.href=s.report_url;link.target='_blank';link.rel='noopener'}
   const status=j.detail?.message===missingPlan||beforeExecution(j)?'未开始':j.detail?.execution==='no_cases'?'无需执行':j.detail?.published&&j.state==='blocked'?'部分完成':j.detail?.execution==='completed'&&j.state==='blocked'?'报告未发布':states[j.state];
-  el('strong',running?(Date.now()-Date.parse(j.updated_at)>90000?'进度更新延迟':'运行中'):status||'状态待确认',d,['failed','blocked'].includes(j.state)?'warn':'status');
+  const run=runState(j);
+  el('strong',run?.title||status||'状态待确认',d,run?.warn||['failed','blocked'].includes(j.state)?'warn':'status');
   const account=(j.actor||'').split('@',1)[0].trim();
   const actorName=account.toLowerCase()==='anna.admin'?'anna':account||'未知';
   el('small',new Date(j.created_at).toLocaleString()+'　'+actorName+'　任务编号 '+j.id.slice(0,8),a);
-  if(s.ids?.length)el('div',s.ids.join('、'),a);if(s.note)el('div',s.note,a);renderMessage(j,a);progress(a,j);
+  if(s.ids?.length)el('div',s.ids.join('、'),a);if(s.note)el('div',s.note,a);renderMessage(j,a,run);progress(a,j);
   if(expanded.has(j.id)&&a.querySelector('details'))a.querySelector('details').open=true;
   if(!j.shared&&j.detail?.cloud_preview)el('button','查看预览报告',a).onclick=()=>openPreview(j).catch(err);
   if(!j.shared&&['paused','queued'].includes(j.state)){const bar=el('div','',a,'tabs');for(let op of [j.state==='paused'?'resume':'pause','cancel'])el('button',{pause:'暂停',resume:'恢复',cancel:'取消'}[op],bar).onclick=()=>api(op,{id:j.id}).then(refresh).catch(err)}
