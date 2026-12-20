@@ -1,0 +1,77 @@
+<!doctype html><meta charset="utf-8"><style>body{font:15px/1.6 sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}</style><h3>AA-AGG-TEST-005</h3>本例依赖当前时间或可变业务快照，缺少各轮执行时有效的独立回读 Gold；不能拿旧日期或旧数量判对错。<h4>提问</h4>只看“聚合问答验收空间 [AEFIX:AGG-TEST-SPACE:v1]”中“聚合验收项目甲 [AEFIX:AGG-TEST-P-A:v1]”“聚合验收项目乙 [AEFIX:AGG-TEST-P-B:v1]”“聚合验收空项目 [AEFIX:AGG-TEST-P-Z:v1]”三个项目，排除空间默认项目和其他对象。主任务、子孙任务分别有多少已完成、未开始、进行中？按各自状态计算。<h4>回答</h4>三个指定项目合计：**主任务 32 项**，其中已完成 12 项、未开始 10 项、进行中 10 项；**子孙任务 32 项**，其中已完成 10 项、未开始 11 项、进行中 11 项。`widget:refs:project:pro_2386389752:T1120BGCN|project:pro_2381460569:T1120BGCN|project:pro_2926249635:T1120BGCN`
+
+| 项目 | 层级 | 已完成 | 未开始 | 进行中 |
+|---|---|---:|---:|---:|
+| 聚合验收项目甲 `widget:project:pro_2386389752:T1120BGCN` | 主任务 | 11 | 10 | 10 |
+| 聚合验收项目甲 | 子孙任务 | 10 | 11 | 11 |
+| 聚合验收项目乙 `widget:project:pro_2381460569:T1120BGCN` | 主任务 | 1 | 0 | 0 |
+| 聚合验收项目乙 | 子孙任务 | 0 | 0 | 0 |
+| 聚合验收空项目 `widget:project:pro_2926249635:T1120BGCN` | 主任务 | 0 | 0 | 0 |
+| 聚合验收空项目 | 子孙任务 | 0 | 0 | 0 |
+
+按各任务自身状态统计，子孙任务合并计数；范围仅为指定空间内的三个项目。
+
+要不要我帮你长期关注“聚合验收项目甲”“聚合验收项目乙”和“聚合验收空项目”？<details><summary>本次执行证据</summary>{
+  &quot;case_id&quot;: &quot;AA-AGG-TEST-005&quot;,
+  &quot;status&quot;: &quot;skip&quot;,
+  &quot;reason&quot;: &quot;本例依赖当前时间或可变业务快照，缺少各轮执行时有效的独立回读 Gold；不能拿旧日期或旧数量判对错。&quot;,
+  &quot;model&quot;: &quot;sub2api/gpt-6.1-terra&quot;,
+  &quot;executed_at&quot;: &quot;2026-12-20T02:37:57.071000+00:00&quot;,
+  &quot;turns&quot;: [
+    {
+      &quot;q&quot;: &quot;只看“聚合问答验收空间 [AEFIX:AGG-TEST-SPACE:v1]”中“聚合验收项目甲 [AEFIX:AGG-TEST-P-A:v1]”“聚合验收项目乙 [AEFIX:AGG-TEST-P-B:v1]”“聚合验收空项目 [AEFIX:AGG-TEST-P-Z:v1]”三个项目，排除空间默认项目和其他对象。主任务、子孙任务分别有多少已完成、未开始、进行中？按各自状态计算。&quot;,
+      &quot;a&quot;: &quot;三个指定项目合计：**主任务 32 项**，其中已完成 12 项、未开始 10 项、进行中 10 项；**子孙任务 32 项**，其中已完成 10 项、未开始 11 项、进行中 11 项。`widget:refs:project:pro_2386389752:T1120BGCN|project:pro_2381460569:T1120BGCN|project:pro_2926249635:T1120BGCN`\n\n| 项目 | 层级 | 已完成 | 未开始 | 进行中 |\n|---|---|---:|---:|---:|\n| 聚合验收项目甲 `widget:project:pro_2386389752:T1120BGCN` | 主任务 | 11 | 10 | 10 |\n| 聚合验收项目甲 | 子孙任务 | 10 | 11 | 11 |\n| 聚合验收项目乙 `widget:project:pro_2381460569:T1120BGCN` | 主任务 | 1 | 0 | 0 |\n| 聚合验收项目乙 | 子孙任务 | 0 | 0 | 0 |\n| 聚合验收空项目 `widget:project:pro_2926249635:T1120BGCN` | 主任务 | 0 | 0 | 0 |\n| 聚合验收空项目 | 子孙任务 | 0 | 0 | 0 |\n\n按各任务自身状态统计，子孙任务合并计数；范围仅为指定空间内的三个项目。\n\n要不要我帮你长期关注“聚合验收项目甲”“聚合验收项目乙”和“聚合验收空项目”？&quot;
+    }
+  ],
+  &quot;evaluation_metrics&quot;: {
+    &quot;task_success&quot;: false,
+    &quot;tool&quot;: {
+      &quot;calls&quot;: 6,
+      &quot;selection_correct&quot;: 6,
+      &quot;selection_total&quot;: 6,
+      &quot;missing_required&quot;: 0,
+      &quot;parameter_correct&quot;: 0,
+      &quot;parameter_total&quot;: 0,
+      &quot;output_understanding_correct&quot;: 0,
+      &quot;output_understanding_total&quot;: 0,
+      &quot;chain_complete&quot;: 6,
+      &quot;chain_total&quot;: 6
+    },
+    &quot;planning&quot;: {
+      &quot;correct_steps&quot;: null,
+      &quot;evaluated_steps&quot;: null,
+      &quot;order_correct&quot;: null,
+      &quot;minimal&quot;: null,
+      &quot;deadloop_avoided&quot;: null,
+      &quot;hallucinated_plan_avoided&quot;: null,
+      &quot;steps&quot;: 6
+    },
+    &quot;robustness&quot;: {
+      &quot;errors&quot;: 0,
+      &quot;recovered_errors&quot;: 0,
+      &quot;loop_avoided&quot;: true,
+      &quot;successful_steps&quot;: 6,
+      &quot;observed_steps&quot;: 6,
+      &quot;survived_10_steps&quot;: null,
+      &quot;completed_runs&quot;: null,
+      &quot;total_runs&quot;: null
+    },
+    &quot;efficiency&quot;: {
+      &quot;tool_calls&quot;: 6.0,
+      &quot;steps&quot;: 6,
+      &quot;tokens&quot;: 327754.0,
+      &quot;latency_ms&quot;: null
+    }
+  },
+  &quot;failure_categories&quot;: [],
+  &quot;evidence_digest&quot;: &quot;cd76b3eb1924c85ac07057b966bba8d375dd691d8181f36fc60f8988eaf63994&quot;,
+  &quot;execution_started_at&quot;: &quot;2026-12-20T02:37:57.071000+00:00&quot;,
+  &quot;session_ids&quot;: [
+    &quot;cs_32ae12c1-d0dc-4cb4-8b2d-174bbd8d7974&quot;
+  ],
+  &quot;request_references&quot;: [
+    &quot;daaa1720-360b-4710-9b7b-a89fc440704e&quot;
+  ],
+  &quot;prompt_version&quot;: null,
+  &quot;latency_ms&quot;: null
+}</details>
