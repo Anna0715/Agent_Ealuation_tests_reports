@@ -11,8 +11,6 @@ progress[value]{appearance:none;background:#e6eeed}
 progress[value]::-webkit-progress-bar{background:#e6eeed}
 progress[value]::-webkit-progress-value{background:var(--fill,#087460);border-radius:4px}
 progress[value]::-moz-progress-bar{background:var(--fill,#087460);border-radius:4px}
-.case-track{position:relative;--fill:#70bdae}
-.case-track:after{content:"";position:absolute;inset:0 auto 0 0;width:var(--done);background:#087460;border-radius:4px}
 #live{margin-bottom:20px}#live:empty{display:none}
 #preview-option:not([hidden]){display:flex;align-items:center;gap:8px;width:fit-content;cursor:pointer}
 #preview-option[hidden]{display:none}
@@ -205,24 +203,19 @@ async function submit(check){if(busy)return;err('');$('#version').setCustomValid
 const live=el('div','',$('main'));live.id='live';$('main>section').before(live);
 let generation=0;
 function progress(parent,j){
- const {completed,total,started}=j.detail||{},running=j.state==='running';
+ const {completed,total}=j.detail||{},running=j.state==='running';
  if(['check','smoke'].includes(j.spec.mode)||total===0)return;
  const known=Number.isSafeInteger(total)&&total>0&&Number.isSafeInteger(completed)&&completed>=0&&completed<=total;
  if(!known){
   if(running)el('progress','',el('div','',parent,'case-progress')).setAttribute('aria-label','正在核对用例范围');
   return;
  }
- const current=running&&Number.isSafeInteger(started)&&started>=completed&&started<=total?started:completed;
  const box=el('div','',parent,'case-progress'),row=el('div','',box,'row');
- const title=current>completed?'执行至':running&&current===0?'执行进度':'已完成';
- const label=`${title} ${current}/${total}`;
+ const label=`已完成 ${completed}/${total}`;
  el('strong',label,row);
- const summary=`已完成 ${completed} 条`;
- el('small',current>completed?summary:`${Math.floor(100*completed/total)}%`,row);
- const track=current>completed?el('div','',box,'case-track'):box;
- track.style.setProperty('--done',100*completed/total+'%');
- const p=el('progress','',track);p.max=total;p.value=current;
- p.setAttribute('aria-label','用例执行进度');p.setAttribute('aria-valuetext',current>completed?label+'，'+summary:label);
+ el('small',`${Math.floor(100*completed/total)}%`,row);
+ const p=el('progress','',box);p.max=total;p.value=completed;
+ p.setAttribute('aria-label','用例执行进度');p.setAttribute('aria-valuetext',label);
 }
 function jobMessage(j){
  const detail=j.detail||{},m=String(detail.message||'');
