@@ -24,6 +24,7 @@ article,#matched,#error,#summary,.note{overflow-wrap:anywhere}article>small{disp
 .record-actions button{gap:5px;padding:4px 8px;min-height:32px;border:none;font-size:13px;color:#526175;background:transparent}
 .record-actions button:hover{color:#086957;background:#edf8f5}
 .record-actions svg{width:15px;height:15px}
+.record-actions [data-action=resume]{color:#086957}
 .record-actions .remove{color:#ad392f}
 .record-actions .remove:hover{color:#952d23;background:#fef1ed}
 .private-record{font-size:12px;color:#086957;background:#edf8f5;border-radius:4px;padding:2px 6px;margin-right:6px}
@@ -56,7 +57,7 @@ function requestError(op,status,reason){
  if(op==='login'&&[400,401,403].includes(status))return '登录失败，请检查邮箱和密码。';
  if(status===401)return '登录已过期，请刷新页面重新登录。';
  if(status===403)return '当前账号没有此权限，请联系管理员。';
- if(['hide','unhide','delete_record'].includes(op))return status===409?'记录已变更或不可见，列表已刷新。':'暂时无法确认操作结果，请刷新后核对记录。';
+ if(['hide','unhide','delete_record','pause','resume','cancel'].includes(op))return status===409?'任务状态或权限已变更，请核对最新记录。':'暂时无法确认操作结果，请刷新后核对记录。';
  if(reason==='已有相同任务在队列中')return '相同任务已在排队，请到执行中心查看进度。';
  if(op==='submit'&&[400,422].includes(status))return '提交失败，请核对业务版本、用例编号和报告链接。';
  return ({login:'暂时无法登录，请检查网络后重试。',catalog:'用例库加载失败，请稍后重新登录。',list:'任务状态暂时无法更新，请检查网络，稍后再看。',submit:'暂时无法确认是否提交成功，请先到执行中心查看，避免重复提交。',preview:'暂时无法打开预览报告，请稍后再试。'})[op]||'暂时无法确认操作结果，请先查看任务状态。';
@@ -214,8 +215,11 @@ async function submit(check){if(busy)return;err('');$('#version').setCustomValid
 const live=el('div','',$('main'));live.id='live';$('main>section').before(live);
 let generation=0,recordBusy=false;
 const recordIcons=el('div','',document.body);recordIcons.hidden=true;
-for(const name of ['eye','eye-off','trash-2'])el('i','',recordIcons).dataset.lucide=name;
+for(const name of ['eye','eye-off','trash-2','pause','play'])el('i','',recordIcons).dataset.lucide=name;
+function held(j){return j.state==='running'&&['requested','paused'].includes(j.pause_state)}
+function canControl(j){return role==='admin'||!j.shared||j.own===true}
 function recordActions(j,meta){
+ if(!canControl(j)||role!=='admin'&&!['running','queued','paused'].includes(j.state))return;
  const bar=el('div','',meta,'record-actions');
  if(j.hidden)el('span','仅自己可见',bar,'private-record');
  function control(op,label,icon,title){
@@ -225,21 +229,29 @@ function recordActions(j,meta){
   glyph.setAttribute('aria-hidden','true');btn.prepend(glyph);
   btn.onclick=()=>manageRecord(j,op,meta.closest('article'));
  }
+ if(held(j)||j.state==='paused')control('resume','启动','play',held(j)?'从当前进度继续执行':'重新加入执行队列');
+ else if(['running','queued'].includes(j.state))control('pause','暂停','pause',j.state==='running'?'暂停后续请求，保留已发出的请求和进度':'暂停排队');
+ if(role!=='admin')return;
  if(j.hidden)control('unhide','取消隐藏','eye','恢复这条记录原来的可见范围');
  else control('hide','隐藏','eye-off','隐藏后仅当前管理员账号可见');
- control('delete_record','删除','trash-2','从所有账号的执行中心删除这条记录');
+ if(!held(j))control('delete_record','删除','trash-2','从所有账号的执行中心删除这条记录');
 }
 async function manageRecord(j,op,article){
- if(recordBusy||role!=='admin'||closing||!article.isConnected)return;
+ const execution=['pause','resume','cancel'].includes(op);
+ if(recordBusy||closing||!article.isConnected||(execution?!canControl(j):role!=='admin'))return;
  const removing=op==='delete_record';
  const active=['running','queued','paused'].includes(j.state);
  if(removing&&!confirm('确定删除执行记录 '+j.id.slice(0,8)+' 吗？\n所有账号将无法在执行中心查看这条记录，删除后无法在页面恢复。'
    +(active?'\n任务不会被取消。':'')+'已发布的报告和执行证据会保留。'))return;
  recordBusy=true;generation++;err('');
- const buttons=document.querySelectorAll('.record-actions button');
+ const buttons=document.querySelectorAll('article [data-action]');
  buttons.forEach(b=>b.disabled=true);
  try{
-  const v=await api(op,{id:j.id});
+  const v=await api(op,execution?{id:j.id,state:j.state}:{id:j.id});
+  if(execution){
+   if(v.id!==j.id)throw new Notice(requestError(op));
+   return;
+  }
   if(v.id!==j.id||v.deleted!==removing||v.hidden!==(op==='hide'))throw new Notice(requestError(op));
   if(removing)article.remove();
   else{
@@ -249,8 +261,9 @@ async function manageRecord(j,op,article){
   }
  }catch(e){err(e)}
  finally{
-  recordBusy=false;buttons.forEach(b=>b.disabled=false);
+  recordBusy=false;
   if(!closing)await refresh().catch(err);
+  buttons.forEach(b=>b.disabled=false);
  }
 }
 function progress(parent,j){
@@ -316,6 +329,8 @@ function safeReason(s){
 }
 function runState(j){
  if(j.state!=='running')return null;
+ if(j.pause_state==='requested')return {title:'暂停中',text:'正在等待执行器确认暂停。'};
+ if(j.pause_state==='paused')return {title:'已暂停',text:'已暂停新请求，已发出的请求仍会返回结果。'};
  const d=j.detail||{},time=Date.parse(j.updated_at);
  if(d.phase==='interrupted'){
   if(d.retry_after>0&&['case_retry','maintenance'].includes(d.interruption)){
@@ -405,13 +420,16 @@ async function refresh(){
   el('strong',run?.title||status||'状态待确认',d,run?.warn||['failed','blocked'].includes(j.state)?'warn':'status');
   const account=(j.actor||'').split('@',1)[0].trim();
   const actorName=account.toLowerCase()==='anna.admin'?'anna':account||'未知';
-  const meta=role==='admin'?el('div','',a,'record-meta'):a;
+  const meta=el('div','',a,'record-meta');
   el('small',new Date(j.created_at).toLocaleString()+'　'+actorName+'　任务编号 '+j.id.slice(0,8),meta);
-  if(role==='admin')recordActions(j,meta);
+  recordActions(j,meta);
   if(s.ids?.length)el('div',s.ids.join('、'),a);if(s.note)el('div',s.note,a);renderMessage(j,a,run);progress(a,j);
   if(expanded.has(j.id)&&a.querySelector('details'))a.querySelector('details').open=true;
   if(!j.shared&&j.detail?.cloud_preview)el('button','查看预览报告',a).onclick=()=>openPreview(j).catch(err);
-  if(!j.shared&&['paused','queued'].includes(j.state)){const bar=el('div','',a,'tabs');for(let op of [j.state==='paused'?'resume':'pause','cancel'])el('button',{pause:'暂停',resume:'恢复',cancel:'取消'}[op],bar).onclick=()=>api(op,{id:j.id}).then(refresh).catch(err)}
+  if(!j.shared&&['paused','queued'].includes(j.state)){
+   const btn=el('button','取消',el('div','',a,'tabs'));btn.dataset.action='cancel';
+   btn.onclick=()=>manageRecord(j,'cancel',a);
+  }
  }
 }
 function renderNodes(ha){
@@ -489,10 +507,10 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  -->
-<script>(()=>{var D=(e,o,r=[])=>{let f=document.createElementNS("http://www.w3.org/2000/svg",e);return Object.keys(o).forEach(t=>{f.setAttribute(t,String(o[t]))}),r.length&&r.forEach(t=>{let l=D(...t);f.appendChild(l)}),f},L=([e,o,r])=>D(e,o,r);var v=e=>Array.from(e.attributes).reduce((o,r)=>(o[r.name]=r.value,o),{}),U=e=>typeof e=="string"?e:!e||!e.class?"":e.class&&typeof e.class=="string"?e.class.split(" "):e.class&&Array.isArray(e.class)?e.class:"",O=e=>e.flatMap(U).map(r=>r.trim()).filter(Boolean).filter((r,f,t)=>t.indexOf(r)===f).join(" "),H=e=>e.replace(/(\w)(\w*)(_|-|\s*)/g,(o,r,f)=>r.toUpperCase()+f.toLowerCase()),p=(e,{nameAttr:o,icons:r,attrs:f})=>{let t=e.getAttribute(o);if(t==null)return;let l=H(t),k=r[l];if(!k)return console.warn(`${e.outerHTML} icon name was not found in the provided icons object.`);let M=v(e),[b,R,T]=k,B={...R,"data-lucide":t,...f,...M},F=O(["lucide",`lucide-${t}`,M,f]);F&&Object.assign(B,{class:F});let q=L([b,B,T]);return e.parentNode?.replaceChild(q,e)};var a={xmlns:"http://www.w3.org/2000/svg",width:24,height:24,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor","stroke-width":2,"stroke-linecap":"round","stroke-linejoin":"round"};var m=["svg",a,[["path",{d:"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"}]]];var x=["svg",a,[["path",{d:"M12 16v5"}],["path",{d:"M16 14v7"}],["path",{d:"M20 10v11"}],["path",{d:"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"}],["path",{d:"M4 18v3"}],["path",{d:"M8 14v7"}]]];var s=["svg",a,[["circle",{cx:"12",cy:"12",r:"10"}],["path",{d:"M8 12h8"}],["path",{d:"M12 8v8"}]]];var i=["svg",a,[["path",{d:"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"}],["path",{d:"M14.084 14.158a3 3 0 0 1-4.242-4.242"}],["path",{d:"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"}],["path",{d:"m2 2 20 20"}]]];var n=["svg",a,[["path",{d:"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"}],["circle",{cx:"12",cy:"12",r:"3"}]]];var u=["svg",a,[["path",{d:"m18 5-2.414-2.414A2 2 0 0 0 14.172 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2"}],["path",{d:"M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"}],["path",{d:"M8 18h1"}]]];var d=["svg",a,[["path",{d:"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"}],["path",{d:"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"}],["path",{d:"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"}]]];var c=["svg",a,[["path",{d:"m16 6 4 14"}],["path",{d:"M12 6v14"}],["path",{d:"M8 8v12"}],["path",{d:"M4 4v16"}]]];var C=["svg",a,[["path",{d:"m3 17 2 2 4-4"}],["path",{d:"m3 7 2 2 4-4"}],["path",{d:"M13 6h8"}],["path",{d:"M13 12h8"}],["path",{d:"M13 18h8"}]]];var h=["svg",a,[["path",{d:"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"}],["polyline",{points:"10 17 15 12 10 7"}],["line",{x1:"15",x2:"3",y1:"12",y2:"12"}]]];var g=["svg",a,[["path",{d:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"}],["polyline",{points:"16 17 21 12 16 7"}],["line",{x1:"21",x2:"9",y1:"12",y2:"12"}]]];var S=["svg",a,[["rect",{width:"20",height:"14",x:"2",y:"3",rx:"2"}],["line",{x1:"8",x2:"16",y1:"21",y2:"21"}],["line",{x1:"12",x2:"12",y1:"17",y2:"21"}]]];var w=["svg",a,[["polygon",{points:"6 3 20 12 6 21 6 3"}]]];var P=["svg",a,[["path",{d:"M20 7h-9"}],["path",{d:"M14 17H5"}],["circle",{cx:"17",cy:"17",r:"3"}],["circle",{cx:"7",cy:"7",r:"3"}]]];var A=["svg",a,[["path",{d:"M3 6h18"}],["path",{d:"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"}],["path",{d:"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"}],["line",{x1:"10",x2:"10",y1:"11",y2:"17"}],["line",{x1:"14",x2:"14",y1:"11",y2:"17"}]]];var y=({icons:e={},nameAttr:o="data-lucide",attrs:r={}}={})=>{if(!Object.values(e).length)throw new Error(`Please provide an icons object.
+<script>(()=>{var L=(a,o,r=[])=>{let f=document.createElementNS("http://www.w3.org/2000/svg",a);return Object.keys(o).forEach(t=>{f.setAttribute(t,String(o[t]))}),r.length&&r.forEach(t=>{let l=L(...t);f.appendChild(l)}),f},y=([a,o,r])=>L(a,o,r);var U=a=>Array.from(a.attributes).reduce((o,r)=>(o[r.name]=r.value,o),{}),O=a=>typeof a=="string"?a:!a||!a.class?"":a.class&&typeof a.class=="string"?a.class.split(" "):a.class&&Array.isArray(a.class)?a.class:"",H=a=>a.flatMap(O).map(r=>r.trim()).filter(Boolean).filter((r,f,t)=>t.indexOf(r)===f).join(" "),E=a=>a.replace(/(\w)(\w*)(_|-|\s*)/g,(o,r,f)=>r.toUpperCase()+f.toLowerCase()),p=(a,{nameAttr:o,icons:r,attrs:f})=>{let t=a.getAttribute(o);if(t==null)return;let l=E(t),M=r[l];if(!M)return console.warn(`${a.outerHTML} icon name was not found in the provided icons object.`);let B=U(a),[R,T,q]=M,F={...T,"data-lucide":t,...f,...B},D=H(["lucide",`lucide-${t}`,B,f]);D&&Object.assign(F,{class:D});let v=y([R,F,q]);return a.parentNode?.replaceChild(v,a)};var e={xmlns:"http://www.w3.org/2000/svg",width:24,height:24,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor","stroke-width":2,"stroke-linecap":"round","stroke-linejoin":"round"};var m=["svg",e,[["path",{d:"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"}]]];var x=["svg",e,[["path",{d:"M12 16v5"}],["path",{d:"M16 14v7"}],["path",{d:"M20 10v11"}],["path",{d:"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"}],["path",{d:"M4 18v3"}],["path",{d:"M8 14v7"}]]];var s=["svg",e,[["circle",{cx:"12",cy:"12",r:"10"}],["path",{d:"M8 12h8"}],["path",{d:"M12 8v8"}]]];var i=["svg",e,[["path",{d:"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"}],["path",{d:"M14.084 14.158a3 3 0 0 1-4.242-4.242"}],["path",{d:"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"}],["path",{d:"m2 2 20 20"}]]];var n=["svg",e,[["path",{d:"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"}],["circle",{cx:"12",cy:"12",r:"3"}]]];var u=["svg",e,[["path",{d:"m18 5-2.414-2.414A2 2 0 0 0 14.172 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2"}],["path",{d:"M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"}],["path",{d:"M8 18h1"}]]];var d=["svg",e,[["path",{d:"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"}],["path",{d:"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"}],["path",{d:"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"}]]];var c=["svg",e,[["path",{d:"m16 6 4 14"}],["path",{d:"M12 6v14"}],["path",{d:"M8 8v12"}],["path",{d:"M4 4v16"}]]];var C=["svg",e,[["path",{d:"m3 17 2 2 4-4"}],["path",{d:"m3 7 2 2 4-4"}],["path",{d:"M13 6h8"}],["path",{d:"M13 12h8"}],["path",{d:"M13 18h8"}]]];var h=["svg",e,[["path",{d:"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"}],["polyline",{points:"10 17 15 12 10 7"}],["line",{x1:"15",x2:"3",y1:"12",y2:"12"}]]];var g=["svg",e,[["path",{d:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"}],["polyline",{points:"16 17 21 12 16 7"}],["line",{x1:"21",x2:"9",y1:"12",y2:"12"}]]];var S=["svg",e,[["rect",{width:"20",height:"14",x:"2",y:"3",rx:"2"}],["line",{x1:"8",x2:"16",y1:"21",y2:"21"}],["line",{x1:"12",x2:"12",y1:"17",y2:"21"}]]];var w=["svg",e,[["rect",{x:"14",y:"4",width:"4",height:"16",rx:"1"}],["rect",{x:"6",y:"4",width:"4",height:"16",rx:"1"}]]];var P=["svg",e,[["polygon",{points:"6 3 20 12 6 21 6 3"}]]];var A=["svg",e,[["path",{d:"M20 7h-9"}],["path",{d:"M14 17H5"}],["circle",{cx:"17",cy:"17",r:"3"}],["circle",{cx:"7",cy:"7",r:"3"}]]];var k=["svg",e,[["path",{d:"M3 6h18"}],["path",{d:"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"}],["path",{d:"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"}],["line",{x1:"10",x2:"10",y1:"11",y2:"17"}],["line",{x1:"14",x2:"14",y1:"11",y2:"17"}]]];var b=({icons:a={},nameAttr:o="data-lucide",attrs:r={}}={})=>{if(!Object.values(a).length)throw new Error(`Please provide an icons object.
 If you want to use all the icons you can import it like:
  \`import { createIcons, icons } from 'lucide';
-lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`createIcons()` only works in a browser environment.");let f=document.querySelectorAll(`[${o}]`);if(Array.from(f).forEach(t=>p(t,{nameAttr:o,icons:e,attrs:r})),o==="data-lucide"){let t=document.querySelectorAll("[icon-name]");t.length>0&&(console.warn("[Lucide] Some icons were found with the now deprecated icon-name attribute. These will still be replaced for backwards compatibility, but will no longer be supported in v1.0 and you should switch to data-lucide"),Array.from(t).forEach(l=>p(l,{nameAttr:"icon-name",icons:e,attrs:r})))}};y({icons:{Layers3:d,LogOut:g,LogIn:h,Monitor:S,Play:w,FilePenLine:u,ListChecks:C,CirclePlus:s,Activity:m,Library:c,ChartNoAxesCombined:x,Settings2:P,Eye:n,EyeOff:i,Trash2:A}});})();
+lucide.createIcons({icons});\``);if(typeof document>"u")throw new Error("`createIcons()` only works in a browser environment.");let f=document.querySelectorAll(`[${o}]`);if(Array.from(f).forEach(t=>p(t,{nameAttr:o,icons:a,attrs:r})),o==="data-lucide"){let t=document.querySelectorAll("[icon-name]");t.length>0&&(console.warn("[Lucide] Some icons were found with the now deprecated icon-name attribute. These will still be replaced for backwards compatibility, but will no longer be supported in v1.0 and you should switch to data-lucide"),Array.from(t).forEach(l=>p(l,{nameAttr:"icon-name",icons:a,attrs:r})))}};b({icons:{Layers3:d,LogOut:g,LogIn:h,Monitor:S,Play:P,Pause:w,FilePenLine:u,ListChecks:C,CirclePlus:s,Activity:m,Library:c,ChartNoAxesCombined:x,Settings2:A,Eye:n,EyeOff:i,Trash2:k}});})();
 /*! Bundled license information:
 
 lucide/dist/esm/createElement.js:
@@ -510,6 +528,7 @@ lucide/dist/esm/icons/list-checks.js:
 lucide/dist/esm/icons/log-in.js:
 lucide/dist/esm/icons/log-out.js:
 lucide/dist/esm/icons/monitor.js:
+lucide/dist/esm/icons/pause.js:
 lucide/dist/esm/icons/play.js:
 lucide/dist/esm/icons/settings-2.js:
 lucide/dist/esm/icons/trash-2.js:
