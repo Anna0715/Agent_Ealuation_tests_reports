@@ -230,11 +230,11 @@ function recordActions(j,meta){
   btn.onclick=()=>manageRecord(j,op,meta.closest('article'));
  }
  if(held(j)||j.state==='paused')control('resume','启动','play',held(j)?'从当前进度继续执行':'重新加入执行队列');
- else if(['running','queued'].includes(j.state))control('pause','暂停','pause',j.state==='running'?'暂停后续请求，保留已发出的请求和进度':'暂停排队');
+ else if(j.pause_state!=='resuming'&&['running','queued'].includes(j.state))control('pause','暂停','pause',j.state==='running'?'暂停后续请求，保留已发出的请求和进度':'暂停排队');
  if(role!=='admin')return;
  if(j.hidden)control('unhide','取消隐藏','eye','恢复这条记录原来的可见范围');
  else control('hide','隐藏','eye-off','隐藏后仅当前管理员账号可见');
- if(!held(j))control('delete_record','删除','trash-2','从所有账号的执行中心删除这条记录');
+ if(!held(j)&&j.pause_state!=='resuming')control('delete_record','删除','trash-2','从所有账号的执行中心删除这条记录');
 }
 async function manageRecord(j,op,article){
  const execution=['pause','resume','cancel'].includes(op);
@@ -330,6 +330,7 @@ function safeReason(s){
 function runState(j){
  if(j.state!=='running')return null;
  if(j.pause_state==='requested')return {title:'暂停中',text:'正在等待执行器确认暂停。'};
+ if(j.pause_state==='resuming')return {title:'排队恢复',text:'已保留进度，按原发起时间等待执行。'};
  if(j.pause_state==='paused')return {title:'已暂停',text:'已暂停新请求，已发出的请求仍会返回结果。'};
  const d=j.detail||{},time=Date.parse(j.updated_at);
  if(d.phase==='interrupted'){
